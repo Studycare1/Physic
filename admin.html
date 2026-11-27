@@ -3,467 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard - StudyCare</title>
+<title>Admin Panel - Studycare</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+        colors: { primary: '#6c5ce7', correct: '#1fa971', wrong: '#e5484d', unattempted: '#8b93a7' }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);min-height:100vh;color:#e2e8f0;padding:16px}
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh}
-.login-box{background:#1e293b;padding:36px 28px;border-radius:20px;border:1px solid #334155;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
-.login-box h1{color:#818cf8;font-size:24px;margin-bottom:8px}
-.login-box p{color:#94a3b8;font-size:13px;margin-bottom:20px}
-.login-box input{width:100%;padding:14px;border-radius:12px;border:2px solid #334155;background:#0f172a;color:#fff;font-size:18px;text-align:center;letter-spacing:4px;margin-bottom:12px;font-family:inherit}
-.login-box input:focus{outline:none;border-color:#6366f1}
-.login-box button{width:100%;padding:14px;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-.login-box button:hover{opacity:.9}
-.err{color:#ef4444;font-size:13px;margin-top:8px;min-height:20px}
-.dash{max-width:1400px;margin:0 auto}
-.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 20px;background:#1e293b;border-radius:16px;border:1px solid #334155;margin-bottom:16px}
-.header h1{color:#818cf8;font-size:18px}
-.header-btns{display:flex;gap:8px;flex-wrap:wrap}
-.header-btns button{padding:8px 14px;border:none;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
-.b-refresh{background:#10b981;color:#fff}
-.b-logout{background:#64748b;color:#fff}
-.b-export{background:#f59e0b;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.stat{background:#1e293b;padding:14px;border-radius:14px;border:1px solid #334155;text-align:center;border-top:3px solid #6366f1}
-.stat.s-green{border-top-color:#10b981}.stat.s-orange{border-top-color:#f59e0b}.stat.s-red{border-top-color:#ef4444}.stat.s-purple{border-top-color:#a855f7}
-.stat-num{font-size:26px;font-weight:800;color:#fff;line-height:1}
-.stat-lbl{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
-.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.tab{padding:10px 18px;background:#1e293b;border:1px solid #334155;border-radius:10px;color:#94a3b8;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}
-.tab.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
-.content{background:#1e293b;border-radius:16px;border:1px solid #334155;padding:18px;overflow-x:auto}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.toolbar input,.toolbar select{padding:8px 12px;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#fff;font-size:13px;font-family:inherit}
-.toolbar input::placeholder{color:#64748b}
-.toolbar .count{color:#818cf8;font-size:12px;font-weight:700;margin-left:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:900px}
-th{background:#0f172a;color:#cbd5e1;padding:10px 6px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
-td{padding:9px 6px;border-bottom:1px solid #334155;color:#e2e8f0;vertical-align:middle;}
-tr.r{cursor:pointer}
-tr.r:hover{background:#334155}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-.dot.on{background:#10b981;box-shadow:0 0 6px #10b981}
-.dot.off{background:#64748b}
-.src-badge{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#fff;display:inline-block}
-.src-whatsapp{background:#25D366}.src-instagram{background:#E1306C}.src-facebook{background:#1877F2}.src-telegram{background:#0088cc}.src-direct{background:#64748b}.src-referral{background:#f59e0b}.src-other{background:#94a3b8}
-.sc-good{color:#10b981;font-weight:700}.sc-mid{color:#f59e0b;font-weight:700}.sc-bad{color:#ef4444;font-weight:700}
-.empty{text-align:center;color:#64748b;padding:40px}
-.loading{text-align:center;padding:40px;color:#818cf8}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.modal-box{background:#1e293b;border-radius:20px;border:1px solid #334155;max-width:900px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;position:relative}
-.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:#94a3b8;font-size:28px;cursor:pointer;line-height:1}
-.modal-close:hover{color:#ef4444}
-.modal h2{color:#818cf8;margin-bottom:14px;font-size:18px;padding-right:30px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-bottom:16px;padding:14px;background:#0f172a;border-radius:12px}
-@media(max-width:600px){.info-grid{grid-template-columns:1fr}}
-.info-grid p{font-size:12px;color:#cbd5e1;line-height:1.5;}
-.info-grid b{color:#818cf8}
-.raw-ua{grid-column:1/-1;font-size:11px;color:#94a3b8;background:#1e293b;padding:8px;border-radius:6px;word-break:break-all;font-family:monospace;margin-top:8px;}
-.session-card{background:#0f172a;border-left:4px solid #6366f1;padding:14px;border-radius:12px;margin-bottom:12px}
-.session-card h4{color:#e2e8f0;font-size:13px;margin-bottom:8px}
-.session-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;font-size:11px;margin-bottom:10px}
-.session-details div{background:#1e293b;padding:6px 8px;border-radius:6px;color:#cbd5e1}
-.session-details b{color:#818cf8}
-.trace-header{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.trace-stat{background:#1e293b;padding:6px 10px;border-radius:8px;font-size:11px;border-top:2px solid #6366f1}
-.trace-stat .n{font-weight:800;color:#fff;font-size:14px;display:block}
-.trace-stat .l{color:#94a3b8;text-transform:uppercase;font-size:9px}
-.trace-q{background:#1e293b;padding:8px 10px;border-radius:8px;margin-bottom:6px;border-left:3px solid #10b981}
-.trace-q.changed{border-left-color:#f59e0b}
-.trace-q.confused{border-left-color:#ef4444}
-.trace-q-title{font-size:11px;font-weight:700;color:#fff;margin-bottom:3px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.trace-click{display:flex;gap:6px;align-items:center;padding:3px 6px;font-size:10px;font-family:monospace;color:#cbd5e1;border-radius:4px;margin-top:2px}
-.trace-click.ok{color:#10b981}
-.trace-click.bad{color:#ef4444}
-.trace-click.final{background:#422006;font-weight:700}
-.report-section{margin-bottom:24px}
-.report-title{color:#a5b4fc;font-size:14px;margin-bottom:10px;font-weight:700}
+  body { background: #f3f0ff; min-height: 100vh; }
+  .glass { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.8); }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
 </style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2">
+  <h1 class="text-3xl md:text-4xl font-bold text-primary drop-shadow-md">Studycare Admin</h1>
+  <p class="text-lg font-semibold text-gray-700">🔒 Secure Admin Panel</p>
+</div>
+
+<div class="max-w-7xl mx-auto my-6 p-4 md:p-6">
+  <div class="text-center mb-6">
+    <button class="bg-primary hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg shadow transition-all" onclick="loadAdminData()">Refresh Data</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-lg shadow transition-all ml-2" onclick="location.reload()">Logout</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white">
+        <tr>
+          <th class="p-3">Date & Time</th>
+          <th class="p-3">Event</th>
+          <th class="p-3">Name / User</th>
+          <th class="p-3">Score</th>
+          <th class="p-3">Right</th>
+          <th class="p-3">Wrong</th>
+          <th class="p-3">Skip</th>
+          <th class="p-3">Total Clicks</th>
+          <th class="p-3">Time</th>
+          <th class="p-3">Device Model</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200">
+        <tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data from Firebase...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL FOR USER DETAILS -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Details</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 overflow-y-auto space-y-4 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<!-- Firebase SDK Compat version (works with firebase-config.js) -->
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-</head>
-<body>
-
-<div id="loginScreen" class="login-wrap">
-<div class="login-box">
-<h1>🔒 Admin Access</h1>
-<p>Enter password to continue</p>
-<input type="password" id="pwdInput" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter')tryLogin()">
-<button onclick="tryLogin()">Login</button>
-<div class="err" id="loginErr"></div>
-</div>
-</div>
-
-<div id="dashboard" class="dash" style="display:none">
-<div class="header">
-<h1>📊 StudyCare Admin</h1>
-<div class="header-btns">
-<button class="b-export" onclick="exportCSV()">📥 CSV</button>
-<button class="b-refresh" onclick="loadData()">🔄 Refresh</button>
-<button class="b-logout" onclick="logout()">🚪 Logout</button>
-</div>
-</div>
-<div class="stats">
-<div class="stat s-purple"><div class="stat-num" id="sDevices">0</div><div class="stat-lbl">Total Devices</div></div>
-<div class="stat s-green"><div class="stat-num" id="sActive">0</div><div class="stat-lbl">Active Now</div></div>
-<div class="stat s-orange"><div class="stat-num" id="sVisits">0</div><div class="stat-lbl">Total Visits</div></div>
-<div class="stat s-red"><div class="stat-num" id="sSubmits">0</div><div class="stat-lbl">Submissions</div></div>
-<div class="stat"><div class="stat-num" id="sBest">0</div><div class="stat-lbl">Best Score</div></div>
-</div>
-<div class="tabs">
-<button class="tab active" data-tab="devices" onclick="showTab('devices')">📱 Devices</button>
-<button class="tab" data-tab="submissions" onclick="showTab('submissions')">📝 Submissions</button>
-</div>
-<div id="tab-devices" class="content"><div class="loading">Loading...</div></div>
-<div id="tab-submissions" class="content" style="display:none"></div>
-</div>
-
-<div id="modal" class="modal"><div class="modal-box"><button class="modal-close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
+<!-- Load config from external file -->
+<script src="firebase-config.js"></script>
 
 <script>
-const firebaseConfig={apiKey:"AIzaSyB6P7OJz58DEMvtQqe49EArG1TMoE4l0yk",authDomain:"studycare-chemistry.firebaseapp.com",databaseURL:"https://studycare-chemistry-default-rtdb.firebaseio.com",projectId:"studycare-chemistry",storageBucket:"studycare-chemistry.firebasestorage.app",messagingSenderId:"693936311195",appId:"1:693936311195:web:648b62c1f17b3872ffef3e"};
-firebase.initializeApp(firebaseConfig);
-const database=firebase.database();
+if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+const database = firebase.database();
 
-const ADMIN_PASSWORD='@1234@';
-const SESSION_KEY='sc_admin_dash_session';
-const SESSION_TIMEOUT=30*60*1000;
+let globalAdminData = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let allDevices=[],currentTab='devices',autoRefreshTimer=null;
+function loadAdminData() {
+  const tb = document.getElementById('admin-table-body');
+  tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data from Firebase...</td></tr>';
+  
+  database.ref('bpsc_tre_results').once('value').then(snap => {
+    if (!snap.exists()) { tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    
+    globalAdminData = [];
+    snap.forEach(c => { globalAdminData.push(c.val()); });
+    globalAdminData.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    
+    let html = '';
+    globalAdminData.forEach((d, index) => {
+      const eventBadge = d.event === 'Website Visit' 
+        ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>' 
+        : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
 
-function nowIST(){return new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});}
-function todayIST(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});}
-function isOnline(d){return d.info&&d.info.online&&(Date.now()-(d.info.lastSeenTs||0)<300000);}
-function srcBadge(src){var s=src||'direct';var cls={whatsapp:'src-whatsapp',instagram:'src-instagram',facebook:'src-facebook',telegram:'src-telegram',direct:'src-direct',referral:'src-referral'}[s]||'src-other';return'<span class="src-badge '+cls+'">'+s+'</span>';}
-function scoreClass(s,t){var p=s/t;if(p>=.7)return'sc-good';if(p>=.4)return'sc-mid';return'sc-bad';}
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-
-function tryLogin(){
-var pwd=document.getElementById('pwdInput').value;
-var err=document.getElementById('loginErr');
-if(pwd===ADMIN_PASSWORD){
-try{sessionStorage.setItem(SESSION_KEY,JSON.stringify({ts:Date.now()}));}catch(e){}
-document.getElementById('loginScreen').style.display='none';
-document.getElementById('dashboard').style.display='block';
-loadData();
-startAutoRefresh();
-}else{
-err.textContent='Wrong password';
-document.getElementById('pwdInput').value='';
-}
-}
-
-function checkSession(){
-try{
-var s=sessionStorage.getItem(SESSION_KEY);
-if(!s)return false;
-var d=JSON.parse(s);
-if(Date.now()-d.ts>SESSION_TIMEOUT){sessionStorage.removeItem(SESSION_KEY);return false;}
-return true;
-}catch(e){return false;}
-}
-
-function logout(){
-try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}
-if(autoRefreshTimer)clearInterval(autoRefreshTimer);
-location.reload();
+      html += `
+        <tr class="cursor-pointer hover:bg-indigo-50 transition-colors border-b border-gray-100" onclick="openUserModal(${index})">
+          <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td>
+          <td class="p-3">${eventBadge}</td>
+          <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td>
+          <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+          <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+          <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+          <td class="p-3 text-unattempted font-semibold">${esc(d.unattempted)}</td>
+          <td class="p-3 font-bold text-indigo-600">${esc(d.totalClicks || 0)}</td>
+          <td class="p-3 text-gray-600">${esc(d.timeTaken)}</td>
+          <td class="p-3 text-xs text-gray-500">${esc(d.deviceModel || 'Unknown')}</td>
+        </tr>`;
+    });
+    tb.innerHTML = html;
+  }).catch(e => { 
+    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: Check Firebase Rules</td></tr>`; 
+  });
 }
 
-function startAutoRefresh(){
-if(autoRefreshTimer)clearInterval(autoRefreshTimer);
-autoRefreshTimer=setInterval(function(){
-if(document.getElementById('dashboard').style.display!=='none')loadData(true);
-},30000);
+function openUserModal(index) {
+  const user = globalAdminData[index];
+  const modal = document.getElementById('userModal');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+
+  title.innerText = `Details: ${user.name} (${user.event})`;
+  
+  let correctList = [], wrongList = [], confusionList = [];
+  let totalClicks = 0;
+  
+  if (user.clickHistory) {
+    for (const [qIndex, clicks] of Object.entries(user.clickHistory)) {
+        const qNum = parseInt(qIndex) + 1;
+        totalClicks += clicks.length;
+        if (clicks.length > 1) {
+            confusionList.push(`Q${qNum}: ${clicks.join(' ➔ ')}`);
+        }
+    }
+  }
+  
+  if (user.answers) {
+    user.answers.forEach((ans, i) => {
+        const qNum = i + 1;
+        const correctAns = (typeof questions !== 'undefined' && questions[i]) ? questions[i].a : null;
+        if (ans) {
+            if (correctAns && ans === correctAns) correctList.push(qNum);
+            else if (correctAns) wrongList.push(qNum);
+        }
+    });
+  }
+
+  body.innerHTML = `
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <h4 class="font-bold text-primary mb-2">📊 Overview</h4>
+        <p class="text-gray-700"><b>Score:</b> ${user.score} / 70</p>
+        <p class="text-gray-700"><b>Total Time Taken:</b> ${user.timeTaken}</p>
+        <p class="text-gray-700"><b>Total Clicks Made:</b> <span class="font-bold text-indigo-600">${user.totalClicks || totalClicks}</span></p>
+        <p class="text-gray-700"><b>Date:</b> ${user.timestamp}</p>
+    </div>
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+        <h4 class="font-bold text-primary mb-2">📱 Identity & Device Info</h4>
+        <p class="text-gray-700"><b>IP Address:</b> ${user.ip}</p>
+        <p class="text-gray-700"><b>Location:</b> ${user.location}</p>
+        <p class="text-gray-700"><b>Device Model:</b> ${user.deviceModel || 'Unknown'}</p>
+        <p class="text-xs text-gray-500 mt-2 break-all"><b>Browser Agent:</b> ${user.deviceInfo}</p>
+    </div>
+    
+    ${user.event === 'Test Submitted' ? `
+    <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+        <h4 class="font-bold text-correct mb-2">✅ Correct Questions (${correctList.length})</h4>
+        <div class="flex flex-wrap gap-1">
+            ${correctList.map(q => `<span class="px-2 py-1 bg-green-200 text-green-800 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}
+        </div>
+    </div>
+    <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+        <h4 class="font-bold text-wrong mb-2">❌ Wrong Questions (${wrongList.length})</h4>
+        <div class="flex flex-wrap gap-1">
+            ${wrongList.map(q => `<span class="px-2 py-1 bg-red-200 text-red-800 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}
+        </div>
+    </div>
+    ` : `<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold">User visited the website but did not start/submit the test.</div>`}
+  `;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
 }
 
-function loadData(silent){
-if(!silent){
-document.querySelectorAll('.content').forEach(function(c){if(c.querySelector('table'))return;c.innerHTML='<div class="loading">Loading...</div>';});
+function closeModal() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
 }
-database.ref('devices').once('value').then(function(snap){
-allDevices=[];
-snap.forEach(function(child){allDevices.push(Object.assign({key:child.key},child.val()));});
-renderStats();
-renderCurrentTab();
-}).catch(function(e){
-console.error(e);
-document.getElementById('tab-devices').innerHTML='<div class="empty">Error: '+esc(e.message)+'</div>';
+
+window.onclick = function(event) {
+  const modal = document.getElementById('userModal');
+  if (event.target === modal) { closeModal(); }
+}
+
+// Load data on page load
+document.addEventListener('DOMContentLoaded', () => {
+  loadAdminData();
 });
-}
-
-function renderStats(){
-var visits=0,submits=0,best=0,active=0;
-allDevices.forEach(function(d){
-visits+=d.visitCount||0;
-submits+=d.submitCount||0;
-if(d.bestScore)best=Math.max(best,d.bestScore);
-if(isOnline(d))active++;
-});
-document.getElementById('sDevices').textContent=allDevices.length;
-document.getElementById('sActive').textContent=active;
-document.getElementById('sVisits').textContent=visits;
-document.getElementById('sSubmits').textContent=submits;
-document.getElementById('sBest').textContent=best;
-}
-
-function showTab(name){
-currentTab=name;
-document.querySelectorAll('.tab').forEach(function(t){
-t.classList.toggle('active',t.getAttribute('data-tab')===name);
-});
-['devices','submissions'].forEach(function(n){
-document.getElementById('tab-'+n).style.display=(n===name?'block':'none');
-});
-renderCurrentTab();
-}
-
-function renderCurrentTab(){
-if(currentTab==='devices')renderDevices();
-else if(currentTab==='submissions')renderSubmissions();
-}
-
-function renderDevices(){
-var wrap=document.getElementById('tab-devices');
-if(allDevices.length===0){wrap.innerHTML='<div class="empty">No devices yet</div>';return;}
-
-var sorted=allDevices.slice().sort(function(a,b){
-var aOn=isOnline(a)?1:0,bOn=isOnline(b)?1:0;
-if(bOn!==aOn)return bOn-aOn;
-return(b.submitCount||0)-(a.submitCount||0);
-});
-
-var rows=sorted.map(function(d,i){
-var info=d.info||{};
-var utm=info.utm||{};
-var online=isOnline(d);
-return'<tr class="r" onclick="openDevice(\''+d.key+'\')">'+
-'<td>'+(i+1)+'</td>'+
-'<td><code style="font-size:10px;">'+esc(d.key)+'</code></td>'+
-'<td><span class="dot '+(online?'on':'off')+'"></span>'+(online?'Live':'—')+'</td>'+
-'<td>'+srcBadge(utm.utm_source)+'</td>'+
-'<td>'+(d.visitCount||0)+'</td>'+
-'<td>'+(d.submitCount||0)+'</td>'+
-'<td class="'+scoreClass(d.bestScore||0,70)+'">'+(d.bestScore||0)+'</td>'+
-'<td style="text-align:left;font-size:10px;"><b style="color:#a5b4fc;">'+esc(info.device||'Unknown')+'</b><br><span style="color:#94a3b8;">'+(info.location||'—')+'</span></td>'+
-'<td style="font-size:10px;color:#94a3b8;">'+(info.lastSeen||'—')+'</td>'+
-'</tr>';
-}).join('');
-
-wrap.innerHTML='<div class="toolbar">'+
-'<input type="text" id="devSearch" placeholder="Search device/source..." oninput="filterDevices()" style="flex:1;min-width:200px;max-width:300px;">'+
-'<span class="count" id="devCount">'+sorted.length+' devices</span>'+
-'</div>'+
-'<table><thead><tr><th>#</th><th>Device ID</th><th>Live</th><th>Source</th><th>Visits</th><th>Submits</th><th>Best</th><th>Device / Location</th><th>Last Seen</th></tr></thead><tbody>'+rows+'</tbody></table>';
-}
-
-function filterDevices(){
-var q=(document.getElementById('devSearch').value||'').toLowerCase();
-var rows=document.querySelectorAll('#tab-devices tbody tr');
-var visible=0;
-rows.forEach(function(r){
-var t=r.textContent.toLowerCase();
-if(!q||t.indexOf(q)>=0){r.style.display='';visible++;}
-else{r.style.display='none';}
-});
-document.getElementById('devCount').textContent=visible+' devices';
-}
-
-function renderSubmissions(){
-var wrap=document.getElementById('tab-submissions');
-var subs=[];
-
-allDevices.forEach(function(d){
-var info=d.info||{};
-var utm=info.utm||{};
-if(!d.sessions)return;
-Object.values(d.sessions).forEach(function(s){
-if(!s.submitted)return;
-subs.push({
-deviceId:d.key,
-device:info.device||'Unknown',
-source:utm.utm_source||'direct',
-location:info.location||'—',
-sessionId:s.sessionId,
-submitTime:s.submitTime||'—',
-submitTimestamp:s.submitTimestamp||0,
-score:s.score||0,
-attempted:s.attempted||0,
-wrong:s.wrong||0,
-skipped:s.skipped||0,
-durationStr:s.durationStr||'—',
-clicksCount:s.clicks?Object.keys(s.clicks).length:0,
-session:s
-});
-});
-});
-
-if(subs.length===0){wrap.innerHTML='<div class="empty">No submissions yet</div>';return;}
-
-subs.sort(function(a,b){return b.submitTimestamp-a.submitTimestamp;});
-
-var rows=subs.map(function(s,i){
-return'<tr class="r" onclick="openSubmission(\''+s.deviceId+'\',\''+s.sessionId+'\')">'+
-'<td>'+(i+1)+'</td>'+
-'<td style="font-size:10px;">'+(s.submitTime||'—')+'</td>'+
-'<td><code style="font-size:10px;">'+esc(s.deviceId)+'</code><br><span style="font-size:9px;color:#94a3b8;">'+esc(s.device)+'</span></td>'+
-'<td>'+srcBadge(s.source)+'</td>'+
-'<td class="'+scoreClass(s.score,70)+'" style="font-size:14px;">'+s.score+'<span style="font-size:10px;color:#64748b;">/70</span></td>'+
-'<td>'+s.attempted+'</td>'+
-'<td style="color:#ef4444;">'+s.wrong+'</td>'+
-'<td>'+s.durationStr+'</td>'+
-'</tr>';
-}).join('');
-
-wrap.innerHTML='<div class="toolbar">'+
-'<input type="text" id="subSearch" placeholder="Search device/source..." oninput="filterSubmissions()" style="flex:1;min-width:200px;max-width:300px;">'+
-'<span class="count" id="subCount">'+subs.length+' submissions</span>'+
-'</div>'+
-'<table><thead><tr><th>#</th><th>Time</th><th>Device</th><th>Source</th><th>Score</th><th>Att</th><th>Wrong</th><th>Duration</th></tr></thead><tbody>'+rows+'</tbody></table>';
-}
-
-function filterSubmissions(){
-var q=(document.getElementById('subSearch').value||'').toLowerCase();
-var rows=document.querySelectorAll('#tab-submissions tbody tr');
-var visible=0;
-rows.forEach(function(r){
-var t=r.textContent.toLowerCase();
-if(!q||t.indexOf(q)>=0){r.style.display='';visible++;}
-else{r.style.display='none';}
-});
-document.getElementById('subCount').textContent=visible+' submissions';
-}
-
-function openDevice(key){
-var d=allDevices.find(function(x){return x.key===key;});
-if(!d)return;
-document.getElementById('modalBody').innerHTML=renderDeviceDetail(d);
-document.getElementById('modal').classList.add('open');
-}
-
-function openSubmission(deviceId,sessionId){
-var d=allDevices.find(function(x){return x.key===deviceId;});
-if(!d||!d.sessions||!d.sessions[sessionId])return;
-var s=d.sessions[sessionId];
-var info=d.info||{};
-var utm=info.utm||{};
-var clicks=s.clicks?Object.values(s.clicks):[];
-var trace=renderTrace(clicks);
-var html='<h2>Submission Detail</h2>';
-html+='<div class="info-grid">'+
-'<p><b>Device:</b> '+esc(deviceId)+'</p>'+
-'<p><b>Model:</b> '+esc(info.device||'Unknown')+'</p>'+
-'<p><b>Source:</b> '+srcBadge(utm.utm_source)+'</p>'+
-'<p><b>Location:</b> '+esc(info.location||'—')+'</p>'+
-'<p><b>Submitted:</b> '+(s.submitTime||'—')+'</p>'+
-'<p><b>Duration:</b> '+(s.durationStr||'—')+'</p>'+
-'<p><b>Score:</b> <span class="'+scoreClass(s.score||0,70)+'">'+(s.score||0)+'/70</span></p>'+
-'<p><b>Attempted:</b> '+(s.attempted||0)+' · Wrong: '+(s.wrong||0)+' · Skipped: '+(s.skipped||0)+'</p>'+
-'</div>';
-html+='<div class="session-card"><h4>📊 Click Trace</h4>'+trace+'</div>';
-document.getElementById('modalBody').innerHTML=html;
-document.getElementById('modal').classList.add('open');
-}
-
-function renderDeviceDetail(d){
-var info=d.info||{};
-var utm=info.utm||{};
-var html='<h2>Full Device Info: '+esc(d.key)+'</h2>';
-html+='<div class="info-grid">'+
-'<p><b>Device ID:</b> '+esc(d.key)+'</p>'+
-'<p><b>Status:</b> '+(isOnline(d)?'🟢 Online':'⚪ Offline')+'</p>'+
-'<p><b>Model/Device:</b> '+esc(info.device||'Unknown')+'</p>'+
-'<p><b>OS / Platform:</b> '+esc(info.os||'Unknown')+'</p>'+
-'<p><b>IP Address:</b> '+esc(info.ip||'—')+'</p>'+
-'<p><b>Location:</b> '+esc(info.location||'—')+'</p>'+
-'<p><b>Screen Resolution:</b> '+esc(info.screen||'Not saved')+'</p>'+
-'<p><b>Browser Language:</b> '+esc(info.lang||'Not saved')+'</p>'+
-'<p><b>RAM:</b> '+esc(info.ram||'Not saved')+'</p>'+
-'<p><b>CPU Cores:</b> '+esc(info.cores||'Not saved')+'</p>'+
-'<p><b>Network Type:</b> '+esc(info.net||'Not saved')+'</p>'+
-'<p><b>UTM Source:</b> '+srcBadge(utm.utm_source)+'</p>'+
-'<p><b>UTM Campaign:</b> '+esc(utm.utm_campaign||'—')+'</p>'+
-'<p><b>First Seen:</b> '+esc(info.firstSeen||'—')+'</p>'+
-'<p><b>Last Seen:</b> '+esc(info.lastSeen||'—')+'</p>'+
-'<p><b>Visits:</b> '+(d.visitCount||0)+'</p>'+
-'<p><b>Submissions:</b> '+(d.submitCount||0)+'</p>'+
-'<div class="raw-ua"><b>RAW USER AGENT:</b><br>'+esc(info.ua||'Not saved')+'</div>'+
-'</div>';
-
-if(d.sessions){
-var sessions=Object.values(d.sessions).sort(function(a,b){return(b.startTimestamp||0)-(a.startTimestamp||0);});
-html+='<h3 style="color:#a5b4fc;font-size:14px;margin-bottom:10px;">📋 Sessions ('+sessions.length+')</h3>';
-sessions.forEach(function(s,i){
-var clicks=s.clicks?Object.values(s.clicks):[];
-html+='<div class="session-card"><h4>Session #'+(sessions.length-i)+' — '+(s.sessionId||'')+'</h4>';
-html+='<div class="session-details">'+
-'<div><b>Started:</b> '+(s.startTime||'—')+'</div>'+
-'<div><b>Submitted:</b> '+(s.submitted?'✅ '+(s.submitTime||'Yes'):'❌ No')+'</div>'+
-'<div><b>Score:</b> '+(s.score||0)+'/70</div>'+
-'<div><b>Attempted:</b> '+(s.attempted||0)+'</div>'+
-'<div><b>Wrong:</b> '+(s.wrong||0)+'</div>'+
-'<div><b>Duration:</b> '+(s.durationStr||'—')+'</div>'+
-'</div>';
-if(clicks.length>0)html+=renderTrace(clicks);
-else html+='<div style="color:#64748b;font-size:11px;padding:10px;">No clicks logged</div>';
-html+='</div>';
-});
-}else{
-html+='<div class="empty">No sessions yet</div>';
-}
-return html;
-}
-
-function renderTrace(clicks){
-if(!clicks||clicks.length===0)return'<div style="color:#64748b;font-size:11px;padding:8px;">No clicks</div>';
-clicks.sort(function(a,b){return(a.ts||0)-(b.ts||0);});
-var byQ={};
-clicks.forEach(function(c){if(!byQ[c.qId])byQ[c.qId]=[];byQ[c.qId].push(c);});
-
-var total=clicks.length;
-var qCount=Object.keys(byQ).length;
-var changed=0,confused=0;
-Object.values(byQ).forEach(function(qc){
-if(qc[0].selected!==qc[qc.length-1].selected)changed++;
-if(qc.length>=4)confused++;
-});
-
-var html='<div class="trace-header">'+
-'<div class="trace-stat"><span class="n">'+total+'</span><span class="l">Clicks</span></div>'+
-'<div class="trace-stat"><span class="n">'+qCount+'</span><span class="l">Questions</span></div>'+
-'<div class="trace-stat" style="border-top-color:#f59e0b;"><span class="n">'+changed+'</span><span class="l">Changed</span></div>'+
-'<div class="trace-stat" style="border-top-color:#ef4444;"><span class="n">'+confused+'</span><span class="l">Confused</span></div>'+
-'</div>';
-
-Object.keys(byQ).sort(function(a,b){return parseInt(a)-parseInt(b);}).forEach(function(qId){
-var qc=byQ[qId];
-var first=qc[0].selected,last=qc[qc.length-1].selected;
-var chg=first!==last;
-var conf=qc.length>=4;
-var cls=conf?'confused':(chg?'changed':'');
-var clickRows=qc.map(function(c,i){
-var isFinal=i===qc.length-1;
-var isOk=c.isCorrect;
-var rowCls='trace-click '+(isOk?'ok':'bad')+(isFinal?' final':'');
-return'<div class="'+rowCls+'">'+(i+1)+'. ('+c.selected+') '+(isOk?'✓':'✗ correct:'+c.correct)+' @'+(c.timeIST?c.timeIST.split(', ').pop():'')+(isFinal?' [FINAL]':'')+'</div>';
-}).join('');
-html+='<div class="trace-q '+cls+'"><div class="trace-q-title">Q'+qId+' '+(chg?'<span style="color:#f59e0b;">[Changed]</span>':'')+'</div>'+clickRows+'</div>';
-});
-return html;
-}
-
-function closeModal(){document.getElementById('modal').classList.remove('open');}
-
-if(checkSession()){
-document.getElementById('loginScreen').style.display='none';
-document.getElementById('dashboard').style.display='block';
-loadData();
-startAutoRefresh();
-}else{
-document.getElementById('pwdInput').focus();
-}
 </script>
-<script src="protect.js"></script>
 </body>
 </html>

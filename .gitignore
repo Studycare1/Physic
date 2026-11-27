@@ -1,0 +1,5 @@
+# Firebase Secret Keys - GitHub par upload nahi hongi
+firebase-config.js
+.env
+node_modules/
+.DS_Store
