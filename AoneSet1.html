@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studycare - Physics Class XII Model Paper 1</title>
-<!-- Tailwind CSS for Fast Loading -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -29,6 +28,10 @@
   .option-radio:checked + .option-label { background-color: #e7e3ff; border-color: #6c5ce7; font-weight: 600; transform: scale(0.99); }
   .option-radio:checked + .option-label .letter-box { background-color: #6c5ce7; color: white; border-color: #6c5ce7; }
   @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+  /* KEY WORD HIGHLIGHT */
+  .hl { background: #fff3b0; color: #8a6d00; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-correct { background: #d1fae5; color: #065f46; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-wrong { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
 </style>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
@@ -61,22 +64,17 @@
     <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">60:00</div>
   </div>
   
-  <!-- 70 Questions -->
   <div class="max-w-4xl mx-auto px-2 md:px-4 mt-6" id="all-questions-container"></div>
 
-  <!-- SUBMIT BUTTON -->
   <div class="text-center my-8">
     <button class="bg-primary hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="submitQuiz(false)">Submit Test</button>
   </div>
 
-  <!-- SUBJECTIVE QUESTIONS SECTION -->
   <div class="max-w-4xl mx-auto px-2 md:px-4 mt-8 mb-12">
     <div class="bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-primary/20">
       <h2 class="text-2xl font-bold text-center text-primary mb-6 border-b pb-3">Subjective Questions & Answers (Section B & C)</h2>
-      
       <h3 class="text-xl font-bold text-gray-800 mb-4 bg-gray-100 p-2 rounded">Section-B (Short Answer Type Questions)</h3>
       <div id="short-ans-container" class="space-y-4 mb-8"></div>
-      
       <h3 class="text-xl font-bold text-gray-800 mb-4 bg-gray-100 p-2 rounded">Long Answer Type Questions</h3>
       <div id="long-ans-container" class="space-y-4"></div>
     </div>
@@ -136,7 +134,7 @@
 
 <!-- MODAL FOR USER DETAILS -->
 <div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
     <div class="flex justify-between items-center p-4 border-b bg-gray-50">
       <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Details</h2>
       <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
@@ -153,7 +151,7 @@ import { getDatabase, ref, set, push, onValue, get, child, runTransaction } from
 const firebaseConfig = {
   apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
   authDomain: "studycare-physics.firebaseapp.com",
-  databaseURL: "https://studycare-physics-default-rtdb.firebaseio.com", // डेटाबेस URL जोड़ा गया है
+  databaseURL: "https://studycare-physics-default-rtdb.firebaseio.com",
   projectId: "studycare-physics",
   storageBucket: "studycare-physics.firebasestorage.app",
   messagingSenderId: "72712119080",
@@ -163,7 +161,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
-// ग्लोबल वेरिएबल्स को window ऑब्जेक्ट पर सेट करें ताकि फंक्शन्स एक्सेस कर सकें
 window.firebaseDB = database;
 window.firebaseRef = ref;
 window.firebasePush = push;
@@ -171,81 +168,81 @@ window.firebaseRunTransaction = runTransaction;
 window.firebaseGet = get;
 window.firebaseChild = child;
 
-// --- OBJECTIVE QUESTIONS DATA (70) ---
+// --- OBJECTIVE QUESTIONS (70) with KEYWORD HIGHLIGHT via **word** syntax ---
+// Simple markdown-like: **text** => highlighted
 const questions = [
-    {id:1, q:`The force acting between two electrons separated by distance r is proportional to`, o:["r","r²","r⁻²","r⁻¹"], a:"C"},
-    {id:2, q:`The dimensional formula for electric flux is`, o:["[ML³T⁻³I⁻¹]","[MLT⁻³I⁻¹]","[ML²T⁻³I⁻¹]","[ML²T⁻²I]"], a:"A"},
-    {id:3, q:`The torque experienced by an electric dipole of electric dipole moment P in a uniform field E is`, o:["P × E","P . E","P + E","P - E"], a:"A"},
-    {id:4, q:`The work done in moving a unit positive charge through a distance x on an equipotential surface is`, o:["xj","(1/x)j","zero","x²j"], a:"C"},
-    {id:5, q:`The electric field intensity inside a charged hollow spherical conductor is`, o:["σ/ε₀","ε₀σ","zero","ε₀/σ"], a:"C"},
-    {id:6, q:`A conductor of capacity 20 μF is charged to 1000 V. The potential energy of the conductor will be`, o:["20 × 10⁹ J","10⁶ J","20 × 10⁵ J","10³ J"], a:"D"},
-    {id:7, q:`The emf of a cell is measured by`, o:["Voltmeter","Potentiometer","Ammeter","Voltameter"], a:"B"},
-    {id:8, q:`Kirchoff's current rule is related to principle of conservation of`, o:["Momentum","Energy","Charge","Angular momentum"], a:"C"},
-    {id:9, q:`Electron volt (eV) is a measure of`, o:["Potential difference","Charge","Energy","Current"], a:"C"},
-    {id:10, q:`The torque experienced by current carrying loop of magnetic moment M placed in a magnetic field B is`, o:["τ = M × B","τ = B × M","τ = M/B","τ = B/M"], a:"A"},
-    {id:11, q:`Resistance of Galvanometer is G. Shunt used to allow 1% of main current through the Galvanometer is`, o:["G/99","G/90","G/100","99G/100"], a:"A"},
-    {id:12, q:`A current is flowing in a circular coil. If the radius of the coil is doubled, then the value of magnetic field intensity at its centre will be`, o:["same","half","double","four times"], a:"B"},
-    {id:13, q:`The working of a Dynamo is based on`, o:["heating effect of current","electro-magnetic induction","induced magnetism","induced electricity"], a:"B"},
-    {id:14, q:`Unit of self inductance is`, o:["Weber (Wb)","Ohm (Ω)","Henry","Gauss"], a:"C"},
-    {id:15, q:`If N₁ and N₂ are number of turns in primary and secondary coil of a transformer, then`, o:["N₁ > N₂","N₁ > N₂ (Step up)","N₁ = N₂","N₁ = 0"], a:"B"},
-    {id:16, q:`Power factor of L - R circuit is`, o:["R + ωL","R / √(R² + ω²L²)","R√(R² + ω²L²)","ωL / R"], a:"B"},
-    {id:17, q:`The ratio of value of magnetic field at same distance from mid point of a small magnet at its axial and equatorial position is`, o:["2 : 1","1 : √2","√2 : 1","1 : 2"], a:"A"},
-    {id:18, q:`The angle of dip at magnetic pole of earth is`, o:["0°","90°","45°","180°"], a:"B"},
-    {id:19, q:`The direction of transmission of electro-magnetic wave is`, o:["parallel to E","parallel to B","parallel to B × E","parallel to E × B"], a:"D"},
-    {id:20, q:`An air bubble inside water shines due to`, o:["refraction","reflection","total internal reflection","diffraction"], a:"C"},
-    {id:21, q:`The equivalent focal length of co-axial contact combination of two lenses of power - 15 D and + 5 D will be`, o:["- 10 cm","+ 10 cm","- 20 cm","+ 20 cm"], a:"A"},
-    {id:22, q:`The final image in astronomical telescope is`, o:["Real and inverted","Virtual and erect","Virtual and inverted","Real and erect"], a:"C"},
-    {id:23, q:`Cylindrical lenses are used to correct defect of eye is called`, o:["Myopia","Hypermetropia","Astigmatism","Presbyopia"], a:"C"},
-    {id:24, q:`In Rayleigh scattering of light, the intensity of scattered light is proportional to the wavelength λ in the form of`, o:["1/λ²","1/λ","1/λ³","1/λ⁴"], a:"D"},
-    {id:25, q:`The colour of a thin film is due to`, o:["interference","diffraction","scattering","dispersion"], a:"A"},
-    {id:26, q:`Brewsters law is`, o:["μ = cos iₚ","μ = tan iₚ","μ = sin iₚ","μ = cot iₚ"], a:"B"},
-    {id:27, q:`The energy of a photon of wavelength λ is`, o:["hc / λ","hλ / c","hcλ","λ / hc"], a:"A"},
-    {id:28, q:`Which of the spectral line of hydrogen spectrum lies in visible region ?`, o:["50 Hz","25 Hz","100 Hz","200 Hz"], a:"A"},
-    {id:29, q:`Which one of the following is a chargeless particle ?`, o:["α-particle","β-particle","proton","photon"], a:"D"},
-    {id:30, q:`The majority charge carrier in n-type semi-conductor is`, o:["α-particle","electron","proton","hole"], a:"B"},
-    {id:31, q:`The time during which the quantity of any radioactive material becomes half of its original value is called`, o:["Average age","Half age","Decay constant","Time period"], a:"B"},
-    {id:32, q:`In full wave rectification, if input frequency is 50 Hz, then output frequency will be`, o:["50 Hz","25 Hz","100 Hz","200 Hz"], a:"C"},
-    {id:33, q:`The Boolean expression for NAND gate is`, o:["A̅ + B̅ = Y","A + B = Y","A̅ . B̅ = Y","A . B = Y"], a:"C"},
-    {id:34, q:`Result of conversion of decimal number 15 into Binary will be`, o:["(1100)₂","(1001)₂","(1111)₂","(11001)₂"], a:"C"},
-    {id:35, q:`Which frequency range is used in TV transmission ?`, o:["30 Hz - 300 Hz","30 KHz - 300 KHz","30 MHz - 300 MHz","30 GHz - 300 GHz"], a:"C"},
-    {id:36, q:`The minimum value of charge on any object cannot be less than`, o:["1.6 × 10⁻¹⁹","3.2 × 10⁻¹⁹","4.8 × 10⁻¹⁹","1 C"], a:"A"},
-    {id:37, q:`The electric field intensity at distances r and 2r from a long, uniformly charged straight wire are E₁ or E₂ respectively. The ratio of E₁ and E₂ will be`, o:["1/2","2/1","1/1","None of these"], a:"B"},
-    {id:38, q:`If uniform electric field exists along Z-axis, equipotential is along`, o:["XY-plane","XZ-plane","YZ-plane","anywhere"], a:"A"},
-    {id:39, q:`Eight drops each of radius r and charge q are merged to form a big drop. The potential energy of the big drop as compared to one small drop is`, o:["32 times","16 times","8 times","4 times"], a:"A"},
-    {id:40, q:`Which one of the following is the best material for making connecting wires ?`, o:["Nichrome","Tungsten","Copper","Manganese"], a:"C"},
-    {id:41, q:`Fuse-wire is made of which material ?`, o:["Copper","Tungsten","Lead-Tin Alloy","Nichrome"], a:"C"},
-    {id:42, q:`Three resistor of resistance R each are combined in various ways. Which of the following cannot be obtained ?`, o:["3R","2R/4","R/3","2R/3"], a:"B"},
-    {id:43, q:`The electric field inside a charged hollow sphere is`, o:["1","Zero","Infinite","Negative"], a:"B"},
-    {id:44, q:`Charge on a capacitor of capacity 1 μF connected to a source of 1 volt will be`, o:["Zero","1μC","1 C","Infinite"], a:"B"},
-    {id:45, q:`The motion of electron inside a current carrying conductor is`, o:["Uniform","Accelerated","Drifting","Decelerated"], a:"C"},
-    {id:46, q:`The velocity of light is maximum in`, o:["air","glass","water","vacuum"], a:"D"},
-    {id:47, q:`Lenz's law is associated with the principle of conservation of`, o:["Charge","Mass","Energy","Momentum"], a:"C"},
-    {id:48, q:`The permittivity of free space is`, o:["1.6 × 10⁻¹⁹ C","9 × 10⁻¹⁹ Nm⁻¹","8.85 × 10⁻¹² Fm⁻¹","1.6 × 10⁻¹⁹ C"], a:"C"},
-    {id:49, q:`A capacitor of capacitance 50 μF is charged with 10 V. The energy of the capacitor is`, o:["2.5 × 10⁻⁴ J","2.5 × 10⁻³ J","5 × 10⁻² J","1.2 × 10⁻⁸ J"], a:"B"},
-    {id:50, q:`Van de Graff generator is a machine which generates`, o:["High Current","High Voltage","High current and high voltage both","Only Low current"], a:"B"},
-    {id:51, q:`The current flowing through a wire is 1 A. If the charge of an electron is 1.6 × 10⁻¹⁹ C, then the number of electrons flowing through any section of the wire per second is`, o:["0.625 × 10¹³","6.25 × 10¹⁸","1.6 × 10⁻¹⁹","1.6 × 10¹⁹"], a:"B"},
-    {id:52, q:`The working principle of dynamo depends upon`, o:["Heating effect of current","Electro-magnetic induction","Induced magnetism","Induced electricity"], a:"B"},
-    {id:53, q:`64 identical drops each of capacity 5 μF combine to form a big drop. Capacity of the big drop will be`, o:["4 μF","25 μF","20 μF","164 μF"], a:"C"},
-    {id:54, q:`When light enters form one medium to another the quantity which remains constant is`, o:["Frequency","Velocity","Wave length","Amplitude"], a:"A"},
-    {id:55, q:`A current flows in a wire of resistance 5 Ω having potential difference 7 Volt for 20 minutes. The heat produced will be`, o:["280 Cal","140 Cal","1400 Cal","2800 Cal"], a:"D"},
-    {id:56, q:`The unit of reactance is`, o:["mho","ohm","ampere","farad"], a:"B"},
-    {id:57, q:`On increasing the length of the tube of a compound microscope its magnifying power`, o:["decreases","increases","becomes zero","does not change"], a:"B"},
-    {id:58, q:`For a light ray passing through a prism angle of incidence is I₁ and angle of emergence is I₂. In case of minimum deviation of the ray`, o:["I₁ = I₂","I₁ > I₂","I₁ < I₂","None of these"], a:"A"},
-    {id:59, q:`The decimal number 25 in binary will be`, o:["(1001)₂","(11001)₂","(11101)₂","(1100)₂"], a:"B"},
-    {id:60, q:`The electric flux over the surface of a sphere having charge 10 μC is`, o:["36π × 10⁻⁶ Nm²/C","36π × 10⁶ Nm²/C","36π × 10⁻⁴ Nm²/C","36π × 10⁵ Nm²/C"], a:"D"},
-    {id:61, q:`Which series falls in visible region of hydrogen spectrum ?`, o:["Brackett","Paschen series","Lyman series","Balmer series"], a:"D"},
-    {id:62, q:`The phenomenon of bending of light ray at sharp edge is called`, o:["Diffraction","Polarisation","Refraction","Interference"], a:"A"},
-    {id:63, q:`The equivalent capacity between A and B of the circuit element shown in figure below is`, o:["9 μF","1/9 μF","20/9 μF","1 μF"], a:"C"},
-    {id:64, q:`The relationship between geometrical length (Lg) and magnetic length (Lm) is`, o:["Lm = 6/5 Lg","Lm = Lg","Lm = 2Lg","Lm = 5/6 Lg"], a:"D"},
-    {id:65, q:`Refractive index of water and glass is 3/2 and 4/3 respectively. The critical angle for a light ray entering from glass into water is`, o:["sin⁻¹(9/8)","sin⁻¹(3/4)","sin⁻¹(2/3)","sin⁻¹(8/9)"], a:"A"},
-    {id:66, q:`In Young's double slit experiment, if the wavelength of light is doubled then fringe-width will be`, o:["equal","double","half","one fourth"], a:"B"},
-    {id:67, q:`A three time magnified virtual image of an object kept at a distance of 24 cm. from a convex lens is formed. Focal length of the lens is`, o:["72 cm","36 cm","24 cm","48 cm"], a:"B"},
-    {id:68, q:`The necessary condition for resonance in L-C-R Circuit is`, o:["ωL = 1/ωC","L = ωC","ωL = C","None of these"], a:"A"},
-    {id:69, q:`An alternating current in a circuit is represented by I = 50 cos 100 πt. The frequency of alternating current is`, o:["100 Hz","50 Hz","25 Hz","200 Hz"], a:"B"},
-    {id:70, q:`On going from north pole to equator, the value of angle of dip`, o:["remains constant","increases","decreases","first decreases and then increases"], a:"B"}
+    {id:1, q:`The **force** acting between two **electrons** separated by distance **r** is proportional to`, o:["r","r²","r⁻²","r⁻¹"], a:"C"},
+    {id:2, q:`The **dimensional formula** for **electric flux** is`, o:["[ML³T⁻³I⁻¹]","[MLT⁻³I⁻¹]","[ML²T⁻³I⁻¹]","[ML²T⁻²I]"], a:"A"},
+    {id:3, q:`The **torque** experienced by an **electric dipole** of electric dipole moment **P** in a uniform field **E** is`, o:["P × E","P . E","P + E","P - E"], a:"A"},
+    {id:4, q:`The **work done** in moving a **unit positive charge** through a distance x on an **equipotential surface** is`, o:["xj","(1/x)j","zero","x²j"], a:"C"},
+    {id:5, q:`The **electric field intensity** inside a charged **hollow spherical conductor** is`, o:["σ/ε₀","ε₀σ","zero","ε₀/σ"], a:"C"},
+    {id:6, q:`A conductor of **capacity 20 μF** is charged to **1000 V**. The **potential energy** of the conductor will be`, o:["20 × 10⁹ J","10⁶ J","20 × 10⁵ J","10³ J"], a:"D"},
+    {id:7, q:`The **emf** of a cell is measured by`, o:["Voltmeter","Potentiometer","Ammeter","Voltameter"], a:"B"},
+    {id:8, q:`**Kirchoff's current rule** is related to principle of conservation of`, o:["Momentum","Energy","Charge","Angular momentum"], a:"C"},
+    {id:9, q:`**Electron volt (eV)** is a measure of`, o:["Potential difference","Charge","Energy","Current"], a:"C"},
+    {id:10, q:`The **torque** experienced by current carrying loop of **magnetic moment M** placed in a magnetic field **B** is`, o:["τ = M × B","τ = B × M","τ = M/B","τ = B/M"], a:"A"},
+    {id:11, q:`Resistance of **Galvanometer** is G. **Shunt** used to allow **1%** of main current through the Galvanometer is`, o:["G/99","G/90","G/100","99G/100"], a:"A"},
+    {id:12, q:`A current is flowing in a **circular coil**. If the **radius** of the coil is doubled, then the value of **magnetic field intensity** at its centre will be`, o:["same","half","double","four times"], a:"B"},
+    {id:13, q:`The working of a **Dynamo** is based on`, o:["heating effect of current","electro-magnetic induction","induced magnetism","induced electricity"], a:"B"},
+    {id:14, q:`Unit of **self inductance** is`, o:["Weber (Wb)","Ohm (Ω)","Henry","Gauss"], a:"C"},
+    {id:15, q:`If **N₁** and **N₂** are number of turns in primary and secondary coil of a **transformer**, then`, o:["N₁ > N₂","N₁ > N₂ (Step up)","N₁ = N₂","N₁ = 0"], a:"B"},
+    {id:16, q:`**Power factor** of L - R circuit is`, o:["R + ωL","R / √(R² + ω²L²)","R√(R² + ω²L²)","ωL / R"], a:"B"},
+    {id:17, q:`The ratio of value of **magnetic field** at same distance from mid point of a small magnet at its **axial** and **equatorial** position is`, o:["2 : 1","1 : √2","√2 : 1","1 : 2"], a:"A"},
+    {id:18, q:`The **angle of dip** at **magnetic pole** of earth is`, o:["0°","90°","45°","180°"], a:"B"},
+    {id:19, q:`The direction of transmission of **electro-magnetic wave** is`, o:["parallel to E","parallel to B","parallel to B × E","parallel to E × B"], a:"D"},
+    {id:20, q:`An **air bubble** inside water shines due to`, o:["refraction","reflection","total internal reflection","diffraction"], a:"C"},
+    {id:21, q:`The **equivalent focal length** of co-axial contact combination of two lenses of power **- 15 D** and **+ 5 D** will be`, o:["- 10 cm","+ 10 cm","- 20 cm","+ 20 cm"], a:"A"},
+    {id:22, q:`The final image in **astronomical telescope** is`, o:["Real and inverted","Virtual and erect","Virtual and inverted","Real and erect"], a:"C"},
+    {id:23, q:`**Cylindrical lenses** are used to correct defect of eye is called`, o:["Myopia","Hypermetropia","Astigmatism","Presbyopia"], a:"C"},
+    {id:24, q:`In **Rayleigh scattering** of light, the intensity of scattered light is proportional to the wavelength λ in the form of`, o:["1/λ²","1/λ","1/λ³","1/λ⁴"], a:"D"},
+    {id:25, q:`The colour of a **thin film** is due to`, o:["interference","diffraction","scattering","dispersion"], a:"A"},
+    {id:26, q:`**Brewsters law** is`, o:["μ = cos iₚ","μ = tan iₚ","μ = sin iₚ","μ = cot iₚ"], a:"B"},
+    {id:27, q:`The **energy of a photon** of wavelength λ is`, o:["hc / λ","hλ / c","hcλ","λ / hc"], a:"A"},
+    {id:28, q:`Which of the **spectral line** of hydrogen spectrum lies in **visible region** ?`, o:["50 Hz","25 Hz","100 Hz","200 Hz"], a:"A"},
+    {id:29, q:`Which one of the following is a **chargeless particle** ?`, o:["α-particle","β-particle","proton","photon"], a:"D"},
+    {id:30, q:`The **majority charge carrier** in **n-type semi-conductor** is`, o:["α-particle","electron","proton","hole"], a:"B"},
+    {id:31, q:`The time during which the quantity of any **radioactive material** becomes **half** of its original value is called`, o:["Average age","Half age","Decay constant","Time period"], a:"B"},
+    {id:32, q:`In **full wave rectification**, if input frequency is **50 Hz**, then output frequency will be`, o:["50 Hz","25 Hz","100 Hz","200 Hz"], a:"C"},
+    {id:33, q:`The **Boolean expression** for **NAND gate** is`, o:["A̅ + B̅ = Y","A + B = Y","A̅ . B̅ = Y","A . B = Y"], a:"C"},
+    {id:34, q:`Result of conversion of **decimal number 15** into **Binary** will be`, o:["(1100)₂","(1001)₂","(1111)₂","(11001)₂"], a:"C"},
+    {id:35, q:`Which **frequency range** is used in **TV transmission** ?`, o:["30 Hz - 300 Hz","30 KHz - 300 KHz","30 MHz - 300 MHz","30 GHz - 300 GHz"], a:"C"},
+    {id:36, q:`The **minimum value of charge** on any object cannot be less than`, o:["1.6 × 10⁻¹⁹","3.2 × 10⁻¹⁹","4.8 × 10⁻¹⁹","1 C"], a:"A"},
+    {id:37, q:`The **electric field intensity** at distances **r** and **2r** from a long, uniformly charged straight wire are **E₁** or **E₂** respectively. The ratio of E₁ and E₂ will be`, o:["1/2","2/1","1/1","None of these"], a:"B"},
+    {id:38, q:`If uniform **electric field** exists along **Z-axis**, **equipotential** is along`, o:["XY-plane","XZ-plane","YZ-plane","anywhere"], a:"A"},
+    {id:39, q:`**Eight drops** each of radius r and charge q are merged to form a big drop. The **potential energy** of the big drop as compared to one small drop is`, o:["32 times","16 times","8 times","4 times"], a:"A"},
+    {id:40, q:`Which one of the following is the **best material** for making **connecting wires** ?`, o:["Nichrome","Tungsten","Copper","Manganese"], a:"C"},
+    {id:41, q:`**Fuse-wire** is made of which material ?`, o:["Copper","Tungsten","Lead-Tin Alloy","Nichrome"], a:"C"},
+    {id:42, q:`Three resistor of resistance **R** each are combined in various ways. Which of the following **cannot be obtained** ?`, o:["3R","2R/4","R/3","2R/3"], a:"B"},
+    {id:43, q:`The **electric field** inside a charged **hollow sphere** is`, o:["1","Zero","Infinite","Negative"], a:"B"},
+    {id:44, q:`**Charge** on a capacitor of capacity **1 μF** connected to a source of **1 volt** will be`, o:["Zero","1μC","1 C","Infinite"], a:"B"},
+    {id:45, q:`The motion of **electron** inside a current carrying conductor is`, o:["Uniform","Accelerated","Drifting","Decelerated"], a:"C"},
+    {id:46, q:`The **velocity of light** is maximum in`, o:["air","glass","water","vacuum"], a:"D"},
+    {id:47, q:`**Lenz's law** is associated with the principle of conservation of`, o:["Charge","Mass","Energy","Momentum"], a:"C"},
+    {id:48, q:`The **permittivity of free space** is`, o:["1.6 × 10⁻¹⁹ C","9 × 10⁻¹⁹ Nm⁻¹","8.85 × 10⁻¹² Fm⁻¹","1.6 × 10⁻¹⁹ C"], a:"C"},
+    {id:49, q:`A capacitor of capacitance **50 μF** is charged with **10 V**. The **energy** of the capacitor is`, o:["2.5 × 10⁻⁴ J","2.5 × 10⁻³ J","5 × 10⁻² J","1.2 × 10⁻⁸ J"], a:"B"},
+    {id:50, q:`**Van de Graff generator** is a machine which generates`, o:["High Current","High Voltage","High current and high voltage both","Only Low current"], a:"B"},
+    {id:51, q:`The current flowing through a wire is **1 A**. If the charge of an electron is **1.6 × 10⁻¹⁹ C**, then the number of **electrons** flowing through any section of the wire per second is`, o:["0.625 × 10¹³","6.25 × 10¹⁸","1.6 × 10⁻¹⁹","1.6 × 10¹⁹"], a:"B"},
+    {id:52, q:`The working principle of **dynamo** depends upon`, o:["Heating effect of current","Electro-magnetic induction","Induced magnetism","Induced electricity"], a:"B"},
+    {id:53, q:`**64 identical drops** each of capacity **5 μF** combine to form a big drop. Capacity of the big drop will be`, o:["4 μF","25 μF","20 μF","164 μF"], a:"C"},
+    {id:54, q:`When **light** enters form one medium to another the quantity which **remains constant** is`, o:["Frequency","Velocity","Wave length","Amplitude"], a:"A"},
+    {id:55, q:`A current flows in a wire of resistance **5 Ω** having potential difference **7 Volt** for **20 minutes**. The **heat produced** will be`, o:["280 Cal","140 Cal","1400 Cal","2800 Cal"], a:"D"},
+    {id:56, q:`The unit of **reactance** is`, o:["mho","ohm","ampere","farad"], a:"B"},
+    {id:57, q:`On increasing the length of the tube of a **compound microscope** its **magnifying power**`, o:["decreases","increases","becomes zero","does not change"], a:"B"},
+    {id:58, q:`For a light ray passing through a **prism** angle of incidence is **I₁** and angle of emergence is **I₂**. In case of **minimum deviation** of the ray`, o:["I₁ = I₂","I₁ > I₂","I₁ < I₂","None of these"], a:"A"},
+    {id:59, q:`The **decimal number 25** in binary will be`, o:["(1001)₂","(11001)₂","(11101)₂","(1100)₂"], a:"B"},
+    {id:60, q:`The **electric flux** over the surface of a sphere having charge **10 μC** is`, o:["36π × 10⁻⁶ Nm²/C","36π × 10⁶ Nm²/C","36π × 10⁻⁴ Nm²/C","36π × 10⁵ Nm²/C"], a:"D"},
+    {id:61, q:`Which series falls in **visible region** of hydrogen spectrum ?`, o:["Brackett","Paschen series","Lyman series","Balmer series"], a:"D"},
+    {id:62, q:`The phenomenon of **bending of light** ray at sharp edge is called`, o:["Diffraction","Polarisation","Refraction","Interference"], a:"A"},
+    {id:63, q:`The **equivalent capacity** between A and B of the circuit element shown in figure below is`, o:["9 μF","1/9 μF","20/9 μF","1 μF"], a:"C"},
+    {id:64, q:`The relationship between **geometrical length (Lg)** and **magnetic length (Lm)** is`, o:["Lm = 6/5 Lg","Lm = Lg","Lm = 2Lg","Lm = 5/6 Lg"], a:"D"},
+    {id:65, q:`**Refractive index** of water and glass is **3/2** and **4/3** respectively. The **critical angle** for a light ray entering from glass into water is`, o:["sin⁻¹(9/8)","sin⁻¹(3/4)","sin⁻¹(2/3)","sin⁻¹(8/9)"], a:"A"},
+    {id:66, q:`In **Young's double slit experiment**, if the wavelength of light is doubled then **fringe-width** will be`, o:["equal","double","half","one fourth"], a:"B"},
+    {id:67, q:`A **three time magnified virtual image** of an object kept at a distance of **24 cm** from a **convex lens** is formed. **Focal length** of the lens is`, o:["72 cm","36 cm","24 cm","48 cm"], a:"B"},
+    {id:68, q:`The necessary condition for **resonance** in **L-C-R Circuit** is`, o:["ωL = 1/ωC","L = ωC","ωL = C","None of these"], a:"A"},
+    {id:69, q:`An **alternating current** in a circuit is represented by **I = 50 cos 100 πt**. The **frequency** of alternating current is`, o:["100 Hz","50 Hz","25 Hz","200 Hz"], a:"B"},
+    {id:70, q:`On going from **north pole** to equator, the value of **angle of dip**`, o:["remains constant","increases","decreases","first decreases and then increases"], a:"B"}
 ];
 
-// --- SUBJECTIVE QUESTIONS DATA ---
 const shortQuestions = [
     {q:"1. Write Brewster law of polarisation of light.", a:"When unpolarised light is incident on the boundary between two transparent media, the reflected light is polarised with its electric vector perpendicular to the plane of incidence when the refracted and reflected rays make a right angle with each other. Then the angle of incidence in this case is called Brewster's angle and is denoted by i<sub>B</sub>. We can see that if is related to the refractive index of the denser medium. Since we have i<sub>B</sub>+r = π/2, we get from Snell's Law μ = sin i<sub>B</sub> / sin r = sin i<sub>B</sub> / sin(π/2 - i<sub>B</sub>) = sin i<sub>B</sub> / cos i<sub>B</sub> = tan i<sub>B</sub>. This is known as Brewster's Law."},
     {q:"2. Give two factors which affect capacitance of a capacitor.", a:"(i) Area of plate (ii) Distance between the plates."},
@@ -286,7 +283,16 @@ let timeLeft = 60 * 60, timerInterval = null, startTime = 0, submitted = false;
 let userIP = "Fetching...", userLocation = "Unknown";
 let globalAdminData = [];
 
-// Render Subjective Questions on Load
+// ===== Helper: Convert **word** to highlighted span, and escape HTML safely =====
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){
+  // First escape, then replace **x** with highlight span
+  let safe = esc(text);
+  safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+  return safe.replace(/\n/g,'<br>');
+}
+
+// Render Subjective
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('short-ans-container').innerHTML = shortQuestions.map(sq => `
         <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
@@ -294,7 +300,6 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="text-sm text-gray-700 bg-indigo-50 p-3 rounded-lg"><b>Ans:</b> ${sq.a}</div>
         </div>
     `).join('');
-
     document.getElementById('long-ans-container').innerHTML = longQuestions.map(lq => `
         <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
             <p class="font-bold text-gray-800 mb-2">${lq.q}</p>
@@ -303,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// --- ADVANCED DEVICE DETECTION ---
+// Device Detection
 function getDeviceModel() {
     const ua = navigator.userAgent;
     if (/iPhone/i.test(ua)) return "Apple iPhone";
@@ -326,17 +331,15 @@ function getDeviceModel() {
 }
 const deviceModel = getDeviceModel();
 
-// Fetch IP and Log Visit (User 1, User 2, etc.) - Updated for Modular SDK
+// Log visit
 fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
   userIP = d.ip || "Hidden";
   userLocation = `${d.city || 'Unknown'}, ${d.country_name || 'Unknown'}`;
-  
   const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
   window.firebaseRunTransaction(counterRef, (count) => (count || 0) + 1).then(res => {
     if (!res.committed) return;
     const visitorNum = res.snapshot.val();
     const visitorName = `User ${visitorNum}`;
-    
     const resultsRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
     window.firebasePush(resultsRef, {
       name: visitorName,
@@ -350,9 +353,7 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
   }).catch(e => console.error("Transaction failed", e));
 }).catch(() => { userIP = "Blocked"; });
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-// Admin Trigger (4 Clicks on Title) - window object पर सेट करें
+// Admin trigger
 window.tc = 0; window.tt;
 document.getElementById('main-title').addEventListener('click', () => {
   window.tc++;
@@ -363,10 +364,8 @@ document.getElementById('main-title').addEventListener('click', () => {
 window.startQuiz = function() {
   userName = document.getElementById('username').value.trim();
   if (!userName) { alert("कृपया अपना नाम दर्ज करें!"); return; }
-  
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
-  
   window.renderAllQuestions();
   window.updateProgress();
   startTime = Date.now();
@@ -376,7 +375,6 @@ window.startQuiz = function() {
 window.renderAllQuestions = function() {
   const container = document.getElementById('all-questions-container');
   let html = '';
-  
   questions.forEach((q, index) => {
     let optionsHTML = q.o.map((opt, i) => `
       <label class="block relative mb-2 cursor-pointer group">
@@ -386,10 +384,9 @@ window.renderAllQuestions = function() {
           <span class="text-sm md:text-base text-gray-700 leading-snug">${opt}</span>
         </div>
       </label>`).join('');
-      
     html += `
       <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary">
-        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index + 1}. ${q.q.replace(/\n/g, '<br>')}</div>
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index + 1}. ${fmtQuestion(q.q)}</div>
         <div class="flex flex-col gap-2">${optionsHTML}</div>
       </div>`;
   });
@@ -428,7 +425,6 @@ window.submitQuiz = function(force) {
   if (submitted) return;
   clearInterval(timerInterval);
   const left = userAnswers.filter(a => a === null).length;
-  
   if (!force && left > 0) {
     if (!confirm(`आपने ${left} प्रश्नों का उत्तर नहीं दिया है। क्या आप सबमिट करना चाहते हैं?`)) {
       window.startTimer(); return;
@@ -443,7 +439,6 @@ window.submitQuiz = function(force) {
   questions.forEach((q, i) => {
     const ua = userAnswers[i];
     let borderClass, bgClass, txtClass, txt;
-    
     if (ua === null) { 
         skipped++; 
         borderClass = 'border-l-unattempted'; bgClass = 'bg-gray-50'; txtClass = 'text-gray-500'; txt = 'Not Attempted (0)'; 
@@ -454,13 +449,14 @@ window.submitQuiz = function(force) {
         wrong++; 
         borderClass = 'border-l-wrong'; bgClass = 'bg-red-50'; txtClass = 'text-red-700'; txt = 'Wrong (0)'; 
     }
-    
+    const userAnsText = ua ? `${ua}) ${q.o[LETTERS.indexOf(ua)]}` : 'Not Attempted';
+    const correctAnsText = `${q.a}) ${q.o[LETTERS.indexOf(q.a)]}`;
     reviewHTML += `
       <div class="p-4 rounded-xl border border-gray-100 border-l-4 ${borderClass} ${bgClass} mb-3 shadow-sm">
-        <p class="font-semibold text-gray-800 text-sm mb-2">Q${i + 1}: ${q.q.replace(/\n/g, '<br>')}</p>
+        <p class="font-semibold text-gray-800 text-sm mb-2">Q${i + 1}: ${fmtQuestion(q.q)}</p>
         <p class="text-xs md:text-sm text-gray-600">
-          <b>Your Answer:</b> ${ua || 'Not Attempted'} <br>
-          <b>Correct Answer:</b> ${q.a} <br>
+          <b>Your Answer:</b> ${esc(userAnsText)} <br>
+          <b>Correct Answer:</b> ${esc(correctAnsText)} <br>
           <b class="${txtClass}">${txt}</b>
         </p>
       </div>`;
@@ -469,7 +465,6 @@ window.submitQuiz = function(force) {
 
   const secs = Math.floor((Date.now() - startTime) / 1000);
   const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
-  
   let totalClicks = 0;
   Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
   
@@ -505,24 +500,20 @@ window.openAdminPanel = function() {
 window.loadAdminData = function() {
   const tb = document.getElementById('admin-table-body');
   tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data from Firebase...</td></tr>';
-  
   const dbRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
   window.firebaseGet(dbRef).then((snapshot) => {
     if (!snapshot.exists()) { 
         tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; 
         return; 
     }
-    
     globalAdminData = [];
     snapshot.forEach(c => { globalAdminData.push(c.val()); });
     globalAdminData.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    
     let html = '';
     globalAdminData.forEach((d, index) => {
       const eventBadge = d.event === 'Website Visit' 
         ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>' 
         : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
-
       html += `
         <tr class="cursor-pointer hover:bg-indigo-50 transition-colors border-b border-gray-100" onclick="openUserModal(${index})">
           <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td>
@@ -544,6 +535,7 @@ window.loadAdminData = function() {
   });
 };
 
+// ============ NEW DETAILED MODAL ============
 window.openUserModal = function(index) {
   const user = globalAdminData[index];
   const modal = document.getElementById('userModal');
@@ -552,7 +544,7 @@ window.openUserModal = function(index) {
 
   title.innerText = `Details: ${user.name} (${user.event})`;
   
-  let correctList = [], wrongList = [], confusionList = [];
+  let correctList = [], wrongList = [], confusionList = [], unansweredList = [];
   let totalClicks = 0;
   
   if (user.clickHistory) {
@@ -560,19 +552,60 @@ window.openUserModal = function(index) {
         const qNum = parseInt(qIndex) + 1;
         totalClicks += clicks.length;
         if (clicks.length > 1) {
-            confusionList.push(`Q${qNum}: ${clicks.join(' ➔ ')}`);
+            confusionList.push({qNum, clicks});
         }
     }
   }
   
-  if (user.answers) {
+  // Build detailed answer rows
+  let detailedAnswersHTML = '';
+  if (user.event === 'Test Submitted' && user.answers) {
     user.answers.forEach((ans, i) => {
         const qNum = i + 1;
-        const correctAns = questions[i].a;
-        if (ans) {
-            if (ans === correctAns) correctList.push(qNum);
-            else wrongList.push(qNum);
+        const q = questions[i];
+        const correctAns = q.a;
+        const correctText = q.o[LETTERS.indexOf(correctAns)];
+        const ch = user.clickHistory?.[i] || [];
+        let statusBadge, rowBg;
+        let userAnsHTML;
+        
+        if (!ans) {
+            unansweredList.push(qNum);
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700 text-xs font-bold">SKIPPED</span>`;
+            rowBg = 'bg-gray-50';
+            userAnsHTML = `<span class="text-gray-400 italic">Not Attempted</span>`;
+        } else if (ans === correctAns) {
+            correctList.push(qNum);
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-bold">✅ CORRECT</span>`;
+            rowBg = 'bg-green-50';
+            userAnsHTML = `<span class="hl-correct">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`;
+        } else {
+            wrongList.push(qNum);
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-xs font-bold">❌ WRONG</span>`;
+            rowBg = 'bg-red-50';
+            userAnsHTML = `<span class="hl-wrong">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`;
         }
+        
+        const correctAnsHTML = `<span class="hl-correct">${correctAns}) ${esc(correctText)}</span>`;
+        const clickTrace = ch.length ? ch.join(' ➔ ') : '—';
+        const confusionFlag = ch.length > 1 ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-yellow-300 text-yellow-900 text-[10px] font-bold">🤔 ${ch.length} clicks</span>` : '';
+        const reason = (!ans) ? 'Not attempted' 
+                      : (ans === correctAns) ? 'Correct choice'
+                      : `Selected ${ans} but correct is ${correctAns}`;
+        
+        detailedAnswersHTML += `
+          <div class="p-3 rounded-lg border ${rowBg} border-gray-200 mb-2 text-xs">
+            <div class="flex justify-between items-start mb-1 gap-2">
+              <div class="font-bold text-gray-800 flex-1">Q${qNum}. ${fmtQuestion(q.q)}</div>
+              <div class="flex-shrink-0">${statusBadge}</div>
+            </div>
+            <div class="mt-1 space-y-0.5 text-gray-700">
+              <div><b>Your choice:</b> ${userAnsHTML}</div>
+              <div><b>Correct answer:</b> ${correctAnsHTML}</div>
+              <div><b>Reason:</b> <span class="${ans===correctAns?'text-green-700':'text-red-700'}">${esc(reason)}</span></div>
+              <div><b>Click trace:</b> <span class="font-mono text-[11px] text-indigo-700">${esc(clickTrace)}</span> ${confusionFlag}</div>
+            </div>
+          </div>`;
     });
   }
 
@@ -582,14 +615,14 @@ window.openUserModal = function(index) {
         <p class="text-gray-700"><b>Score:</b> ${user.score} / 70</p>
         <p class="text-gray-700"><b>Total Time Taken:</b> ${user.timeTaken}</p>
         <p class="text-gray-700"><b>Total Clicks Made:</b> <span class="font-bold text-indigo-600">${user.totalClicks || totalClicks}</span></p>
-        <p class="text-gray-700"><b>Date:</b> ${user.timestamp}</p>
+        <p class="text-gray-700"><b>Date:</b> ${esc(user.timestamp)}</p>
     </div>
     <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
         <h4 class="font-bold text-primary mb-2">📱 Identity & Device Info</h4>
-        <p class="text-gray-700"><b>IP Address:</b> ${user.ip}</p>
-        <p class="text-gray-700"><b>Location:</b> ${user.location}</p>
-        <p class="text-gray-700"><b>Device Model:</b> ${user.deviceModel || 'Unknown'}</p>
-        <p class="text-xs text-gray-500 mt-2 break-all"><b>Browser Agent:</b> ${user.deviceInfo}</p>
+        <p class="text-gray-700"><b>IP Address:</b> ${esc(user.ip)}</p>
+        <p class="text-gray-700"><b>Location:</b> ${esc(user.location)}</p>
+        <p class="text-gray-700"><b>Device Model:</b> ${esc(user.deviceModel || 'Unknown')}</p>
+        <p class="text-xs text-gray-500 mt-2 break-all"><b>Browser Agent:</b> ${esc(user.deviceInfo)}</p>
     </div>
     
     ${user.event === 'Test Submitted' ? `
@@ -608,7 +641,14 @@ window.openUserModal = function(index) {
     <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-100">
         <h4 class="font-bold text-yellow-700 mb-2">🤔 Confusion / Trace Clicks (Clicked multiple times) (${confusionList.length})</h4>
         <div class="flex flex-col gap-1">
-            ${confusionList.map(q => `<span class="px-2 py-1 bg-yellow-200 text-yellow-800 rounded text-xs font-bold">${q}</span>`).join('') || '<span class="text-sm text-gray-500">No Confusion (No multiple clicks)</span>'}
+            ${confusionList.map(c => `<span class="px-2 py-1 bg-yellow-200 text-yellow-800 rounded text-xs font-bold">Q${c.qNum}: ${esc(c.clicks.join(' ➔ '))}</span>`).join('') || '<span class="text-sm text-gray-500">No Confusion (No multiple clicks)</span>'}
+        </div>
+    </div>
+    
+    <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+        <h4 class="font-bold text-primary mb-3">📝 Detailed Question-wise Answer Review</h4>
+        <div class="max-h-[400px] overflow-y-auto pr-1">
+            ${detailedAnswersHTML || '<p class="text-gray-500 text-sm">No answer data.</p>'}
         </div>
     </div>
     ` : `<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold">User visited the website but did not start/submit the test.</div>`}
