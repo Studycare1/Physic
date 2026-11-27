@@ -3,17 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,11 +19,12 @@ jobs:
 
       - name: Create Firebase Config File
         run: |
-          mkdir -p _site
-          cp -r ./* _site/ 2>/dev/null || true
-          echo '${{ secrets.FIREBASE_CONFIG_JS }}' > _site/firebase-config.js
-          echo "=== Files in _site ==="
-          ls -la _site/
+          echo '${{ secrets.FIREBASE_CONFIG_JS }}' > firebase-config.js
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add -f firebase-config.js
+          git commit -m "Auto-inject firebase-config.js [skip ci]" || echo "No changes"
+          git push origin main
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -33,7 +32,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: '.'
 
       - name: Deploy to GitHub Pages
         id: deployment
