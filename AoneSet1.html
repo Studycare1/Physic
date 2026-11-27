@@ -296,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// ============ IP + DEVICE DETECTION (multi-fallback) ============
+// ============ IP + DEVICE DETECTION ============
 async function getIPAndLocation() {
   const sources = [
     {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
@@ -316,7 +316,7 @@ async function getIPAndLocation() {
         deviceDetails.ipOrg = m.org || '-';
         return;
       }
-    } catch(e) { /* try next */ }
+    } catch(e) {}
   }
   userIP = "Blocked"; ipSource = "none";
 }
@@ -383,7 +383,7 @@ getIPAndLocation().then(getDeviceDetails).then(async () => {
   } catch(e) { console.error("Visit log error", e); }
 });
 
-// Admin trigger
+// Admin trigger (4 clicks on title)
 window.tc = 0; window.tt;
 document.getElementById('main-title').addEventListener('click', () => {
   window.tc++;
@@ -520,6 +520,7 @@ window.openAdminPanel = function() {
   window.loadAdminData();
 };
 
+// ============ IMPROVED ADMIN LOAD (mobile-safe) ============
 window.loadAdminData = function() {
   const tb = document.getElementById('admin-table-body');
   tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data from Firebase...</td></tr>';
@@ -529,7 +530,11 @@ window.loadAdminData = function() {
       tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return;
     }
     globalAdminData = [];
-    snapshot.forEach(c => globalAdminData.push(c.val()));
+    snapshot.forEach(c => {
+      const val = c.val();
+      if (val && typeof val === 'object') globalAdminData.push(val);
+    });
+    console.log('Admin: Total entries fetched =', globalAdminData.length);
     globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
     let html = '';
     globalAdminData.forEach((d, index) => {
@@ -552,22 +557,23 @@ window.loadAdminData = function() {
     });
     tb.innerHTML = html;
   }).catch(e => {
-    console.error(e);
-    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: Check Firebase Rules / Internet</td></tr>`;
+    console.error('loadAdminData error:', e);
+    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message || 'Check Rules/Internet')}</td></tr>`;
   });
 };
 
-// ============ MODAL (robust: array/object dono handle) ============
+// ============ MODAL (robust, mobile-safe) ============
 window.openUserModal = function(index) {
   const user = globalAdminData[index];
+  if (!user) return;
   const modal = document.getElementById('userModal');
   const title = document.getElementById('modal-title');
   const body = document.getElementById('modal-body');
   title.innerText = `Details: ${user.name} (${user.event})`;
 
-  // Normalize answers
+  // Normalize answers (array/object)
   let answersArr = [];
-  if (Array.isArray(user.answers)) answersArr = user.answers;
+  if (Array.isArray(user.answers)) answersArr = user.answers.slice();
   else if (user.answers && typeof user.answers === 'object') {
     const keys = Object.keys(user.answers);
     if (keys.length) {
@@ -576,7 +582,7 @@ window.openUserModal = function(index) {
     }
   }
 
-  // Normalize clickHistory
+  // Normalize clickHistory (array/object)
   let clickHist = {};
   if (Array.isArray(user.clickHistory)) {
     user.clickHistory.forEach((c, i) => { if (c) clickHist[i] = c; });
