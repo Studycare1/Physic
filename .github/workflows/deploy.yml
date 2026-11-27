@@ -21,9 +21,8 @@ jobs:
 
       - name: Create Firebase Config File
         run: |
-          cat << 'SECRET_EOF' > firebase-config.js
-          ${{ secrets.FIREBASE_CONFIG_JS }}
-          SECRET_EOF
+          echo '${{ secrets.FIREBASE_CONFIG_JS }}' > firebase-config.js
+          ls -la firebase-config.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
