@@ -77,7 +77,7 @@
   </div>
 </div>
 
-<!-- RESULT SCREEN (Percentage removed) -->
+<!-- RESULT SCREEN (no percentage) -->
 <div class="glass hidden max-w-4xl mx-auto my-6 p-6 rounded-2xl shadow-xl" id="result-screen">
   <h2 class="text-2xl font-bold text-center mb-4 text-gray-800">Test Result</h2>
   <div class="text-center bg-white/70 p-6 rounded-xl shadow-sm mb-6 border border-white">
@@ -280,7 +280,7 @@ function fmtQuestion(text){
   return safe.replace(/\n/g,'<br>');
 }
 
-// Render subjective
+// Render subjective on load
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('short-ans-container').innerHTML = shortQuestions.map(sq => `
         <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
@@ -296,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// ============ DEVICE / IP DETECTION (multi-fallback) ============
+// ============ IP + DEVICE DETECTION (multi-fallback) ============
 async function getIPAndLocation() {
   const sources = [
     {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
@@ -324,7 +324,6 @@ async function getIPAndLocation() {
 async function getDeviceDetails() {
   const ua = navigator.userAgent;
   const d = { ua };
-  // Method 1: userAgentData (Chrome/Edge)
   try {
     if (navigator.userAgentData) {
       const h = await navigator.userAgentData.getHighEntropyValues(['architecture','bitness','model','platform','platformVersion','uaFullVersion','fullVersionList']);
@@ -333,7 +332,6 @@ async function getDeviceDetails() {
       d.platform = h.platform || navigator.platform;
     }
   } catch(e){}
-  // Method 2: UA regex parsing (Android/iOS/Mac/Win)
   let model = '';
   if (/iPhone/i.test(ua)) model = "Apple iPhone";
   else if (/iPad/i.test(ua)) model = "Apple iPad";
@@ -341,17 +339,11 @@ async function getDeviceDetails() {
   else if (/Android/i.test(ua)) {
     const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
     if (m1) model = m1[1].trim();
-    else {
-      const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z]+)/);
-      if (m2) model = m2[1];
-    }
+    else { const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z]+)/); if (m2) model = m2[1]; }
   } else if (/Windows NT/i.test(ua)) model = "Windows PC";
   else if (/Linux/i.test(ua)) model = "Linux Device";
-  // Method 3: modelFromUAData priority
   if (d.modelFromUAData) model = d.modelFromUAData;
   d.model = model || "Unknown";
-
-  // Extra info (helps identify device)
   try {
     d.platform = d.platform || navigator.platform || '-';
     d.screen = `${screen.width}x${screen.height} @ ${screen.colorDepth}-bit`;
@@ -360,9 +352,8 @@ async function getDeviceDetails() {
     d.language = navigator.language || '-';
     d.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '-';
     d.cores = navigator.hardwareConcurrency || '-';
-    d.memory = navigator.deviceMemory || navigator.deviceMemory === 0 ? navigator.deviceMemory : (navigator.deviceMemory ?? '-');
+    d.memory = (navigator.deviceMemory ?? '-');
     if (navigator.connection) d.netType = navigator.connection.effectiveType || '-';
-    // GPU
     try {
       const gl = document.createElement('canvas').getContext('webgl');
       const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
@@ -372,7 +363,6 @@ async function getDeviceDetails() {
   deviceDetails = d;
 }
 
-// Detect and save visit
 getIPAndLocation().then(getDeviceDetails).then(async () => {
   try {
     const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
@@ -381,15 +371,14 @@ getIPAndLocation().then(getDeviceDetails).then(async () => {
     const visitorNum = res.snapshot.val();
     const resultsRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
     await window.firebasePush(resultsRef, {
-      name: `User ${visitorNum}`,
-      event: "Website Visit",
+      name: `User ${visitorNum}`, event: "Website Visit",
       score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
       ip: userIP, ipSource, location: userLocation,
       deviceInfo: navigator.userAgent,
       deviceModel: deviceDetails.model || 'Unknown',
       deviceDetails,
       timestamp: new Date().toLocaleString(), ts: Date.now(),
-      answers: [], clickHistory: {}
+      answers: {}, clickHistory: {}
     });
   } catch(e) { console.error("Visit log error", e); }
 });
@@ -509,8 +498,7 @@ window.submitQuiz = function(force) {
 
   const resultsRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
   window.firebasePush(resultsRef, {
-    name: userName,
-    event: "Test Submitted",
+    name: userName, event: "Test Submitted",
     score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
     totalClicks,
     ip: userIP, ipSource, location: userLocation,
@@ -569,7 +557,7 @@ window.loadAdminData = function() {
   });
 };
 
-// ============ ENHANCED MODAL with DOUBTFUL section first ============
+// ============ MODAL (robust: array/object dono handle) ============
 window.openUserModal = function(index) {
   const user = globalAdminData[index];
   const modal = document.getElementById('userModal');
@@ -577,31 +565,48 @@ window.openUserModal = function(index) {
   const body = document.getElementById('modal-body');
   title.innerText = `Details: ${user.name} (${user.event})`;
 
+  // Normalize answers
+  let answersArr = [];
+  if (Array.isArray(user.answers)) answersArr = user.answers;
+  else if (user.answers && typeof user.answers === 'object') {
+    const keys = Object.keys(user.answers);
+    if (keys.length) {
+      const maxIdx = Math.max(...keys.map(Number));
+      for (let i = 0; i <= maxIdx; i++) answersArr[i] = user.answers[i] ?? null;
+    }
+  }
+
+  // Normalize clickHistory
+  let clickHist = {};
+  if (Array.isArray(user.clickHistory)) {
+    user.clickHistory.forEach((c, i) => { if (c) clickHist[i] = c; });
+  } else if (user.clickHistory && typeof user.clickHistory === 'object') {
+    clickHist = user.clickHistory;
+  }
+
   let correctList = [], wrongList = [], unansweredList = [], doubtful = [];
   let totalClicks = 0;
 
-  if (user.clickHistory) {
-    for (const [qi, clicks] of Object.entries(user.clickHistory)) {
-      const qNum = parseInt(qi) + 1;
-      totalClicks += clicks.length;
-      // Doubtful: more than 1 click OR answer changed
-      if (clicks.length > 1) {
-        const distinct = new Set(clicks);
-        doubtful.push({ qNum, clicks, changes: clicks.length - 1, distinct: distinct.size, final: clicks[clicks.length-1] });
-      }
+  for (const [qi, clicks] of Object.entries(clickHist)) {
+    if (!Array.isArray(clicks)) continue;
+    const qNum = parseInt(qi) + 1;
+    totalClicks += clicks.length;
+    if (clicks.length > 1) {
+      const distinct = new Set(clicks);
+      doubtful.push({ qNum, clicks, changes: clicks.length - 1, distinct: distinct.size, final: clicks[clicks.length-1] });
     }
   }
-  // sort doubtful by most changes first
   doubtful.sort((a,b) => b.changes - a.changes);
 
   let detailedAnswersHTML = '';
-  if (user.event === 'Test Submitted' && user.answers) {
-    user.answers.forEach((ans, i) => {
-      const qNum = i + 1;
+  if (user.event === 'Test Submitted' && answersArr.length) {
+    answersArr.forEach((ans, i) => {
       const q = questions[i];
+      if (!q) return;
+      const qNum = i + 1;
       const correctAns = q.a;
       const correctText = q.o[LETTERS.indexOf(correctAns)];
-      const ch = user.clickHistory?.[i] || [];
+      const ch = clickHist[i] || [];
       let statusBadge, rowBg, userAnsHTML;
       if (!ans) {
         unansweredList.push(qNum);
@@ -620,8 +625,8 @@ window.openUserModal = function(index) {
         userAnsHTML = `<span class="hl-wrong">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`;
       }
       const correctAnsHTML = `<span class="hl-correct">${correctAns}) ${esc(correctText)}</span>`;
-      const clickTrace = ch.length ? ch.join(' ➔ ') : '—';
-      const confusionFlag = ch.length > 1 ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-yellow-300 text-yellow-900 text-[10px] font-bold">🤔 ${ch.length} clicks</span>` : '';
+      const clickTrace = Array.isArray(ch) && ch.length ? ch.join(' ➔ ') : '—';
+      const confusionFlag = Array.isArray(ch) && ch.length > 1 ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-yellow-300 text-yellow-900 text-[10px] font-bold">🤔 ${ch.length} clicks</span>` : '';
       const reason = (!ans) ? 'Not attempted'
         : (ans === correctAns) ? 'Correct choice'
         : `Selected ${ans} but correct is ${correctAns}`;
@@ -642,17 +647,6 @@ window.openUserModal = function(index) {
   }
 
   const dd = user.deviceDetails || {};
-  const deviceInfoRows = `
-    <p><b>Model:</b> ${esc(user.deviceModel || dd.model || '-')}</p>
-    <p><b>Platform:</b> ${esc(dd.platform || '-')}</p>
-    <p><b>UA-Data Model:</b> ${esc(dd.modelFromUAData || '-')}</p>
-    <p><b>Screen:</b> ${esc(dd.screen || '-')} | <b>Window:</b> ${esc(dd.window || '-')} | <b>DPR:</b> ${esc(dd.pixelRatio || '-')}</p>
-    <p><b>CPU Cores:</b> ${esc(dd.cores || '-')} | <b>Device Memory:</b> ${esc(dd.memory || '-')} GB</p>
-    <p><b>Language:</b> ${esc(dd.language || '-')} | <b>Timezone:</b> ${esc(dd.timezone || '-')}</p>
-    <p><b>Net Type:</b> ${esc(dd.netType || '-')}</p>
-    <p><b>GPU:</b> ${esc(dd.gpu || '-')}</p>
-  `;
-
   body.innerHTML = `
     <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
       <h4 class="font-bold text-primary mb-2">📊 Overview</h4>
@@ -661,17 +655,20 @@ window.openUserModal = function(index) {
       <p><b>Total Clicks:</b> <span class="font-bold text-indigo-600">${user.totalClicks || totalClicks}</span></p>
       <p><b>Date:</b> ${esc(user.timestamp)}</p>
     </div>
-
     <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
       <h4 class="font-bold text-primary mb-2">📱 Identity & Device Info</h4>
       <p><b>IP:</b> ${esc(user.ip)} <span class="text-xs text-gray-500">(via ${esc(user.ipSource||'-')})</span></p>
       <p><b>Location:</b> ${esc(user.location)}</p>
       <p><b>IP Org:</b> ${esc(dd.ipOrg || '-')}</p>
-      ${deviceInfoRows}
+      <p><b>Model:</b> ${esc(user.deviceModel || dd.model || '-')}</p>
+      <p><b>Platform:</b> ${esc(dd.platform || '-')}</p>
+      <p><b>Screen:</b> ${esc(dd.screen || '-')} | <b>Window:</b> ${esc(dd.window || '-')} | <b>DPR:</b> ${esc(dd.pixelRatio || '-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores || '-')} | <b>Memory:</b> ${esc(dd.memory || '-')} GB</p>
+      <p><b>Language:</b> ${esc(dd.language || '-')} | <b>Timezone:</b> ${esc(dd.timezone || '-')}</p>
+      <p><b>Net Type:</b> ${esc(dd.netType || '-')}</p>
+      <p><b>GPU:</b> ${esc(dd.gpu || '-')}</p>
       <p class="text-xs text-gray-500 mt-2 break-all"><b>UA:</b> ${esc(user.deviceInfo)}</p>
-      ${dd.uaData ? `<details class="mt-2"><summary class="text-xs text-indigo-600 cursor-pointer">UA-Data (full)</summary><pre class="text-xs bg-white p-2 rounded mt-1 overflow-auto">${esc(JSON.stringify(dd.uaData,null,2))}</pre></details>` : ''}
     </div>
-
     ${user.event === 'Test Submitted' ? `
       <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
         <h4 class="font-bold text-yellow-700 mb-2">🤔 Doubtful / Confusion Questions (${doubtful.length})</h4>
@@ -679,42 +676,29 @@ window.openUserModal = function(index) {
           `<div class="space-y-1">
             ${doubtful.map(c => `
               <div class="bg-white p-2 rounded border border-yellow-200 text-xs">
-                <b>Q${c.qNum}</b> — Changes: <b>${c.changes}</b>, Distinct opts: <b>${c.distinct}</b>, Final: <b>${c.final}</b>
+                <b>Q${c.qNum}</b> — Changes: <b>${c.changes}</b>, Distinct: <b>${c.distinct}</b>, Final: <b>${c.final}</b>
                 <div class="font-mono text-yellow-800 mt-1">${esc(c.clicks.join(' ➔ '))}</div>
               </div>`).join('')}
           </div>`}
       </div>
-
       <div class="bg-green-50 p-4 rounded-xl border border-green-100">
         <h4 class="font-bold text-correct mb-2">✅ Correct (${correctList.length})</h4>
-        <div class="flex flex-wrap gap-1">
-          ${correctList.map(q => `<span class="px-2 py-1 bg-green-200 text-green-800 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}
-        </div>
+        <div class="flex flex-wrap gap-1">${correctList.map(q => `<span class="px-2 py-1 bg-green-200 text-green-800 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}</div>
       </div>
-
       <div class="bg-red-50 p-4 rounded-xl border border-red-100">
         <h4 class="font-bold text-wrong mb-2">❌ Wrong (${wrongList.length})</h4>
-        <div class="flex flex-wrap gap-1">
-          ${wrongList.map(q => `<span class="px-2 py-1 bg-red-200 text-red-800 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}
-        </div>
+        <div class="flex flex-wrap gap-1">${wrongList.map(q => `<span class="px-2 py-1 bg-red-200 text-red-800 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}</div>
       </div>
-
       <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
         <h4 class="font-bold text-unattempted mb-2">⚪ Skipped (${unansweredList.length})</h4>
-        <div class="flex flex-wrap gap-1">
-          ${unansweredList.map(q => `<span class="px-2 py-1 bg-gray-200 text-gray-700 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}
-        </div>
+        <div class="flex flex-wrap gap-1">${unansweredList.map(q => `<span class="px-2 py-1 bg-gray-200 text-gray-700 rounded text-xs font-bold">Q${q}</span>`).join('') || '<span class="text-sm text-gray-500">None</span>'}</div>
       </div>
-
       <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
         <h4 class="font-bold text-primary mb-3">📝 Detailed Question-wise Answer Review</h4>
-        <div class="max-h-[400px] overflow-y-auto pr-1">
-          ${detailedAnswersHTML || '<p class="text-gray-500 text-sm">No answer data.</p>'}
-        </div>
+        <div class="max-h-[400px] overflow-y-auto pr-1">${detailedAnswersHTML || '<p class="text-gray-500 text-sm">No answer data.</p>'}</div>
       </div>
     ` : `<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold">User visited the website but did not start/submit the test.</div>`}
   `;
-
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 };
@@ -724,7 +708,6 @@ window.closeModal = function() {
   modal.classList.add('hidden');
   modal.classList.remove('flex');
 };
-
 window.onclick = function(event) {
   const modal = document.getElementById('userModal');
   if (event.target === modal) { window.closeModal(); }
