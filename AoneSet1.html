@@ -30,9 +30,6 @@
   .option-radio:checked + .option-label .letter-box { background-color: #6c5ce7; color: white; border-color: #6c5ce7; }
   @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
 </style>
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
 
@@ -148,19 +145,31 @@
   </div>
 </div>
 
-<script>
-// --- FIREBASE CONFIG (Updated to studycare-physics) ---
+<!-- FIREBASE MODULE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, push, onValue, get, child, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyDummyKey-Physics-ReplaceThisIfNeeded", // यदि apiKey अलग है तो बदल लें
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
   authDomain: "studycare-physics.firebaseapp.com",
-  databaseURL: "https://studycare-physics-default-rtdb.firebaseio.com",
+  databaseURL: "https://studycare-physics-default-rtdb.firebaseio.com", // डेटाबेस URL जोड़ा गया है
   projectId: "studycare-physics",
   storageBucket: "studycare-physics.firebasestorage.app",
   messagingSenderId: "72712119080",
-  appId: "1:72712119080:web:dummyappid" // यहाँ अपना असली App ID डालें
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
 };
-if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
-const database = firebase.database();
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+// ग्लोबल वेरिएबल्स को window ऑब्जेक्ट पर सेट करें ताकि फंक्शन्स एक्सेस कर सकें
+window.firebaseDB = database;
+window.firebaseRef = ref;
+window.firebasePush = push;
+window.firebaseRunTransaction = runTransaction;
+window.firebaseGet = get;
+window.firebaseChild = child;
 
 // --- OBJECTIVE QUESTIONS DATA (70) ---
 const questions = [
@@ -297,20 +306,13 @@ document.addEventListener("DOMContentLoaded", () => {
 // --- ADVANCED DEVICE DETECTION ---
 function getDeviceModel() {
     const ua = navigator.userAgent;
-    let device = "Unknown Device";
-
-    // 1. Check for iPhone/iPad
     if (/iPhone/i.test(ua)) return "Apple iPhone";
     if (/iPad/i.test(ua)) return "Apple iPad";
     if (/Macintosh/i.test(ua)) return "Apple Mac";
-
-    // 2. Check for Android and extract model name
     if (/Android/i.test(ua)) {
         const match = ua.match(/Android\s[0-9\.]+;\s([^;)]+)/);
         if (match && match[1]) {
-            // Clean up the model name (remove things like "wv" or build numbers)
             let model = match[1].replace(/\s*Build\/.*/, "").trim();
-            // If model is generic like "K", fall back to brand
             if (model.length < 3) {
                  const brandMatch = ua.match(/(?:Android\s[0-9\.]+;\s)([a-zA-Z]+)/);
                  if (brandMatch) model = brandMatch[1];
@@ -319,26 +321,24 @@ function getDeviceModel() {
         }
         return "Android Device";
     }
-
-    // 3. Check for Windows
     if (/Windows NT/i.test(ua)) return "Windows PC";
-
-    return device;
+    return "Unknown Device";
 }
 const deviceModel = getDeviceModel();
 
-// Fetch IP and Log Visit (User 1, User 2, etc.)
+// Fetch IP and Log Visit (User 1, User 2, etc.) - Updated for Modular SDK
 fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
   userIP = d.ip || "Hidden";
   userLocation = `${d.city || 'Unknown'}, ${d.country_name || 'Unknown'}`;
   
-  // Generate sequential user number for visitors
-  database.ref('global_counter').transaction(count => (count || 0) + 1).then(res => {
+  const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
+  window.firebaseRunTransaction(counterRef, (count) => (count || 0) + 1).then(res => {
+    if (!res.committed) return;
     const visitorNum = res.snapshot.val();
     const visitorName = `User ${visitorNum}`;
     
-    // Log Visit to Firebase
-    database.ref('bpsc_tre_results').push({
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
+    window.firebasePush(resultsRef, {
       name: visitorName,
       event: "Website Visit",
       score: 0, correct: 0, wrong: 0, unattempted: 0, timeTaken: "-",
@@ -347,33 +347,33 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
       timestamp: new Date().toLocaleString(), ts: Date.now(), 
       answers: [], clickHistory: {}
     });
-  });
+  }).catch(e => console.error("Transaction failed", e));
 }).catch(() => { userIP = "Blocked"; });
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Admin Trigger (4 Clicks on Title)
-let tc = 0, tt;
+// Admin Trigger (4 Clicks on Title) - window object पर सेट करें
+window.tc = 0; window.tt;
 document.getElementById('main-title').addEventListener('click', () => {
-  tc++;
-  if (tc === 1) tt = setTimeout(() => tc = 0, 1500);
-  else if (tc === 4) { clearTimeout(tt); tc = 0; openAdminPanel(); }
+  window.tc++;
+  if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 1500);
+  else if (window.tc === 4) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
 });
 
-function startQuiz() {
+window.startQuiz = function() {
   userName = document.getElementById('username').value.trim();
   if (!userName) { alert("कृपया अपना नाम दर्ज करें!"); return; }
   
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
   
-  renderAllQuestions();
-  updateProgress();
+  window.renderAllQuestions();
+  window.updateProgress();
   startTime = Date.now();
-  startTimer();
-}
+  window.startTimer();
+};
 
-function renderAllQuestions() {
+window.renderAllQuestions = function() {
   const container = document.getElementById('all-questions-container');
   let html = '';
   
@@ -394,44 +394,44 @@ function renderAllQuestions() {
       </div>`;
   });
   container.innerHTML = html;
-}
+};
 
-function selectOption(qi, letter) {
+window.selectOption = function(qi, letter) {
   userAnswers[qi] = letter;
   if (!clickHistory[qi]) clickHistory[qi] = [];
-  clickHistory[qi].push(letter); // Track every single click
-  updateProgress();
-}
+  clickHistory[qi].push(letter);
+  window.updateProgress();
+};
 
-function updateProgress() {
+window.updateProgress = function() {
   const done = userAnswers.filter(a => a !== null).length;
   document.getElementById('progress').innerText = `(${done}/${TOTAL})`;
-}
+};
 
-function startTimer() {
+window.startTimer = function() {
   const display = document.getElementById('timer-display');
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
     if (timeLeft <= 0) {
       clearInterval(timerInterval);
       alert("Time up! Test submit हो रहा है।");
-      submitQuiz(true);
+      window.submitQuiz(true);
       return;
     }
     timeLeft--;
     const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
     display.innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
   }, 1000);
-}
+};
 
-function submitQuiz(force) {
+window.submitQuiz = function(force) {
   if (submitted) return;
   clearInterval(timerInterval);
   const left = userAnswers.filter(a => a === null).length;
   
   if (!force && left > 0) {
     if (!confirm(`आपने ${left} प्रश्नों का उत्तर नहीं दिया है। क्या आप सबमिट करना चाहते हैं?`)) {
-      startTimer(); return;
+      window.startTimer(); return;
     }
   }
   submitted = true;
@@ -470,7 +470,6 @@ function submitQuiz(force) {
   const secs = Math.floor((Date.now() - startTime) / 1000);
   const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
   
-  // Calculate Total Clicks
   let totalClicks = 0;
   Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
   
@@ -481,8 +480,8 @@ function submitQuiz(force) {
   document.getElementById('stat-e').innerText = `⚪ Left: ${skipped}`;
   document.getElementById('time-taken-display').innerText = `Time Taken: ${tTaken} | Total Clicks: ${totalClicks}`;
 
-  // Save Final Test Result to Firebase
-  database.ref('bpsc_tre_results').push({
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
+  window.firebasePush(resultsRef, {
     name: userName,
     event: "Test Submitted",
     score: score, correct: correct, wrong: wrong, unattempted: skipped, timeTaken: tTaken,
@@ -495,24 +494,27 @@ function submitQuiz(force) {
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
   window.scrollTo(0, 0);
-}
+};
 
-// --- ADMIN PANEL LOGIC ---
-function openAdminPanel() {
+window.openAdminPanel = function() {
   ['start-screen','result-screen','quiz-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
   document.getElementById('admin-screen').classList.remove('hidden');
-  loadAdminData();
-}
+  window.loadAdminData();
+};
 
-function loadAdminData() {
+window.loadAdminData = function() {
   const tb = document.getElementById('admin-table-body');
   tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data from Firebase...</td></tr>';
   
-  database.ref('bpsc_tre_results').once('value').then(snap => {
-    if (!snap.exists()) { tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+  const dbRef = window.firebaseRef(window.firebaseDB, 'bpsc_tre_results');
+  window.firebaseGet(dbRef).then((snapshot) => {
+    if (!snapshot.exists()) { 
+        tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; 
+        return; 
+    }
     
     globalAdminData = [];
-    snap.forEach(c => { globalAdminData.push(c.val()); });
+    snapshot.forEach(c => { globalAdminData.push(c.val()); });
     globalAdminData.sort((a, b) => (b.ts || 0) - (a.ts || 0));
     
     let html = '';
@@ -537,11 +539,12 @@ function loadAdminData() {
     });
     tb.innerHTML = html;
   }).catch(e => { 
-    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: Check Firebase Rules</td></tr>`; 
+    console.error(e);
+    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: Check Firebase Rules / Internet</td></tr>`; 
   });
-}
+};
 
-function openUserModal(index) {
+window.openUserModal = function(index) {
   const user = globalAdminData[index];
   const modal = document.getElementById('userModal');
   const title = document.getElementById('modal-title');
@@ -556,7 +559,6 @@ function openUserModal(index) {
     for (const [qIndex, clicks] of Object.entries(user.clickHistory)) {
         const qNum = parseInt(qIndex) + 1;
         totalClicks += clicks.length;
-        // Confusion detection: clicked more than once
         if (clicks.length > 1) {
             confusionList.push(`Q${qNum}: ${clicks.join(' ➔ ')}`);
         }
@@ -614,17 +616,17 @@ function openUserModal(index) {
 
   modal.classList.remove('hidden');
   modal.classList.add('flex');
-}
+};
 
-function closeModal() {
+window.closeModal = function() {
   const modal = document.getElementById('userModal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
-}
+};
 
 window.onclick = function(event) {
   const modal = document.getElementById('userModal');
-  if (event.target === modal) { closeModal(); }
+  if (event.target === modal) { window.closeModal(); }
 }
 </script>
 </body>
