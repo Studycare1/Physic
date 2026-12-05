@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Physics XII Model Paper 4 (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">Physics : XII (Model Paper 4 - Set 1)</p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 70 (Answer any 35) | <b>Time: 3h 15m</b></li>
+      <li>Section-B: Short Answer (Q1–20, any 10 × 2) &amp; Long Answer (Q21–26, any 3 × 5)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Physics M-4 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 70</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== PHYSICS M-4 — 70 MCQs ==================
+const D=`Thin rod of length 2 m carries 6 µC uniformly. Linear charge density|12 µC/m|6 µC/m|0.33 µC/m|3 µC/m|D
+Two positive point charges are brought closer. Potential energy of the system|increases|decreases|remains unchanged|becomes zero|A
+2 A flows through 10 Ω for 5 s. Heat produced|100 J|1000 J|400 J|200 J|D
+A shunt is connected across a galvanometer. Its main purpose is to|increase resistance of circuit|let most of the current bypass the galvanometer|convert it into a voltmeter|reverse direction of deflection|B
+Magnetic potential due to an isolated pole of strength m varies with r as|r|1/r|r²|1/r²|B
+Coil area 0.02 m² in field 0.5 T, plane perpendicular to field. Flux|0.1 Wb|0.025 Wb|zero|0.01 Wb|D
+Average value of I = I₀ sinωt over one complete cycle|zero|I₀/√2|2I₀/π|I₀|A
+Which is not an electromagnetic wave?|Light waves|X-rays|Sound waves|Infrared rays|C
+Concave lens of focal length 25 cm. Power|+4 D|+0.04 D|−4 D|−0.04 D|C
+Wavefront due to a point source at finite distance is|plane|circular|cylindrical|spherical|D
+One electron volt equals|9.1×10⁻³¹ J|1.6×10⁻¹⁹ C|1.6×10¹⁹ J|1.6×10⁻¹⁹ J|D
+Electron jumps from orbit of energy E₂ to lower orbit E₁. Frequency of emitted radiation|(E₂ − E₁)/h|h/(E₂ − E₁)|(E₂ + E₁)/h|(E₂ − E₁)h|A
+Half-life 10 days. Fraction undecayed after 30 days|1/8|1/6|1/4|1/3|A
+In a pure semiconductor, electron and hole concentrations|n_e > n_h|n_e = n_h|n_e < n_h|n_e = 0|B
+In long-distance communication a repeater is used to|convert sound into electrical signal|extend the range of communication|superimpose message on carrier|recover message from modulated wave|B
+One coulomb equals|1 J s⁻¹|1 A s⁻¹|1 V × 1 s|1 A × 1 s|D
+Surface charge density of a charged conductor is σ. Field just outside surface|σ/2ε₀|2σ/ε₀|ε₀σ|σ/ε₀|D
+Resistors in parallel: the quantity same for every resistor|current|power|potential difference|resistance|C
+The tesla is the same as|1 Wb m|1 N A m|1 Wb m⁻²|1 J A⁻¹|C
+Relative permeability equals|μ₀·μ|μ/μ₀|μ₀/μ|√(μ·μ₀)|B
+Pushing a magnet towards a closed coil needs work; Lenz's law follows from conservation of|charge|energy|mass|momentum|B
+Hot-wire ammeter in sinusoidal ac reads 2 A. Peak current|2.83 A|2 A|1.41 A|4 A|A
+Nature of electromagnetic waves|transverse|longitudinal|both transverse and longitudinal|electrical|A
+Convex lens f = 20 cm in contact with concave lens f = 40 cm. Focal length of combination|+60 cm|−40 cm|+13.3 cm|+40 cm|D
+Polarisation can be shown by|sound waves in air|ultrasonic waves in water|radio waves|compression waves along a spring|C
+Particle with zero rest mass|Electron|Proton|Neutron|Photon|D
+Correct order of penetrating power of α, β, γ|α > β > γ|γ > β > α|β > γ > α|α > γ > β|B
+n_i = 1.5×10¹⁶ m⁻³; after doping n_e = 4.5×10²² m⁻³. Hole concentration n_h|5×10⁹ m⁻³|3×10⁶ m⁻³|4.5×10²² m⁻³|1.5×10¹⁶ m⁻³|A
+A device converting one form of energy to another (e.g. microphone) is a|repeater|modulator|transducer|amplifier|C
+According to Coulomb's law, force between two point charges is|directly proportional to distance|inversely proportional to square of distance|inversely proportional to distance|independent of distance|B
+Distance between plates of a parallel-plate capacitor doubled. Capacitance becomes|double|half|four times|unchanged|B
+A potentiometer can be used to|measure focal length of lens|measure mass of a body|measure frequency of ac source|compare emfs of two cells|D
+Coil of 10 turns, radius 0.1 m, current 1 A. Field at centre (μ₀ = 4π×10⁻⁷)|6.28×10⁻⁵ T|1.26×10⁻⁴ T|3.14×10⁻⁵ T|6.28×10⁻⁶ T|A
+Geometric length of bar magnet is 12 cm. Magnetic length is about|12 cm|14.4 cm|6 cm|10 cm|D
+An ac generator works on|heating effect of current|photoelectric effect|magnetic effect of current|electromagnetic induction|D
+Series LCR: R = 30 Ω, Z = 50 Ω. Power factor|0.6|0.8|1.67|0.5|A
+In an EM wave, E and B oscillate|with phase difference π|with phase difference π/2|along the same direction|in the same phase|D
+A rainbow is formed due to|diffraction and interference|scattering and polarisation|dispersion, refraction and internal reflection|interference and reflection|C
+Coherent sources of intensities I and 9I. Ratio of max to min intensity|9:1|3:1|4:1|16:1|C
+Momentum of photon of wavelength 6.6×10⁻⁷ m (h = 6.6×10⁻³⁴ J s)|10⁻⁴¹ kg m/s|10⁻²⁷ kg m/s|10²⁷ kg m/s|4.4×10⁻⁴⁰ kg m/s|B
+In β⁻ decay the nucleus emits an electron together with|a neutrino|a positron|a γ-photon only|an antineutrino|D
+Carrier 1 MHz amplitude modulated by 10 kHz signal. Bandwidth|20 kHz|1010 kHz|10 kHz|1 MHz|A
+Distance between two point charges doubled and each charge doubled. Force|four times|the same|half|double|B
+5 µF charged to 200 V. Charge|1×10⁻³ C|40 C|2.5×10⁻⁸ C|1×10⁻⁶ C|A
+Current 3.2 A. Electrons crossing a section per second (e = 1.6×10⁻¹⁹ C)|5.12×10⁻¹⁹|2×10¹⁸|2×10¹⁹|5×10¹⁸|C
+A voltmeter is connected|in parallel and has high resistance|in series and has high resistance|in series and has low resistance|in parallel and has low resistance|A
+At a neutral point near a bar magnet, field due to the magnet alone is|twice horizontal component of earth's field|perpendicular to earth's field|zero|equal and opposite to horizontal component of earth's field|D
+Energy per unit volume in B = 0.2 T in vacuum (μ₀ = 4π×10⁻⁷)|1.59×10⁴ J/m³|3.18×10⁴ J/m³|7.96×10³ J/m³|2.5×10⁻⁸ J/m³|A
+rms current 4 A lags voltage by 30°. Wattless component|3.46 A|2 A|zero|4 A|B
+√(μ₀/ε₀) ≈ 377. Its unit is|ohm|henry|farad|tesla|A
+Critical angle for glass of refractive index 1.5 about|30°|60°|48°|42°|D
+In a nuclear reactor, cadmium or boron rods are used to|cool the core|slow down fast neutrons|absorb neutrons and control the chain reaction|produce more neutrons|C
+Charges +5 µC and −8 µC. Total charge|−3 µC|−13 µC|+3 µC|+13 µC|A
+Dielectric constant of water is 80. Permittivity of water|ε₀/80|80 + ε₀|80ε₀|√80 ε₀|C
+Free electrons in a conductor with steady current move with|very high speed ~10⁸ m/s along wire|uniform acceleration along field|small average drift velocity opposite to the field|no motion|C
+Relative permeability μ_r and susceptibility χ related as|μ_r = 1/χ|μ_r = 1 − χ|μ_r = χ − 1|μ_r = 1 + χ|D
+No current is induced in a closed coil near a bar magnet when|magnet moves towards coil|coil moves away from magnet|magnet quickly turned so poles interchange|magnet and coil move together with same velocity|D
+V_rms = 220 V, I_rms = 5 A, phase difference 60°. Average power|550 W|952.6 W|1100 W|zero|A
+Ozone layer protects by absorbing most of the|infrared radiation|ultraviolet radiation|visible light|radio waves|B
+Thin prism 5°, glass index 1.6. Deviation|8°|3°|5°|1.6°|B
+3 µF and 6 µF in series across 90 V. P.d. across 3 µF|30 V|45 V|60 V|90 V|C
+Metre bridge: balance point 40 cm from end on side of unknown X; known resistance in other gap 6 Ω. X|9 Ω|4 Ω|2.4 Ω|6 Ω|B
+Flux through coil of resistance 5 Ω: φ = (4t² + 2t) Wb. Induced current at t = 1 s|2 A|10 A|1.2 A|0.4 A|A
+In an ac circuit with R, L, C, average power is consumed only in the|capacitor|inductor|resistor|inductor and capacitor|C
+Short-sighted person cannot see beyond 2 m. Power of corrective lens|+2 D|+0.5 D|−0.5 D|−2 D|C
+50 Hz current through a pure resistor. Instantaneous power varies with frequency|25 Hz|100 Hz|50 Hz|zero|B
+Astigmatism is corrected with|concave lenses|cylindrical lenses|convex lenses|bifocal lenses|B
+Ray passes obliquely through a parallel-sided glass slab in air. Emergent ray is|parallel to incident ray but laterally displaced|along the same line|perpendicular to incident ray|bent towards the base|A
+Ray falls normally on a shorter face of right-angled isosceles glass prism (critical angle 42°). After TIR the ray is deviated through|45°|60°|90°|180°|C
+Cells of retina sensitive to colour|rods|ciliary muscles|cones|iris cells|C`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+
+// ================== SECTION-B ==================
+const S0=(i,w=260,h=120)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" fill="none" stroke="currentColor" stroke-width="1.5" font-size="11" font-family="system-ui">${i}</svg>`;
+const AR='<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>';
+const SV={
+ind:S0('<circle cx="150" cy="55" r="28"/><rect x="20" y="40" width="60" height="25" rx="6" fill="#3b82f6" fill-opacity=".4"/><line x1="150" y1="83" x2="150" y2="110"/><path d="M135 110h30M140 114h20M145 118h10"/><g fill="currentColor" stroke="none"><text x="34" y="57">− rod</text><text x="108" y="52">−−</text><text x="136" y="40">+ +</text><text x="140" y="58">metal sphere</text><text x="168" y="106">to earth</text><text x="130" y="76">(−) repelled to far side</text></g>',260,125),
+cyl:S0('<circle cx="60" cy="60" r="45"/><circle cx="60" cy="60" r="18" fill="#ef4444" fill-opacity=".4"/><circle cx="60" cy="60" r="32" stroke-dasharray="3"/>'+AR+'<line x1="78" y1="60" x2="102" y2="60"/><rect x="140" y="20" width="100" height="80" rx="8"/><rect x="140" y="38" width="100" height="44" rx="8" stroke="#ef4444"/><g fill="currentColor" stroke="none"><text x="56" y="64">a</text><text x="84" y="56">r</text><text x="22" y="114">Cross-section (+Q inner, −Q outer b)</text><text x="160" y="112">Side view, length l</text><text x="148" y="64">Gaussian surface</text></g>',250,125),
+pot:S0('<line x1="30" y1="40" x2="220" y2="40" stroke-width="3"/><path d="M30 40v-25h60M130 15h90v25"/><path d="M95 15l6-6 6 12 6-12 6 12 6-12 6 6"/><path d="M30 40v50h40M70 85v10M76 80v20M76 90h40"/><path d="M116 90h40M156 90v-35"/><circle cx="170" cy="80" r="9"/><path d="M180 80h30v-40M170 71v-14l8-12" /><g fill="currentColor" stroke="none"><text x="20" y="50">A</text><text x="222" y="50">B</text><text x="40" y="12">Driver cell K₁</text><text x="105" y="10">Rh</text><text x="62" y="108">E, r</text><text x="166" y="84">G</text><text x="164" y="36">J</text><text x="90" y="56">l (balancing length)</text><text x="110" y="108">R with K₂ across cell</text></g>',250,120),
+ph:S0(AR+'<line x1="30" y1="60" x2="220" y2="60" marker-end="url(#m)"/><line x1="30" y1="60" x2="30" y2="10" marker-end="url(#m)"/><line x1="30" y1="60" x2="30" y2="112" marker-end="url(#m)"/><line x1="30" y1="60" x2="200" y2="95" stroke="#ef4444" marker-end="url(#m)"/><line x1="200" y1="60" x2="200" y2="95" stroke-dasharray="3"/><g fill="currentColor" stroke="none"><text x="36" y="14">V_L</text><text x="36" y="112">V_C</text><text x="205" y="52">V_R (= I R), I along this axis</text><text x="206" y="82">V_C − V_L</text><text x="110" y="92">V_m</text><text x="55" y="70">φ</text></g>',260,125),
+tel:S0(AR+'<line x1="5" y1="60" x2="255" y2="60" stroke-dasharray="3"/><ellipse cx="60" cy="60" rx="5" ry="40"/><ellipse cx="190" cy="60" rx="4" ry="22"/><line x1="5" y1="35" x2="60" y2="35"/><line x1="5" y1="50" x2="60" y2="50"/><line x1="5" y1="65" x2="60" y2="65" transform="translate(0 -10)"/><line x1="60" y1="35" x2="175" y2="78" stroke="#ef4444"/><line x1="60" y1="50" x2="175" y2="78" stroke="#ef4444"/><line x1="175" y1="78" x2="190" y2="70"/><line x1="190" y1="70" x2="250" y2="48" marker-end="url(#m)"/><line x1="190" y1="78" x2="250" y2="56" marker-end="url(#m)"/><g fill="currentColor" stroke="none"><text x="30" y="14">Objective</text><text x="170" y="30">Eyepiece</text><text x="165" y="94">A′B′</text><text x="100" y="108">f₀</text><text x="170" y="108">f_e</text><text x="214" y="42">to eye</text><text x="40" y="30">α</text></g>',260,120),
+rect:S0('<path d="M5 40q8-10 0 0M5 35v50"/><path d="M20 35q10 10 0 20t0 20"/><line x1="40" y1="25" x2="40" y2="95"/><line x1="44" y1="25" x2="44" y2="95"/><path d="M50 25q-8 8 0 14t0 14t0 14t0 14"/><path d="M52 25h30"/><polygon points="82,19 82,31 94,25" fill="#ef4444"/><line x1="94" y1="25" x2="170" y2="25"/><line x1="170" y1="25" x2="170" y2="60"/><path d="M52 60h50l5-6 8 12 8-12 8 12 6-6h20"/><line x1="52" y1="95" x2="82" y2="95"/><polygon points="82,89 82,101 94,95" fill="#3b82f6"/><line x1="94" y1="95" x2="170" y2="95"/><line x1="170" y1="95" x2="170" y2="60"/><g fill="currentColor" stroke="none"><text x="48" y="22">A</text><text x="48" y="64">C</text><text x="48" y="108">B</text><text x="84" y="14">D₁</text><text x="84" y="112">D₂</text><text x="108" y="52">R_L</text><text x="176" y="62">X</text><text x="2" y="108">ac input</text></g><path d="M200 35h50M200 20v30" /><path d="M200 35q12-25 25 0t25 0" /><path d="M200 105h50M200 75v32"/><path d="M200 105q12-25 25 0q12-25 25 0"/><g fill="currentColor" stroke="none"><text x="205" y="16">Input</text><text x="205" y="72">Output</text></g>',260,125)};
+const T=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+const S=[
+[`Define electric flux on a surface.`,`Measure of the number of electric lines of force passing normally through the surface. For plane area S in uniform field E: <b>φ = E·S = ES cosθ</b> (θ = angle between E and normal). Scalar. SI unit N m² C⁻¹ (or V m).`],
+[`What is cyclotron? State its two limitations.`,`A device that accelerates charged particles (protons, deuterons, α-particles) to very high energies using a strong uniform magnetic field and an alternating electric field of fixed frequency.<br><b>Limitations:</b> (i) cannot accelerate electrons (mass increases quickly, they go out of step); (ii) cannot accelerate neutral particles like neutrons.`],
+[`Define two magnetic elements of the earth.`,`<b>Declination:</b> angle between magnetic meridian and geographical meridian at a place.<br><b>Dip (inclination):</b> angle which the total magnetic field of earth makes with the horizontal in the magnetic meridian.`],
+[`Necessary conditions for total internal reflection.`,`(i) Light must travel from optically denser to rarer medium (e.g., glass to air).<br>(ii) Angle of incidence in the denser medium must exceed the critical angle C, where sinC = 1/μ.`],
+[`Two basic differences between interference and diffraction.`,T(['','Interference','Diffraction'],[['(i)','Superposition of waves from two coherent sources','Superposition of secondary wavelets from different parts of the same wavefront'],['(ii)','In YDSE bright fringes have equal width and nearly equal intensity','Central bright fringe twice as wide as others; intensity of other fringes falls off']])],
+[`What did the Davisson–Germer experiment establish? Crystal used?`,`Electrons accelerated through 54 V scattered from a nickel crystal gave a strong peak at 50°. Wavelength from diffraction 0.165 nm agreed with de Broglie λ = h/p = 0.167 nm. It established the <b>wave nature of electrons</b> (de Broglie hypothesis). Crystal: <b>nickel</b>.`],
+[`What is Rydberg constant? Its unit.`,`In 1/λ = R(1/n₁² − 1/n₂²) for hydrogen lines (n₂ > n₁), R is the Rydberg constant. R = 1.097×10⁷ m⁻¹; SI unit m⁻¹.`],
+[`What is LED? One application.`,`A heavily doped p-n junction diode that emits light when forward biased: electrons and holes recombine at the junction and the energy is released as photons. Application: indicator lamps, display boards, remote controls.`],
+[`Max and min amplitudes of AM wave are 12 V and 3 V. Modulation index?`,`A_max = A_c + A_m = 12, A_min = A_c − A_m = 3.<br>μ = A_m/A_c = (A_max − A_min)/(A_max + A_min) = 9/15 = <b>0.6</b> (60%).`],
+[`Define volume density of charge. SI unit.`,`Charge per unit volume of a charged body: <b>ρ = q/V</b>. SI unit C m⁻³.`],
+[`What is Curie law?`,`Magnetic susceptibility of a paramagnetic substance is inversely proportional to its absolute temperature: <b>χ ∝ 1/T</b> or χ = Cμ₀/T (C = Curie constant). On heating, thermal agitation disturbs alignment of atomic dipoles, so χ decreases.`],
+[`Power of accommodation of eye?`,`Ability of the eye lens to change its focal length (with ciliary muscles) so that both near and distant objects are seen clearly. Normal eye: far point at infinity, near point at 25 cm.`],
+[`Definition of wavefront.`,`Locus of all points of a medium vibrating in the same phase at a given instant. In an isotropic medium the ray is perpendicular to the wavefront. Wavefronts may be spherical, cylindrical or plane.`],
+[`Depletion layer and barrier potential in p-n junction?`,`<b>Depletion layer:</b> at the junction electrons diffuse n→p, holes p→n and recombine; only immobile ions remain. This thin region free of mobile carriers is the depletion layer.<br><b>Barrier potential:</b> potential difference across it opposing further diffusion; about 0.7 V (Si), 0.3 V (Ge).`],
+[`Explain how a metal sphere can be charged by induction.`,`(i) Bring a negatively charged rod near an insulated uncharged metal sphere: free electrons are repelled to the far side, near side becomes positive.<br>(ii) Connect the sphere to earth: electrons flow to earth. (iii) Remove earth connection, then the rod. Sphere is left with positive charge spread over its surface.${SV.ind}`],
+[`Define intensity of magnetisation. SI unit.`,`Net magnetic dipole moment per unit volume: <b>M = m_net/V</b>. Vector; SI unit A m⁻¹.`],
+[`Two common defects of vision and how each is corrected.`,`<b>Myopia (short-sightedness):</b> distant objects not seen clearly, image forms in front of retina; corrected by a concave (diverging) lens.<br><b>Hypermetropia (long-sightedness):</b> near objects not clear, image behind retina; corrected by a convex (converging) lens.`],
+[`What is Malus's law?`,`When completely plane polarised light passes through an analyser, transmitted intensity ∝ cos² of angle between transmission axes: <b>I = I₀cos²θ</b> (I₀ = intensity falling on analyser).`],
+[`Explain how a transistor works as a switch.`,`In CE mode, V_o = V_CC − I_C R_C. When input V_i is low (< ~0.6 V for Si), transistor is in cut-off, I_C ≈ 0, V_o ≈ V_CC (high): switch OFF.<br>When V_i is high, transistor saturates, I_C large, V_o ≈ 0 (low): switch ON. A switching transistor works only in cut-off and saturation regions.`],
+[`Why red signals are used as danger sign?`,`Scattered intensity I ∝ 1/λ⁴. Red has the longest visible wavelength, so it is scattered least by air molecules and fine particles, travels farthest and can be seen clearly from a long distance. Hence red is used for danger.`]
+];
+const G=[
+[`What do you understand by capacity of any conductor? Find expression for capacity of a cylindrical condenser.`,`<b>Capacity:</b> Q = CV; C = Q/V, SI unit farad (F).<p><b>Cylindrical capacitor:</b> two coaxial cylinders of length l; inner radius a carries +Q, outer radius b carries −Q; l ≫ b. Coaxial Gaussian cylinder of radius r (a < r < b), length l.${SV.cyl}E is radial, flux only through curved surface: E × 2πrl = Q/ε₀ ⇒ E = Q/2πε₀lr<br>V = ∫ₐᵇ E dr = (Q/2πε₀l) ln(b/a)<br><b>C = Q/V = 2πε₀l / ln(b/a)</b><br>With dielectric K between: C = 2πε₀Kl / ln(b/a).</p>`],
+[`How is internal resistance of a cell determined with a potentiometer? Circuit diagram and formula.`,`<b>Principle:</b> for steady current through uniform wire, potential drop V ∝ l, i.e. V = kl.${SV.pot}Driver battery (emf > E), key K₁ and rheostat Rh across wire AB. Positive terminal of cell E (internal resistance r) joined to A; negative terminal through galvanometer G to jockey J. Resistance box R with key K₂ across the cell.<br><b>Method:</b> K₂ open: balance length l₁ gives emf, E = kl₁. K₂ closed: current I flows through R; balance length l₂ gives terminal voltage V = kl₂.<br>E/V = l₁/l₂. But E = I(r + R), V = IR, so (r + R)/R = l₁/l₂<br><b>r = R(l₁/l₂ − 1)</b>`],
+[`Using phasor diagram, derive impedance of series LCR circuit. Condition for resonance.`,`R, L, C in series with source v = v_m sinωt; same current i = i_m sin(ωt + φ) through all.${SV.ph}<b>Phasors</b> (current along reference axis): V_R = i_mR in phase with current; V_L = i_mX_L leads by 90°; V_C = i_mX_C lags by 90°. V_L and V_C are opposite; taking V_C > V_L, resultant is (V_C − V_L).<br>v_m² = V_R² + (V_C − V_L)² = i_m²[R² + (X_C − X_L)²]<br>i_m = v_m/√(R² + (X_C − X_L)²) = v_m/Z<br><b>Z = √(R² + (X_C − X_L)²)</b>; tanφ = (X_C − X_L)/R.<br><b>Resonance:</b> X_L = X_C ⇒ Z = R (minimum), current maximum: ω₀L = 1/ω₀C ⇒ <b>ω₀ = 1/√(LC)</b>`],
+[`With neat diagram describe construction and working of an astronomical telescope. Find its magnifying power.`,`<b>Construction:</b> two convex lenses coaxial in a tube. Objective: large aperture and large focal length f₀. Eyepiece: small aperture and small focal length f_e. Distance adjustable.${SV.tel}<b>Working:</b> parallel rays from a distant object at angle α to the axis form a real, inverted image A′B′ in the objective's focal plane. In normal adjustment this image lies at the eyepiece focus, which gives a highly magnified final image at infinity.<br><b>Magnifying power:</b> m = β/α ≈ tanβ/tanα = (h/f_e)/(h/f₀)<br><b>m = f₀/f_e</b> (tube length f₀ + f_e). If final image at D: m = (f₀/f_e)(1 + f_e/D). Final image is inverted (m often written negative).`],
+[`Nuclear reaction Q-value: ¹¹₆C → ¹¹₅B + e⁺ + ν, T½ = 20.3 min, max positron energy 0.960 MeV. Given m(¹¹C) = 11.011434 u, m(¹¹B) = 11.009305 u, m_e = 0.000548 u. Evaluate Q and compare.`,`Atomic masses given; nuclear mass = atomic mass − electron masses; neutrino mass negligible.<br>Q = [m_N(¹¹C) − m_N(¹¹B) − m_e]c²<br>= [(m_C − 6m_e) − (m_B − 5m_e) − m_e]c² = [m_C − m_B − 2m_e]c²<br>Q = [11.011434 − 11.009305 − 2×0.000548] u c²<br>Q = 0.001033 u × 931.5 MeV/u<br><b>Q ≈ 0.962 MeV</b><br><b>Comparison:</b> Q (0.962 MeV) is almost equal to max KE of positron (0.960 MeV). The heavy daughter nucleus takes negligible recoil energy, so positron has max energy when neutrino carries almost none; otherwise Q is shared between positron and neutrino.`],
+[`Explain working of p-n junction diode. Draw circuit of full wave rectifier and explain its working.`,`<b>Diode:</b> forward bias (p to +): barrier and depletion layer decrease, large current (mA) flows. Reverse bias (p to −): barrier and depletion layer increase, only tiny current (µA). So the diode conducts appreciably in one direction only.${SV.rect}<b>Full-wave rectifier:</b> ac input to primary of a transformer. Ends A and B of centre-tapped secondary go to diodes D₁, D₂ whose n-ends (cathodes) are joined together and taken to load R_L and back to centre tap C.<br><b>Working:</b> positive half cycle: A positive w.r.t. C, D₁ forward biased conducts, D₂ reverse biased. Negative half cycle: B positive, D₂ conducts, D₁ does not.<br>In both half cycles current through R_L flows in the same direction, so a unidirectional (pulsating dc) output is obtained for the whole cycle; its frequency is twice that of the input.`]
+];
+const descriptiveQuestions = [
+  ...S.map((r,i)=>({q:`Q${i+1}. ${r[0]} (Short Answer · 2 marks)`, a:r[1]})),
+  ...G.map((r,i)=>({q:`Q${i+21}. ${r[0]} (Long Answer · 5 marks)`, a:r[1]}))
+];
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified35=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_physics4');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'physics_paper4_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (Physics Paper 4)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===35 && !hasNotified35){ hasNotified35=true; alert("⚠️ NOTICE: Bihar Board me sirf 35 MCQ hi attempt karne hain! Aapne abhi tak 35 attempt kar liye hain."); }
+};
+
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'physics_paper4_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (Physics Paper 4)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'physics_paper4_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","physics_paper4_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
