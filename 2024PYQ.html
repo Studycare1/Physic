@@ -144,6 +144,11 @@ tailwind.config = {
     #main-title{ font-size: 2rem; }
   }
   @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  
+  /* Modal Scroll */
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#c9d8ff; border-radius:8px; }
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#eef3ff; padding:3px 6px; border-radius:5px; word-break:break-all; }
 </style>
 </head>
 <body class="pb-24">
@@ -153,6 +158,7 @@ tailwind.config = {
   <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
     <div>
       <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <!-- SECRET ADMIN TRIGGER: Click main title 5 times -->
       <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
         Physics <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Model Paper 2024</span>
       </h1>
@@ -160,7 +166,7 @@ tailwind.config = {
     </div>
     <div class="hidden md:flex items-center gap-2">
       <div class="pill-heading">📘 Bihar Board</div>
-      <div class="pill-heading">⏱️ Self Paced</div>
+      <div class="pill-heading">🔒 Forensic Mode</div>
     </div>
   </div>
 </div>
@@ -185,15 +191,9 @@ tailwind.config = {
     <input type="text" id="username"
       class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
       placeholder="Enter your name to begin">
-    <div class="flex flex-col md:flex-row gap-4">
-        <button class="btn-3d flex-1 text-lg" onclick="startQuiz()">
-          <span class="text-xl">▶</span> Start Test
-        </button>
-        <!-- SECRET ADMIN TRIGGER: 4 rapid clicks -->
-        <button id="leaderboardBtn" class="btn-3d btn-3d-light flex-1 text-lg" onclick="handleLeaderboardClick()">
-          🏆 View Leaderboard
-        </button>
-    </div>
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
   </div>
 </div>
 
@@ -240,24 +240,7 @@ tailwind.config = {
         <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
         <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
       </div>
-      <button class="btn-3d btn-3d-light mt-6 px-8" onclick="showStudentLeaderboard()">🏆 View Leaderboard</button>
     </div>
-  </div>
-</div>
-
-<!-- ========== PUBLIC LEADERBOARD SCREEN (For Students) ========== -->
-<div class="hidden max-w-4xl mx-auto my-6 p-4 md:p-6" id="public-leaderboard-screen">
-  <div class="card p-5 md:p-6 shadow-xl text-center">
-    <h2 class="text-2xl font-extrabold text-ink mb-4">🏆 Top Scorers Leaderboard</h2>
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="w-full text-sm text-left whitespace-nowrap">
-        <thead class="bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs uppercase tracking-wider">
-          <tr><th class="p-3">Rank</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">Date</th></tr>
-        </thead>
-        <tbody id="public-leaderboard-body" class="divide-y divide-slate-100"></tbody>
-      </table>
-    </div>
-    <button class="btn-3d btn-3d-light mt-6" onclick="location.reload()">⬅ Back to Home</button>
   </div>
 </div>
 
@@ -266,25 +249,25 @@ tailwind.config = {
   <div class="card p-5 md:p-6 shadow-xl border-t-4 border-red-500">
     <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
       <div>
-        <div class="pill-heading mb-1 bg-red-100 text-red-600">🔒 Secret Admin Panel</div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Student Device Tracker</h2>
-        <p class="text-xs text-slate-500">Note: Data shown here is from this browser's local storage.</p>
+        <div class="pill-heading mb-1 bg-red-100 text-red-600">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-48 focus:border-primary">
         <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
         <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit Panel</button>
       </div>
     </div>
     <div class="overflow-x-auto rounded-xl border border-slate-200">
       <table class="w-full text-sm text-left whitespace-nowrap">
-        <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+        <thead class="bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs uppercase tracking-wider">
           <tr>
-            <th class="p-3">Date & Time</th>
-            <th class="p-3">Student Name</th>
+            <th class="p-3">Time</th>
+            <th class="p-3">Name</th>
             <th class="p-3">Score</th>
-            <th class="p-3">Correct</th>
-            <th class="p-3">Wrong</th>
-            <th class="p-3">Device Info (User Agent)</th>
+            <th class="p-3">✅</th>
+            <th class="p-3">❌</th>
+            <th class="p-3">Device</th>
           </tr>
         </thead>
         <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
@@ -293,10 +276,50 @@ tailwind.config = {
   </div>
 </div>
 
-<script>
-const LETTERS = ['A','B','C','D'];
+<!-- ========== USER MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
 
-// ============ 70 PHYSICS MCQs ============
+<script type="module">
+// ==========================================
+// FIREBASE SETUP (For Cross-Device Tracking)
+// ==========================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getDatabase, ref, push, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+// यहाँ अपना Firebase Config डालें (आपके पुराने कोड से)
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// --- GLOBAL VARIABLES ---
+const LETTERS = ['A','B','C','D'];
+let studentName = "";
+let userAnswers = new Array(70).fill(null);
+let submitted = false;
+let score = 0;
+let globalAdminData = [];
+let currentModalUserIndex = -1;
+
+// Helper function
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+// ============ 70 QUESTIONS ============
 const questions = [
     { q: "Unit of linear charge density is", a: "coulomb/metre", o: ["coulomb/metre", "coulomb x metre", "metre/coulomb", "none of these"] },
     { q: "The dimensional formula of intensity of electric field is", a: "MLT⁻³A⁻¹", o: ["MLT⁻²A⁻¹", "MLT⁻³A⁻¹", "MLT³A", "ML²T⁻³A⁻¹"] },
@@ -400,16 +423,20 @@ const subjectiveQs = [
     { q: "Describe with diagram the working method of p-n-p and n-p-n transistors.", marks: 5 }
 ];
 
-// --- GLOBAL VARIABLES ---
-let studentName = "";
-let userAnswers = new Array(questions.length).fill(null);
-let submitted = false;
-let score = 0;
-let clickCount = 0;
-let clickTimer = null;
-
-// Helper function to escape HTML
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// ============ DEVICE TRACKING ============
+function getDeviceInfo() {
+  const ua = navigator.userAgent;
+  let model = "Unknown Device";
+  if (/iPhone/i.test(ua)) model = "Apple iPhone";
+  else if (/iPad/i.test(ua)) model = "Apple iPad";
+  else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+  else if (/Android/i.test(ua)) {
+    const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+    if (m1 && m1[1]) model = m1[1].trim();
+  } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+  else if (/Linux/i.test(ua)) model = "Linux Device";
+  return { model, ua, screen: `${screen.width}x${screen.height}` };
+}
 
 // ============ QUIZ LOGIC ============
 window.startQuiz = function() {
@@ -428,7 +455,6 @@ window.renderQuestions = function() {
   const container = document.getElementById('all-questions-container');
   const subContainer = document.getElementById('desc-ans-container');
   
-  // Render MCQs
   let html = '';
   questions.forEach((q, index) => {
     let optionsHTML = q.o.map((opt, i) => `
@@ -450,7 +476,6 @@ window.renderQuestions = function() {
   });
   container.innerHTML = html;
 
-  // Render Subjective
   let subHtml = subjectiveQs.map((sq, i) => `
     <div class="card p-5 border-l-4 border-l-primary mb-4">
         <p class="font-bold text-ink mb-2 text-[15px]">Q${i+1}. ${esc(sq.q)}<span class="badge-mark">${sq.marks} Marks</span></p>
@@ -505,7 +530,6 @@ window.submitQuiz = function() {
 
   const percentage = Math.round((score / questions.length) * 100);
 
-  // Show inline result
   document.getElementById('inline-score-display').classList.remove('hidden');
   document.getElementById('inline-score').innerText = score;
   document.getElementById('inline-percentage').innerText = percentage + '%';
@@ -513,7 +537,6 @@ window.submitQuiz = function() {
   document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
   document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
 
-  // Highlight answers
   questions.forEach((q, index) => {
     const card = document.querySelector(`.question-card[data-qindex="${index}"]`); 
     if(!card) return;
@@ -543,12 +566,12 @@ window.submitQuiz = function() {
     document.getElementById('inline-score-display').scrollIntoView({behavior:'smooth',block:'center'}); 
   }, 100);
 
-  saveResultToLocal(score, correct, wrong, skipped);
+  saveResultToFirebase(score, correct, wrong, skipped);
 };
 
-// ============ DATA SAVING (Local) ============
-function saveResultToLocal(score, correct, wrong, skipped) {
-  const deviceInfo = navigator.userAgent;
+// ============ FIREBASE DATA SAVE ============
+function saveResultToFirebase(score, correct, wrong, skipped) {
+  const deviceInfo = getDeviceInfo();
   const dateStr = new Date().toLocaleString();
   
   const newRecord = {
@@ -559,69 +582,41 @@ function saveResultToLocal(score, correct, wrong, skipped) {
     wrong: wrong,
     skipped: skipped,
     date: dateStr,
-    device: deviceInfo
+    deviceModel: deviceInfo.model,
+    deviceUA: deviceInfo.ua,
+    screenSize: deviceInfo.screen,
+    timestamp: Date.now()
   };
 
-  let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
-  leaderboard.push(newRecord);
-  localStorage.setItem('studycarePhysicsLeaderboard', JSON.stringify(leaderboard));
+  // Firebase में डेटा सेव करना
+  const resultsRef = ref(db, 'physics_results');
+  push(resultsRef, newRecord).catch(e => {
+    console.error("Firebase Save Error: ", e);
+    // अगर इंटरनेट नहीं है, तो लोकल स्टोरेज में सेव करें
+    let localData = JSON.parse(localStorage.getItem('offlinePhysicsData')) || [];
+    localData.push(newRecord);
+    localStorage.setItem('offlinePhysicsData', JSON.stringify(localData));
+  });
 }
 
-// ============ PUBLIC LEADERBOARD ============
-window.showStudentLeaderboard = function() {
-  document.getElementById('start-screen').classList.add('hidden');
-  document.getElementById('inline-score-display').classList.add('hidden');
-  document.getElementById('public-leaderboard-screen').classList.remove('hidden');
-  
-  let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
-  leaderboard.sort((a, b) => b.score - a.score);
-  
-  const tbody = document.getElementById('public-leaderboard-body');
-  tbody.innerHTML = '';
-  
-  if (leaderboard.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-500">No scores saved yet. Be the first!</td></tr>`;
-    return;
-  }
-  
-  leaderboard.forEach((record, index) => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td class="p-3 font-bold text-gray-600">#${index + 1}</td>
-      <td class="p-3 font-bold text-primary">${esc(record.name)}</td>
-      <td class="p-3"><span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-lg font-bold">${record.score} / ${record.total}</span></td>
-      <td class="p-3 text-xs text-gray-500">${esc(record.date)}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-};
-
-// ============ SECRET ADMIN TRIGGER LOGIC ============
-window.handleLeaderboardClick = function() {
-  clickCount++;
-  
-  if (clickCount === 4) {
-    // 4 baar click hone par Admin Panel kholo
-    clickCount = 0;
+// ============ SECRET ADMIN TRIGGER (CLICK TITLE 5 TIMES) ============
+let titleClickCount = 0;
+let titleTimer = null;
+document.getElementById('main-title').addEventListener('click', () => {
+  titleClickCount++;
+  if (titleClickCount === 5) {
+    titleClickCount = 0;
     showAdminPanel();
     return;
   }
-  
-  // Agar user ne 4 click 1.5 second me nahi kiye, toh timer reset karo
-  clearTimeout(clickTimer);
-  clickTimer = setTimeout(() => {
-    if (clickCount > 0 && clickCount < 4) {
-      showStudentLeaderboard(); // Agar normal click hai toh student leaderboard dikhao
-    }
-    clickCount = 0;
-  }, 600); // 600ms ke andar 4 click hone chahiye
-};
+  clearTimeout(titleTimer);
+  titleTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+});
 
-// ============ SECRET ADMIN PANEL ============
+// ============ ADMIN PANEL LOGIC ============
 window.showAdminPanel = function() {
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.add('hidden');
-  document.getElementById('public-leaderboard-screen').classList.add('hidden');
   document.getElementById('admin-screen').classList.remove('hidden');
   loadAdminData();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -635,34 +630,97 @@ window.exitAdmin = function() {
 
 window.loadAdminData = function() {
   const tbody = document.getElementById('admin-table-body');
-  let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
+  tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">Loading Data from Server...</td></tr>';
   
-  // Sort by Date (latest first)
-  leaderboard.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const resultsRef = ref(db, 'physics_results');
+  get(resultsRef).then((snapshot) => {
+    if (snapshot.exists()) {
+      globalAdminData = [];
+      snapshot.forEach((childSnapshot) => {
+        let val = childSnapshot.val();
+        val.id = childSnapshot.key;
+        globalAdminData.push(val);
+      });
+      
+      // Sort by latest time
+      globalAdminData.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      renderAdminTable(globalAdminData);
+    } else {
+      tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">No records found on server.</td></tr>';
+    }
+  }).catch((error) => {
+    console.error(error);
+    tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-red-500 font-bold">Error: ${error.message}. Check Firebase Rules.</td></tr>`;
+  });
+};
 
+function renderAdminTable(data) {
+  const tbody = document.getElementById('admin-table-body');
   tbody.innerHTML = '';
   
-  if (leaderboard.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-500">No test data found on this device.</td></tr>`;
+  if (data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">No matching records.</td></tr>';
     return;
   }
 
-  leaderboard.forEach((record) => {
+  data.forEach((record, index) => {
     const tr = document.createElement('tr');
-    tr.className = "hover:bg-gray-50 transition-colors";
+    tr.className = "admin-row hover:bg-blue-50 transition-colors cursor-pointer border-b border-slate-100";
+    tr.onclick = () => openUserModal(index);
+    
     tr.innerHTML = `
       <td class="p-3 text-xs text-gray-500 whitespace-normal min-w-[120px]">${esc(record.date)}</td>
       <td class="p-3 font-bold text-gray-800">${esc(record.name)}</td>
       <td class="p-3 font-black text-blue-600">${record.score}</td>
       <td class="p-3 text-emerald-600 font-bold">${record.correct}</td>
       <td class="p-3 text-red-600 font-bold">${record.wrong}</td>
-      <td class="p-3 text-[10px] text-gray-400 whitespace-normal max-w-[300px] break-words" title="${esc(record.device)}">
-        ${esc(record.device)}
-      </td>
+      <td class="p-3 text-xs text-gray-500">${esc(record.deviceModel)}</td>
     `;
     tbody.appendChild(tr);
   });
+}
+
+window.filterAdminData = function() {
+  const query = document.getElementById('admin-search').value.toLowerCase();
+  const filtered = globalAdminData.filter(d => 
+    (d.name && d.name.toLowerCase().includes(query)) || 
+    (d.deviceModel && d.deviceModel.toLowerCase().includes(query))
+  );
+  renderAdminTable(filtered);
+};
+
+// ============ USER DETAILS MODAL ============
+window.openUserModal = function(index) {
+  currentModalUserIndex = index;
+  const user = globalAdminData[index];
+  
+  document.getElementById('modal-title').innerText = `Forensics: ${user.name}`;
+  const modalBody = document.getElementById('modal-body');
+  
+  modalBody.innerHTML = `
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(user.deviceModel)}</span></p>
+        <p><b>Screen:</b> ${esc(user.screenSize)}</p>
+        <p><b>Score:</b> ${user.score} / ${user.total}</p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-gray-200">
+          <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(user.deviceUA)}</p>
+      </div>
+    </div>
+  `;
+  
+  const modal = document.getElementById('userModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+window.closeModal = function() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
 };
 </script>
 </body>
-                                                                                                </html>
+</html>
