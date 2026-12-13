@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Physics XII Model Paper 2024</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0b5cff', primaryDark:'#073fd1', primaryLight:'#e7efff',
+        correct:'#0aa17a', wrong:'#e0344d', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f4f7ff'
+      }
+    }
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0b5cff; --blue-d:#073fd1; --ink:#0f172a;
+    --paper:#f4f7ff; --card:#ffffff;
+    --green:#0aa17a; --red:#e0344d; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #cfe0ff 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #dbe9ff 0%, transparent 55%),
+      linear-gradient(180deg,#eef3ff 0%, #e8eeff 40%, #f6f9ff 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e3ebff; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(11,92,255,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    box-shadow: 0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 4px 0 #052a7c, 0 10px 20px rgba(11,92,255,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #052a7c, 0 2px 0 #052a7c, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0b5cff; background:linear-gradient(180deg,#ffffff 0%, #eef3ff 100%);
+    box-shadow: 0 1px 0 #d6e2ff, 0 2px 0 #c3d5ff, 0 3px 0 #b1c7ff, 0 4px 0 #9fb9ff, 0 8px 14px rgba(11,92,255,.18);
+    border:1px solid #dbe6ff; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
+    box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e3ebff; color:#334155; background:#f7faff; cursor:pointer; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; box-shadow: 0 6px 16px rgba(11,92,255,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    border:1px solid #e3ebff; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(11,92,255,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle; flex-shrink:0;
+  }
+
+  .qtext{ font-size:1.045rem; line-height:1.85; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #e5edff; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#9db9ff; background:#f6f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#eef3ff); border:1.6px solid #d6e2ff;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0b5cff; background: linear-gradient(180deg,#f3f7ff, #e7efff); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#effcf6, #d8f8ea) !important; border-color:#0aa17a !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#1cd48f, #0aa17a 60%, #088a68) !important; color:#fff !important; border-color:#0aa17a !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fff1f3, #ffe1e5) !important; border-color:#e0344d !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f0546a, #e0344d 60%, #b71f3b) !important; color:#fff !important; border-color:#e0344d !important; }
+
+  .badge-correct{ background: linear-gradient(180deg,#1cd48f, #0aa17a); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+
+  .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#3b82ff,#0b5cff); border-radius:999px; transition: width .35s ease; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0b5cff; background:#e7efff; padding:5px 12px; border-radius:999px; }
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0b5cff; background:#e7efff; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #d6e2ff; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
+        Physics <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Model Paper 2024</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• BSEB Class 12 • 70 MCQs • Subjective Qs</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">📘 Bihar Board</div>
+      <div class="pill-heading">⏱️ Self Paced</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>70</b></li>
+            <li>Section-B: Short Answer & Long Answer Questions (For Practice)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+    <div class="flex flex-col md:flex-row gap-4">
+        <button class="btn-3d flex-1 text-lg" onclick="startQuiz()">
+          <span class="text-xl">▶</span> Start Test
+        </button>
+        <!-- SECRET ADMIN TRIGGER: Double click or 4 rapid clicks -->
+        <button id="leaderboardBtn" class="btn-3d btn-3d-light flex-1 text-lg" onclick="handleLeaderboardClick()">
+          🏆 View Leaderboard
+        </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">P</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Physics Paper <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate" id="header-username">Student</div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective (70)</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 70</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+      <button class="btn-3d btn-3d-light mt-6 px-8" onclick="showStudentLeaderboard()">🏆 View Leaderboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PUBLIC LEADERBOARD SCREEN (For Students) ========== -->
+<div class="hidden max-w-4xl mx-auto my-6 p-4 md:p-6" id="public-leaderboard-screen">
+  <div class="card p-5 md:p-6 shadow-xl text-center">
+    <h2 class="text-2xl font-extrabold text-ink mb-4">🏆 Top Scorers Leaderboard</h2>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Rank</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">Date</th></tr>
+        </thead>
+        <tbody id="public-leaderboard-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+    <button class="btn-3d btn-3d-light mt-6" onclick="location.reload()">⬅ Back to Home</button>
+  </div>
+</div>
+
+<!-- ========== SECRET ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl border-t-4 border-red-500">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1 bg-red-100 text-red-600">🔒 Secret Admin Panel</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Student Device Tracker</h2>
+        <p class="text-xs text-slate-500">Note: Data shown here is from this browser's local storage.</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit Panel</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+          <tr>
+            <th class="p-3">Date & Time</th>
+            <th class="p-3">Student Name</th>
+            <th class="p-3">Score</th>
+            <th class="p-3">Correct</th>
+            <th class="p-3">Wrong</th>
+            <th class="p-3">Device Info (User Agent)</th>
+          </tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+// --- Firebase Setup (Optional if you want real cross-device sync) ---
+// import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+// import { getDatabase, ref, push, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+// const firebaseConfig = { ... };
+// const app = initializeApp(firebaseConfig);
+// const db = getDatabase(app);
+
+const LETTERS = ['A','B','C','D'];
+
+// ============ 70 PHYSICS MCQs ============
+const questions = [
+    { q: "Unit of linear charge density is", a: "coulomb/metre", o: ["coulomb/metre", "coulomb x metre", "metre/coulomb", "none of these"] },
+    { q: "The dimensional formula of intensity of electric field is", a: "MLT⁻³A⁻¹", o: ["MLT⁻²A⁻¹", "MLT⁻³A⁻¹", "MLT³A", "ML²T⁻³A⁻¹"] },
+    { q: "Number of electrons present in 8 coulomb negative charge is", a: "5 × 10¹⁹", o: ["5 × 10¹⁹", "2.5 × 10¹⁹", "12.8 × 10¹⁹", "1.6 × 10¹⁹"] },
+    { q: "Two equal and opposite charges of 5 coulomb are kept mutually at a distance of 5.0 cm. The electric dipole moment of the system is", a: "25 × 10⁻² coulomb-metre", o: ["5 × 10⁻² coulomb-metre", "25 × 10⁻² coulomb-metre", "1 coulomb-metre", "zero"] },
+    { q: "On moving from the surface of a charged metallic sphere to the centre of the sphere, the electric field", a: "zero at all places", o: ["decreases", "increases", "remains same as at the surface", "zero at all places"] },
+    { q: "n electric dipoles are situated in a closed surface. Total electric flux coming out from closed surface will be", a: "zero", o: ["q / ε₀", "2q / ε₀", "nq / ε₀", "zero"] },
+    { q: "In broad-side-on position, the electric potential due to electric dipole is", a: "zero", o: ["1/(4πε₀) * p/r", "1/(4πε₀) * p/r²", "zero", "infinite"] },
+    { q: "An electron is accelerated to 5 volt potential difference. The energy gained by the electron will be", a: "5 eV", o: ["5 joule", "5 eV", "5 erg", "5 watt"] },
+    { q: "The relation between electric field (E) and electric potential (V) is", a: "E = - (dV/dr)", o: ["E = - (dV/dr)", "E = - (dr/dV)", "E = (dV/dr)", "E = (dr/dV)"] },
+    { q: "The electrostatic energy of the system made by two electric dipoles kept at a distance 'r' is proportional to", a: "r⁻³", o: ["r⁻²", "r⁻³", "r⁻⁴", "none of these"] },
+    { q: "Picofarad is the unit of", a: "electric capacity", o: ["electric charge", "intensity of electric field", "electric capacity", "electric flux"] },
+    { q: "Capacity of any condenser does not depend upon", a: "charges on plates", o: ["shape of plates", "size of plates", "charges on plates", "distance between plates"] },
+    { q: "The capacity of a spherical conductor is 1.0 μF. Its radius will be", a: "9 km", o: ["1.11 metre", "10 metre", "9 km", "1.11 cm"] },
+    { q: "The dielectric constant of a metal is", a: "infinity", o: ["-1", "0", "1", "infinity"] },
+    { q: "Which of the following is blocked by a capacitor ?", a: "DC", o: ["AC", "DC", "Both AC and DC", "Neither AC nor DC"] },
+    { q: "Two bulbs of 40 W and 60 W are connected to 220 V source. The ratio of their resistances will be", a: "3 : 2", o: ["4 : 3", "3 : 4", "2 : 3", "3 : 2"] },
+    { q: "The resistance of any wire is 500 Ω. Its electrical conductivity will be", a: "0.002 ohm⁻¹", o: ["0.002 ohm⁻¹", "0.02 ohm⁻¹", "50 ohm⁻¹", "500 ohm⁻¹"] },
+    { q: "n equal resistors are first connected in series and then in parallel. The ratio of maximum and minimum resistances will be", a: "n²", o: ["1/n", "n", "1/n²", "n²"] },
+    { q: "To increase the sensitivity of a potentiometer", a: "length of its wire will have to be increased", o: ["the cross-section area of its wire will have to be increased", "current in its wire will have to be decreased", "current in its wire will have to be increased", "length of its wire will have to be increased"] },
+    { q: "Kirchhoff's second law of electricity is related to", a: "conservation of energy", o: ["conservation of mass", "conservation of charge", "conservation of energy", "conservation of momentum"] },
+    { q: "Which one of the following is not a unit of magnetic field ?", a: "newton/ampere²", o: ["tesla", "weber/metre²", "newton/ampere-metre", "newton/ampere²"] },
+    { q: "The value of (μ₀ ε₀)⁻¹/² is", a: "3 × 10¹⁰ cm/second", o: ["3 × 10⁸ cm/second", "3 × 10¹⁰ cm/second", "3 × 10⁹ cm/second", "3 × 10⁸ km/second"] },
+    { q: "An electron of charge e moves parallel to uniform lines of force in magnetic field B with velocity v. Force acting on electron is", a: "zero", o: ["evB", "ev/B", "zero", "Bv/e"] },
+    { q: "The nature of electron beams moving with uniform velocity in the same direction will be", a: "parallel", o: ["converging", "diverging", "parallel", "none of these"] },
+    { q: "The value of torque (τ) experienced by current loop of magnetic moment (m) placed in magnetic field (B) is", a: "τ = m × B", o: ["τ = m × B", "τ = B × m", "τ = m/B", "τ = B/m"] },
+    { q: "S.I. unit of self induction is", a: "henry (H)", o: ["coulomb (C)", "volt (V)", "ohm (Ω)", "henry (H)"] },
+    { q: "On oscillating any metallic sphere in the magnetic field, its oscillatory motion is", a: "Damping", o: ["Accelerated", "Damping", "Uniform", "None of these"] },
+    { q: "The working principle of dynamo is based on", a: "electromagnetic induction", o: ["heating effect of current", "electromagnetic induction", "induced magnetism", "induced current"] },
+    { q: "A magnet is situated near a closed conductor. Current can be produced in the conductor, if", a: "there is relative motion between magnet and conductor", o: ["only magnet is in motion", "only conductor is in motion", "both magnet and conductor are in motion", "there is relative motion between magnet and conductor"] },
+    { q: "The value of current obtained in a moving coil galvanometer is proportional to", a: "deflection (θ)", o: ["deflection (θ)", "resistance (R)", "magnetic field (B)", "none of these"] },
+    { q: "A galvanometer is converted into ammeter by adding", a: "low resistance in parallel", o: ["low resistance in parallel", "high resistance in series", "low resistance in series", "high resistance in parallel"] },
+    { q: "The magnetic field produced at the centre of current carrying circular coil is", a: "perpendicular to the plane of coil", o: ["on the plane of coil", "perpendicular to the plane of coil", "at 45° to the plane of coil", "at 180° to the plane of coil"] },
+    { q: "On dividing any magnet of magnetic moment (M) parallel to its length into n equal pieces, the moment of each piece will be", a: "M/n", o: ["M/n", "M/n²", "M/2n", "M × n"] },
+    { q: "Which of the following shows hysteresis ?", a: "Ferromagnetic materials", o: ["Paramagnetic materials", "Ferromagnetic materials", "Diamagnetic materials", "None of these"] },
+    { q: "The value of magnetic potential at a distance r from a pole strength m is", a: "μ₀m / 4πr", o: ["μ₀m / 4πr", "μ₀m / 4πr²", "μ₀m / 4πr³", "zero"] },
+    { q: "What is produced by induction coil ?", a: "High voltage", o: ["High current", "High voltage", "Low current", "Low voltage"] },
+    { q: "The energy density of magnetic field B is", a: "B² / 2μ₀", o: ["B² / 2μ₀", "B² / μ₀", "B² / 4μ₀", "B² / 3μ₀"] },
+    { q: "What value of alternating current is measured by hot wire ammeter ?", a: "Root mean square value", o: ["High value", "Average value", "Root mean square value", "None of these"] },
+    { q: "If magnetic field B is perpendicular to surface area vector ds, then the magnetic flux on ds area will be", a: "zero", o: ["B ds cosθ", "B ds sinθ", "B ds tanθ", "zero"] },
+    { q: "Unit of reactance is", a: "ohm", o: ["ohm", "tesla", "henry", "farad"] },
+    { q: "Mean value of alternating current in a full cycle is", a: "zero", o: ["I", "I/2", "2I", "zero"] },
+    { q: "If the phase difference between alternating current and e.m.f. is φ, then the value of power factor is", a: "cos φ", o: ["cos φ", "cos² φ", "sin φ", "tan φ"] },
+    { q: "In AC circuit, power is lost in only", a: "resistance", o: ["resistance", "inductance", "capacitance", "all of these"] },
+    { q: "An alternating electric current is represented by equation I = 0.6 sin 100 πt. The frequency of alternating current is", a: "50", o: ["50 π", "50", "100 π", "100"] },
+    { q: "Current used in electroplating is", a: "DC", o: ["DC", "AC", "both DC and AC", "none of these"] },
+    { q: "A large virtual image of object is formed by", a: "convex mirror", o: ["concave mirror", "convex mirror", "plane mirror", "concave lens"] },
+    { q: "Powers of two lenses kept in contact, are P₁ and P₂. The power of equivalent lens will be", a: "P₁ + P₂", o: ["P₁ / P₂", "P₂ / P₁", "P₁ × P₂", "P₁ + P₂"] },
+    { q: "The wavelength of which colour is minimum ?", a: "Violet", o: ["Violet", "Yellow", "Blue", "Red"] },
+    { q: "Which causes the formation of rainbow ?", a: "Dispersion", o: ["Diffraction", "Scattering", "Refraction", "Dispersion"] },
+    { q: "Image formed in compound microscope is", a: "virtual and inverted", o: ["real and erect", "real and inverted", "virtual and inverted", "virtual and erect"] },
+    { q: "Image of any object formed at the retina of human eye is", a: "real and inverted", o: ["real and inverted", "real and erect", "virtual and erect", "virtual and inverted"] },
+    { q: "Convex lens is used in", a: "long-sightedness", o: ["short-sightedness", "long-sightedness", "presbyopia", "astigmatism"] },
+    { q: "The colour of sky is blue due to", a: "scattering", o: ["interference", "scattering", "diffraction", "polarisation"] },
+    { q: "The fringe width in interference of light due to two coherent sources is", a: "proportional to wavelength", o: ["proportional to wavelength", "inversely proportional to wavelength", "proportional to square of wavelength", "inversely proportional to square of wavelength"] },
+    { q: "Two sources of monochromatic light are coherent, when their", a: "phases are equal", o: ["intensities are equal", "amplitudes are equal", "phases are equal", "none of these"] },
+    { q: "de-Broglie wavelength is", a: "λ = h/mv", o: ["λ = hmv", "λ = h/mv", "λ = mc²/v", "λ = hv"] },
+    { q: "Photocell is based on", a: "photo-electric effect", o: ["chemical effect of current", "photo-electric effect", "magnetic effect of current", "electro-magnetic induction"] },
+    { q: "Cathode rays are group of", a: "electrons", o: ["electrons", "protons", "neutrons", "atoms"] },
+    { q: "Half-life of radioactive substance is", a: "0.6931 / λ", o: ["0.6931 × λ", "log₁₀2 / λ", "0.6931 / λ", "Average age / 0.6931"] },
+    { q: "S.I. unit of decay constant is", a: "per metre", o: ["metre", "hertz", "per metre", "metre²"] },
+    { q: "Number of neutrons in an atom of ₉₀Th²³⁰ is", a: "140", o: ["320", "230", "140", "90"] },
+    { q: "P-N junction diode is used as", a: "a rectifier", o: ["an amplifier", "an oscillator", "a modulator", "a rectifier"] },
+    { q: "Instrument used to increase input voltage/current is called", a: "amplifier", o: ["oscillator", "amplifier", "diode", "rectifier"] },
+    { q: "If in a logic gate output (Y) is obtained by the product of its both inputs (A . B), then the gate is", a: "AND", o: ["AND", "OR", "NOR", "NOT"] },
+    { q: "The width of forbidden energy gap in the semiconductor is approximately", a: "1 eV", o: ["1 eV", "10 eV", "100 eV", "0.01 eV"] },
+    { q: "The equivalent number of decimal number 27 into binary number system will be", a: "(11011)₂", o: ["(10011)₂", "(10111)₂", "(11001)₂", "(11011)₂"] },
+    { q: "In full wave rectifier, if input frequency is 50 Hz, then output frequency will be", a: "100 Hz", o: ["25 Hz", "50 Hz", "100 Hz", "200 Hz"] },
+    { q: "The device which works of both modulation and demodulation is called", a: "Modem", o: ["Laser", "Radar", "Modem", "Fax"] },
+    { q: "Distance of communication satellite from the surface of the earth is", a: "36000 km", o: ["36000 km", "36000 mile", "3600 km", "36000 metre"] },
+    { q: "Attenuation is measured in", a: "decibel", o: ["ohm", "decibel", "mho", "siemen"] }
+];
+
+// ============ SUBJECTIVE QUESTIONS ============
+const subjectiveQs = [
+    { q: "Define intensity of electric field at any point. Write down its S.I. unit.", marks: 2 },
+    { q: "An electric dipole of dipole moment 2 × 10⁻⁶ cm is kept inside a closed surface. What will be the net flux coming out from the surface?", marks: 2 },
+    { q: "Find the increase in energy of a condenser of capacity 6 μF on changing potential difference from 10 V to 20 V.", marks: 2 },
+    { q: "What are ohmic and non-ohmic resistances ? Write down one example of both.", marks: 2 },
+    { q: "What is electromagnetic wave ? On which factors does its velocity in vacuum depend ?", marks: 2 },
+    { q: "What is cyclotron ? State its two limitations.", marks: 2 },
+    { q: "Define two magnetic elements of the earth.", marks: 2 },
+    { q: "What is eddy current ? Write down its utilities.", marks: 2 },
+    { q: "Write down energy-losses in transformer.", marks: 2 },
+    { q: "Explain polarisation of light.", marks: 2 },
+    { q: "What is critical angle ? Write down its necessary conditions.", marks: 2 },
+    { q: "10¹⁹ electrons are placed on an uncharged body. Calculate the charge produced on the body.", marks: 2 },
+    { q: "Mention the difference between p-type and n-type semiconductors.", marks: 2 },
+    { q: "Write down two uses of shunt.", marks: 2 },
+    { q: "What is wattless current ?", marks: 2 },
+    { q: "What is light-emitting diode (LED) ? Write down its one application.", marks: 2 },
+    { q: "Convert binary number (1101)₂ into decimal system.", marks: 2 },
+    { q: "Explain www and Fax.", marks: 2 },
+    { q: "Explain the difference between nuclear fission and nuclear fusion.", marks: 2 },
+    { q: "What is Rydberg constant ? Write down its unit.", marks: 2 },
+    { q: "What is electric dipole ? Find an expression for electric potential at any point due to an electric dipole.", marks: 5 },
+    { q: "What is interference of light ? Find an expression for fringe width in Young's double slit experiment.", marks: 5 },
+    { q: "Mention the defects of human vision and describe the method to remove them.", marks: 5 },
+    { q: "Write the properties of diamagnetic, paramagnetic and ferromagnetic materials.", marks: 5 },
+    { q: "Define self-inductance and write its S.I. unit. Find the self-inductance for a solenoid of N turns, length l and radius r.", marks: 5 },
+    { q: "Describe with diagram the working method of p-n-p and n-p-n transistors.", marks: 5 }
+];
+
+// --- GLOBAL VARIABLES ---
+let studentName = "";
+let userAnswers = new Array(questions.length).fill(null);
+let submitted = false;
+let score = 0;
+let clickCount = 0;
+let clickTimer = null;
+
+// Helper function to escape HTML
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+// ============ QUIZ LOGIC ============
+window.startQuiz = function() {
+  studentName = document.getElementById('username').value.trim();
+  if (!studentName) { alert("Please enter your name!"); return; }
+  
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  document.getElementById('header-username').innerText = studentName;
+  
+  renderQuestions();
+  updateProgress();
+};
+
+window.renderQuestions = function() {
+  const container = document.getElementById('all-questions-container');
+  const subContainer = document.getElementById('desc-ans-container');
+  
+  // Render MCQs
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index + 1}</span>
+          <div class="qtext flex-1 min-w-0">${esc(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+
+  // Render Subjective
+  let subHtml = subjectiveQs.map((sq, i) => `
+    <div class="card p-5 border-l-4 border-l-primary mb-4">
+        <p class="font-bold text-ink mb-2 text-[15px]">Q${i+1}. ${esc(sq.q)}<span class="badge-mark">${sq.marks} Marks</span></p>
+        <p class="text-sm text-slate-500 italic">(Write your answer in your notebook. This is for practice.)</p>
+    </div>
+  `).join('');
+  subContainer.innerHTML = subHtml;
+};
+
+window.switchTab = function(tab) {
+  ['obj','desc'].forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
+};
+
+window.selectOption = function(qi, letter) {
+  if(submitted) return;
+  userAnswers[qi] = letter;
+  updateProgress();
+};
+
+window.updateProgress = function() {
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${questions.length})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/questions.length)*100).toFixed(1) + '%';
+};
+
+window.promptSubmit = function() {
+  if(submitted) return;
+  const left = userAnswers.filter(a => a === null).length;
+  let msg = "Are you sure you want to submit your test?";
+  if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) submitQuiz();
+};
+
+window.submitQuiz = function() {
+  if (submitted) return;
+  submitted = true;
+  
+  let correct = 0, wrong = 0, skipped = 0;
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === null) skipped++;
+    else if (ua === q.a) { score++; correct++; }
+    else wrong++;
+  });
+
+  const percentage = Math.round((score / questions.length) * 100);
+
+  // Show inline result
+  document.getElementById('inline-score-display').classList.remove('hidden');
+  document.getElementById('inline-score').innerText = score;
+  document.getElementById('inline-percentage').innerText = percentage + '%';
+  document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
+  document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
+  document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
+
+  // Highlight answers
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`); 
+    if(!card) return;
+    const labels = card.querySelectorAll('.option-label'); 
+    const ua = userAnswers[index];
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS[optIdx]; 
+      label.style.pointerEvents = 'none';
+      if (letter === q.a) { 
+        label.classList.add('option-correct'); 
+        if (!label.querySelector('.badge-correct')) { 
+          const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b); 
+        } 
+      } else if (ua === letter && letter !== q.a) { 
+        label.classList.add('option-wrong'); 
+        if (!label.querySelector('.badge-wrong')) { 
+          const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b); 
+        } 
+      }
+    });
+  });
+
+  document.getElementById('submit-btn').innerText = "✅ Test Submitted";
+  document.getElementById('submit-btn').disabled = true;
+  
+  setTimeout(() => { 
+    document.getElementById('inline-score-display').scrollIntoView({behavior:'smooth',block:'center'}); 
+  }, 100);
+
+  saveResultToLocal(score, correct, wrong, skipped);
+};
+
+// ============ DATA SAVING (Local + Firebase ready) ============
+function saveResultToLocal(score, correct, wrong, skipped) {
+  const deviceInfo = navigator.userAgent;
+  const dateStr = new Date().toLocaleString();
+  
+  const newRecord = {
+    name: studentName,
+    score: score,
+    total: questions.length,
+    correct: correct,
+    wrong: wrong,
+    skipped: skipped,
+    date: dateStr,
+    device: deviceInfo
+  };
+
+  let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
+  leaderboard.push(newRecord);
+  localStorage.setItem('studycarePhysicsLeaderboard', JSON.stringify(leaderboard));
+
+  /* 
+   * FIREBASE INTEGRATION (For real cross-device data):
+   * Uncomment the Firebase import at the top and configure it.
+   * 
+   * const resultsRef = ref(db, 'physics_results');
+   * push(resultsRef, newRecord);
+   */
+}
+
+// ============ PUBLIC LEADERBOARD ============
+window.showStudentLeaderboard = function() {
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('inline-score-display').classList.add('hidden');
+  document.getElementById('public-leaderboard-screen').classList.remove('hidden');
+  
+  let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
+  leaderboard.sort((a, b) => b.score - a.score);
+  
+  const tbody = document.getElementById('public-leaderboard-body');
+  tbody.innerHTML = '';
+  
+  if (leaderboard.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-500">No scores saved yet. Be the first!</td></tr>`;
+    return;
+  }
+  
+  leaderboard.forEach((record, index) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="p-3 font-bold text-gray-600">#${index + 1}</td>
+      <td class="p-3 font-bold text-primary">${esc(record.name)}</td>
+      <td class="p-3"><span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-lg font-bold">${record.score} / ${record.total}</span></td>
+      <td class="p-3 text-xs text-gray-500">${esc(record.date)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+};
+
+// ============ SECRET ADMIN TRIGGER LOGIC ============
+window.handleLeaderboardClick = function() {
+  clickCount++;
+  
+  if (clickCount === 4) {
+    // 4 baar click hone par Admin Panel kholo
+    clickCount = 0;
+    showAdminPanel();
+    return;
+  }
+  
+  // Agar user ne 4 click 1.5 second me nahi kiye, toh timer reset karo
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => {
+    if (clickCount > 0 && clickCount < 4) {
+      showStudentLeaderboard(); // Agar normal click hai toh student leaderboard dikhao
+    }
+    clickCount = 0;
+  }, 600); // 600ms ke andar 4 click hone chahiye
+};
+
+// ============ SECRET ADMIN PANEL ============
+window.showAdminPanel = function() {
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('public-leaderboard-screen').classList.add('hidden');
+  document.getElementById('admin-screen').classList.remove('hidden');
+  loadAdminData();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.exitAdmin = function() {
+  document.getElementById('admin-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.loadAdminData = function() {
+  const tbody = document.getElementById('admin-table-body');
+  let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
+  
+  // Sort by Date (latest first)
+  leaderboard.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  tbody.innerHTML = '';
+  
+  if (leaderboard.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-500">No test data found on this device.</td></tr>`;
+    return;
+  }
+
+  leaderboard.forEach((record) => {
+    const tr = document.createElement('tr');
+    tr.className = "hover:bg-gray-50 transition-colors";
+    tr.innerHTML = `
+      <td class="p-3 text-xs text-gray-500 whitespace-normal min-w-[120px]">${esc(record.date)}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(record.name)}</td>
+      <td class="p-3 font-black text-blue-600">${record.score}</td>
+      <td class="p-3 text-emerald-600 font-bold">${record.correct}</td>
+      <td class="p-3 text-red-600 font-bold">${record.wrong}</td>
+      <td class="p-3 text-[10px] text-gray-400 whitespace-normal max-w-[300px] break-words" title="${esc(record.device)}">
+        ${esc(record.device)}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+};
+</script>
+</body>
+</html>
