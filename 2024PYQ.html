@@ -189,7 +189,7 @@ tailwind.config = {
         <button class="btn-3d flex-1 text-lg" onclick="startQuiz()">
           <span class="text-xl">▶</span> Start Test
         </button>
-        <!-- SECRET ADMIN TRIGGER: Double click or 4 rapid clicks -->
+        <!-- SECRET ADMIN TRIGGER: 4 rapid clicks -->
         <button id="leaderboardBtn" class="btn-3d btn-3d-light flex-1 text-lg" onclick="handleLeaderboardClick()">
           🏆 View Leaderboard
         </button>
@@ -293,14 +293,7 @@ tailwind.config = {
   </div>
 </div>
 
-<script type="module">
-// --- Firebase Setup (Optional if you want real cross-device sync) ---
-// import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-// import { getDatabase, ref, push, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
-// const firebaseConfig = { ... };
-// const app = initializeApp(firebaseConfig);
-// const db = getDatabase(app);
-
+<script>
 const LETTERS = ['A','B','C','D'];
 
 // ============ 70 PHYSICS MCQs ============
@@ -553,7 +546,7 @@ window.submitQuiz = function() {
   saveResultToLocal(score, correct, wrong, skipped);
 };
 
-// ============ DATA SAVING (Local + Firebase ready) ============
+// ============ DATA SAVING (Local) ============
 function saveResultToLocal(score, correct, wrong, skipped) {
   const deviceInfo = navigator.userAgent;
   const dateStr = new Date().toLocaleString();
@@ -572,14 +565,6 @@ function saveResultToLocal(score, correct, wrong, skipped) {
   let leaderboard = JSON.parse(localStorage.getItem('studycarePhysicsLeaderboard')) || [];
   leaderboard.push(newRecord);
   localStorage.setItem('studycarePhysicsLeaderboard', JSON.stringify(leaderboard));
-
-  /* 
-   * FIREBASE INTEGRATION (For real cross-device data):
-   * Uncomment the Firebase import at the top and configure it.
-   * 
-   * const resultsRef = ref(db, 'physics_results');
-   * push(resultsRef, newRecord);
-   */
 }
 
 // ============ PUBLIC LEADERBOARD ============
@@ -680,4 +665,4 @@ window.loadAdminData = function() {
 };
 </script>
 </body>
-</html>
+                                                                                                </html>
