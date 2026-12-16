@@ -143,121 +143,81 @@ async function sendTelegramNotification(message) {
 const LETTERS = ['A','B','C','D'];
 
 // ================== PHYSICS M-5 — 70 MCQs ==================
-const D=`+4 µC and −4 µC are 5 mm apart. Dipole moment|2×10⁻⁵ C m|2×10⁻⁹ C m|4×10⁻⁸ C m|2×10⁻⁸ C m|D
-Work done in bringing 2 µC from infinity to a point is 8×10⁻⁴ J. Potential there|400 V|2.5×10⁻³ V|1.6×10⁻⁹ V|4 V|A
-In colour code, digit for green|4|5|6|7|B
-To avoid changing the current measured, resistance of an ammeter should ideally be|infinite|very large|equal to resistance of circuit|zero|D
-Bar magnet of moment 4 A m² cut into two equal halves along its length (parallel to axis). Moment of each half|8 A m²|4 A m²|1 A m²|2 A m²|D
-An induction coil is used to|produce large direct current|produce low alternating voltage|produce high voltage from low-voltage dc source|produce constant magnetic field|C
-Peak value of sinusoidal current 10 A. Mean value over positive half cycle|6.37 A|zero|7.07 A|5 A|A
-μ₀ = 4π×10⁻⁷, ε₀ = 8.85×10⁻¹². Value of 1/√(μ₀ε₀)|3×10⁻⁸ m/s|9×10¹⁶ m/s|3×10⁸ m/s|3×10⁶ m/s|C
-Glass lens (μ = 1.5) immersed in liquid of μ = 1.5 behaves like|a diverging lens|converging lens of smaller focal length|a plane glass plate|a lens of zero focal length|C
-Waves y₁ = 6 sinωt and y₂ = 8 cosωt superpose. Resultant amplitude|14|10|48|2|B
-Wavelength of a photon doubled. Its energy becomes|two times|four times|half|unchanged|C
-Hydrogen transitions to n = 2 give lines mainly in|ultraviolet|X-ray|infrared|visible region|D
-Number of neutrons in ²³⁵₉₂U|327|235|92|143|D
-Which is correct?|(1100)₂ = (12)₁₀|(1001)₂ = (12)₁₀|(1111)₂ = (12)₁₀|(1011)₂ = (12)₁₀|A
-TV tower height made four times. Max distance of reception becomes|four times|√2 times|16 times|two times|D
-A neutral metal sphere given a negative charge; its mass|decreases slightly|increases slightly|remains exactly the same|becomes zero|B
-V = 5x² volt. Electric field at x = 2 m|20 V/m along −x|20 V/m along +x|10 V/m along −x|40 V/m along +x|A
-Power of an electric circuit is|V·R|V²·R|V²/R|V²·R·I|C
-Biot–Savart law: field due to current element I dl at position vector r|(μ₀/4π) I(dl·r)/r³|(μ₀/4π) I(dl × r)/r³|(μ₀/4π) I(dl × r)/r²|(μ₀/4π) I(r × dl)/r³|B
-Horizontal component of earth's field 0.3 G, dip 60°. Total field|0.15 G|0.6 G|0.52 G|0.35 G|B
-Capacitor alone in ac circuit: when current is maximum, voltage across capacitor is|zero|maximum|half of maximum|1/√2 times maximum|A
-Direction of propagation of EM wave is|parallel to E|parallel to B|parallel to (B × E)|parallel to (E × B)|D
-Optical path equals|refractive index × length of path|refractive index / length of path|length of path|length of path / refractive index|A
-Spectral lines from a star moving away from earth are shifted towards|violet end|red end|ultraviolet region only|not shifted|B
-Work function of sodium is about|0.5 eV|5.65 eV|2.75 eV|10.2 eV|C
-α-particle of KE K head-on towards nucleus of atomic number Z. Closest approach|(1/4πε₀)·2Ze²/K|(1/4πε₀)·2Ze/K|(1/4πε₀)·Ze²/K|(1/4πε₀)·2Ze²/K²|A
-Decay constant 0.0693 per day. Time after which half remains|0.1 day|1 day|100 days|10 days|D
-Gate with output Y = (A + B)‾ is|OR|AND|NAND|NOR|D
-Sky waves in long-distance communication are reflected by the|troposphere|ionosphere|ozone layer|earth's magnetic field|B
-Force on q₂ due to q₁ (r̂₂₁ unit vector from q₁ to q₂)|(1/4πε₀)(q₁q₂/r²) r̂₁₂|(1/4πε₀)(q₁q₂/r²) r̂₂₁|−(1/4πε₀)(q₁q₂/r³) r̂₂₁|(1/4πε₀)(q₁q₂/r) r̂₂₁|B
-20 µF capacitor holds 1 mC. Energy stored|2.5×10⁻² J|25 J|5×10⁻² J|1×10⁻⁸ J|A
-One kilowatt-hour equals|3.6×10³ J|3.6×10⁵ J|1000 J|3.6×10⁶ J|D
-Coil radius R: field at centre B₀. On axis at distance R from centre|B₀/√2|B₀/2|B₀/2√2|B₀/4|C
-Pole strength m = M/2l. SI unit of m|A m|tesla|Wb m⁻²|A m⁻¹|A
-A transformer works on principle of|self-induction|electrostatic induction|eddy currents|mutual induction|D
-Lowest frequency radiation|infrared rays|microwaves|radio waves|visible light|C
-Highest refractive index|quartz|crown glass|water|diamond|D
-Stopping potential 1.5 V. Max KE of photoelectrons|1.5 J|3.0 eV|1.5 eV|0.75 eV|C
-Decay constant λ. Mean life|1/λ|0.693/λ|λ|0.693λ|A
-In a half-wave rectifier the diode conducts during|both half cycles|only one half cycle|neither half cycle|only at the peak|B
-Carrier 1 MHz radiated by antenna of length λ/4. Length|300 m|75 m|150 m|30 m|B
-Value of 1/4πε₀ in SI|9×10⁹ N m² C⁻²|9×10⁻⁹ N m² C⁻²|4π×10⁻⁷ N m² C⁻²|8.85×10⁻¹² N m² C⁻²|A
-Each plate of charged capacitor carries 5 µC. Algebraic sum of charges on the plates|10 µC|zero|5 µC|2.5 µC|B
-A current of one ampere means flow of charge of|one coulomb per minute|one electron per second|one joule per second|one coulomb per second|D
-Bohr magneton is about|9.27×10⁻²⁴ A m²|9.27×10⁻²⁸ A m²|1.6×10⁻¹⁹ A m²|5.05×10⁻²⁷ A m²|A
-Permeability 2.512×10⁻⁴ T m/A. Relative permeability (μ₀ = 4π×10⁻⁷)|2×10⁻²|5×10⁻³|200|3.16×10⁻¹⁰|C
-30 Ω and inductive reactance 40 Ω in series. Impedance|70 Ω|10 Ω|24 Ω|50 Ω|D
-Infrared waves are used in|radar systems|sterilising surgical instruments|remote controls of TV sets|detecting fractures of bones|C
-Critical angle for diamond to air is about|41.8°|24.4°|48.6°|60°|B
-Isotopes of an element have|same atomic number, different mass numbers|same number of neutrons|different chemical properties|different atomic numbers|A
-In a monolithic IC all components are made on a single chip of|copper|silicon|glass|aluminium|B
-Ratio of electrostatic to gravitational force between electron and proton|10¹⁹|10³⁹|10⁻³⁹|10⁹|B
-Just outside surface of charged conductor in equilibrium, electric field is|zero|tangential|normal to the surface at every point|inclined at 45°|C
-In a copper wire carrying current, charge carriers are|protons|positive ions|electrons and holes|free electrons|D
-In vacuum B = 4π×10⁻³ T. Magnetic intensity H|10⁻⁴ A/m|16π²×10⁻¹⁰ A/m|10⁴ A/m|10⁷ A/m|C
-Voltage v = v_m sinωt across pure inductor. Current|I_m sin(ωt + π/2)|I_m sin(ωt + π)|I_m sinωt|I_m sin(ωt − π/2)|D
-γ-rays and X-rays are both|streams of helium nuclei|streams of electrons|electromagnetic waves|sound waves of very high frequency|C
-Thin prism 5°, μ_v = 1.66, μ_r = 1.62. Angular dispersion|0.2°|3.3°|0.4°|3.1°|A
-1 g of matter completely converted into energy|9×10¹³ J|3×10⁵ J|9×10¹⁶ J|3×10⁸ J|A
-Dielectric strength of air about|3×10³ V/m|3×10¹² V/m|3×10⁹ V/m|3×10⁶ V/m|D
-Ohm's law holds for a metallic conductor only when|conductor is a semiconductor|current is very large|temperature and other physical conditions remain constant|applied voltage is alternating|C
-For iron, relative permeability μ_r is of the order of|10⁻⁵|1|10³|zero|C
-Telescope: f₀ = 100 cm, f_e = 5 cm. Normal adjustment, distance between lenses|95 cm|105 cm|500 cm|20 cm|B
-Moderator (heavy water, graphite) in a reactor is used to|slow down fast neutrons|absorb extra neutrons|cool the reactor core|shield workers|A
-2 µF and 4 µF in parallel across 10 V. P.d. across 4 µF|6.7 V|10 V|3.3 V|5 V|B
-Wire of 5 Ω stretched to three times its length (volume constant). New resistance|15 Ω|1.67 Ω|45 Ω|5 Ω|C
-Below critical temperature a superconductor expels magnetic field; it behaves as perfect|diamagnet|ferromagnet|paramagnet|conductor of field lines|A
-Concave mirror R = 40 cm. Focal length|40 cm|10 cm|80 cm|20 cm|D
-Kirchhoff's junction rule is a consequence of conservation of|energy|charge|momentum|mass|B
-Least distance of distinct vision for normal adult eye|25 cm|25 m|infinity|2.5 cm|A`;
-const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+const questions = [
+  {q:"The electric field intensity at distance on the axis of an electric dipole is E₁ and E₂ on the perpendicular bisector of dipole. The angle between E₁ and E₂ is θ, will be", o:["1 : 1, π", "1 : 2, π/2", "2 : 1, π", "1 : 3 π"], a:"C"},
+  {q:"The metre bridge is shown in figure. The value of x is (Figure with 10 cm, x, and 9 Ω)", o:["10 Ω", "3 Ω", "9 Ω", "10 Ω"], a:"A"},
+  {q:"The dimension of electromotive force is", o:["[ML²T⁻³]", "[ML²T⁻³I⁻¹]", "[MLT⁻²]", "[ML²T⁻³I⁻¹]"], a:"B"},
+  {q:"The power of electric circuit is", o:["V . R", "V² . R", "V² / R", "V² R I"], a:"C"},
+  {q:"If a 60 W and 40 W bulb are joined in series the", o:["60 W bulb glow more", "40 W bulb glow more", "Both bulb glow similar", "Only 60 W bulb is lighted"], a:"B"},
+  {q:"Kilowatt hour (kwh) is unit of", o:["Power", "Energy", "Torque", "None of these"], a:"B"},
+  {q:"A magnet is cut parallel to its length in n equal parts. Magnetic moment of each part will be", o:["M/n", "M/n²", "M/2n", "None of these"], a:"A"},
+  {q:"The work done to rotate the magnet with 90° will be", o:["MB", "MB cos θ", "MB sin θ", "MB (1 - sin θ)"], a:"A"},
+  {q:"S. I. unit of polar strength is", o:["Ampere metre", "Tesla", "Faraday", "Ampere gm²"], a:"A"},
+  {q:"Which is ferromagnetic substance?", o:["Mn", "Cr", "Zn", "Alnico"], a:"D"},
+  {q:"Which law is based on the principle of conservation of energy?", o:["Lenz's law", "Faraday's law", "Ampere's law", "None of these"], a:"A"},
+  {q:"Dimension of charge is", o:["AT", "AT⁻¹", "A⁻¹T", "AT²"], a:"A"},
+  {q:"The phase difference between current and voltage in AC circuit is θ. Then power factor will", o:["cos θ", "sin θ", "tan θ", "1 / θ"], a:"A"},
+  {q:"The velocity of electro magnetic wave in air is", o:["√(μ₀ε₀)", "1/√(μ₀ε₀)", "√(μ₀/ε₀)", "√(ε₀/μ₀)"], a:"B"},
+  {q:"The light waves are transverse in nature which is shown by", o:["Scattering", "Diffraction", "Interference", "Polarisation"], a:"D"},
+  {q:"When two converging lens of same total length f are placed in contact then focal length combination is", o:["f", "2f", "f/2", "3f"], a:"C"},
+  {q:"When the light ray passes from one medium to another medium then it is deviated, is called", o:["Dispersion", "Refraction", "Diffraction", "Reflection"], a:"B"},
+  {q:"Convex lens are used for", o:["Myopia", "Hypermetropia", "Old sightedness", "Astigmatism"], a:"B"},
+  {q:"The path difference for destructive interference is", o:["nλ", "(2n + 1)λ/2", "zero", "Infinity"], a:"B"},
+  {q:"Which quantity decreases in step-down transformer?", o:["Current", "Voltage", "Power", "Frequency"], a:"B"},
+  {q:"Light is made of vibration by", o:["Ether particle", "Air particle", "Electric and magnetic field", "None of these"], a:"C"},
+  {q:"Photo cell is based on", o:["photo electric effect", "chemical effect of current", "magnetic effect of current", "electromagnetic cell"], a:"A"},
+  {q:"De-Broglie equation states the", o:["dual nature", "particle nature", "wave nature", "none of these"], a:"A"},
+  {q:"Lymen series of Hydrogen lies in electromagnetic spectrum is", o:["X-ray", "Visible", "Infra-red", "Ultra-violet"], a:"D"},
+  {q:"When transition takes place in hydrogen atom from higher orbit to another orbit then obtain", o:["Lymen series", "Balmer series", "Paschen series", "Pfund series"], a:"B"},
+  {q:"The average binding energy per nucleon of nucleus is", o:["8 eV", "8 MeV", "8 BeV", "8 Joule"], a:"B"},
+  {q:"The cause of emission of energy in star is", o:["chemical reaction", "fusion of heavy nucleus", "fusion of light nucleus", "fission of heavy nucleus"], a:"C"},
+  {q:"The Boolean expression of OR gate is", o:["A + B = y", "A . B = y", "A̅ = y", "C = A̅ . B̅"], a:"A"},
+  {q:"The permeability of Ferromagnetic substance is", o:["μ > 1", "μ = 1", "μ < 1", "μ = 0"], a:"A"},
+  {q:"The light is emitted in forward biased junction diode, is called", o:["LED", "Photo diode", "Zener diode", "None of these"], a:"A"},
+  {q:"Which expression is correct?", o:["1 + α = 1/(1 - β)", "1 - α = 1/(1 + β)", "β = α/(1 - α)", "α = β/(1 + β)"], a:"C"},
+  {q:"Majority carriers in P-type semiconductor is", o:["electrons", "holes", "photons", "protons"], a:"B"},
+  {q:"The relation between geometrical length (L_g) of a magnet and its magnetic length (L_m) is", o:["Lm = (5/6)L_g", "Lm = (6/5)L_g", "Lm = L_g", "Lm = 2L_g"], a:"A"},
+  {q:"Ionosphere is used for radio waves in", o:["rarer medium", "denser medium", "free space", "dielectric"], a:"A"},
+  {q:"The maximum distance upto which TV signal can be received from Antenna of height h is proportional to", o:["h^(1/2)", "h", "h²", "h³"], a:"A"},
+  {q:"Which of the following pairs is isobar?", o:["₁H¹ and ₁H²", "₁H² and ₁H³", "₆C¹² and ₆C¹³", "₁₅P³⁰ and ₁₄Si³⁰"], a:"D"},
+  {q:"The order of nuclear-density is", o:["10⁴ kg/m³", "10¹⁷ kg/m³", "10⁶ kg/m³", "None of these"], a:"B"},
+  {q:"Which of the following relation is true for a transistor?", o:["α > β", "β > α", "β = α", "αβ = 1"], a:"B"},
+  {q:"Two inputs of 'NAND' Gate are connected together. This Gate is equivalent to", o:["OR GATE", "AND GATE", "NOT GATE", "XOR GATE"], a:"C"},
+  {q:"Characteristic impedance of co-axial cable is about", o:["50 Ω", "200 Ω", "270 Ω", "None of these"], a:"A"},
+  {q:"A radiowave of constant amplitude is generated by", o:["filter", "rectifier", "FET", "oscillator"], a:"D"},
+  {q:"The principle of optical fibre communication is", o:["diffraction", "interference", "total internal reflection", "refraction"], a:"C"},
+  {q:"Wavelength of a particle of mass m moving with velocity V is", o:["λ = mV/h", "λ = h/mV", "λ = h . mV", "λ = mV/h²"], a:"B"},
+  {q:"If δ is the angle of dip at a place, then expression for tan δ is", o:["B_V / B_H", "B_H / B_V", "B_V B_H", "(B_V / B_H)²"], a:"A"},
+  {q:"Cathode rays are", o:["electrons", "neutrons", "protons", "photons"], a:"A"},
+  {q:"Impedance of L-R circuit is", o:["R + ωL", "R² + ω² L²", "√(R + ωL)", "√(R² + L²ω²)"], a:"D"},
+  {q:"Dimension of Planck's constant is", o:["ML²T⁻¹", "ML²T⁻²", "MLT⁻¹", "MLT²"], a:"A"},
+  {q:"Which of the following has unit volt/metre?", o:["Electric flux", "Electric potential", "Electric capacity", "Electric field"], a:"D"},
+  {q:"Which of the expressions is correct for Lorentz force?", o:["F = q(E + V × B)", "F = q E + V × B", "F = q E + B × V", "F = q(E + B × V)"], a:"A"},
+  {q:"Iron is", o:["paramagnetic", "diamagnetic", "ferromagnetic", "non-magnetic"], a:"C"},
+  {q:"The resistance of Ammeter is", o:["small", "large", "very small", "very large"], a:"A"},
+  {q:"Which of the following is not electromagnetic wave?", o:["light waves", "X-rays", "sound wave", "infrared rays"], a:"C"},
+  {q:"γ-rays are similar to", o:["α-rays", "β-rays", "cathode rays", "X-rays"], a:"D"},
+  {q:"Two capacitors each of capacity C are connected in parallel. The equivalent capacity is", o:["2C", "C", "C/2", "1/2C"], a:"A"},
+  {q:"Optical path is equal to", o:["refractive index × path-length", "refractive index / path-length", "path-length / refractive index", "refractive index × (path-length / 2)"], a:"A"},
+  {q:"The refractive index of diamond is about", o:["1", "1.5", "2.42", "4.14"], a:"C"},
+  {q:"Density of nucleus is about", o:["2.29 × 10⁷ kg m⁻³", "2.29 × 10¹⁷ kg m⁻³", "2.29 × 10²⁷ kg m⁻³", "2.29 × 10⁻¹⁷ kg m⁻³"], a:"B"},
+  {q:"Which of the relations is correct for the magnifying power of compound microscope?", o:["M = -(L/f₀)(1 + D/fₑ)", "M = -(f₀/L)(1 + D/fₑ)", "M = (1 + D/fₑ)", "M = (1 - D/fₑ)"], a:"A"},
+  {q:"Nature of electromagnetic waves is", o:["transverse", "longitudinal", "both transverse and longitudinal", "mechanical"], a:"A"},
+  {q:"The lens which is used to remove short sightedness is", o:["concave", "convex", "cylindrical", "plano-convex"], a:"A"},
+  {q:"The atomic number decreases with the emission of α-particles from the nucleus by", o:["1", "2", "3", "4"], a:"B"},
+  {q:"The most stable nucleus is", o:["₂He⁴", "₆C¹²", "₈O¹⁶", "₂₆Fe⁵⁶"], a:"D"},
+  {q:"The power of convex lens of focal length 20 cm in dioptre is", o:["4", "5", "3", "2"], a:"B"},
+  {q:"Which of the following series of hydrogen spectrum is in visible range?", o:["Lyman series", "Balmer series", "Paschen series", "Brackett series"], a:"B"},
+  {q:"β-rays are fast moving", o:["photons", "protons", "electrons", "neutrons"], a:"C"},
+  {q:"Sum of charges on collecting plate and condensing plate of a charged capacitor is", o:["zero", "1 μC", "1 C", "infinite"], a:"A"},
+  {q:"Width of interference fringe is", o:["β = Dλ/d", "β = d/(Dλ)", "β = dλ/D", "β = d . D λ"], a:"A"},
+  {q:"A hot wire ammeter measures", o:["average value of alternating current", "root mean square value of alternating current", "instantaneous value of alternating current", "peak value of alternating current"], a:"B"},
+  {q:"1 volt is equal to", o:["1 J", "1 JC⁻¹", "1 CJ⁻¹", "1 JC"], a:"B"},
+  {q:"Unit of ε₀ is", o:["Nm⁻¹", "Fm⁻¹", "CV⁻¹", "F.m"], a:"B"}
+];
 
 // ================== SECTION-B ==================
-const S0=(i,w=260,h=120)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" fill="none" stroke="currentColor" stroke-width="1.5" font-size="11" font-family="system-ui">${i}</svg>`;
-const AR='<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>';
-const SV={
-fish:S0('<rect x="10" y="30" width="240" height="85" fill="#93c5fd" fill-opacity=".4"/><line x1="10" y1="30" x2="250" y2="30"/><line x1="130" y1="30" x2="130" y2="105" stroke-dasharray="3"/><circle cx="130" cy="105" r="4" fill="currentColor"/><line x1="130" y1="105" x2="60" y2="30"/><line x1="130" y1="105" x2="200" y2="30"/><line x1="60" y1="30" x2="200" y2="30" stroke="#ef4444" marker-start="url(#m)" marker-end="url(#m)"/><g fill="currentColor" stroke="none"><text x="10" y="24">Air</text><text x="120" y="24">r</text><text x="136" y="70">h</text><text x="116" y="98">Fish</text><text x="75" y="52">C</text><text x="180" y="52">C</text><text x="160" y="112">Water (μ = 4/3)</text></g>'+AR,260,125),
-eq:S0('<rect x="40" y="95" width="70" height="20" fill="#60a5fa" fill-opacity=".5"/><rect x="110" y="95" width="70" height="20" fill="#fb923c" fill-opacity=".5"/><line x1="145" y1="20" x2="145" y2="95" stroke-dasharray="3"/><line x1="145" y1="20" x2="55" y2="105"/><line x1="145" y1="20" x2="165" y2="105"/>'+AR+'<line x1="145" y1="20" x2="190" y2="20" marker-end="url(#m)" stroke="#ef4444"/><line x1="145" y1="20" x2="125" y2="2" stroke="#ef4444" marker-end="url(#m)"/><g fill="currentColor" stroke="none"><text x="50" y="108">S</text><text x="168" y="108">N</text><text x="143" y="112">O</text><text x="100" y="12">B_N</text><text x="195" y="24">B</text><text x="82" y="66">B_S</text><text x="148" y="60">r</text><text x="152" y="95">θ</text><text x="195" y="70">NP = SP = √(r²+l²)</text></g>',270,125),
-gen:S0(AR+'<rect x="10" y="20" width="40" height="70" fill="#ef4444" fill-opacity=".4"/><rect x="190" y="20" width="40" height="70" fill="#3b82f6" fill-opacity=".4"/><line x1="55" y1="35" x2="185" y2="35" marker-end="url(#m)"/><line x1="55" y1="75" x2="185" y2="75" marker-end="url(#m)"/><path d="M85 30L160 30L160 80L85 80z"/><line x1="122" y1="80" x2="122" y2="100"/><ellipse cx="122" cy="104" rx="14" ry="4"/><ellipse cx="122" cy="116" rx="14" ry="4"/><path d="M136 104h50M136 116h50M186 104v12"/><g fill="currentColor" stroke="none"><text x="24" y="58">N</text><text x="206" y="58">S</text><text x="92" y="58">Armature coil</text><text x="40" y="112">Slip rings</text><text x="190" y="112">Load</text><text x="92" y="14">B (N→S), rotation ω</text></g>',250,125),
-lens:S0(AR+'<line x1="5" y1="60" x2="255" y2="60"/><path d="M120 10Q135 60 120 110Q105 60 120 10" fill="#60a5fa" fill-opacity=".4"/><circle cx="15" cy="60" r="3" fill="currentColor"/><line x1="15" y1="60" x2="118" y2="30" stroke="#ef4444"/><line x1="118" y1="30" x2="215" y2="60" stroke="#ef4444" marker-end="url(#m)"/><line x1="15" y1="60" x2="215" y2="60"/><g fill="currentColor" stroke="none"><text x="10" y="76">O</text><text x="70" y="76">C₂</text><text x="170" y="76">C₁</text><text x="196" y="76">I₁</text><text x="215" y="76">I</text><text x="20" y="20">n₁</text><text x="124" y="20">n₂</text><text x="224" y="20">n₁</text><text x="100" y="124">R₁, R₂</text></g>',250,130),
-refl:S0(AR+'<rect x="10" y="105" width="240" height="8" fill="currentColor" fill-opacity=".5"/><line x1="70" y1="105" x2="150" y2="25" marker-end="url(#m)" stroke="#ef4444"/><line x1="150" y1="105" x2="150" y2="25" stroke-dasharray="3"/><line x1="70" y1="105" x2="110" y2="40"/><line x1="110" y1="40" x2="150" y2="105" stroke-dasharray="3"/><line x1="30" y1="75" x2="70" y2="105"/><line x1="150" y1="105" x2="215" y2="40" marker-end="url(#m)"/><line x1="70" y1="105" x2="95" y2="55" stroke="#3b82f6"/><g fill="currentColor" stroke="none"><text x="60" y="124">A</text><text x="144" y="124">C</text><text x="12" y="124">M</text><text x="236" y="124">N</text><text x="152" y="22">B</text><text x="96" y="38">E</text><text x="82" y="96">i</text><text x="162" y="96">r</text><text x="100" y="78">vt</text></g>',260,130),
-ce:S0('<circle cx="125" cy="60" r="18"/><line x1="125" y1="42" x2="125" y2="12"/><line x1="125" y1="78" x2="125" y2="108"/><line x1="108" y1="60" x2="60" y2="60"/><path d="M125 12h20l5-6 8 12 8-12 8 12 5-6h20v95h-75M125 108v-3"/><line x1="60" y1="60" x2="60" y2="100"/><line x1="40" y1="100" x2="80" y2="100"/><path d="M60 108h0"/><circle cx="40" cy="80" r="9"/><path d="M60 100h-20v-11M125 108h-65"/><line x1="195" y1="90" x2="195" y2="102"/><g fill="currentColor" stroke="none"><text x="130" y="22">C</text><text x="130" y="106">E</text><text x="100" y="52">B</text><text x="168" y="8">R_L</text><text x="200" y="64">V_CC</text><text x="20" y="62">v_i (input)</text><text x="64" y="96">V_BB</text><text x="100" y="124">n-p-n; output v_o between C and E</text></g>',260,130),
-thin:S0(AR+'<line x1="5" y1="60" x2="255" y2="60"/><path d="M120 5Q135 60 120 115Q105 60 120 5" fill="#60a5fa" fill-opacity=".4"/><line x1="25" y1="60" x2="25" y2="25" marker-end="url(#m)"/><line x1="25" y1="25" x2="120" y2="25" stroke="#ef4444"/><line x1="120" y1="25" x2="215" y2="90" stroke="#ef4444"/><line x1="25" y1="25" x2="215" y2="90"/><line x1="215" y1="90" x2="215" y2="60" marker-start="url(#m)"/><circle cx="70" cy="60" r="2.5" fill="currentColor"/><circle cx="175" cy="60" r="2.5" fill="currentColor"/><g fill="currentColor" stroke="none"><text x="20" y="74">B</text><text x="64" y="74">F</text><text x="128" y="74">O</text><text x="170" y="74">F′</text><text x="108" y="22">M</text><text x="14" y="22">A</text><text x="218" y="100">A′</text><text x="218" y="56">B′</text><text x="60" y="112">u</text><text x="170" y="112">v, f</text></g>',260,125)};
-const T=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
-const S=[
-[`Principle of conservation of charge?`,`Total electric charge of an isolated system always remains constant; charge can neither be created nor destroyed, only transferred from one body to another. e.g., glass rod rubbed with silk gets +q, silk gets −q; total remains zero.`],
-[`Capacitance of parallel plate capacitor: A = 6 cm², d = 2 mm, air, connected to 200 V. Charge on each plate?`,`A = 6×10⁻⁴ m², d = 2×10⁻³ m.<br>C = ε₀A/d = (8.85×10⁻¹² × 6×10⁻⁴)/(2×10⁻³) = <b>2.66×10⁻¹² F</b><br>Q = CV = 2.655×10⁻¹² × 200 = <b>5.31×10⁻¹⁰ C</b> (+Q on one plate, −Q on the other).`],
-[`Using theory of drift velocity, express Ohm's law.`,`In field E, drift velocity v_d = eEτ/m. With n free electrons per unit volume, area A:<br>I = neAv_d = neA·eEτ/m = (ne²Aτ/m)(V/l) (E = V/l)<br>V = (ml/ne²Aτ) I = RI<br>At given temperature R = ml/ne²Aτ is constant, so <b>V ∝ I</b>: Ohm's law.`],
-[`Vertically upward B; positive particle projected horizontally eastwards. Direction of force?`,`F = q(v × B). East = î, north = ĵ, up = k̂: v along î, B along k̂.<br>F = qvB(î × k̂) = −qvB ĵ. For positive q the force is horizontal towards the <b>south</b>.`],
-[`Explain electrical resonance.`,`In a series LCR circuit when applied frequency makes X_L = X_C, impedance is minimum (Z = R) and current maximum. This is electrical resonance: ωL = 1/ωC ⇒ <b>ν₀ = 1/(2π√LC)</b>. At resonance voltage and current are in phase.`],
-[`Fish at depth √7 cm sees outside through a circular section. Find its radius (μ = 4/3). Sketch.`,`Light from outside reaches the fish only along rays making angle ≤ critical angle C inside water.${SV.fish}sinC = 1/μ = 3/4, cosC = √7/4, tanC = 3/√7<br>r = h tanC = √7 × 3/√7 = <b>3 cm</b>`],
-[`Define resolving power of a telescope. How can it be increased?`,`Reciprocal of the smallest angular separation dθ between two distant objects whose images can just be seen separate: <b>R.P. = 1/dθ = D/1.22λ</b> (D = objective diameter). Increase it by using an objective of larger aperture or light of smaller wavelength.`],
-[`Proton and electron have same KE. Which has greater de Broglie wavelength? Why?`,`p = √(2mK), so λ = h/√(2mK) ∝ 1/√m (K same). Electron mass is much smaller, so the <b>electron</b> has greater de Broglie wavelength.`],
-[`What do you mean by Paschen series?`,`Lines emitted when the electron in hydrogen jumps from orbits n = 4, 5, 6 … to n = 3: <b>1/λ = R(1/3² − 1/n²)</b>, n = 4, 5, 6 … Lines lie in the infrared region.`],
-[`Difference between nuclear fission and nuclear fusion.`,T(['','Fission','Fusion'],[['(i)','Heavy nucleus splits into two lighter nuclei','Two light nuclei combine into a heavier nucleus'],['(ii)','Occurs at ordinary temperature','Needs very high temperature (~10⁷ K)'],['(iii)','Energy per unit mass of fuel generally smaller','Energy per unit mass of fuel generally larger'],['(iv)','²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV','²H + ³H → ⁴He + n + 17.6 MeV']])],
-[`What are α and β parameters of a transistor? Their relation?`,`<b>α</b> (common-base): α = ΔI_C/ΔI_E (slightly less than 1).<br><b>β</b> (common-emitter): β = ΔI_C/ΔI_B (much greater than 1).<br>Since ΔI_E = ΔI_B + ΔI_C, dividing by ΔI_C: 1/α = 1/β + 1 ⇒ <b>β = α/(1−α), α = β/(1+β)</b>`],
-[`Explain www and Fax.`,`<b>www (World Wide Web):</b> system of interlinked web pages stored on computers worldwide, connected through the internet; opened in a browser by address or hyperlinks.<br><b>Fax:</b> electronic reproduction of a document or picture at a distant place: scanned, sent as signals over telephone lines and printed at the other end.`],
-[`10¹⁹ electrons placed on an uncharged body. Charge produced?`,`q = −ne = −10¹⁹ × 1.6×10⁻¹⁹ = <b>−1.6 C</b>. The body becomes negatively charged.`],
-[`What is meant by polarisation of a dielectric?`,`In an external field, non-polar molecules acquire induced dipole moments and polar molecules align along the field, so the dielectric develops a net dipole moment along the field: polarisation. Dipole moment per unit volume is P; for linear dielectric <b>P = χ_e E</b>.`],
-[`Distinguish between emf and terminal p.d. of a cell. Relation.`,`<b>Emf (E):</b> potential difference between terminals in open circuit (no current).<br><b>Terminal p.d. (V):</b> p.d. when current is drawn; less than emf due to internal resistance r.<br><b>V = E − Ir</b>`],
-[`Energy losses in transformer.`,`(i) Copper loss (I²R in windings): reduced by thick wires.<br>(ii) Eddy current loss in core: laminated core.<br>(iii) Flux leakage: winding coils one over the other.<br>(iv) Hysteresis loss: soft-iron core.`],
-[`Two advantages of reflecting telescope over refracting.`,`(i) Mirror has no chromatic aberration; a parabolic mirror is also free from spherical aberration.<br>(ii) A large mirror is lighter and easier to support than a lens of same aperture, so large objective gives greater light-gathering and resolving power.`],
-[`Truth table and Boolean expression of OR and AND gates.`,`<b>OR: Y = A + B</b> &nbsp; <b>AND: Y = A·B</b>`+T(['A','B','OR','AND'],[[0,0,0,0],[0,1,1,0],[1,0,1,0],[1,1,1,1]])],
-[`Sphere radius 5 cm has charge 31.41 µC. Surface density of charge.`,`σ = q/4πr² = 31.41×10⁻⁶/(4 × 3.141 × (5×10⁻²)²) = <b>1.0×10⁻³ C m⁻²</b>`],
-[`Explain LC oscillations.`,`A charged capacitor C connected to inductor L discharges through it, electric energy changes to magnetic energy; the inductor then recharges the capacitor with opposite polarity and the process repeats. Energy oscillates between E-field of C and B-field of L with <b>ω₀ = 1/√(LC)</b>; with no resistance oscillations are undamped.`]
-];
-const G=[
-[`Establish expression for magnetic field at equatorial position of a magnet.`,`Bar magnet NS of length 2l, pole strength m (M = m × 2l). P on equatorial line at distance r from centre O; NP = SP = √(r²+l²).${SV.eq}B_N = B_S = (μ₀/4π)·m/(r²+l²). Components perpendicular to axis cancel, parallel ones add; cosθ = l/√(r²+l²).<br>B = 2B_N cosθ = 2(μ₀/4π)·m/(r²+l²)·l/√(r²+l²)<br>B = (μ₀/4π)·m×2l/(r²+l²)^(3/2) = <b>(μ₀/4π)·M/(r²+l²)^(3/2)</b><br>Directed parallel to axis from N towards S (opposite to M). For short magnet (l ≪ r): <b>B = (μ₀/4π)·M/r³</b>`],
-[`Principle, construction and working of an ac generator. Derive emf.`,`<b>Principle:</b> electromagnetic induction; a coil rotating in a magnetic field has continuously changing flux, inducing alternating emf.${SV.gen}<b>Construction:</b> (i) armature: rectangular coil of many turns on soft-iron core, (ii) strong field magnets N, S, (iii) two slip rings rotating with coil, (iv) two carbon brushes on slip rings connected to external circuit.<br><b>Working and emf:</b> coil rotates with angular speed ω; normal makes θ = ωt with B. For N turns of area A: flux NΦ = NBA cosωt<br>e = −d(NΦ)/dt = NBAω sinωt<br><b>e = e₀ sinωt, e₀ = NBAω</b><br>Emf varies sinusoidally and reverses every half rotation, so current in external circuit is alternating.`],
-[`For a thin lens find 1/f = (μ − 1)(1/R₁ − 1/R₂).`,`Thin lens (index n₂) in medium n₁, radii R₁, R₂; point object O on axis.${SV.lens}Refraction at one spherical surface: n₂/v − n₁/u = (n₂ − n₁)/R<br><b>First surface:</b> image I₁ at v₁: n₂/v₁ − n₁/u = (n₂ − n₁)/R₁ …(i)<br><b>Second surface:</b> I₁ acts as object, lens thin: n₁/v − n₂/v₁ = (n₁ − n₂)/R₂ …(ii)<br>Adding and dividing by n₁: 1/v − 1/u = (n₂/n₁ − 1)(1/R₁ − 1/R₂)<br>For u = −∞, v = f; with μ = n₂/n₁: <b>1/f = (μ − 1)(1/R₁ − 1/R₂)</b>`],
-[`Define wavefront and secondary wavelets. Verify law of reflection by Huygens' wave theory.`,`<b>Wavefront:</b> locus of all points of a medium vibrating in the same phase.<br><b>Secondary wavelets:</b> every point of a wavefront acts as a new source sending spherical wavelets forward with wave speed; their forward envelope is the new wavefront.${SV.refl}<b>Law of reflection:</b> plane wavefront AB incident at angle i on surface MN. When A touches the surface, disturbance at B must still travel BC = vt. In same time secondary wavelet from A has radius AE = vt; tangent CE from C is the reflected wavefront, making angle r.<br>In right triangles ABC and CEA: AE = BC (= vt), AC common, ∠ABC = ∠CEA = 90°, so triangles congruent: ∠BAC = ∠ECA ⇒ <b>i = r</b>.<br>Incident ray, reflected ray and normal lie in one plane. Law verified.`],
-[`Explain with circuit diagram the working of n-p-n transistor as a common-emitter amplifier.`,`Amplifier increases amplitude of a weak signal. Base–emitter junction is forward biased by V_BB; collector–base junction reverse biased by V_CC. Input v_i in base circuit, load R_L in collector circuit, output v_o between collector and emitter.${SV.ce}<b>Working:</b> V_CE = V_CC − I_C R_L. When v_i increases, I_B increases slightly; I_C increases β times, so drop I_C R_L increases and V_CE decreases. When v_i decreases, V_CE increases. A small input change gives a large output change; output is amplified and 180° out of phase with input.<br><b>Voltage gain:</b> A_v = v_o/v_i = −β_ac R_L/r_i (r_i input resistance)<br><b>Power gain:</b> A_p = β_ac|A_v| = β_ac² R_L/r_i. Minus sign shows phase reversal; power gain is positive.`],
-[`Establish thin lens formula 1/v − 1/u = 1/f for a convex lens forming a real image.`,`Object AB beyond F of convex lens (centre O); real inverted image A′B′. Ray from A parallel to axis meets lens at M and passes through F′; ray through O is undeviated.${SV.thin}ΔABO ~ ΔA′B′O: A′B′/AB = OB′/OB …(i)<br>ΔMOF′ ~ ΔA′B′F′ and MO = AB: A′B′/AB = B′F′/OF′ = (OB′ − OF′)/OF′ …(ii)<br>From (i), (ii): OB′/OB = (OB′ − OF′)/OF′<br>Signs: OB = −u, OB′ = v, OF′ = f: v/(−u) = (v − f)/f ⇒ vf = −uv + uf<br>Divide by uvf: 1/u = −1/f + 1/v ⇒ <b>1/v − 1/u = 1/f</b>`]
-];
-const descriptiveQuestions= [
+const descriptiveQuestions = [
   {q:`Q1. Electric lines of force never intersect to each other. Why?`, a:`<b>Ans:</b> If two lines of force intersect at a point then it will mean that at that point electric field has two directions. As it is not possible, the lines of force hence not intersect to each other.`},
   {q:`Q2. Write the limitations of Coulomb's law.`, a:`<b>Ans:</b> Coulomb's law in electrostatics does not hold in all situation. It is applicable only in following situations: (i) The electric charges must be stationary. (ii) The electric charge must be point in size. Coulomb's law doesn't apply to two charged bodies of finite size. It is because, the distribution of charge doesn't remain uniform when the two bodies are brought together.`},
   {q:`Q3. Prove maximum power theorem.`, a:`<b>Ans:</b> It states that the output power of a source of emf is maximum, when the external resistance in the circuit is equal to the internal resistance of the source. P = I²R = (E/(R+r))² × R = E²R/(R+r)². For maximum power dP/dR = 0. This gives R = r.`},
@@ -590,7 +550,7 @@ window.closeModal=function(){ const m=document.getElementById('userModal'); m.cl
 window.exportToCSV=function(){
   if(globalAdminData.length===0) return alert("No data to export!");
   let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
-  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  globalAdminData.forEach(row=>{ const escapedName=`"${String(row.name).replace(/"/g,'""')}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${String(row.location).replace(/"/g,'""')}",${model}\n`; });
   const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
   link.setAttribute("href",encodedUri); link.setAttribute("download","aone_set5_forensics.csv");
   document.body.appendChild(link); link.click(); document.body.removeChild(link);
