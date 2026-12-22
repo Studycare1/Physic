@@ -284,6 +284,13 @@ tailwind.config = {
   .dark #start-screen > .glass { background: linear-gradient(145deg, rgba(26,34,52,.96), rgba(22,30,48,.86)) !important; border-color: rgba(70,95,140,.5) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 28px 60px -22px rgba(0,0,0,.6) !important; }
   .dark .chapter-btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 24px -12px rgba(0,0,0,.5) !important; }
 
+
+  .date-sep { text-align:center; margin: 8px 0; }
+  .date-sep span { background: rgba(168,85,247,.12); color:#7c3aed; padding:3px 12px; border-radius:999px; font-size:11px; font-weight:800; }
+  .msg-img { max-width: 200px; border-radius: 12px; margin-bottom: 4px; display:block; }
+  .reaction-pill { display:inline-block; background:#fff; border:1px solid #e0e7ff; border-radius:999px; padding:2px 8px; font-size:13px; margin-top:4px; box-shadow:0 2px 4px rgba(0,0,0,.08); }
+  .edited-tag { font-size:10px; opacity:.7; font-style:italic; }
+
 </style>
 </head>
 <body class="pb-24">
@@ -1775,6 +1782,8 @@ if (window._db && window._userId) {
       </div>
     </div>
     <div style="display:flex; gap:8px; padding:10px 12px; background:#fff; border-top:1px solid #e0e7ff; align-items:center; width:100%; box-sizing:border-box;">
+      <button onclick="document.getElementById('user-img-upload').click()" style="flex:0 0 40px;width:40px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ede9fe;border:none;font-size:18px;cursor:pointer;">📎</button>
+      <input type="file" id="user-img-upload" accept="image/*" style="display:none" onchange="sendUserImage(this)">
       <input type="text" id="user-chat-input" placeholder="Type your reply..." style="flex:1 1 0%; min-width:0; padding:13px 16px; border-radius:24px; border:2px solid #e0e7ff; font-size:15px; background:#f8faff; color:#0f172a; outline:none; box-sizing:border-box;">
       <button onclick="sendUserReply()" style="flex:0 0 48px; width:48px; height:46px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%; background:linear-gradient(180deg,#a855f7,#7c3aed); color:#fff; font-weight:800; font-size:18px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(124,58,237,.35);">➤</button>
     </div>
@@ -1875,6 +1884,120 @@ if (window._db && window._userId) {
     _lastMsgCount = arr.length;
   });
 }
+
+// ══════════════════════════════════════════════════════════
+// PHASE 2 & 3 — User
+// ══════════════════════════════════════════════════════════
+
+function getUserDateLabel(ts) {
+  const d = new Date(ts);
+  const today = new Date();
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return 'Today';
+  if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function sendUserImage(input) {
+  const file = input.files[0];
+  if (!file || !window._db || !window._userId) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 600;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push({
+        from: 'user', text: '[image]', image: dataUrl, ts: Date.now(), seenByUser: true, seenByAdmin: false
+      });
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function editUserMsg(id, oldText) {
+  const newText = prompt('Edit message:', oldText);
+  if (!newText || !newText.trim() || newText === oldText) return;
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).update({
+    text: newText.trim(), edited: true, editedTs: Date.now()
+  });
+}
+function deleteUserMsgForAll(id) {
+  if (!confirm('Delete for everyone?')) return;
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove();
+}
+function addUserReaction(msgId, emoji) {
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
+}
+
+// Monkey-patch loadUserChat
+loadUserChat = function() {
+  const box = document.getElementById('user-chat-messages');
+  if (!box) return;
+  box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
+  if (_userChatListener) _userChatListener.off();
+  if (!window._db || !window._userId) return;
+  _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+  _userChatListener.on('value', snap => {
+    const msgs = snap.val() || {};
+    const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
+    if (arr.length === 0) {
+      box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">No messages yet.</div>';
+      return;
+    }
+    arr.forEach(m => {
+      if (m.from === 'admin' && !m.seenByUser) {
+        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
+      }
+    });
+    let lastDate = '';
+    let html = '';
+    arr.forEach(m => {
+      const dLabel = getUserDateLabel(m.ts);
+      if (dLabel !== lastDate) {
+        html += '<div class="date-sep"><span>' + dLabel + '</span></div>';
+        lastDate = dLabel;
+      }
+      const isUser = m.from === 'user';
+      const timeStr = new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      const seenStr = isUser ? (m.seenByAdmin ? ' ✓✓' : ' ✓') : '';
+      const editedTag = m.edited ? ' <span class="edited-tag">(edited)</span>' : '';
+      let imgHtml = m.image ? `<img src="${m.image}" class="msg-img" onclick="window.open(this.src)">` : '';
+      let replyHtml = '';
+      if (m.replyTo && m.replyTo.text) {
+        replyHtml = `<div style="background:rgba(0,0,0,.08);border-left:3px solid #a855f7;padding:4px 8px;border-radius:6px;margin-bottom:4px;font-size:11px;opacity:.85;">↪ ${esc(m.replyTo.text.substring(0,40))}</div>`;
+      }
+      const reaction = m.reactions && m.reactions.user ? m.reactions.user : (m.reactions && m.reactions.admin ? m.reactions.admin : '');
+      html += `<div style="display:flex;justify-content:${isUser?'flex-end':'flex-start'};margin-bottom:10px;">
+        <div style="max-width:80%;padding:10px 14px;border-radius:16px 16px ${isUser?'4px 16px':'16px 4px'};background:${isUser?'linear-gradient(180deg,#4f9dff,#2563eb)':'#fff'};color:${isUser?'#fff':'#0f172a'};box-shadow:0 2px 8px rgba(0,0,0,.12);">
+          ${replyHtml}${imgHtml}
+          <div>${esc(m.text)}${editedTag}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
+            <div style="font-size:10px;opacity:.75;">${timeStr}${seenStr}</div>
+            <div class="msg-actions">
+              <button onclick="replyToUserMsg('${m.id}','${esc(m.text.replace(/'/g,'\\'))}')">↪</button>
+              <button onclick="editUserMsg('${m.id}','${esc(m.text.replace(/'/g,'\\'))}')">✏️</button>
+              <button onclick="deleteUserMsgForAll('${m.id}')" style="background:#fee2e2;color:#b91c1c;">🗑</button>
+              <button onclick="addUserReaction('${m.id}','❤️')">❤️</button>
+              <button onclick="addUserReaction('${m.id}','👍')">👍</button>
+            </div>
+          </div>
+          ${reaction ? '<div class="reaction-pill">' + reaction + '</div>' : ''}
+        </div>
+      </div>`;
+    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+  });
+};
 </script>
 </body>
 </html>

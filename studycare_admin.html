@@ -397,6 +397,16 @@
   #chat-messages::-webkit-scrollbar { width: 6px; }
   #chat-messages::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 999px; }
 
+
+  .date-sep { text-align:center; margin: 8px 0; }
+  .date-sep span { background: rgba(99,102,241,.12); color:#4f46e5; padding:3px 12px; border-radius:999px; font-size:11px; font-weight:800; }
+  .pinned-bar { padding:8px 14px; background:#fef3c7; color:#78350f; font-size:12px; font-weight:700; border-bottom:1px solid #fde68a; display:flex; justify-content:space-between; align-items:center; }
+  .msg-img { max-width: 200px; border-radius: 12px; margin-bottom: 4px; display:block; }
+  .msg-actions { display:flex; gap:4px; margin-top:4px; }
+  .msg-actions button { background: rgba(0,0,0,.08); border:none; padding:2px 6px; border-radius:6px; font-size:11px; cursor:pointer; }
+  .reaction-pill { display:inline-block; background:#fff; border:1px solid #e0e7ff; border-radius:999px; padding:2px 8px; font-size:13px; margin-top:4px; box-shadow:0 2px 4px rgba(0,0,0,.08); }
+  .edited-tag { font-size:10px; opacity:.7; font-style:italic; }
+
 </style>
 </head>
 <body>
@@ -1049,6 +1059,187 @@ if (window._db) {
     });
   });
 }
+
+// ══════════════════════════════════════════════════════════
+// PHASE 2 & 3 FUNCTIONS — Admin
+// ══════════════════════════════════════════════════════════
+
+// Date separator helper
+function getDateLabel(ts) {
+  const d = new Date(ts);
+  const today = new Date();
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return 'Today';
+  if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+}
+
+// Image upload (compressed base64)
+function sendAdminImage(input) {
+  const file = input.files[0];
+  if (!file || !_chatUserId) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 600;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      db.ref('studycare_physics/chats/' + _chatUserId + '/messages').push({
+        from: 'admin', text: '[image]', image: dataUrl, ts: Date.now(), seenByAdmin: true, seenByUser: false
+      });
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+// Broadcast to all users
+function broadcastToAll() {
+  const msg = prompt('Broadcast message (sab users ko jayega):');
+  if (!msg || !msg.trim()) return;
+  db.ref('studycare_physics/users').once('value').then(snap => {
+    const users = snap.val() || {};
+    const uids = Object.keys(users);
+    if (uids.length === 0) { alert('Koi user nahi hai'); return; }
+    const promises = uids.map(uid =>
+      db.ref('studycare_physics/chats/' + uid + '/messages').push({
+        from: 'admin', text: '📢 ' + msg.trim(), ts: Date.now(), seenByAdmin: true, seenByUser: false
+      })
+    );
+    Promise.all(promises).then(() => alert('✅ Broadcast sent to ' + uids.length + ' users'))
+      .catch(err => alert('Error: ' + err.message));
+  });
+}
+
+// Pin / unpin message
+function pinMessage(id, text) {
+  if (!_chatUserId) return;
+  db.ref('studycare_physics/chats/' + _chatUserId + '/pinned').set({ id, text, ts: Date.now() })
+    .then(() => alert('📌 Pinned!'));
+}
+function unpinMessage() {
+  if (!_chatUserId) return;
+  db.ref('studycare_physics/chats/' + _chatUserId + '/pinned').remove();
+}
+
+// Edit message
+function editAdminMsg(id, oldText) {
+  const newText = prompt('Edit message:', oldText);
+  if (!newText || !newText.trim() || newText === oldText) return;
+  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + id).update({
+    text: newText.trim(), edited: true, editedTs: Date.now()
+  });
+}
+
+// Delete for me vs everyone
+function deleteAdminMsgForMe(id) {
+  // Just hide locally (we can implement with a flag)
+  const el = document.querySelector('[data-msgid="' + id + '"]');
+  if (el) el.style.display = 'none';
+}
+function deleteAdminMsgForAll(id) {
+  if (!confirm('Delete for everyone?')) return;
+  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + id).remove();
+}
+
+// Search filter
+function filterAdminMessages(query) {
+  const q = (query || '').toLowerCase().trim();
+  document.querySelectorAll('#chat-messages > div').forEach(el => {
+    if (!q) { el.style.display = ''; return; }
+    el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// Reaction
+function addAdminReaction(msgId, emoji) {
+  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + msgId + '/reactions/admin').set(emoji);
+}
+
+// Mute user
+function muteUser(uid) {
+  db.ref('studycare_physics/users/' + uid + '/muted').set(true);
+  alert('🔇 User muted');
+}
+
+// Monkey-patch admin chat render to add date separators + action buttons
+const _origLoadChatMessages = loadChatMessages;
+loadChatMessages = function() {
+  const box = document.getElementById('chat-messages');
+  box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
+  if (_chatListener) _chatListener.off();
+  _chatListener = db.ref('studycare_physics/chats/' + _chatUserId + '/messages');
+  _chatListener.on('value', snap => {
+    const msgs = snap.val() || {};
+    const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
+    if (arr.length === 0) {
+      box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">No messages yet.</div>';
+      return;
+    }
+    arr.forEach(m => {
+      if (m.from === 'admin' && !m.seenByAdmin) {
+        db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + m.id + '/seenByAdmin').set(true).catch(()=>{});
+      }
+    });
+    let lastDate = '';
+    let html = '';
+    arr.forEach(m => {
+      const dLabel = getDateLabel(m.ts);
+      if (dLabel !== lastDate) {
+        html += '<div class="date-sep"><span>' + dLabel + '</span></div>';
+        lastDate = dLabel;
+      }
+      const isAdmin = m.from === 'admin';
+      const timeStr = new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      const seenStr = isAdmin ? (m.seenByUser ? ' ✓✓' : ' ✓') : '';
+      const editedTag = m.edited ? ' <span class="edited-tag">(edited)</span>' : '';
+      let imgHtml = m.image ? `<img src="${m.image}" class="msg-img" onclick="window.open(this.src)">` : '';
+      let replyHtml = '';
+      if (m.replyTo && m.replyTo.text) {
+        replyHtml = `<div style="background:rgba(0,0,0,.08);border-left:3px solid #4f46e5;padding:4px 8px;border-radius:6px;margin-bottom:4px;font-size:11px;opacity:.85;">↪ ${esc(m.replyTo.text.substring(0,40))}</div>`;
+      }
+      const reaction = m.reactions && m.reactions.admin ? m.reactions.admin : '';
+      html += `<div data-msgid="${m.id}" style="display:flex;justify-content:${isAdmin?'flex-end':'flex-start'};margin-bottom:10px;">
+        <div style="max-width:80%;padding:10px 14px;border-radius:16px 16px ${isAdmin?'4px 16px':'16px 4px'};background:${isAdmin?'linear-gradient(180deg,#4f9dff,#2563eb)':'#fff'};color:${isAdmin?'#fff':'#0f172a'};box-shadow:0 2px 8px rgba(0,0,0,.12);">
+          ${replyHtml}${imgHtml}
+          <div>${esc(m.text)}${editedTag}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
+            <div style="font-size:10px;opacity:.75;">${timeStr}${seenStr}</div>
+            <div class="msg-actions">
+              <button onclick="replyToAdminMsg('${m.id}','${esc(m.text.replace(/'/g,'\\'))}')" title="Reply">↪</button>
+              <button onclick="pinMessage('${m.id}','${esc(m.text.replace(/'/g,'\\'))}')" title="Pin">📌</button>
+              <button onclick="editAdminMsg('${m.id}','${esc(m.text.replace(/'/g,'\\'))}')" title="Edit">✏️</button>
+              <button onclick="deleteAdminMsgForAll('${m.id}')" title="Delete" style="background:#fee2e2;color:#b91c1c;">🗑</button>
+              <button onclick="addAdminReaction('${m.id}','❤️')" title="Love">❤️</button>
+              <button onclick="addAdminReaction('${m.id}','👍')" title="Like">👍</button>
+            </div>
+          </div>
+          ${reaction ? '<div class="reaction-pill">' + reaction + '</div>' : ''}
+        </div>
+      </div>`;
+    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+    // Pinned
+    db.ref('studycare_physics/chats/' + _chatUserId + '/pinned').once('value').then(p => {
+      const pin = p.val();
+      const bar = document.getElementById('admin-pinned-bar');
+      if (pin && bar) {
+        bar.style.display = 'flex';
+        document.getElementById('admin-pinned-text').innerText = '📌 ' + pin.text.substring(0,60);
+      } else if (bar) {
+        bar.style.display = 'none';
+      }
+    });
+  });
+};
 </script>
 
 <!-- Chat Modal -->
@@ -1060,9 +1251,14 @@ if (window._db) {
         <h3 class="font-black text-white text-lg" id="chat-title">💬 Chat</h3>
         <div style="font-size:11px;color:#dbeafe;font-weight:600;" id="chat-subtitle">Admin view</div>
       </div>
-      <button onclick="closeChat()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
+      <div style="display:flex;gap:6px;">
+        <button onclick="broadcastToAll()" title="Send to all users" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 10px;border-radius:10px;font-weight:800;cursor:pointer;">📢</button>
+        <button onclick="closeChat()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
+      </div>
     </div>
     <div id="admin-typing" style="display:none;padding:4px 16px;font-size:11px;color:#64748b;font-style:italic;background:#e8eeff;">User typing...</div>
+    <div id="admin-pinned-bar" class="pinned-bar" style="display:none;"><span id="admin-pinned-text"></span><button onclick="unpinMessage()" style="background:none;border:none;font-weight:900;cursor:pointer;color:#78350f;">✕</button></div>
+    <div style="padding:6px 12px;background:#f0f4ff;"><input id="admin-chat-search" type="text" placeholder="Search messages..." oninput="filterAdminMessages(this.value)" style="width:100%;padding:8px 12px;border-radius:10px;border:1px solid #c7d2fe;font-size:13px;box-sizing:border-box;"></div>
     <div id="chat-messages" style="flex:1;overflow-y:auto;padding:16px;background:linear-gradient(180deg,#f0f4ff,#e8eeff);max-height:55vh;"></div>
     <div id="chat-reply-indicator" style="display:none;padding:8px 16px;background:#e0e7ff;border-top:1px solid #c7d2fe;font-size:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1071,6 +1267,8 @@ if (window._db) {
       </div>
     </div>
     <div style="display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid #e0e7ff;align-items:center;width:100%;box-sizing:border-box;">
+      <button onclick="document.getElementById('admin-img-upload').click()" style="flex:0 0 40px;width:40px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e0e7ff;border:none;font-size:18px;cursor:pointer;">📎</button>
+      <input type="file" id="admin-img-upload" accept="image/*" style="display:none" onchange="sendAdminImage(this)">
       <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1 1 auto;min-width:0;width:100%;padding:14px 16px;border-radius:26px;border:2px solid #e0e7ff;font-size:15px;background:#f8faff;color:#0f172a;outline:none;box-sizing:border-box;">
       <button onclick="sendAdminReply()" style="flex:0 0 auto;width:52px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:26px;background:linear-gradient(180deg,#4f9dff,#2563eb);color:#fff;font-weight:800;font-size:18px;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.35);">➤</button>
     </div>
