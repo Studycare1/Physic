@@ -6,6 +6,7 @@
 <title>Studycare Physics — Admin 3D</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +36,6 @@
   .fade-in { animation: fadeIn 0.35s ease both; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* === 3D Card === */
   .card-3d {
     background: linear-gradient(145deg, #ffffff 0%, #f5f7ff 100%);
     border: 1px solid rgba(224, 231, 255, 0.8);
@@ -54,7 +54,6 @@
       0 14px 28px -10px rgba(99, 102, 241, 0.18);
   }
 
-  /* === 3D Stat tile === */
   .stat-tile {
     background: linear-gradient(145deg, #ffffff 0%, #f5f7ff 100%);
     border: 1px solid rgba(224, 231, 255, 0.8);
@@ -98,7 +97,6 @@
     margin-top: 8px;
   }
 
-  /* === 3D Button === */
   .btn-3d {
     display: inline-flex;
     align-items: center;
@@ -153,7 +151,6 @@
     box-shadow: 0 1px 0 #475569, inset 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 
-  /* === 3D Tab === */
   .tab-3d {
     flex: 1;
     padding: 16px 12px;
@@ -180,7 +177,6 @@
     background: rgba(99, 102, 241, 0.04);
   }
 
-  /* === User row === */
   .user-row {
     padding: 16px;
     border-bottom: 1px solid rgba(224, 231, 255, 0.6);
@@ -216,7 +212,6 @@
     box-shadow: 0 4px 8px rgba(100, 116, 139, 0.3);
   }
 
-  /* === Score badge === */
   .score-badge {
     display: inline-block;
     padding: 4px 10px;
@@ -229,7 +224,6 @@
   .score-badge.mid { background: linear-gradient(180deg, #fef3c7, #fde68a); color: #78350f; }
   .score-badge.low { background: linear-gradient(180deg, #fee2e2, #fecaca); color: #7f1d1d; }
 
-  /* === Question card === */
   .q-card {
     padding: 14px;
     border-bottom: 1px solid rgba(224, 231, 255, 0.6);
@@ -257,7 +251,6 @@
   .q-status.wrong { background: linear-gradient(180deg, #f87171, #ef4444); color: white; }
   .q-status.skip { background: linear-gradient(180deg, #cbd5e1, #94a3b8); color: white; }
 
-  /* === Badges === */
   .confusion-badge {
     display: inline-block;
     background: linear-gradient(180deg, #fef3c7, #fde68a);
@@ -281,7 +274,6 @@
     box-shadow: 0 2px 4px rgba(251, 191, 36, 0.3);
   }
 
-  /* === Leaderboard === */
   .lb-row {
     display: flex;
     align-items: center;
@@ -328,7 +320,6 @@
     box-shadow: 0 6px 12px rgba(234, 88, 12, 0.4), inset 0 1px 0 rgba(255,255,255,.4);
   }
 
-  /* === Empty state === */
   .empty-state {
     padding: 60px 20px;
     text-align: center;
@@ -345,7 +336,6 @@
     50% { transform: translateY(-8px); }
   }
 
-  /* === Select inputs === */
   select {
     background: white;
     color: var(--text);
@@ -364,23 +354,39 @@
 <div id="app"></div>
 
 <script>
-// === Firebase Init ===
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+
+// === App Check (reCAPTCHA v3) ===
+const RECAPTCHA_SITE_KEY = '6LdRdk4uAAAAAGPEEbvwoDHsBrrMY8DATN46nbwa';
+if (firebase.appCheck && RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY !== '6LdRdk4uAAAAAGPEEbvwoDHsBrrMY8DATN46nbwa') {
+  try {
+    firebase.appCheck().activate(RECAPTCHA_SITE_KEY, true);
+  } catch (e) {
+    console.warn('App Check activation failed:', e);
+  }
+} else {
+  console.warn('App Check: reCAPTCHA site key missing — App Check disabled');
+}
+
 const db = firebase.database();
 
-// === State ===
 let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };
 let _usersData = { users: {}, visits: {}, results: {} };
 let _usersTab = 'all';
 
-// === Helpers ===
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function formatDevice(d) {
   if (!d) return '<span class="italic" style="color:#94a3b8">No device info</span>';
   const typeIcon = d.deviceType === 'Mobile' ? '📱' : (d.deviceType === 'Tablet' ? '📲' : '💻');
   const parts = [];
-  if (d.model) parts.push(d.model);
-  if (d.browser) parts.push(d.browser + (d.browserVersion ? ' ' + d.browserVersion : ''));
-  if (d.os) parts.push(d.os + (d.osVersion ? ' ' + d.osVersion : ''));
+  if (d.model) parts.push(esc(d.model));
+  if (d.browser) parts.push(esc(d.browser) + (d.browserVersion ? ' ' + esc(d.browserVersion) : ''));
+  if (d.os) parts.push(esc(d.os) + (d.osVersion ? ' ' + esc(d.osVersion) : ''));
   return typeIcon + ' ' + parts.join(' · ');
 }
 
@@ -388,14 +394,14 @@ function formatDeviceDetailed(d) {
   if (!d) return '<div class="text-sm py-2" style="color:#94a3b8">No device info available</div>';
   const typeIcon = d.deviceType === 'Mobile' ? '📱' : (d.deviceType === 'Tablet' ? '📲' : '💻');
   const rows = [
-    ['Device Type', typeIcon + ' ' + (d.deviceType || 'Unknown')],
-    ['Model', d.model || 'Unknown'],
-    ['Browser', (d.browser || 'Unknown') + (d.browserVersion ? ' ' + d.browserVersion : '')],
-    ['OS', (d.os || 'Unknown') + (d.osVersion ? ' ' + d.osVersion : '')],
-    ['Screen', (d.screen || '?') + (d.dpr && d.dpr !== 1 ? ' @ ' + d.dpr + 'x' : '')],
-    ['Language', d.lang || '?'],
+    ['Device Type', typeIcon + ' ' + esc(d.deviceType || 'Unknown')],
+    ['Model', esc(d.model || 'Unknown')],
+    ['Browser', esc((d.browser || 'Unknown') + (d.browserVersion ? ' ' + d.browserVersion : ''))],
+    ['OS', esc((d.os || 'Unknown') + (d.osVersion ? ' ' + d.osVersion : ''))],
+    ['Screen', esc((d.screen || '?') + (d.dpr && d.dpr !== 1 ? ' @ ' + d.dpr + 'x' : ''))],
+    ['Language', esc(d.lang || '?')],
     ['Touch', d.touch ? '✅ Yes' : '❌ No'],
-    ['CPU Cores', d.cores ? d.cores : '?']
+    ['CPU Cores', d.cores ? esc(d.cores) : '?']
   ];
   return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">' + rows.map(r =>
     '<div class="flex justify-between py-1.5" style="border-bottom:1px solid rgba(224,231,255,.5)"><span style="color:#64748b">' + r[0] + '</span><span class="font-semibold text-right">' + r[1] + '</span></div>'
@@ -403,9 +409,13 @@ function formatDeviceDetailed(d) {
 }
 
 function initials(name) {
-  if (!name || name === 'Anonymous') return '?';
-  const parts = name.trim().split(/\s+/);
-  return ((parts[0][0] || '') + (parts[1] ? parts[1][0] : '')).toUpperCase() || '?';
+  if (name == null) return '?';
+  const s = String(name).trim();
+  if (!s || s === 'Anonymous') return '?';
+  const parts = s.split(/\s+/);
+  const a = parts[0] && parts[0][0] ? parts[0][0] : '';
+  const b = parts[1] && parts[1][0] ? parts[1][0] : '';
+  return (a + b).toUpperCase() || '?';
 }
 
 function scoreClass(pct) {
@@ -414,7 +424,6 @@ function scoreClass(pct) {
   return 'low';
 }
 
-// === Router ===
 function render() {
   const app = document.getElementById('app');
   if (state.view === 'users') renderUsers(app);
@@ -423,7 +432,6 @@ function render() {
   else if (state.view === 'leaderboard') renderLeaderboard(app);
 }
 
-// === Users view ===
 function renderUsers(app) {
   app.innerHTML = `
     <div class="max-w-7xl mx-auto px-4 py-6 fade-in">
@@ -466,6 +474,10 @@ function renderUsers(app) {
     _usersData.visits = vs.val() || {};
     _usersData.users = us.val() || {};
     renderUsersBody();
+  }).catch(err => {
+    console.error('Failed to load admin data', err);
+    const el = document.getElementById('user-list');
+    if (el) el.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><div>Failed to load data. Check console.</div></div>';
   });
 }
 
@@ -499,6 +511,7 @@ function renderUsersBody() {
     };
   });
   Object.values(results).forEach(r => {
+    if (!r || !r.userId) return;
     if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name || 'Anonymous', tests: 0, score: 0, total: 0, lastTs: 0, device: r.device || {}, visits: 0 };
     userAgg[r.userId].tests++;
     userAgg[r.userId].score += r.score || 0;
@@ -508,12 +521,12 @@ function renderUsersBody() {
     if (r.device) userAgg[r.userId].device = r.device;
   });
   Object.values(visits).forEach(v => {
-    if (v.userId && userAgg[v.userId]) userAgg[v.userId].visits++;
+    if (v && v.userId && userAgg[v.userId]) userAgg[v.userId].visits++;
   });
 
   const totalUsers = Object.keys(userAgg).length;
   const testTakers = Object.values(userAgg).filter(u => u.tests > 0).length;
-  const totalTests = Object.values(results).length;
+  const totalTests = Object.values(results).filter(r => r && r.userId).length;
   const totalVisits = Object.keys(visits).length;
 
   document.getElementById('stats').innerHTML = `
@@ -533,13 +546,13 @@ function renderUsersBody() {
     }
     listEl.innerHTML = visitArr.map(v => {
       const isAnon = !v.name || v.name === 'Anonymous';
-      const displayName = isAnon ? 'Anonymous Visitor' : v.name;
+      const displayName = isAnon ? 'Anonymous Visitor' : esc(v.name);
       return `<div class="user-row">
-        <div class="user-avatar ${isAnon ? 'anon' : ''}">${isAnon ? '?' : initials(v.name)}</div>
+        <div class="user-avatar ${isAnon ? 'anon' : ''}">${isAnon ? '?' : esc(initials(v.name))}</div>
         <div class="flex-1 min-w-0">
           <div class="font-bold">${displayName}</div>
           <div class="text-xs mt-0.5" style="color: var(--text-muted);">${formatDevice(v.device)}</div>
-          <div class="text-[10px] mt-0.5" style="color: #94a3b8;">${v.dateStr || new Date(v.ts).toLocaleString()}</div>
+          <div class="text-[10px] mt-0.5" style="color: #94a3b8;">${esc(v.dateStr || new Date(v.ts).toLocaleString())}</div>
         </div>
       </div>`;
     }).join('');
@@ -559,14 +572,14 @@ function renderUsersBody() {
     const u = userAgg[uid];
     const pct = u.total > 0 ? Math.round((u.score/u.total)*100) : 0;
     const isAnon = !u.name || u.name === 'Anonymous';
-    const displayName = isAnon ? 'Anonymous Visitor' : u.name;
+    const displayName = isAnon ? 'Anonymous Visitor' : esc(u.name);
     const sCls = scoreClass(pct);
-    return `<div class="user-row" onclick="selectUser('${uid}')">
-      <div class="user-avatar ${isAnon ? 'anon' : ''}">${isAnon ? '?' : initials(u.name)}</div>
+    return `<div class="user-row" data-uid="${esc(uid)}">
+      <div class="user-avatar ${isAnon ? 'anon' : ''}">${isAnon ? '?' : esc(initials(u.name))}</div>
       <div class="flex-1 min-w-0">
         <div class="font-bold">${displayName} ${isAnon ? '<span class="text-[10px] font-normal" style="color: #94a3b8;">(no name given)</span>' : ''}</div>
         <div class="text-xs mt-0.5" style="color: var(--text-muted);">${formatDevice(u.device)}</div>
-        <div class="text-[10px] mt-0.5" style="color: #94a3b8;">Last: ${u.lastTs ? new Date(u.lastTs).toLocaleString() : '?'}</div>
+        <div class="text-[10px] mt-0.5" style="color: #94a3b8;">Last: ${u.lastTs ? esc(new Date(u.lastTs).toLocaleString()) : '?'}</div>
       </div>
       <div class="text-right">
         ${u.tests > 0 ? `<div class="score-badge ${sCls}">${u.tests} tests · ${pct}%</div>` : '<div class="text-xs italic" style="color: #94a3b8;">No tests</div>'}
@@ -574,9 +587,12 @@ function renderUsersBody() {
       </div>
     </div>`;
   }).join('');
+
+  listEl.querySelectorAll('.user-row[data-uid]').forEach(el => {
+    el.addEventListener('click', () => selectUser(el.getAttribute('data-uid')));
+  });
 }
 
-// === Attempts ===
 function selectUser(uid) { state.selectedUserId = uid; state.view = 'attempts'; render(); }
 function backToUsers() { state.view = 'users'; state.selectedUserId = null; render(); }
 
@@ -593,7 +609,7 @@ function renderAttempts(app) {
   db.ref('studycare_physics/results').once('value').then(snap => {
     const results = snap.val() || {};
     const attempts = Object.entries(results)
-      .filter(([_, r]) => r.userId === state.selectedUserId)
+      .filter(([_, r]) => r && r.userId === state.selectedUserId)
       .map(([id, r]) => ({ id, ...r }))
       .sort((a,b) => (b.ts||0) - (a.ts||0));
     if (attempts.length === 0) {
@@ -603,23 +619,25 @@ function renderAttempts(app) {
     document.getElementById('attempt-list').innerHTML = attempts.map(a => {
       const sCls = scoreClass(a.percentage || 0);
       const icon = (a.percentage || 0) >= 70 ? '🏆' : ((a.percentage || 0) >= 40 ? '📊' : '📉');
-      return `<div class="user-row" onclick="selectAttempt('${a.id}')">
+      return `<div class="user-row" data-attempt-id="${esc(a.id)}">
         <div class="user-avatar" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">${icon}</div>
         <div class="flex-1 min-w-0">
-          <div class="font-bold">${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''} ${a.wasOffline ? '<span class="offline-badge">📴 offline</span>' : ''}</div>
-          <div class="text-xs mt-0.5" style="color: var(--text-muted);">${a.dateStr || ''}</div>
+          <div class="font-bold">${esc(a.chapter)}${a.sectionTitle ? ' — ' + esc(a.sectionTitle) : ''} ${a.wasOffline ? '<span class="offline-badge">📴 offline</span>' : ''}</div>
+          <div class="text-xs mt-0.5" style="color: var(--text-muted);">${esc(a.dateStr || '')}</div>
           <div class="text-[10px] mt-0.5" style="color: #94a3b8;">${formatDevice(a.device)}</div>
         </div>
         <div class="text-right">
-          <div class="score-badge ${sCls}">${a.score}/${a.total} · ${a.percentage}%</div>
-          <div class="text-xs mt-1" style="color: var(--text-muted);">✅ ${a.correct} ❌ ${a.wrong} ⚪ ${a.skipped}</div>
+          <div class="score-badge ${sCls}">${esc(a.score)}/${esc(a.total)} · ${esc(a.percentage)}%</div>
+          <div class="text-xs mt-1" style="color: var(--text-muted);">✅ ${esc(a.correct)} ❌ ${esc(a.wrong)} ⚪ ${esc(a.skipped)}</div>
         </div>
       </div>`;
     }).join('');
+    document.querySelectorAll('#attempt-list .user-row[data-attempt-id]').forEach(el => {
+      el.addEventListener('click', () => selectAttempt(el.getAttribute('data-attempt-id')));
+    });
   });
 }
 
-// === Detail ===
 function selectAttempt(id) { state.selectedAttemptId = id; state.view = 'detail'; render(); }
 function backToAttempts() { state.view = 'attempts'; state.selectedAttemptId = null; render(); }
 
@@ -643,12 +661,12 @@ function renderDetail(app) {
     let html = `<div class="card-3d p-5 mb-4">
       <div class="flex items-start justify-between gap-4 flex-wrap">
         <div class="flex-1 min-w-0">
-          <h2 class="text-2xl font-black">${a.name} — ${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''}</h2>
-          <div class="text-sm mt-1" style="color: var(--text-muted);">${a.dateStr}${a.wasOffline ? ' <span class="offline-badge">📴 offline</span>' : ''}</div>
+          <h2 class="text-2xl font-black">${esc(a.name)} — ${esc(a.chapter)}${a.sectionTitle ? ' — ' + esc(a.sectionTitle) : ''}</h2>
+          <div class="text-sm mt-1" style="color: var(--text-muted);">${esc(a.dateStr || '')}${a.wasOffline ? ' <span class="offline-badge">📴 offline</span>' : ''}</div>
         </div>
         <div class="text-right">
-          <div class="score-badge ${sCls}" style="font-size: 18px; padding: 8px 16px;">${a.score}/${a.total} · ${a.percentage}%</div>
-          <div class="text-xs mt-2" style="color: var(--text-muted);">✅ ${a.correct} · ❌ ${a.wrong} · ⚪ ${a.skipped}</div>
+          <div class="score-badge ${sCls}" style="font-size: 18px; padding: 8px 16px;">${esc(a.score)}/${esc(a.total)} · ${esc(a.percentage)}%</div>
+          <div class="text-xs mt-2" style="color: var(--text-muted);">✅ ${esc(a.correct)} · ❌ ${esc(a.wrong)} · ⚪ ${esc(a.skipped)}</div>
         </div>
       </div>
       <div class="mt-4 p-4 rounded-2xl" style="background: linear-gradient(145deg, #f8faff, #eef2ff); border: 1px solid rgba(224,231,255,.8);">
@@ -665,7 +683,7 @@ function renderDetail(app) {
       const cf = items.filter(i => i.confused).length;
       html += `<div class="card-3d mb-4 overflow-hidden">
         <div class="p-4 flex items-center justify-between" style="background: linear-gradient(180deg, #fafbff, #f3f4ff); border-bottom: 1px solid rgba(224,231,255,.6);">
-          <div class="font-black text-lg">${names[sec] || sec}</div>
+          <div class="font-black text-lg">${esc(names[sec] || sec)}</div>
           <div class="flex gap-2 text-xs font-bold flex-wrap">
             <span class="score-badge ok">✅ ${ok}</span>
             <span class="score-badge low">❌ ${wr}</span>
@@ -677,13 +695,14 @@ function renderDetail(app) {
       items.forEach(d => {
         const cls = d.st === 'ok' ? 'ok' : (d.st === 'wrong' ? 'wrong' : 'skip');
         const icon = d.st === 'ok' ? '✓' : (d.st === 'wrong' ? '✗' : '—');
-        const cfTag = d.confused ? `<span class="confusion-badge">🤔 ${d.clicks} clicks</span>` : '';
+        const cfTag = d.confused ? `<span class="confusion-badge">🤔 ${esc(d.clicks)} clicks</span>` : '';
+        const qNum = (typeof d.i === 'number' ? d.i : 0) + 1;
         html += `<div class="q-card">
           <div class="flex items-start gap-3 flex-1 min-w-0">
             <div class="q-status ${cls}">${icon}</div>
             <div class="flex-1 min-w-0">
-              <div class="text-sm font-semibold">Q${d.i+1} · ${d.q} ${cfTag}</div>
-              <div class="text-xs mt-1" style="color: var(--text-muted);">Selected: <b>${d.sel || '—'}</b> · Correct: <b>${d.corr}</b></div>
+              <div class="text-sm font-semibold">Q${qNum} · ${esc(d.q)} ${cfTag}</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);">Selected: <b>${esc(d.sel || '—')}</b> · Correct: <b>${esc(d.corr)}</b></div>
             </div>
           </div>
         </div>`;
@@ -694,7 +713,6 @@ function renderDetail(app) {
   });
 }
 
-// === Leaderboard ===
 function showLeaderboard() { state.view = 'leaderboard'; state.selectedUserId = null; state.selectedAttemptId = null; render(); }
 
 function renderLeaderboard(app) {
@@ -723,19 +741,18 @@ function renderLeaderboard(app) {
       </div>
     </div>
   `;
-  loadLeaderboardChapters();
-  refreshLeaderboard();
+  loadLeaderboardChapters().then(() => refreshLeaderboard());
 }
 
 function loadLeaderboardChapters() {
-  db.ref('studycare_physics/results').once('value').then(snap => {
+  return db.ref('studycare_physics/results').once('value').then(snap => {
     const results = snap.val() || {};
     const chapters = {};
-    Object.values(results).forEach(r => { if (r.chapterKey && r.chapter) chapters[r.chapterKey] = r.chapter; });
+    Object.values(results).forEach(r => { if (r && r.chapterKey && r.chapter) chapters[r.chapterKey] = r.chapter; });
     const sel = document.getElementById('lb-chapter');
     if (sel) {
       let html = '<option value="">All Chapters</option>';
-      Object.keys(chapters).sort().forEach(k => { html += '<option value="' + k + '">' + chapters[k] + '</option>'; });
+      Object.keys(chapters).sort().forEach(k => { html += '<option value="' + esc(k) + '">' + esc(chapters[k]) + '</option>'; });
       sel.innerHTML = html;
     }
   });
@@ -755,9 +772,10 @@ function refreshLeaderboard() {
 
     const userScores = {};
     Object.values(results).forEach(r => {
+      if (!r || !r.userId) return;
       if (chapterFilter && r.chapterKey !== chapterFilter) return;
       if (cutoff && (r.ts || 0) < cutoff) return;
-      if (!userScores[r.userId]) userScores[r.userId] = { name: r.name, totalScore: 0, totalQuestions: 0, tests: 0, bestPct: 0 };
+      if (!userScores[r.userId]) userScores[r.userId] = { name: r.name || 'Anonymous', totalScore: 0, totalQuestions: 0, tests: 0, bestPct: 0 };
       userScores[r.userId].totalScore += r.score || 0;
       userScores[r.userId].totalQuestions += r.total || 0;
       userScores[r.userId].tests++;
@@ -786,7 +804,7 @@ function refreshLeaderboard() {
       return `<div class="lb-row">
         <div class="lb-rank ${rankCls}">${rankDisplay}</div>
         <div class="flex-1 min-w-0">
-          <div class="font-bold">${u.name}</div>
+          <div class="font-bold">${esc(u.name)}</div>
           <div class="text-xs" style="color: var(--text-muted);">${u.tests} tests · ${u.totalScore}/${u.totalQuestions} correct · best ${u.bestPct}%</div>
         </div>
         <div class="text-right">
@@ -798,7 +816,6 @@ function refreshLeaderboard() {
   });
 }
 
-// === Start ===
 render();
 </script>
 </body>
