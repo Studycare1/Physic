@@ -402,6 +402,7 @@ tailwind.config = {
     </div>
   </div>
 
+  <div class="max-w-5xl mx-auto px-3 md:px-4" id="draft-area"></div>
   <div class="max-w-5xl mx-auto px-3 md:px-4" id="all-questions-container"></div>
 </div>
 
@@ -758,6 +759,7 @@ function renderQuestions() {
     html += '<div><div class="text-5xl font-black" style="color: var(--chip-text);" id="anim-score">0</div><div class="text-xs font-bold mt-1" style="color: var(--muted);">/ ' + score.total + ' SCORE</div></div>';
     html += '<div class="w-px h-14 bg-slate-200 dark:bg-slate-700 hidden md:block"></div>';
     html += '<div><div class="text-5xl font-black text-emerald-600" id="anim-pct">0%</div><div class="text-xs font-bold mt-1" style="color: var(--muted);">PERCENTAGE</div></div>';
+    html += '<div class="col-span-full mt-3"><span class="rating-badge ' + (score.percentage >= 80 ? 'rating-excellent' : score.percentage >= 50 ? 'rating-good' : 'rating-practice') + '">' + (score.percentage >= 80 ? '🏆 Excellent!' : score.percentage >= 50 ? '👍 Good Job' : '📚 Keep Practicing') + '</span></div>';
     html += '</div>';
     html += '<div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">';
     html += '<span class="text-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-4 py-2 rounded-xl">✅ ' + score.correct + ' Correct</span>';
@@ -766,6 +768,7 @@ function renderQuestions() {
     html += '</div>';
     html += '<div class="mt-5 flex flex-wrap justify-center gap-3">';
     html += '<button onclick="shareResult()" class="btn-3d"><span class="text-xl">📤</span> Share Result</button>';
+    html += '<button onclick="startRetryWrong()" class="btn-3d retry-btn"><span class="text-xl">🔁</span> Retry Wrong Only</button>';
     html += '<button onclick="showWrongAnswers()" class="btn-3d" style="background:linear-gradient(180deg,#f0546a,#e0344d 55%,#b71f3b 100%)"><span class="text-xl">❌</span> Review Wrong Answers</button>';
     html += '</div></div>';
   }
@@ -1437,6 +1440,91 @@ window.submitCurrentSection = function() {
   // Update history area
   renderHistory();
 };
+
+
+// ===== Advanced: Draft Auto-Save =====
+function saveDraft() {
+  if (!currentChapter) return;
+  try {
+    const draft = {
+      chapter: currentChapter,
+      tab: currentTab,
+      answers: userAnswers,
+      timeLeft: timeLeft,
+      submitted: sectionSubmitted,
+      ts: Date.now()
+    };
+    localStorage.setItem('studycare_draft', JSON.stringify(draft));
+  } catch(e) {}
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem('studycare_draft') || 'null');
+    if (!d) return null;
+    if (Date.now() - d.ts > 2 * 60 * 60 * 1000) { localStorage.removeItem('studycare_draft'); return null; }
+    return d;
+  } catch(e) { return null; }
+}
+function clearDraft() {
+  localStorage.removeItem('studycare_draft');
+}
+function showDraftBanner() {
+  const area = document.getElementById('draft-area');
+  if (!area) return;
+  const d = loadDraft();
+  if (d && d.chapter) {
+    area.innerHTML = '<div class="draft-banner">⏳ You have an unfinished test in <b>' + pyqData[d.chapter].title + '</b> <button onclick="resumeDraft()">Resume</button> <button onclick="discardDraft()" style="background:#94a3b8">Discard</button></div>';
+  } else {
+    area.innerHTML = '';
+  }
+}
+function resumeDraft() {
+  const d = loadDraft();
+  if (!d) return;
+  startChapter(d.chapter);
+  userAnswers = d.answers;
+  timeLeft = d.timeLeft;
+  sectionSubmitted = d.submitted;
+  if (d.tab && d.tab !== currentTab) switchTab(d.tab);
+  renderQuestions();
+  updateProgress();
+  updateTimerDisplay();
+}
+function discardDraft() {
+  clearDraft();
+  showDraftBanner();
+}
+window.addEventListener('beforeunload', saveDraft);
+
+
+// ===== Advanced: Smart Retry =====
+function startRetryWrong() {
+  const qs = getSectionQuestions(currentTab);
+  const answers = userAnswers[currentTab] || [];
+  const wrongIdx = [];
+  qs.forEach((q, i) => {
+    if (answers[i] !== q.a) wrongIdx.push(i);
+  });
+  if (wrongIdx.length === 0) { alert('🎉 Koi galat jawab nahi hai!'); return; }
+  if (!confirm('Retry only ' + wrongIdx.length + ' wrong/skipped questions? Your current section will be reset to only these questions.')) return;
+  // Reset section with only wrong questions
+  const newQs = wrongIdx.map(i => qs[i]);
+  const newAnswers = new Array(newQs.length).fill(null);
+  // Override getSectionQuestions temporarily for this tab
+  const origGet = getSectionQuestions;
+  window._retryMode = { tab: currentTab, origGet, newQs };
+  getSectionQuestions = function(tab) {
+    if (tab === currentTab && window._retryMode) return window._retryMode.newQs;
+    return origGet(tab);
+  };
+  userAnswers[currentTab] = newAnswers;
+  sectionSubmitted[currentTab] = false;
+  sectionScores[currentTab] = null;
+  tabDone[currentTab] = false;
+  timeLeft[currentTab] = newQs.length * SECONDS_PER_QUESTION;
+  renderQuestions();
+  startTabTimer();
+}
 
 </script>
 
