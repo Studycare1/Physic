@@ -14806,5 +14806,1121 @@ const aiData = {
         "e": "≈ 26.7/4 ≈ 6.7 MeV per nucleon."
       }
     ]
+  },
+  "ch14": {
+    "title": "Ch 14 – Semiconductor Electronics",
+    "questions": [
+      {
+        "q": "Energy band gap in conductors is:",
+        "o": [
+          "zero or overlapping",
+          "~1 eV",
+          "~5 eV",
+          "> 5 eV"
+        ],
+        "a": "A",
+        "e": "Conduction band overlaps valence band in conductors."
+      },
+      {
+        "q": "Energy band gap in insulators is:",
+        "o": [
+          "> 5 eV",
+          "~1 eV",
+          "zero",
+          "0.1 eV"
+        ],
+        "a": "A",
+        "e": "Insulators: Eg > 5 eV (diamond ~6 eV)."
+      },
+      {
+        "q": "Energy band gap in semiconductors is:",
+        "o": [
+          "~1 eV",
+          "~10 eV",
+          "zero",
+          "0.01 eV"
+        ],
+        "a": "A",
+        "e": "Semiconductors: Eg ≈ 1 eV (Si 1.1 eV, Ge 0.7 eV)."
+      },
+      {
+        "q": "Band gap of silicon is about:",
+        "o": [
+          "1.1 eV",
+          "0.7 eV",
+          "1.43 eV",
+          "3 eV"
+        ],
+        "a": "A",
+        "e": "Si: Eg ≈ 1.1 eV."
+      },
+      {
+        "q": "Band gap of germanium is about:",
+        "o": [
+          "0.7 eV",
+          "1.1 eV",
+          "1.43 eV",
+          "3 eV"
+        ],
+        "a": "A",
+        "e": "Ge: Eg ≈ 0.7 eV."
+      },
+      {
+        "q": "Band gap of GaAs is about:",
+        "o": [
+          "1.43 eV",
+          "1.1 eV",
+          "0.7 eV",
+          "3 eV"
+        ],
+        "a": "A",
+        "e": "GaAs: Eg ≈ 1.43 eV."
+      },
+      {
+        "q": "In an intrinsic semiconductor, number of electrons equals:",
+        "o": [
+          "number of holes",
+          "twice the holes",
+          "half the holes",
+          "zero holes"
+        ],
+        "a": "A",
+        "e": "n_e = n_h in intrinsic."
+      },
+      {
+        "q": "Intrinsic semiconductor at 0 K behaves as:",
+        "o": [
+          "insulator",
+          "conductor",
+          "superconductor",
+          "semiconductor"
+        ],
+        "a": "A",
+        "e": "No free carriers at 0 K → insulator."
+      },
+      {
+        "q": "Doping means:",
+        "o": [
+          "adding impurities to pure semiconductor",
+          "removing impurities",
+          "melting semiconductor",
+          "freezing semiconductor"
+        ],
+        "a": "A",
+        "e": "Adding controlled impurities → extrinsic."
+      },
+      {
+        "q": "Pentavalent impurity for n-type:",
+        "o": [
+          "P, As, Sb, Bi",
+          "B, Al, Ga, In",
+          "C, Si, Ge",
+          "Na, K, Li"
+        ],
+        "a": "A",
+        "e": "Pentavalent → donor → n-type."
+      },
+      {
+        "q": "Trivalent impurity for p-type:",
+        "o": [
+          "B, Al, Ga, In",
+          "P, As, Sb",
+          "C, Si, Ge",
+          "Na, K, Li"
+        ],
+        "a": "A",
+        "e": "Trivalent → acceptor → p-type."
+      },
+      {
+        "q": "In n-type semiconductor, majority carriers are:",
+        "o": [
+          "electrons",
+          "holes",
+          "both equal",
+          "protons"
+        ],
+        "a": "A",
+        "e": "n-type → electrons majority."
+      },
+      {
+        "q": "In p-type semiconductor, majority carriers are:",
+        "o": [
+          "holes",
+          "electrons",
+          "both equal",
+          "neutrons"
+        ],
+        "a": "A",
+        "e": "p-type → holes majority."
+      },
+      {
+        "q": "Fermi level in n-type semiconductor is:",
+        "o": [
+          "close to conduction band",
+          "close to valence band",
+          "in the middle",
+          "outside band"
+        ],
+        "a": "A",
+        "e": "n-type: E_F near conduction band."
+      },
+      {
+        "q": "Fermi level in p-type semiconductor is:",
+        "o": [
+          "close to valence band",
+          "close to conduction band",
+          "in the middle",
+          "outside"
+        ],
+        "a": "A",
+        "e": "p-type: E_F near valence band."
+      },
+      {
+        "q": "Number of free electrons in an intrinsic semiconductor per unit volume is:",
+        "o": [
+          "n_i",
+          "2n_i",
+          "n_i²",
+          "0"
+        ],
+        "a": "A",
+        "e": "Equal to holes = n_i."
+      },
+      {
+        "q": "Mass action law: n_e × n_h =",
+        "o": [
+          "n_i²",
+          "n_i",
+          "2n_i",
+          "0"
+        ],
+        "a": "A",
+        "e": "n_e·n_h = n_i²."
+      },
+      {
+        "q": "In extrinsic semiconductor, conductivity is:",
+        "o": [
+          "higher than intrinsic",
+          "lower than intrinsic",
+          "same as intrinsic",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Doping increases conductivity."
+      },
+      {
+        "q": "p-n junction is formed by:",
+        "o": [
+          "joining p-type and n-type semiconductors",
+          "melting p-type and n-type",
+          "cutting a semiconductor",
+          "doping only one side"
+        ],
+        "a": "A",
+        "e": "Joining p and n semiconductors."
+      },
+      {
+        "q": "Depletion region in a p-n junction has:",
+        "o": [
+          "no mobile charge carriers",
+          "many free electrons",
+          "many holes",
+          "excess protons"
+        ],
+        "a": "A",
+        "e": "Depletion region lacks mobile carriers."
+      },
+      {
+        "q": "Barrier potential of a silicon p-n junction is about:",
+        "o": [
+          "0.7 V",
+          "0.3 V",
+          "1.1 V",
+          "5 V"
+        ],
+        "a": "A",
+        "e": "Si: ~0.7 V."
+      },
+      {
+        "q": "Barrier potential of a germanium p-n junction is about:",
+        "o": [
+          "0.3 V",
+          "0.7 V",
+          "1.1 V",
+          "5 V"
+        ],
+        "a": "A",
+        "e": "Ge: ~0.3 V."
+      },
+      {
+        "q": "Width of depletion layer in a p-n junction:",
+        "o": [
+          "~10⁻⁶ m",
+          "~10⁻¹⁰ m",
+          "~10⁻² m",
+          "~1 m"
+        ],
+        "a": "A",
+        "e": "≈ 1 μm."
+      },
+      {
+        "q": "In forward bias, the p-n junction offers:",
+        "o": [
+          "low resistance",
+          "high resistance",
+          "infinite resistance",
+          "zero resistance"
+        ],
+        "a": "A",
+        "e": "Forward → low resistance → current flows."
+      },
+      {
+        "q": "In reverse bias, the p-n junction offers:",
+        "o": [
+          "high resistance",
+          "low resistance",
+          "zero resistance",
+          "negative resistance"
+        ],
+        "a": "A",
+        "e": "Reverse → high resistance → negligible current."
+      },
+      {
+        "q": "In forward bias, the width of depletion region:",
+        "o": [
+          "decreases",
+          "increases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "A",
+        "e": "Forward bias narrows depletion region."
+      },
+      {
+        "q": "In reverse bias, the width of depletion region:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "A",
+        "e": "Reverse bias widens depletion region."
+      },
+      {
+        "q": "Forward current in a diode is due to:",
+        "o": [
+          "majority carriers",
+          "minority carriers",
+          "both equally",
+          "only protons"
+        ],
+        "a": "A",
+        "e": "Forward current → majority carriers."
+      },
+      {
+        "q": "Reverse saturation current is due to:",
+        "o": [
+          "minority carriers",
+          "majority carriers",
+          "both",
+          "electrons only"
+        ],
+        "a": "A",
+        "e": "Reverse current → minority carriers."
+      },
+      {
+        "q": "Reverse current in a diode depends on:",
+        "o": [
+          "temperature",
+          "forward voltage",
+          "size of diode",
+          "colour"
+        ],
+        "a": "A",
+        "e": "Reverse current strongly depends on temperature."
+      },
+      {
+        "q": "A diode is used as:",
+        "o": [
+          "rectifier",
+          "amplifier",
+          "oscillator",
+          "transformer"
+        ],
+        "a": "A",
+        "e": "Diode → rectifier."
+      },
+      {
+        "q": "Half-wave rectifier uses:",
+        "o": [
+          "one diode",
+          "two diodes",
+          "four diodes",
+          "no diode"
+        ],
+        "a": "A",
+        "e": "Half-wave: 1 diode."
+      },
+      {
+        "q": "Full-wave rectifier (center-tap) uses:",
+        "o": [
+          "two diodes",
+          "one diode",
+          "four diodes",
+          "six diodes"
+        ],
+        "a": "A",
+        "e": "Center-tap full wave: 2 diodes."
+      },
+      {
+        "q": "Bridge rectifier uses:",
+        "o": [
+          "four diodes",
+          "two diodes",
+          "one diode",
+          "three diodes"
+        ],
+        "a": "A",
+        "e": "Bridge: 4 diodes."
+      },
+      {
+        "q": "In half-wave rectifier, output frequency = input frequency ×",
+        "o": [
+          "1",
+          "2",
+          "1/2",
+          "4"
+        ],
+        "a": "A",
+        "e": "Half-wave output freq = input freq."
+      },
+      {
+        "q": "In full-wave rectifier, output frequency = input frequency ×",
+        "o": [
+          "2",
+          "1",
+          "1/2",
+          "4"
+        ],
+        "a": "A",
+        "e": "Full-wave output freq = 2 × input freq."
+      },
+      {
+        "q": "Ripple factor of half-wave rectifier is:",
+        "o": [
+          "1.21",
+          "0.48",
+          "0.5",
+          "2"
+        ],
+        "a": "A",
+        "e": "Half-wave ripple factor ≈ 1.21."
+      },
+      {
+        "q": "Ripple factor of full-wave rectifier is:",
+        "o": [
+          "0.48",
+          "1.21",
+          "0.5",
+          "2"
+        ],
+        "a": "A",
+        "e": "Full-wave ripple factor ≈ 0.48."
+      },
+      {
+        "q": "Rectification efficiency of half-wave rectifier is about:",
+        "o": [
+          "40.6%",
+          "81.2%",
+          "100%",
+          "50%"
+        ],
+        "a": "A",
+        "e": "Half-wave max efficiency ≈ 40.6%."
+      },
+      {
+        "q": "Rectification efficiency of full-wave rectifier is about:",
+        "o": [
+          "81.2%",
+          "40.6%",
+          "100%",
+          "50%"
+        ],
+        "a": "A",
+        "e": "Full-wave max efficiency ≈ 81.2%."
+      },
+      {
+        "q": "A filter in a rectifier circuit is used to:",
+        "o": [
+          "reduce ripple",
+          "increase ripple",
+          "rectify",
+          "amplify"
+        ],
+        "a": "A",
+        "e": "Filter smooths rectified output."
+      },
+      {
+        "q": "Capacitor filter in a rectifier:",
+        "o": [
+          "smooths output voltage",
+          "amplifies",
+          "rectifies",
+          "oscillates"
+        ],
+        "a": "A",
+        "e": "Capacitor filter smooths DC."
+      },
+      {
+        "q": "Zener diode is always used in:",
+        "o": [
+          "reverse bias",
+          "forward bias",
+          "zero bias",
+          "AC bias"
+        ],
+        "a": "A",
+        "e": "Zener operates in reverse breakdown."
+      },
+      {
+        "q": "Zener breakdown occurs at:",
+        "o": [
+          "a sharp reverse voltage",
+          "forward voltage",
+          "zero voltage",
+          "negative current"
+        ],
+        "a": "A",
+        "e": "Sharp breakdown voltage V_Z."
+      },
+      {
+        "q": "In Zener breakdown, current increases sharply with:",
+        "o": [
+          "almost constant voltage",
+          "increasing voltage",
+          "zero voltage",
+          "no change"
+        ],
+        "a": "A",
+        "e": "Voltage constant at V_Z."
+      },
+      {
+        "q": "Zener diode is used as:",
+        "o": [
+          "voltage regulator",
+          "rectifier",
+          "amplifier",
+          "oscillator"
+        ],
+        "a": "A",
+        "e": "Zener → voltage regulator."
+      },
+      {
+        "q": "Avalanche breakdown occurs in:",
+        "o": [
+          "lightly doped diodes at high reverse voltage",
+          "heavily doped diodes at low reverse voltage",
+          "forward biased diodes",
+          "only LEDs"
+        ],
+        "a": "A",
+        "e": "Avalanche → lightly doped, high V; Zener → heavily doped, low V."
+      },
+      {
+        "q": "LED stands for:",
+        "o": [
+          "Light Emitting Diode",
+          "Light Energy Diode",
+          "Linear Emission Diode",
+          "Low Energy Diode"
+        ],
+        "a": "A",
+        "e": "Light Emitting Diode."
+      },
+      {
+        "q": "LED is always used in:",
+        "o": [
+          "forward bias",
+          "reverse bias",
+          "zero bias",
+          "AC only"
+        ],
+        "a": "A",
+        "e": "LEDs operate in forward bias."
+      },
+      {
+        "q": "LED is made of:",
+        "o": [
+          "direct band gap semiconductors",
+          "indirect band gap semiconductors",
+          "metals",
+          "insulators"
+        ],
+        "a": "A",
+        "e": "Direct band gap (GaAs, GaP) for light emission."
+      },
+      {
+        "q": "Colour of LED depends on:",
+        "o": [
+          "band gap of material",
+          "temperature",
+          "current only",
+          "size"
+        ],
+        "a": "A",
+        "e": "Eg determines λ of emitted light."
+      },
+      {
+        "q": "Photodiode is used in:",
+        "o": [
+          "reverse bias",
+          "forward bias",
+          "zero bias",
+          "AC only"
+        ],
+        "a": "A",
+        "e": "Photodiode operates in reverse bias."
+      },
+      {
+        "q": "In a photodiode, reverse current increases with:",
+        "o": [
+          "intensity of light",
+          "forward voltage",
+          "resistance",
+          "temperature only"
+        ],
+        "a": "A",
+        "e": "More light → more carriers → more reverse current."
+      },
+      {
+        "q": "Solar cell is based on:",
+        "o": [
+          "photovoltaic effect",
+          "photoelectric emission",
+          "thermoelectric effect",
+          "piezoelectric effect"
+        ],
+        "a": "A",
+        "e": "Solar cell → photovoltaic effect."
+      },
+      {
+        "q": "Solar cell is a:",
+        "o": [
+          "p-n junction without external bias",
+          "reverse biased diode",
+          "transistor",
+          "Zener diode"
+        ],
+        "a": "A",
+        "e": "Solar cell = p-n junction operating without external bias."
+      },
+      {
+        "q": "Solar cell generates emf when:",
+        "o": [
+          "solar radiation falls on p-n junction",
+          "reverse biased",
+          "forward biased",
+          "heated"
+        ],
+        "a": "A",
+        "e": "Photovoltaic generation."
+      },
+      {
+        "q": "Solar cell is made of:",
+        "o": [
+          "Si or GaAs",
+          "Ge or Cu",
+          "Al or Fe",
+          "C or B"
+        ],
+        "a": "A",
+        "e": "Si (Eg 1.1 eV) and GaAs (Eg 1.43 eV) are ideal."
+      },
+      {
+        "q": "Which of the following is not a semiconductor device?",
+        "o": [
+          "Transformer",
+          "Diode",
+          "Transistor",
+          "LED"
+        ],
+        "a": "A",
+        "e": "Transformer is electromagnetic device."
+      },
+      {
+        "q": "A transistor has how many terminals?",
+        "o": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ],
+        "a": "A",
+        "e": "Emitter, Base, Collector."
+      },
+      {
+        "q": "A transistor has how many junctions?",
+        "o": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "a": "A",
+        "e": "Two p-n junctions."
+      },
+      {
+        "q": "In a transistor, emitter is:",
+        "o": [
+          "heavily doped",
+          "lightly doped",
+          "moderately doped",
+          "undoped"
+        ],
+        "a": "A",
+        "e": "Emitter heavily doped to inject carriers."
+      },
+      {
+        "q": "In a transistor, base is:",
+        "o": [
+          "thin and lightly doped",
+          "thick and heavily doped",
+          "thick and lightly doped",
+          "thin and heavily doped"
+        ],
+        "a": "A",
+        "e": "Base is thin and lightly doped."
+      },
+      {
+        "q": "In a transistor, collector is:",
+        "o": [
+          "moderately doped and larger in size",
+          "thin and lightly doped",
+          "heavily doped",
+          "small in size"
+        ],
+        "a": "A",
+        "e": "Collector is moderately doped, larger to dissipate heat."
+      },
+      {
+        "q": "Transistor works as an amplifier in:",
+        "o": [
+          "active region",
+          "saturation region",
+          "cut-off region",
+          "breakdown region"
+        ],
+        "a": "A",
+        "e": "Active region → amplification."
+      },
+      {
+        "q": "In a transistor amplifier, input is applied at:",
+        "o": [
+          "base-emitter junction (forward bias)",
+          "collector-base junction (reverse bias)",
+          "emitter-collector",
+          "base-collector"
+        ],
+        "a": "A",
+        "e": "Input at forward-biased BE junction; output at reverse-biased CB."
+      },
+      {
+        "q": "Emitter current I_E equals:",
+        "o": [
+          "I_B + I_C",
+          "I_B − I_C",
+          "I_C − I_B",
+          "I_B × I_C"
+        ],
+        "a": "A",
+        "e": "I_E = I_B + I_C."
+      },
+      {
+        "q": "Relation: α =",
+        "o": [
+          "I_C/I_E",
+          "I_E/I_C",
+          "I_C/I_B",
+          "I_B/I_C"
+        ],
+        "a": "A",
+        "e": "α = I_C/I_E (current gain in CB)."
+      },
+      {
+        "q": "Relation: β =",
+        "o": [
+          "I_C/I_B",
+          "I_B/I_C",
+          "I_C/I_E",
+          "I_E/I_C"
+        ],
+        "a": "A",
+        "e": "β = I_C/I_B (current gain in CE)."
+      },
+      {
+        "q": "Relation between α and β:",
+        "o": [
+          "β = α/(1−α)",
+          "β = α/(1+α)",
+          "β = α",
+          "β = 1−α"
+        ],
+        "a": "A",
+        "e": "β = α/(1−α)."
+      },
+      {
+        "q": "Relation between β and γ (current gain CC):",
+        "o": [
+          "γ = 1+β",
+          "γ = 1−β",
+          "γ = β",
+          "γ = β/(1+β)"
+        ],
+        "a": "A",
+        "e": "γ = 1+β."
+      },
+      {
+        "q": "Transistor configurations: CB has:",
+        "o": [
+          "current gain < 1",
+          "current gain > 1",
+          "voltage gain < 1",
+          "power gain > 100"
+        ],
+        "a": "A",
+        "e": "CB current gain α < 1; voltage gain high."
+      },
+      {
+        "q": "Which configuration is best for voltage amplification?",
+        "o": [
+          "Common emitter",
+          "Common base",
+          "Common collector",
+          "Any"
+        ],
+        "a": "A",
+        "e": "CE has high voltage and power gain."
+      },
+      {
+        "q": "Which configuration is best for impedance matching?",
+        "o": [
+          "Common collector",
+          "Common emitter",
+          "Common base",
+          "Any"
+        ],
+        "a": "A",
+        "e": "CC (emitter follower) → impedance matching."
+      },
+      {
+        "q": "Which configuration has highest power gain?",
+        "o": [
+          "Common emitter",
+          "Common base",
+          "Common collector",
+          "all equal"
+        ],
+        "a": "A",
+        "e": "CE has highest power gain."
+      },
+      {
+        "q": "Transistor as a switch works between:",
+        "o": [
+          "cut-off and saturation",
+          "active and saturation",
+          "cut-off and active",
+          "only active"
+        ],
+        "a": "A",
+        "e": "Switch → cut-off (OFF) and saturation (ON)."
+      },
+      {
+        "q": "In cut-off region, transistor behaves as:",
+        "o": [
+          "open switch",
+          "closed switch",
+          "amplifier",
+          "resistor"
+        ],
+        "a": "A",
+        "e": "Cut-off → open switch (no current)."
+      },
+      {
+        "q": "In saturation region, transistor behaves as:",
+        "o": [
+          "closed switch",
+          "open switch",
+          "amplifier",
+          "resistor"
+        ],
+        "a": "A",
+        "e": "Saturation → closed switch."
+      },
+      {
+        "q": "Which logic gate has output always HIGH except when all inputs HIGH?",
+        "o": [
+          "NAND",
+          "AND",
+          "OR",
+          "NOR"
+        ],
+        "a": "A",
+        "e": "NAND = NOT(AND)."
+      },
+      {
+        "q": "Which logic gate has output always LOW except when all inputs LOW?",
+        "o": [
+          "NOR",
+          "OR",
+          "AND",
+          "NAND"
+        ],
+        "a": "A",
+        "e": "NOR = NOT(OR)."
+      },
+      {
+        "q": "Boolean expression for OR gate:",
+        "o": [
+          "Y = A + B",
+          "Y = A·B",
+          "Y = (A·B)'",
+          "Y = (A+B)'"
+        ],
+        "a": "A",
+        "e": "OR: Y = A + B."
+      },
+      {
+        "q": "Boolean expression for AND gate:",
+        "o": [
+          "Y = A·B",
+          "Y = A + B",
+          "Y = (A·B)'",
+          "Y = (A+B)'"
+        ],
+        "a": "A",
+        "e": "AND: Y = A·B."
+      },
+      {
+        "q": "Boolean expression for NOT gate:",
+        "o": [
+          "Y = A'",
+          "Y = A",
+          "Y = A·A",
+          "Y = A + A"
+        ],
+        "a": "A",
+        "e": "NOT: Y = Ā."
+      },
+      {
+        "q": "Boolean expression for XOR gate:",
+        "o": [
+          "Y = A⊕B = AB' + A'B",
+          "Y = AB",
+          "Y = A+B",
+          "Y = A·B'"
+        ],
+        "a": "A",
+        "e": "XOR = A·B' + A'·B."
+      },
+      {
+        "q": "Boolean expression for XNOR gate:",
+        "o": [
+          "Y = (A⊕B)' = AB + A'B'",
+          "Y = AB",
+          "Y = A+B",
+          "Y = AB'"
+        ],
+        "a": "A",
+        "e": "XNOR = AB + A'B'."
+      },
+      {
+        "q": "NOR gate is formed by:",
+        "o": [
+          "OR followed by NOT",
+          "AND followed by NOT",
+          "NOT followed by OR",
+          "NOT followed by AND"
+        ],
+        "a": "A",
+        "e": "NOR = OR + NOT."
+      },
+      {
+        "q": "NAND gate is formed by:",
+        "o": [
+          "AND followed by NOT",
+          "OR followed by NOT",
+          "NOT + AND",
+          "NOT + OR"
+        ],
+        "a": "A",
+        "e": "NAND = AND + NOT."
+      },
+      {
+        "q": "Which gate is called universal gate?",
+        "o": [
+          "NAND",
+          "AND",
+          "OR",
+          "XOR"
+        ],
+        "a": "A",
+        "e": "NAND is universal; also NOR."
+      },
+      {
+        "q": "Number of NAND gates needed for NOT gate:",
+        "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "a": "A",
+        "e": "1 NAND with both inputs tied = NOT."
+      },
+      {
+        "q": "Number of NAND gates needed for OR gate:",
+        "o": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "a": "A",
+        "e": "3 NAND gates → OR."
+      },
+      {
+        "q": "Truth table of AND: (0,0),(0,1),(1,0),(1,1) →",
+        "o": [
+          "0,0,0,1",
+          "0,1,1,1",
+          "0,1,1,0",
+          "1,1,1,1"
+        ],
+        "a": "A",
+        "e": "AND output HIGH only when both inputs HIGH."
+      },
+      {
+        "q": "Truth table of OR:",
+        "o": [
+          "0,1,1,1",
+          "0,0,0,1",
+          "0,1,1,0",
+          "1,1,1,1"
+        ],
+        "a": "A",
+        "e": "OR output HIGH if any input HIGH."
+      },
+      {
+        "q": "Truth table of NOT:",
+        "o": [
+          "1,0",
+          "0,1",
+          "0,0",
+          "1,1"
+        ],
+        "a": "A",
+        "e": "NOT inverts input."
+      },
+      {
+        "q": "Truth table of XOR:",
+        "o": [
+          "0,1,1,0",
+          "0,0,0,1",
+          "0,1,1,1",
+          "1,1,1,1"
+        ],
+        "a": "A",
+        "e": "XOR → output HIGH when inputs differ."
+      },
+      {
+        "q": "Truth table of XNOR:",
+        "o": [
+          "1,0,0,1",
+          "0,1,1,0",
+          "0,0,0,1",
+          "1,1,1,1"
+        ],
+        "a": "A",
+        "e": "XNOR → output HIGH when inputs same."
+      },
+      {
+        "q": "Half adder can be made using:",
+        "o": [
+          "XOR and AND gates",
+          "XOR only",
+          "OR only",
+          "NOT only"
+        ],
+        "a": "A",
+        "e": "Sum = XOR; Carry = AND."
+      },
+      {
+        "q": "In a half adder, sum =",
+        "o": [
+          "A⊕B",
+          "A·B",
+          "A+B",
+          "A'B"
+        ],
+        "a": "A",
+        "e": "Sum = XOR of A and B."
+      },
+      {
+        "q": "In a half adder, carry =",
+        "o": [
+          "A·B",
+          "A⊕B",
+          "A+B",
+          "A'B"
+        ],
+        "a": "A",
+        "e": "Carry = AND of A and B."
+      },
+      {
+        "q": "Logic gate with two inputs A = 0, B = 1. AND output:",
+        "o": [
+          "0",
+          "1",
+          "A",
+          "B"
+        ],
+        "a": "A",
+        "e": "AND: 0·1 = 0."
+      },
+      {
+        "q": "Logic gate with A = 1, B = 0. OR output:",
+        "o": [
+          "1",
+          "0",
+          "A",
+          "B"
+        ],
+        "a": "A",
+        "e": "OR: 1+0 = 1."
+      },
+      {
+        "q": "NAND gate with A = 0, B = 0. Output:",
+        "o": [
+          "1",
+          "0",
+          "A",
+          "B"
+        ],
+        "a": "A",
+        "e": "NAND: (0·0)' = 0' = 1."
+      },
+      {
+        "q": "NOR gate with A = 1, B = 1. Output:",
+        "o": [
+          "0",
+          "1",
+          "A",
+          "B"
+        ],
+        "a": "A",
+        "e": "NOR: (1+1)' = 1' = 0."
+      }
+    ]
   }
 };
