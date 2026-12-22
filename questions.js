@@ -534,4 +534,44 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch10: {
+    title: "Ch 10 – Wave Optics",
+    sectionA: {
+      title: "Section A – Wave Theory & Huygen's Principle (2 Qs)",
+      questions: [
+        { q: "The wavefront due to a point source at a finite distance from the source is:", o: ["Plane","Circular","Cylindrical","Spherical"], a: "D", e: "Point source at finite distance → spherical wavefront." },
+        { q: "The concept of secondary wavelets was given by:", o: ["Fresnel","Maxwell","Huygens","Newton"], a: "C", e: "Huygens gave the concept of secondary wavelets." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Interference, Diffraction & Polarisation (24 Qs)",
+      questions: [
+        { q: "Interference of light is the redistribution of which of the following physical quantities?", o: ["Frequency","Intensity","Wave-length","Speed"], a: "B", e: "Interference redistributes light intensity." },
+        { q: "Width of interference fringe is:", o: ["β = λD/d","β = d/(Dλ)","β = dλ/D","β = d·D·λ"], a: "A", e: "β = λD/d." },
+        { q: "The value of maximum amplitude produced due to interference of two waves is given by y₁ = 4 sin ωt and y₂ = 3 cos ωt:", o: ["7","5","1","25"], a: "B", e: "A_max = √(4² + 3²) = 5." },
+        { q: "The phase difference φ is related to path difference Δx by:", o: ["(λ/π)φ","(π/λ)φ","(λ/2π)φ","(2π/λ)φ"], a: "C", e: "Δx = (λ/2π)φ." },
+        { q: "Brewster's law is:", o: ["μ = sin i_p","μ = cos i_p","μ = tan i_p","μ = tan² i_p"], a: "C", e: "μ = tan i_p." },
+        { q: "The colour of a thin film is due to:", o: ["scattering","interference","dispersion","diffraction"], a: "B", e: "Thin film colours → interference." },
+        { q: "Match Column I with Column II: (i) Brewster's law (ii) Liquid lens (iii) Chromatic Aberration (iv) Young's double slit experiment with (A) Interference (B) Defect of image (C) Polarisation (D) Human eye:", o: ["(i)-(C), (ii)-(D), (iii)-(B), (iv)-(A)","(i)-(A), (ii)-(B), (iii)-(C), (iv)-(D)","(i)-(B), (ii)-(C), (iii)-(D), (iv)-(A)","(i)-(D), (ii)-(A), (iii)-(B), (iv)-(C)"], a: "A", e: "Brewster → Polarisation; Liquid lens → Human eye; Chromatic aberration → Defect of image; YDSE → Interference." },
+        { q: "In YDSE, light waves from two coherent sources have intensity ratio 81:1. The ratio of maxima and minima in the interference pattern is:", o: ["9 : 1","81 : 1","25 : 16","16 : 25"], a: "C", e: "a/b = 9/1 → I_max/I_min = ((9+1)/(9−1))² = (10/8)² = 25/16." },
+        { q: "The ratio of amplitude of light waves from two sources (intensity ratio 81:1) is:", o: ["9 : 1","81 : 1","1 : 9","1 : 81"], a: "A", e: "a₁/a₂ = √(I₁/I₂) = √81 = 9:1." },
+        { q: "For maximum intensity the value of cosφ is:", o: ["−1","+1","∝","0"], a: "B", e: "Max intensity at cosφ = +1 (φ = 0)." },
+        { q: "The reason for the phenomenon of interference is:", o: ["Phase difference","Change in amplitude","Velocity change","Intensity change"], a: "A", e: "Interference arises due to phase difference." },
+        { q: "Which is used to produce polarised light?", o: ["Prism of flint glass","NaCl prism","Nicol prism","Biprism"], a: "C", e: "Nicol prism produces polarised light." },
+        { q: "The width of diffraction fringes is .......... to the width of interference fringes.", o: ["equal","unequal","Similar","None of these"], a: "B", e: "Width of diffraction fringes is unequal to interference fringes." },
+        { q: "When the distance between source of light and screen is increased, then fringe width:", o: ["increases","decreases","remains same","none of these"], a: "A", e: "β ∝ D → increases." },
+        { q: "Light is a transverse wave because it shows:", o: ["Reflection","Polarization","Interference","Diffraction"], a: "B", e: "Polarisation proves transverse nature." },
+        { q: "The fringe width in interference of light due to two coherent sources is:", o: ["proportional to wavelength","inversely proportional to wavelength","proportional to square of wavelength","inversely proportional to square of wavelength"], a: "A", e: "β ∝ λ." },
+        { q: "Two sources of monochromatic light is coherent, when their:", o: ["intensities are equal","amplitudes are equal","phases are equal","none of these"], a: "C", e: "Coherent sources → constant/equal phase relation." },
+        { q: "Two light waves of equal amplitude and equal wavelengths are superimposed. The amplitude of the resultant wave will be maximum when phase difference between them is:", o: ["zero","π/4","π/2","π"], a: "A", e: "Max amplitude at phase difference = zero." },
+        { q: "In polarised light the angle between plane of vibration and plane of polarization is:", o: ["0°","45°","90°","180°"], a: "C", e: "Planes are mutually perpendicular → 90°." },
+        { q: "The bubble of soap appears coloured due to:", o: ["diffraction","polarization","interference","reflection"], a: "C", e: "Interference in thin film." },
+        { q: "Which of the following cannot be polarized?", o: ["Sound waves","Light waves","Radio waves","X-rays"], a: "A", e: "Sound is longitudinal → cannot be polarised." },
+        { q: "For destructive interference, the path difference should be equal to:", o: ["nλ","(2n + 1)λ/2","zero","infinity"], a: "B", e: "Destructive → odd multiple of λ/2." },
+        { q: "Coherent sources are those sources for which:", o: ["phase difference remains constant","amplitude remains constant","both phase difference and frequency remain constant","frequency remains constant"], a: "D", e: "As per book key: (D) frequency remains constant." },
+        { q: "Natural light from the sun is:", o: ["polarised","unpolarised","partially polarised","linearly polarised"], a: "B", e: "Sunlight is unpolarised." }
+      ]
+    }
+  }
 };
