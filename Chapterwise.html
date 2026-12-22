@@ -2012,9 +2012,9 @@ function renderHistory() {
   if (!area || !list) return;
   if (hist.length === 0) { area.style.display = 'none'; return; }
   area.style.display = 'block';
-  list.innerHTML = hist.map(h => {
+  list.innerHTML = hist.map((h, idx) => {
     const cls = h.pct >= 70 ? 'ok' : (h.pct >= 40 ? 'mid' : 'low');
-    return `<div class="history-card"><div class="flex justify-between items-center"><div><div class="font-bold text-sm">${h.chapter}</div><div class="text-xs" style="color: var(--muted)">${h.section} · ${h.date}</div></div><div class="score-badge ${cls}">${h.pct}%</div></div></div>`;
+    return `<div class="history-card" onclick="resumeHistory(${idx})" style="cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px -8px rgba(37,99,235,.35)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div class="flex justify-between items-center"><div><div class="font-bold text-sm">${h.chapter}</div><div class="text-xs" style="color: var(--muted)">${h.section} · ${h.date}</div></div><div class="score-badge ${cls}">${h.pct}%</div></div></div>`;
   }).join('');
 }
 
@@ -3259,6 +3259,55 @@ function aiQuickAction(type) {
     }
   } catch(e){}
 })();
+
+// ===== Resume from Recent Tests (click → same chapter + same section) =====
+function resumeHistory(idx) {
+  const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+  const h = hist[idx];
+  if (!h) return;
+
+  // Section label → tab key
+  const sectionMap = {
+    'Section A': 'sectionA',
+    'Section B': 'sectionB',
+    'Section C': 'sectionC',
+    'AI Questions': 'ai'
+  };
+  const tab = sectionMap[h.section] || 'sectionA';
+
+  // Chapter title → chapter key (search pyqData)
+  let chKey = null;
+  if (typeof pyqData !== 'undefined') {
+    for (const k in pyqData) {
+      if (pyqData[k].title === h.chapter) { chKey = k; break; }
+    }
+  }
+  if (!chKey) { alert('Chapter not found in current data'); return; }
+
+  // Confirm
+  if (!confirm(`Go back to ${h.chapter} — ${h.section}?\n\n(Aapka naya test start hoga is section me)`)) return;
+
+  // Name check (agar saved nahi hai toh prompt)
+  if (!userName || userName === 'Anonymous') {
+    const saved = localStorage.getItem('studycare_username');
+    if (saved) userName = saved;
+  }
+
+  // Start chapter
+  startChapter(chKey);
+
+  // Switch to correct section (thoda delay ke baad, DOM ready hone par)
+  setTimeout(() => {
+    if (currentTab !== tab) {
+      // Tab available hai ya nahi check karo
+      if (getSectionQuestions(tab).length > 0) {
+        switchTab(tab);
+      } else {
+        alert('Is section me abhi questions nahi hain.');
+      }
+    }
+  }, 300);
+}
 </script>
 
 <!-- Studycare AI Explanation Modal -->
