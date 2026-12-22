@@ -956,6 +956,52 @@ tailwind.config = {
     color: #fff !important;
   }
 
+
+  /* ===== Recent Tests: 3D cards + scroll ===== */
+  #history-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #a5b4fc #eef2ff;
+  }
+  #history-list::-webkit-scrollbar { width: 6px; }
+  #history-list::-webkit-scrollbar-track { background: #eef2ff; border-radius: 999px; }
+  #history-list::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #818cf8, #6366f1); border-radius: 999px; }
+
+  .history-card {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff 0%, #eef3ff 100%) !important;
+    border: 1.5px solid #d0dfff !important;
+    border-radius: 16px !important;
+    padding: 14px 16px !important;
+    margin-bottom: 10px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 2px 0 #c3d4ff,
+      0 4px 0 #aec4ff,
+      0 8px 20px -6px rgba(37,99,235,.3) !important;
+    transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease !important;
+    cursor: pointer;
+  }
+  .history-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 3px 0 #c3d4ff,
+      0 6px 0 #aec4ff,
+      0 14px 28px -8px rgba(37,99,235,.45) !important;
+  }
+  .history-card:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(37,99,235,.2), 0 1px 0 #aec4ff !important;
+  }
+  .dark .history-card {
+    background: linear-gradient(145deg, #1a2234 0%, #131a2c 100%) !important;
+    border-color: #263552 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 20px -6px rgba(0,0,0,.5) !important;
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -2014,7 +2060,7 @@ function renderHistory() {
   area.style.display = 'block';
   list.innerHTML = hist.map((h, idx) => {
     const cls = h.pct >= 70 ? 'ok' : (h.pct >= 40 ? 'mid' : 'low');
-    return `<div class="history-card" onclick="resumeHistory(${idx})" style="cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px -8px rgba(37,99,235,.35)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div class="flex justify-between items-center"><div><div class="font-bold text-sm">${h.chapter}</div><div class="text-xs" style="color: var(--muted)">${h.section} · ${h.date}</div></div><div class="score-badge ${cls}">${h.pct}%</div></div></div>`;
+    return `<div class="history-card" onclick="resumeHistory(${idx})" style="cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;" ><div class="flex justify-between items-center"><div><div class="font-bold text-sm">${h.chapter}</div><div class="text-xs" style="color: var(--muted)">${h.section} · ${h.date}</div></div><div class="score-badge ${cls}">${h.pct}%</div></div></div>`;
   }).join('');
 }
 
@@ -3285,16 +3331,11 @@ function resumeHistory(idx) {
   }
   if (!chKey) { alert('Chapter not found in current data'); return; }
 
-  // Confirm
-  if (!confirm(`Go back to ${h.chapter} — ${h.section}?\n\n(Aapka naya test start hoga is section me)`)) return;
-
-  // Name check (agar saved nahi hai toh prompt)
+  // Direct jump — no confirm, no alert
   if (!userName || userName === 'Anonymous') {
     const saved = localStorage.getItem('studycare_username');
     if (saved) userName = saved;
   }
-
-  // Start chapter
   startChapter(chKey);
 
   // Switch to correct section (thoda delay ke baad, DOM ready hone par)
