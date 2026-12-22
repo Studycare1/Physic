@@ -1213,7 +1213,7 @@ loadChatMessages = function() {
       html += `<div data-msgid="${m.id}" style="display:flex;justify-content:${isAdmin?'flex-end':'flex-start'};margin-bottom:10px;">
         <div style="max-width:80%;padding:10px 14px;border-radius:16px 16px ${isAdmin?'4px 16px':'16px 4px'};background:${isAdmin?'linear-gradient(180deg,#4f9dff,#2563eb)':'#fff'};color:${isAdmin?'#fff':'#0f172a'};box-shadow:0 2px 8px rgba(0,0,0,.12);">
           ${replyHtml}${imgHtml}
-          <div>${esc(m.text)}${editedTag}</div>
+          <div>${typeof renderAdminMsgContent === "function" ? renderAdminMsgContent(m) : esc(m.text)}${editedTag}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
             <div style="font-size:10px;opacity:.75;">${timeStr}${seenStr}</div>
             <div class="msg-actions">
@@ -1244,6 +1244,21 @@ loadChatMessages = function() {
     });
   });
 };
+
+// Render result card in admin chat if isResultCard
+function renderAdminMsgContent(m) {
+  if (m.isResultCard && m.resultData) {
+    const r = m.resultData;
+    return `<div style="background:linear-gradient(145deg,#eef2ff,#e0e7ff);border-radius:12px;padding:10px;border:1px solid #c7d2fe;">
+      <div style="font-weight:900;color:#3730a3;font-size:13px;margin-bottom:4px;">📊 Test Result</div>
+      <div style="font-size:12px;color:#1e293b;">${esc(r.chapter)}</div>
+      <div style="font-size:11px;color:#64748b;">${esc(r.section)}</div>
+      <div style="margin-top:6px;font-size:16px;font-weight:900;color:#4f46e5;">${r.score}/${r.total} · ${r.percentage}%</div>
+      <div style="font-size:11px;color:#475569;margin-top:2px;">✅ ${r.correct}  ❌ ${r.wrong}  ⚪ ${r.skipped}</div>
+    </div>`;
+  }
+  return esc(m.text);
+}
 </script>
 
 <!-- Chat Modal -->
