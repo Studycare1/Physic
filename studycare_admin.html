@@ -441,6 +441,7 @@ function renderUsers(app) {
         <button onclick="loadAdminData()" class="btn-3d">🔄 Refresh</button>
         <button onclick="showLeaderboard()" class="btn-3d btn-3d-gold">🏆 Leaderboard</button>
         <button onclick="exportCSV()" class="btn-3d">📥 Export CSV</button>
+        <button onclick="sendPopup()" class="btn-3d" style="background:linear-gradient(180deg,#a855f7,#7c3aed)">📢 Send Popup</button>
       </div>
 
       <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
@@ -828,6 +829,18 @@ function exportCSV() {
   link.href = URL.createObjectURL(blob);
   link.download = 'studycare_results_' + new Date().toISOString().slice(0,10) + '.csv';
   link.click();
+}
+
+
+function sendPopup() {
+  const msg = prompt('Popup message (sab users ko dikhega):');
+  if (!msg || !msg.trim()) return;
+  db.ref('studycare_physics/popup').set({
+    message: msg.trim(),
+    ts: Date.now(),
+    active: true
+  }).then(() => alert('✅ Popup bhej diya!'))
+    .catch(err => alert('❌ Error: ' + err.message));
 }
 
 </script>

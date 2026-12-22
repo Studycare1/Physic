@@ -1526,6 +1526,33 @@ function startRetryWrong() {
   startTabTimer();
 }
 
+
+// ===== Admin Popup Listener =====
+if (window._db) {
+  window._db.ref('studycare_physics/popup').on('value', snap => {
+    const data = snap.val();
+    if (!data || !data.active || !data.message) return;
+    // Avoid showing same popup twice
+    const lastSeen = localStorage.getItem('studycare_last_popup');
+    if (lastSeen === String(data.ts)) return;
+    localStorage.setItem('studycare_last_popup', String(data.ts));
+    showAdminPopup(data.message);
+  });
+}
+
+function showAdminPopup(msg) {
+  // Remove existing
+  const old = document.getElementById('admin-popup');
+  if (old) old.remove();
+  const div = document.createElement('div');
+  div.id = 'admin-popup';
+  div.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:16px 20px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(99,102,241,.5);display:flex;align-items:center;justify-content:space-between;gap:12px;animation:slideDown .4s ease;';
+  div.innerHTML = '<span>📢 ' + msg + '</span><button onclick="this.parentElement.remove()" style="background:rgba(255,255,255,.25);border:none;color:#fff;padding:6px 14px;border-radius:8px;font-weight:800;cursor:pointer;font-size:13px;">✕</button>';
+  document.body.appendChild(div);
+  // Auto remove after 15 sec
+  setTimeout(() => { if (div.parentElement) div.remove(); }, 15000);
+}
+
 </script>
 
 <!-- Formula Modal -->
