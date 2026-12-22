@@ -951,9 +951,55 @@ function installPWA() {
 }
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      // Check for updates every 60 seconds
+      setInterval(() => { reg.update(); }, 60000);
+      // When new SW is waiting, tell it to activate
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        if (newWorker) {
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // New version available — show refresh banner
+              showUpdateBanner();
+            }
+          });
+        }
+      });
+    }).catch(() => {});
+    
+    // Reload page when new SW takes over
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      // Only reload if not mid-test
+      if (!currentChapter || document.getElementById('start-screen').classList.contains('hidden') === false) {
+        window.location.reload();
+      } else {
+        // Test in progress — just show banner
+        showUpdateBanner();
+      }
+    });
   });
 }
+
+function showUpdateBanner() {
+  if (document.getElementById('update-banner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'update-banner';
+  banner.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:200;background:linear-gradient(180deg,#10b981,#059669);color:white;padding:10px 20px;border-radius:12px;font-weight:800;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;align-items:center;gap:10px;cursor:pointer';
+  banner.innerHTML = '🔄 Update available <span style="font-size:11px;opacity:.9">(tap to reload)</span>';
+  banner.onclick = () => window.location.reload();
+  document.body.appendChild(banner);
+}
+
+// Also check for updates when tab becomes visible again
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistration().then(reg => { if (reg) reg.update(); });
+  }
+});
 
 setTimeout(updateBookmarkCount, 100);
 </script>
