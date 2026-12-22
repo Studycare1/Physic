@@ -346,6 +346,58 @@ tailwind.config = {
     margin: 2px;
   }
 
+
+  .streak-box {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px -8px rgba(245,158,11,.45);
+  }
+  .streak-fire { font-size: 28px; }
+  .streak-count { font-size: 22px; font-weight: 900; color: #92400e; }
+  .streak-label { font-size: 11px; font-weight: 700; color: #78350f; }
+
+  .progress-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 120px;
+    padding: 10px 0;
+  }
+  .chart-bar {
+    flex: 1;
+    background: linear-gradient(180deg, #6366f1, #4f46e5);
+    border-radius: 8px 8px 0 0;
+    min-height: 4px;
+    position: relative;
+    transition: height 0.5s ease;
+  }
+  .chart-bar:hover {
+    filter: brightness(1.15);
+  }
+  .chart-label {
+    position: absolute;
+    bottom: -20px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 800;
+    color: #64748b;
+  }
+  .chart-val {
+    position: absolute;
+    top: -18px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #4f46e5;
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -405,6 +457,7 @@ tailwind.config = {
       </div>
       <button onclick="closeAICoach()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
     </div>
+    <div id="streak-banner" style="display:none;padding:14px 16px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #fde68a;"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:24px;">🔥</span><div><div id="streak-count" style="font-size:20px;font-weight:900;color:#92400e;">0</div><div style="font-size:11px;font-weight:700;color:#78350f;">Day Streak</div></div></div><div id="streak-msg" style="font-size:11px;font-weight:800;color:#78350f;text-align:right;max-width:50%;"></div></div>
     <div id="ai-coach-content" style="padding:16px;overflow-y:auto;background:#f8faff;max-height:65vh;"></div>
   </div>
 </div>
@@ -2246,6 +2299,134 @@ function renderAICoach() {
 
   box.innerHTML = html;
 }
+
+// ══════════════════════════════════════════════════
+// NEW: Streak, Records, Progress Graph, Certificate
+// ══════════════════════════════════════════════════
+
+function getStreakData() {
+  const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+  const days = new Set(hist.map(h => new Date(h.date).toDateString()));
+  if (days.size === 0) return { streak: 0, msg: 'Start today!' };
+  let streak = 0;
+  let d = new Date();
+  while (days.has(d.toDateString())) {
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  if (streak === 0) {
+    // check yesterday
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    if (days.has(y.toDateString())) streak = 1;
+  }
+  let msg = '';
+  if (streak >= 7) msg = '🔥 On fire! Keep it up!';
+  else if (streak >= 3) msg = '👍 Great going!';
+  else if (streak === 1) msg = 'Good start!';
+  else msg = 'Start today!';
+  return { streak, msg };
+}
+
+function renderStreakBanner() {
+  const { streak, msg } = getStreakData();
+  const sb = document.getElementById('streak-banner');
+  if (!sb) return;
+  if (streak === 0) { sb.style.display = 'none'; return; }
+  sb.style.display = 'flex';
+  document.getElementById('streak-count').innerText = streak + ' Day' + (streak > 1 ? 's' : '');
+  document.getElementById('streak-msg').innerText = msg;
+}
+
+// Personal best per chapter
+function getPersonalBest(chapterTitle) {
+  const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+  const filtered = hist.filter(h => h.chapter === chapterTitle);
+  if (filtered.length === 0) return 0;
+  return Math.max(...filtered.map(h => h.pct));
+}
+
+// Weekly progress chart
+function renderWeeklyChart() {
+  const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const key = d.toDateString();
+    const dayTests = hist.filter(h => new Date(h.date).toDateString() === key);
+    const avg = dayTests.length > 0 ? Math.round(dayTests.reduce((s,t) => s + t.pct, 0) / dayTests.length) : 0;
+    days.push({ label: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()], avg });
+  }
+  const maxVal = Math.max(100, ...days.map(d => d.avg));
+  let html = '<div class="ai-card"><div class="ai-title">📈 Last 7 Days Progress</div><div class="progress-chart">';
+  days.forEach(d => {
+    const h = Math.max(5, Math.round((d.avg / maxVal) * 100));
+    html += `<div class="chart-bar" style="height:${h}%;"><div class="chart-val">${d.avg}%</div><div class="chart-label">${d.label}</div></div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+// Certificate generator
+function generateCertificate(chapterTitle, score, pct) {
+  if (pct < 70) { alert('Certificate ke liye 70%+ chahiye!'); return; }
+  const canvas = document.createElement('canvas');
+  canvas.width = 800; canvas.height = 600;
+  const ctx = canvas.getContext('2d');
+  // Background
+  ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, 800, 600);
+  // Border
+  ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 8; ctx.strokeRect(20, 20, 760, 560);
+  ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 3; ctx.strokeRect(35, 35, 730, 530);
+  // Title
+  ctx.fillStyle = '#3730a3'; ctx.font = 'bold 42px Georgia'; ctx.textAlign = 'center';
+  ctx.fillText('CERTIFICATE', 400, 110);
+  ctx.font = 'bold 24px Georgia'; ctx.fillStyle = '#6366f1';
+  ctx.fillText('of Achievement', 400, 150);
+  // Body
+  ctx.fillStyle = '#1e293b'; ctx.font = '18px Georgia';
+  ctx.fillText('This is to certify that', 400, 210);
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 32px Georgia';
+  ctx.fillText(userName || 'Student', 400, 260);
+  ctx.fillStyle = '#1e293b'; ctx.font = '18px Georgia';
+  ctx.fillText('has successfully completed', 400, 310);
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 22px Georgia';
+  ctx.fillText(chapterTitle, 400, 350);
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 28px Georgia';
+  ctx.fillText('Score: ' + score + ' (' + pct + '%)', 400, 410);
+  // Footer
+  ctx.font = '14px Georgia'; ctx.fillStyle = '#64748b';
+  ctx.fillText('Studycare Physics Champion 2026', 400, 480);
+  ctx.fillText(new Date().toLocaleDateString(), 400, 505);
+  // Download
+  canvas.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'certificate-' + Date.now() + '.png';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+}
+
+// Override renderAICoach to include streak + chart + best
+const _origRenderAICoach = renderAICoach;
+renderAICoach = function() {
+  _origRenderAICoach();
+  const box = document.getElementById('ai-coach-content');
+  if (!box) return;
+  // Append streak + weekly chart
+  renderStreakBanner();
+  const chartHtml = renderWeeklyChart();
+  box.innerHTML += chartHtml;
+  // Add certificate button if any high score
+  const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+  const high = hist.filter(h => h.pct >= 70);
+  if (high.length > 0) {
+    box.innerHTML += `<div class="ai-card"><div class="ai-title">🎓 Certificate</div><div class="ai-tip">Aapko ${high.length} certificates mil sakte hain!</div></div>`;
+    high.slice(0, 3).forEach(h => {
+      box.innerHTML += `<button onclick="generateCertificate('${h.chapter.replace(/'/g, "\\'")}', ${h.score}, ${h.pct})" class="ai-advice-item" style="display:block;width:100%;text-align:left;cursor:pointer;border:none;">🎓 ${h.chapter.substring(0, 35)} — ${h.pct}% → Download</button>`;
+    });
+  }
+};
 </script>
 </body>
 </html>
