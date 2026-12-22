@@ -23,6 +23,34 @@ if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };
 
+function formatDevice(d) {
+  if (!d) return '<span class="text-slate-400 italic">No device info</span>';
+  const typeIcon = d.deviceType === 'Mobile' ? '📱' : (d.deviceType === 'Tablet' ? '📲' : '💻');
+  const parts = [];
+  if (d.model) parts.push(d.model);
+  if (d.browser) parts.push(d.browser + (d.browserVersion ? ' ' + d.browserVersion : ''));
+  if (d.os) parts.push(d.os + (d.osVersion ? ' ' + d.osVersion : ''));
+  return typeIcon + ' ' + parts.join(' · ');
+}
+
+function formatDeviceDetailed(d) {
+  if (!d) return '<div class="text-slate-400 text-sm py-2">No device info available</div>';
+  const typeIcon = d.deviceType === 'Mobile' ? '📱' : (d.deviceType === 'Tablet' ? '📲' : '💻');
+  const rows = [
+    ['Device Type', typeIcon + ' ' + (d.deviceType || 'Unknown')],
+    ['Model', d.model || 'Unknown'],
+    ['Browser', (d.browser || 'Unknown') + (d.browserVersion ? ' ' + d.browserVersion : '')],
+    ['OS', (d.os || 'Unknown') + (d.osVersion ? ' ' + d.osVersion : '')],
+    ['Screen', (d.screen || '?') + (d.dpr && d.dpr !== 1 ? ' @ ' + d.dpr + 'x' : '')],
+    ['Language', d.lang || '?'],
+    ['Touch', d.touch ? '✅ Yes' : '❌ No'],
+    ['CPU Cores', d.cores ? d.cores : '?']
+  ];
+  return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">' + rows.map(function(r) {
+    return '<div class="flex justify-between border-b py-1.5"><span class="text-slate-500">' + r[0] + '</span><span class="font-semibold text-right">' + r[1] + '</span></div>';
+  }).join('') + '</div>';
+}
+
 function render() {
   const app = document.getElementById('app');
   if (state.view === 'users') renderUsers(app);
@@ -78,11 +106,12 @@ function renderUsers(app) {
       const pct = u.total > 0 ? Math.round((u.score/u.total)*100) : 0;
       return `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectUser('${uid}')">
         <div class="flex justify-between items-center">
-          <div>
+          <div class="flex-1 min-w-0">
             <div class="font-semibold">${u.name}</div>
-            <div class="text-xs text-slate-500">${u.device?.model||''} · ${u.device?.browser||''} · ${u.lastTs?new Date(u.lastTs).toLocaleString():''}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${formatDevice(u.device)}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${u.lastTs?new Date(u.lastTs).toLocaleString():''}</div>
           </div>
-          <div class="text-right"><div class="text-sm font-bold">${u.tests} tests · ${pct}%</div><div class="text-xs text-slate-500">${u.visits} visits</div></div>
+          <div class="text-right ml-3"><div class="text-sm font-bold">${u.tests} tests · ${pct}%</div><div class="text-xs text-slate-500">${u.visits} visits</div></div>
         </div></div>`;
     }).join('');
     document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No users yet</div>';
@@ -106,8 +135,8 @@ function renderAttempts(app) {
       .sort((a,b) => (b.ts||0) - (a.ts||0));
     const html = attempts.map(a => `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectAttempt('${a.id}')">
       <div class="flex justify-between">
-        <div><div class="font-semibold">${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''} ${a.wasOffline ? '<span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded ml-1">📴 offline</span>' : ''}</div><div class="text-xs text-slate-500">${a.dateStr||''}</div></div>
-        <div class="text-right">
+        <div class="flex-1 min-w-0"><div class="font-semibold">${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''} ${a.wasOffline ? '<span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded ml-1">📴 offline</span>' : ''}</div><div class="text-xs text-slate-500">${a.dateStr||''}</div><div class="text-[10px] text-slate-400 mt-0.5">${formatDevice(a.device)}</div></div>
+        <div class="text-right ml-3">
           <div class="font-bold">${a.score}/${a.total} (${a.percentage}%)</div>
           <div class="text-xs">✅ ${a.correct} ❌ ${a.wrong} ⚪ ${a.skipped}</div>
         </div>
@@ -130,8 +159,12 @@ function renderDetail(app) {
     (a.details || []).forEach(d => { if (!bySec[d.sec]) bySec[d.sec] = []; bySec[d.sec].push(d); });
     const names = { sectionA: 'Section A', sectionB: 'Section B', sectionC: 'Section C', ai: '🤖 AI Questions' };
     let html = `<div class="bg-white rounded-lg shadow p-4 mb-4">
-      <h2 class="text-xl font-bold">${a.name} — ${a.chapter}</h2>
-      <div class="text-sm text-slate-600">${a.dateStr} · ${a.device?.model||''} · ${a.device?.browser||''} · ${a.device?.screen||''}</div>
+      <h2 class="text-xl font-bold">${a.name} — ${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''}</h2>
+      <div class="text-sm text-slate-600 mb-3">${a.dateStr}${a.wasOffline ? ' <span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded ml-1">📴 offline</span>' : ''}</div>
+      <div class="bg-slate-50 rounded-lg p-3 mb-3">
+        <div class="text-xs font-bold text-slate-600 uppercase mb-2">📱 Device Info</div>
+        ${formatDeviceDetailed(a.device)}
+      </div>
       <div class="flex gap-4 mt-3 text-sm">
         <div><b>${a.score}/${a.total}</b> (${a.percentage}%)</div>
         <div class="text-green-700">✅ ${a.correct}</div>
