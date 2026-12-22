@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-window.onerror = function(msg, src, line, col, err) {
-  document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#e0344d;color:#fff;padding:12px;font-size:12px;font-family:monospace;word-break:break-all">JS ERROR: ' + msg + ' @ line ' + line + ':' + col + '</div>');
-};
-window.addEventListener('unhandledrejection', function(e) {
-  document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;top:60px;left:0;right:0;z-index:99999;background:#f59e0b;color:#fff;padding:12px;font-size:12px;font-family:monospace;word-break:break-all">PROMISE ERROR: ' + (e.reason && e.reason.message || e.reason) + '</div>');
-});
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studycare Physics — Admin 3D</title>
@@ -993,5 +985,20 @@ function esc(s) {
   </div>
 </div>
 
+
+<script>
+window.onerror = function(msg, src, line, col, err) {
+  var div = document.createElement('div');
+  div.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#e0344d;color:#fff;padding:16px;font-size:13px;font-family:monospace;word-break:break-all';
+  div.textContent = 'JS ERROR: ' + msg + ' @ ' + src + ':' + line + ':' + col + ' | ' + (err && err.stack || '');
+  document.body.appendChild(div);
+};
+window.addEventListener('unhandledrejection', function(e) {
+  var div = document.createElement('div');
+  div.style.cssText = 'position:fixed;top:80px;left:0;right:0;z-index:99999;background:#f59e0b;color:#fff;padding:16px;font-size:13px;font-family:monospace;word-break:break-all';
+  div.textContent = 'PROMISE ERROR: ' + (e.reason && e.reason.message || e.reason);
+  document.body.appendChild(div);
+});
+</script>
 </body>
 </html>
