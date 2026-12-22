@@ -10461,6 +10461,39 @@ const aiData = {
         ],
         "a": "A",
         "e": "Ciliary muscles."
+      },
+      {
+        "q": "A convex lens of focal length 30 cm and a concave lens of focal length 20 cm are placed in contact. The nature of the combination is:",
+        "o": [
+          "Converging",
+          "Diverging",
+          "Plane glass",
+          "Cannot be determined"
+        ],
+        "a": "B",
+        "e": "P = 1/30 − 1/20 = −1/60 → F = −60 cm (diverging)."
+      },
+      {
+        "q": "An object is placed 40 cm from a concave mirror of focal length 15 cm. Magnification:",
+        "o": [
+          "−0.6",
+          "+0.6",
+          "−1.5",
+          "+1.5"
+        ],
+        "a": "A",
+        "e": "1/v = 1/f − 1/u = −1/15 + 1/40 → v = −24 cm → m = −v/u = −(−24)/(−40) = −0.6."
+      },
+      {
+        "q": "The angle of minimum deviation for an equilateral prism of refractive index √2 is:",
+        "o": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "a": "A",
+        "e": "For A = 60°, n = √2 → δm = 30°."
       }
     ]
   },
@@ -11533,6 +11566,39 @@ const aiData = {
         ],
         "a": "B",
         "e": "Dark due to phase shift π on reflection."
+      },
+      {
+        "q": "In Young's double slit experiment, the fringe width β is measured when the source slit S is replaced by a wider slit. The fringes:",
+        "o": [
+          "disappear due to loss of coherence",
+          "become brighter and sharper",
+          "become wider",
+          "shift sideways"
+        ],
+        "a": "A",
+        "e": "Wider slit → loss of spatial coherence → fringes disappear."
+      },
+      {
+        "q": "In Young's double-slit experiment, the central bright fringe is obtained because the path difference is:",
+        "o": [
+          "zero",
+          "λ/2",
+          "λ",
+          "2λ"
+        ],
+        "a": "A",
+        "e": "Central fringe → zero path difference → constructive."
+      },
+      {
+        "q": "In a diffraction experiment with a single slit, the first minimum occurs at angle θ where:",
+        "o": [
+          "a sinθ = λ",
+          "a sinθ = λ/2",
+          "a sinθ = 2λ",
+          "a cosθ = λ"
+        ],
+        "a": "A",
+        "e": "First minimum: a sinθ = λ."
       }
     ]
   },
@@ -13710,6 +13776,39 @@ const aiData = {
         ],
         "a": "A",
         "e": "Single-electron ions → hydrogen-like."
+      },
+      {
+        "q": "The energy required to ionise a hydrogen atom from its first excited state (n=2) is:",
+        "o": [
+          "3.4 eV",
+          "13.6 eV",
+          "10.2 eV",
+          "1.51 eV"
+        ],
+        "a": "A",
+        "e": "From n=2, electron needs 3.4 eV to escape."
+      },
+      {
+        "q": "A photon of energy 12.09 eV is absorbed by a hydrogen atom in ground state. The electron moves to:",
+        "o": [
+          "n=2",
+          "n=3",
+          "n=4",
+          "n=∞"
+        ],
+        "a": "B",
+        "e": "E₃ − E₁ = 12.09 eV → n=3."
+      },
+      {
+        "q": "The wavelength of the series limit of the Lyman series is:",
+        "o": [
+          "912 Å",
+          "1216 Å",
+          "6563 Å",
+          "3646 Å"
+        ],
+        "a": "A",
+        "e": "Lyman limit = 912 Å."
       }
     ]
   },
@@ -14804,6 +14903,17 @@ const aiData = {
         ],
         "a": "A",
         "e": "≈ 26.7/4 ≈ 6.7 MeV per nucleon."
+      },
+      {
+        "q": "The mass density of nuclear matter is independent of:",
+        "o": [
+          "mass number",
+          "charge",
+          "temperature",
+          "pressure"
+        ],
+        "a": "A",
+        "e": "Nuclear density ≈ constant ~2.3 × 10¹⁷ kg/m³."
       }
     ]
   },
@@ -15909,17 +16019,1111 @@ const aiData = {
         ],
         "a": "A",
         "e": "NAND: (0·0)' = 0' = 1."
-      },
+      }
+    ]
+  },
+  "ch15": {
+    "title": "Ch 15 – Communication Systems",
+    "questions": [
       {
-        "q": "NOR gate with A = 1, B = 1. Output:",
+        "q": "Communication system consists of:",
         "o": [
-          "0",
-          "1",
-          "A",
-          "B"
+          "transmitter, channel, receiver",
+          "only transmitter",
+          "only receiver",
+          "only channel"
         ],
         "a": "A",
-        "e": "NOR: (1+1)' = 1' = 0."
+        "e": "Three basic blocks: transmitter → channel → receiver."
+      },
+      {
+        "q": "Transducer converts:",
+        "o": [
+          "one form of energy into another",
+          "digital to analog only",
+          "analog to digital only",
+          "voltage to current"
+        ],
+        "a": "A",
+        "e": "Transducer changes one form of energy to another."
+      },
+      {
+        "q": "A microphone is a:",
+        "o": [
+          "transducer",
+          "amplifier",
+          "modulator",
+          "antenna"
+        ],
+        "a": "A",
+        "e": "Microphone converts sound → electrical signal."
+      },
+      {
+        "q": "A loudspeaker is a:",
+        "o": [
+          "transducer",
+          "amplifier",
+          "modulator",
+          "antenna"
+        ],
+        "a": "A",
+        "e": "Loudspeaker converts electrical → sound."
+      },
+      {
+        "q": "The information signal is also called:",
+        "o": [
+          "baseband signal",
+          "carrier signal",
+          "modulated signal",
+          "noise"
+        ],
+        "a": "A",
+        "e": "Original message signal = baseband signal."
+      },
+      {
+        "q": "Bandwidth of a signal is:",
+        "o": [
+          "range of frequencies present in signal",
+          "amplitude of signal",
+          "power of signal",
+          "speed of signal"
+        ],
+        "a": "A",
+        "e": "Frequency range of the signal."
+      },
+      {
+        "q": "Bandwidth of a baseband signal for speech is about:",
+        "o": [
+          "2.8 kHz",
+          "20 Hz",
+          "20 kHz",
+          "1 MHz"
+        ],
+        "a": "A",
+        "e": "Speech: 300 Hz–3 kHz → BW ≈ 2.8 kHz."
+      },
+      {
+        "q": "Audible frequency range for humans:",
+        "o": [
+          "20 Hz – 20 kHz",
+          "20 kHz – 200 kHz",
+          "0 – 20 Hz",
+          "1 MHz – 1 GHz"
+        ],
+        "a": "A",
+        "e": "Audible: 20 Hz to 20 kHz."
+      },
+      {
+        "q": "Bandwidth of music signal:",
+        "o": [
+          "20 Hz – 20 kHz",
+          "300 Hz – 3 kHz",
+          "30 MHz – 300 MHz",
+          "1 MHz – 10 MHz"
+        ],
+        "a": "A",
+        "e": "Music: full audible range ~20 kHz."
+      },
+      {
+        "q": "Bandwidth of video signal:",
+        "o": [
+          "~4.2 MHz",
+          "2.8 kHz",
+          "20 kHz",
+          "300 MHz"
+        ],
+        "a": "A",
+        "e": "Video: ~4.2 MHz."
+      },
+      {
+        "q": "Bandwidth of TV signal:",
+        "o": [
+          "~6 MHz",
+          "~4.2 MHz",
+          "~2.8 kHz",
+          "~300 MHz"
+        ],
+        "a": "A",
+        "e": "TV signal bandwidth ≈ 6 MHz."
+      },
+      {
+        "q": "Ground wave propagation is used for:",
+        "o": [
+          "AM radio (medium wave)",
+          "TV",
+          "FM radio",
+          "satellite"
+        ],
+        "a": "A",
+        "e": "Ground wave → AM broadcast (MW)."
+      },
+      {
+        "q": "Ground wave propagation frequency range:",
+        "o": [
+          "~500 kHz – 2 MHz",
+          "~30 MHz – 300 MHz",
+          "~1 GHz – 10 GHz",
+          "~30 Hz – 300 Hz"
+        ],
+        "a": "A",
+        "e": "Ground wave: 500 kHz–2 MHz."
+      },
+      {
+        "q": "Sky wave propagation uses:",
+        "o": [
+          "ionospheric reflection",
+          "ground reflection",
+          "satellite relay",
+          "fibre"
+        ],
+        "a": "A",
+        "e": "Sky wave reflects from ionosphere."
+      },
+      {
+        "q": "Sky wave propagation frequency range:",
+        "o": [
+          "~3 MHz – 30 MHz",
+          "~500 kHz – 2 MHz",
+          "~30 GHz – 300 GHz",
+          "~30 Hz – 300 Hz"
+        ],
+        "a": "A",
+        "e": "Sky waves: HF (3–30 MHz)."
+      },
+      {
+        "q": "Critical frequency in sky wave propagation:",
+        "o": [
+          "highest frequency reflected by ionosphere at normal incidence",
+          "lowest frequency for reflection",
+          "frequency of ground wave",
+          "frequency of satellite"
+        ],
+        "a": "A",
+        "e": "f_c = 9√N_max."
+      },
+      {
+        "q": "Maximum usable frequency (MUF) is:",
+        "o": [
+          "f_c/cosθ",
+          "f_c × cosθ",
+          "f_c × θ",
+          "f_c/cos²θ"
+        ],
+        "a": "A",
+        "e": "MUF = f_c / cosθ."
+      },
+      {
+        "q": "Space wave propagation is used for:",
+        "o": [
+          "VHF, UHF and satellite communication",
+          "AM broadcast",
+          "long wave",
+          "sky wave"
+        ],
+        "a": "A",
+        "e": "Space wave: VHF, UHF, microwave."
+      },
+      {
+        "q": "Space wave propagation frequency range:",
+        "o": [
+          "above 30 MHz",
+          "below 30 kHz",
+          "30 Hz – 300 Hz",
+          "500 kHz – 2 MHz"
+        ],
+        "a": "A",
+        "e": "Space wave: > 30 MHz."
+      },
+      {
+        "q": "Line-of-sight communication requires:",
+        "o": [
+          "direct wave path between transmitter and receiver",
+          "ground reflection",
+          "ionospheric reflection",
+          "fibre cable"
+        ],
+        "a": "A",
+        "e": "No obstruction between TX and RX."
+      },
+      {
+        "q": "Maximum range of space wave depends on:",
+        "o": [
+          "height of antenna",
+          "frequency only",
+          "power only",
+          "receiver type"
+        ],
+        "a": "A",
+        "e": "d = √(2Rh_t) + √(2Rh_r)."
+      },
+      {
+        "q": "Communication satellites are usually:",
+        "o": [
+          "geostationary",
+          "polar",
+          "low earth orbit only",
+          "sun-synchronous"
+        ],
+        "a": "A",
+        "e": "Geostationary → 24 h period, appears fixed."
+      },
+      {
+        "q": "Time period of a geostationary satellite is:",
+        "o": [
+          "24 hours",
+          "12 hours",
+          "90 minutes",
+          "48 hours"
+        ],
+        "a": "A",
+        "e": "24 h."
+      },
+      {
+        "q": "Height of geostationary satellite above Earth's surface:",
+        "o": [
+          "36000 km",
+          "3600 km",
+          "360 km",
+          "36 km"
+        ],
+        "a": "A",
+        "e": "≈ 36000 km."
+      },
+      {
+        "q": "A geostationary satellite orbits above:",
+        "o": [
+          "equator",
+          "poles",
+          "tropic of cancer",
+          "tropic of capricorn"
+        ],
+        "a": "A",
+        "e": "Equatorial orbit."
+      },
+      {
+        "q": "Number of geostationary satellites required for global coverage:",
+        "o": [
+          "3",
+          "1",
+          "2",
+          "5"
+        ],
+        "a": "A",
+        "e": "3 satellites 120° apart cover most of Earth."
+      },
+      {
+        "q": "Satellite communication uses:",
+        "o": [
+          "microwave frequencies",
+          "audible frequencies",
+          "radio only",
+          "ultraviolet"
+        ],
+        "a": "A",
+        "e": "Microwaves (GHz) for satellite links."
+      },
+      {
+        "q": "Uplink in satellite communication:",
+        "o": [
+          "Earth → satellite",
+          "satellite → Earth",
+          "satellite → satellite",
+          "Earth → Earth"
+        ],
+        "a": "A",
+        "e": "Earth station → satellite (uplink)."
+      },
+      {
+        "q": "Downlink in satellite communication:",
+        "o": [
+          "satellite → Earth",
+          "Earth → satellite",
+          "satellite → satellite",
+          "Earth → Earth"
+        ],
+        "a": "A",
+        "e": "Satellite → Earth station."
+      },
+      {
+        "q": "Optical fibre communication uses:",
+        "o": [
+          "infrared or visible light",
+          "microwaves",
+          "radio waves",
+          "sound waves"
+        ],
+        "a": "A",
+        "e": "Carrier is light (IR/visible)."
+      },
+      {
+        "q": "Optical fibre works on:",
+        "o": [
+          "total internal reflection",
+          "refraction",
+          "diffraction",
+          "reflection"
+        ],
+        "a": "A",
+        "e": "TIR at core-cladding boundary."
+      },
+      {
+        "q": "Optical fibre core has:",
+        "o": [
+          "higher refractive index than cladding",
+          "lower RI than cladding",
+          "same RI as cladding",
+          "zero RI"
+        ],
+        "a": "A",
+        "e": "Core RI > cladding RI."
+      },
+      {
+        "q": "Optical fibre advantages include:",
+        "o": [
+          "large bandwidth and low loss",
+          "high loss",
+          "low bandwidth",
+          "only short distance"
+        ],
+        "a": "A",
+        "e": "High bandwidth, low attenuation, EMI-free."
+      },
+      {
+        "q": "Attenuation in optical fibre is measured in:",
+        "o": [
+          "dB/km",
+          "dB/m",
+          "dB",
+          "dBm"
+        ],
+        "a": "A",
+        "e": "dB/km."
+      },
+      {
+        "q": "Modulation is needed because:",
+        "o": [
+          "low-frequency signals cannot be transmitted efficiently over long distances",
+          "all signals need to be digitized",
+          "it increases noise",
+          "signals are already strong"
+        ],
+        "a": "A",
+        "e": "Modulation mixes signal with high-freq carrier."
+      },
+      {
+        "q": "Modulation helps in:",
+        "o": [
+          "reducing antenna size and efficient transmission",
+          "increasing noise",
+          "reducing bandwidth",
+          "blocking signal"
+        ],
+        "a": "A",
+        "e": "Small antenna, efficient transmission."
+      },
+      {
+        "q": "Types of modulation:",
+        "o": [
+          "AM, FM, PM",
+          "AM and FM only",
+          "FM and PM only",
+          "analog and digital only"
+        ],
+        "a": "A",
+        "e": "Amplitude, frequency, phase modulation."
+      },
+      {
+        "q": "In amplitude modulation (AM):",
+        "o": [
+          "amplitude of carrier varies with signal",
+          "frequency of carrier varies",
+          "phase of carrier varies",
+          "carrier is switched off"
+        ],
+        "a": "A",
+        "e": "AM → amplitude varies."
+      },
+      {
+        "q": "In frequency modulation (FM):",
+        "o": [
+          "frequency of carrier varies with signal",
+          "amplitude of carrier varies",
+          "phase of carrier varies",
+          "carrier is off"
+        ],
+        "a": "A",
+        "e": "FM → frequency varies."
+      },
+      {
+        "q": "In phase modulation (PM):",
+        "o": [
+          "phase of carrier varies with signal",
+          "amplitude varies",
+          "frequency varies",
+          "carrier constant"
+        ],
+        "a": "A",
+        "e": "PM → phase varies."
+      },
+      {
+        "q": "Modulation index of AM is:",
+        "o": [
+          "μ = A_m/A_c",
+          "μ = A_c/A_m",
+          "μ = A_m × A_c",
+          "μ = A_m + A_c"
+        ],
+        "a": "A",
+        "e": "μ = A_m/A_c (mod amplitude / carrier amplitude)."
+      },
+      {
+        "q": "For AM, modulation index range is:",
+        "o": [
+          "0 ≤ μ ≤ 1",
+          "0 ≤ μ ≤ ∞",
+          "μ ≥ 1",
+          "μ < 0"
+        ],
+        "a": "A",
+        "e": "Practical AM: 0 to 1."
+      },
+      {
+        "q": "If μ > 1 in AM:",
+        "o": [
+          "over-modulation → distortion",
+          "signal becomes perfect",
+          "no change",
+          "noise disappears"
+        ],
+        "a": "A",
+        "e": "Over-modulation causes distortion."
+      },
+      {
+        "q": "Maximum amplitude A_max of AM wave:",
+        "o": [
+          "A_c + A_m",
+          "A_c − A_m",
+          "A_c × A_m",
+          "A_c/A_m"
+        ],
+        "a": "A",
+        "e": "A_max = A_c + A_m."
+      },
+      {
+        "q": "Minimum amplitude A_min of AM wave:",
+        "o": [
+          "A_c − A_m",
+          "A_c + A_m",
+          "A_c × A_m",
+          "A_c/A_m"
+        ],
+        "a": "A",
+        "e": "A_min = A_c − A_m."
+      },
+      {
+        "q": "Modulation index from A_max, A_min:",
+        "o": [
+          "μ = (A_max − A_min)/(A_max + A_min)",
+          "μ = (A_max + A_min)/(A_max − A_min)",
+          "μ = A_max/A_min",
+          "μ = A_max·A_min"
+        ],
+        "a": "A",
+        "e": "μ = (A_max − A_min)/(A_max + A_min)."
+      },
+      {
+        "q": "If A_max = 12 V, A_min = 4 V. μ =",
+        "o": [
+          "0.5",
+          "1",
+          "0.33",
+          "0.75"
+        ],
+        "a": "A",
+        "e": "μ = (12−4)/(12+4) = 8/16 = 0.5."
+      },
+      {
+        "q": "If A_max = 10 V, A_min = 2 V. μ =",
+        "o": [
+          "0.67",
+          "0.5",
+          "0.33",
+          "1"
+        ],
+        "a": "A",
+        "e": "μ = 8/12 ≈ 0.67."
+      },
+      {
+        "q": "AM bandwidth is:",
+        "o": [
+          "2f_m",
+          "f_m",
+          "f_m/2",
+          "4f_m"
+        ],
+        "a": "A",
+        "e": "BW = 2 × signal frequency."
+      },
+      {
+        "q": "Sidebands in AM:",
+        "o": [
+          "upper and lower sidebands",
+          "only upper",
+          "only lower",
+          "no sidebands"
+        ],
+        "a": "A",
+        "e": "USB (f_c + f_m) and LSB (f_c − f_m)."
+      },
+      {
+        "q": "Carrier frequency in AM is:",
+        "o": [
+          "f_c (constant)",
+          "varies",
+          "removed",
+          "doubled"
+        ],
+        "a": "A",
+        "e": "Carrier frequency remains constant in AM."
+      },
+      {
+        "q": "Upper sideband frequency in AM:",
+        "o": [
+          "f_c + f_m",
+          "f_c − f_m",
+          "f_c",
+          "f_m"
+        ],
+        "a": "A",
+        "e": "USB = f_c + f_m."
+      },
+      {
+        "q": "Lower sideband frequency in AM:",
+        "o": [
+          "f_c − f_m",
+          "f_c + f_m",
+          "f_c",
+          "f_m"
+        ],
+        "a": "A",
+        "e": "LSB = f_c − f_m."
+      },
+      {
+        "q": "AM signal contains:",
+        "o": [
+          "carrier, USB and LSB",
+          "only carrier",
+          "only USB",
+          "only LSB"
+        ],
+        "a": "A",
+        "e": "Carrier + two sidebands."
+      },
+      {
+        "q": "Power in AM wave is:",
+        "o": [
+          "P_c(1 + μ²/2)",
+          "P_c",
+          "P_c·μ",
+          "P_c/μ"
+        ],
+        "a": "A",
+        "e": "P_total = P_c(1 + μ²/2)."
+      },
+      {
+        "q": "If μ = 1 in AM, total power equals:",
+        "o": [
+          "1.5 P_c",
+          "P_c",
+          "2 P_c",
+          "0.5 P_c"
+        ],
+        "a": "A",
+        "e": "P_total = P_c(1 + 0.5) = 1.5 P_c."
+      },
+      {
+        "q": "AM is used in:",
+        "o": [
+          "medium wave radio broadcast",
+          "TV video only",
+          "fibre optics",
+          "satellite only"
+        ],
+        "a": "A",
+        "e": "AM radio broadcast."
+      },
+      {
+        "q": "FM stands for:",
+        "o": [
+          "Frequency Modulation",
+          "Frequency Multiplier",
+          "Fast Modulation",
+          "Fixed Modulation"
+        ],
+        "a": "A",
+        "e": "FM = Frequency Modulation."
+      },
+      {
+        "q": "FM frequency range in India:",
+        "o": [
+          "88–108 MHz",
+          "530–1600 kHz",
+          "30–300 MHz",
+          "1–10 GHz"
+        ],
+        "a": "A",
+        "e": "FM radio: 88–108 MHz."
+      },
+      {
+        "q": "FM is preferred over AM because:",
+        "o": [
+          "less noise",
+          "more noise",
+          "smaller bandwidth",
+          "longer range"
+        ],
+        "a": "A",
+        "e": "FM → noise immunity high."
+      },
+      {
+        "q": "FM bandwidth is:",
+        "o": [
+          "~200 kHz",
+          "~10 kHz",
+          "~2 MHz",
+          "~30 MHz"
+        ],
+        "a": "A",
+        "e": "FM channel bandwidth ≈ 200 kHz."
+      },
+      {
+        "q": "Frequency deviation in FM:",
+        "o": [
+          "varies with signal amplitude",
+          "constant",
+          "zero",
+          "varies with signal frequency"
+        ],
+        "a": "A",
+        "e": "Δf ∝ signal amplitude."
+      },
+      {
+        "q": "Modulation index of FM is:",
+        "o": [
+          "Δf/f_m",
+          "f_m/Δf",
+          "Δf × f_m",
+          "Δf + f_m"
+        ],
+        "a": "A",
+        "e": "β = Δf/f_m."
+      },
+      {
+        "q": "Modulation is done at:",
+        "o": [
+          "transmitter",
+          "receiver",
+          "channel",
+          "antenna only"
+        ],
+        "a": "A",
+        "e": "Transmitter performs modulation."
+      },
+      {
+        "q": "Demodulation is done at:",
+        "o": [
+          "receiver",
+          "transmitter",
+          "channel",
+          "satellite"
+        ],
+        "a": "A",
+        "e": "Receiver extracts original signal."
+      },
+      {
+        "q": "Demodulation is also called:",
+        "o": [
+          "detection",
+          "modulation",
+          "amplification",
+          "filtering"
+        ],
+        "a": "A",
+        "e": "Detection = demodulation."
+      },
+      {
+        "q": "Modem performs:",
+        "o": [
+          "modulation and demodulation",
+          "only modulation",
+          "only demodulation",
+          "amplification"
+        ],
+        "a": "A",
+        "e": "MOdulator + DEModulator."
+      },
+      {
+        "q": "A repeater is used to:",
+        "o": [
+          "amplify and regenerate signal",
+          "modulate only",
+          "demodulate only",
+          "block signal"
+        ],
+        "a": "A",
+        "e": "Repeater amplifies/regenerates → extends range."
+      },
+      {
+        "q": "Noise in communication refers to:",
+        "o": [
+          "unwanted signal",
+          "wanted signal",
+          "modulated signal",
+          "carrier"
+        ],
+        "a": "A",
+        "e": "Unwanted disturbances."
+      },
+      {
+        "q": "Signal-to-noise ratio (SNR) is:",
+        "o": [
+          "signal power / noise power",
+          "noise/signal",
+          "signal × noise",
+          "signal + noise"
+        ],
+        "a": "A",
+        "e": "SNR = P_s/P_n; higher SNR → better quality."
+      },
+      {
+        "q": "Analog signal is:",
+        "o": [
+          "continuous in time and amplitude",
+          "discrete",
+          "binary only",
+          "digital only"
+        ],
+        "a": "A",
+        "e": "Analog → continuous."
+      },
+      {
+        "q": "Digital signal is:",
+        "o": [
+          "discrete (0 and 1)",
+          "continuous",
+          "analog only",
+          "sinusoidal"
+        ],
+        "a": "A",
+        "e": "Digital → discrete levels (binary)."
+      },
+      {
+        "q": "Analog-to-digital conversion requires:",
+        "o": [
+          "sampling and quantization",
+          "only amplification",
+          "only modulation",
+          "only filtering"
+        ],
+        "a": "A",
+        "e": "Sampling → quantization → encoding."
+      },
+      {
+        "q": "Sampling theorem: sampling frequency ≥",
+        "o": [
+          "2 × highest signal frequency",
+          "highest signal frequency",
+          "half signal frequency",
+          "10 × signal frequency"
+        ],
+        "a": "A",
+        "e": "Nyquist: f_s ≥ 2f_max."
+      },
+      {
+        "q": "Nyquist rate is:",
+        "o": [
+          "2 × highest frequency",
+          "highest frequency",
+          "4 × highest frequency",
+          "half the frequency"
+        ],
+        "a": "A",
+        "e": "Nyquist rate = 2f_max."
+      },
+      {
+        "q": "Fax stands for:",
+        "o": [
+          "Facsimile Telegraphy",
+          "Fast Access Transmission",
+          "Full Access Transfer",
+          "File Access Transfer"
+        ],
+        "a": "A",
+        "e": "FAX = Facsimile."
+      },
+      {
+        "q": "FAX transmits:",
+        "o": [
+          "images of documents",
+          "only sound",
+          "only video",
+          "only text"
+        ],
+        "a": "A",
+        "e": "Scans document and transmits image."
+      },
+      {
+        "q": "Internet is a:",
+        "o": [
+          "global network of networks",
+          "single computer",
+          "radio station",
+          "satellite only"
+        ],
+        "a": "A",
+        "e": "Network of interconnected networks."
+      },
+      {
+        "q": "WWW was invented by:",
+        "o": [
+          "Tim Berners-Lee",
+          "John Logie Baird",
+          "Marconi",
+          "Graham Bell"
+        ],
+        "a": "A",
+        "e": "Tim Berners-Lee (1989)."
+      },
+      {
+        "q": "Email stands for:",
+        "o": [
+          "Electronic mail",
+          "Extended mail",
+          "Extra mail",
+          "Express mail"
+        ],
+        "a": "A",
+        "e": "Electronic mail."
+      },
+      {
+        "q": "Remote sensing uses:",
+        "o": [
+          "satellites to gather information about Earth",
+          "only ground stations",
+          "fibre cables",
+          "microwaves only"
+        ],
+        "a": "A",
+        "e": "Satellites collect data remotely."
+      },
+      {
+        "q": "GPS stands for:",
+        "o": [
+          "Global Positioning System",
+          "Global Power System",
+          "General Positioning System",
+          "Global Phone System"
+        ],
+        "a": "A",
+        "e": "Global Positioning System."
+      },
+      {
+        "q": "GPS uses:",
+        "o": [
+          "satellites to determine location",
+          "radio towers only",
+          "fibre optics",
+          "microwave ovens"
+        ],
+        "a": "A",
+        "e": "Satellite-based navigation."
+      },
+      {
+        "q": "Fibre optic communication uses:",
+        "o": [
+          "light as carrier",
+          "radio waves",
+          "microwaves only",
+          "sound"
+        ],
+        "a": "A",
+        "e": "Light carrier."
+      },
+      {
+        "q": "Infrared remote control uses:",
+        "o": [
+          "IR radiation",
+          "visible light",
+          "UV",
+          "microwaves"
+        ],
+        "a": "A",
+        "e": "IR remote."
+      },
+      {
+        "q": "Bluetooth uses:",
+        "o": [
+          "UHF radio waves",
+          "infrared",
+          "visible light",
+          "microwaves"
+        ],
+        "a": "A",
+        "e": "Bluetooth → 2.4 GHz UHF."
+      },
+      {
+        "q": "Wi-Fi uses:",
+        "o": [
+          "radio waves (2.4/5 GHz)",
+          "infrared",
+          "visible light",
+          "microwaves only"
+        ],
+        "a": "A",
+        "e": "Wi-Fi: 2.4 GHz / 5 GHz."
+      },
+      {
+        "q": "Mobile communication uses:",
+        "o": [
+          "microwave/UHF radio waves",
+          "sound waves",
+          "UV light",
+          "infrared"
+        ],
+        "a": "A",
+        "e": "Mobile → UHF/microwave."
+      },
+      {
+        "q": "Cellular network is based on:",
+        "o": [
+          "dividing area into cells with base stations",
+          "single large transmitter",
+          "satellite only",
+          "fibre only"
+        ],
+        "a": "A",
+        "e": "Cells with frequency reuse."
+      },
+      {
+        "q": "The unit of bandwidth is:",
+        "o": [
+          "hertz (Hz)",
+          "watt",
+          "ampere",
+          "volt"
+        ],
+        "a": "A",
+        "e": "Bandwidth in Hz."
+      },
+      {
+        "q": "The bandwidth of a signal in communication is:",
+        "o": [
+          "difference between highest and lowest frequency",
+          "sum of frequencies",
+          "product of frequencies",
+          "average frequency"
+        ],
+        "a": "A",
+        "e": "BW = f_high − f_low."
+      },
+      {
+        "q": "Attenuation means:",
+        "o": [
+          "loss of signal strength during transmission",
+          "amplification",
+          "modulation",
+          "distortion only"
+        ],
+        "a": "A",
+        "e": "Signal loses strength → attenuation."
+      },
+      {
+        "q": "Amplification means:",
+        "o": [
+          "increasing signal strength",
+          "decreasing signal strength",
+          "filtering",
+          "modulating"
+        ],
+        "a": "A",
+        "e": "Amplifier increases amplitude."
+      },
+      {
+        "q": "Frequency translation/mixing involves:",
+        "o": [
+          "shifting signal to different frequency",
+          "amplifying only",
+          "filtering only",
+          "modulating only"
+        ],
+        "a": "A",
+        "e": "Mixer shifts frequency band."
+      },
+      {
+        "q": "In a radio receiver, tuning is achieved by:",
+        "o": [
+          "LC resonant circuit",
+          "battery",
+          "speaker",
+          "antenna only"
+        ],
+        "a": "A",
+        "e": "LC circuit selects carrier frequency."
+      },
+      {
+        "q": "A transistor in a receiver is used as:",
+        "o": [
+          "amplifier",
+          "modulator",
+          "antenna",
+          "switch"
+        ],
+        "a": "A",
+        "e": "Amplifier in receiver."
+      },
+      {
+        "q": "The function of antenna in communication is:",
+        "o": [
+          "radiating or receiving EM waves",
+          "generating sound",
+          "amplifying",
+          "modulating"
+        ],
+        "a": "A",
+        "e": "Antenna → EM wave transmitter/receiver."
+      },
+      {
+        "q": "Antenna length is typically:",
+        "o": [
+          "λ/4 or λ/2",
+          "λ²",
+          "10λ",
+          "100λ"
+        ],
+        "a": "A",
+        "e": "Resonant antennas: λ/4 or λ/2."
+      },
+      {
+        "q": "Ground wave propagation works best at:",
+        "o": [
+          "low to medium frequency",
+          "very high frequency",
+          "microwave",
+          "optical"
+        ],
+        "a": "A",
+        "e": "Ground wave → MF."
+      },
+      {
+        "q": "Sky wave propagation is NOT useful for:",
+        "o": [
+          "frequencies above ~30 MHz",
+          "frequencies below 30 MHz",
+          "night-time transmission",
+          "medium wave"
+        ],
+        "a": "A",
+        "e": "Above 30 MHz → passes through ionosphere."
       }
     ]
   }
