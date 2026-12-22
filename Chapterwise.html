@@ -80,7 +80,7 @@ tailwind.config = {
   }
 
   .hero {
-    padding: 44px 20px 18px;
+    padding: 32px 20px 10px;
     text-align: center;
     position: relative;
     z-index: 1;
@@ -1142,7 +1142,6 @@ tailwind.config = {
 <div class="hero">
   <div class="hero-badge">⚡ Studycare</div>
   <h1>Physics PYQ till 2026 Chapterwise</h1>
-  <p>Physics Chapterwise PYQ MCQ</p>
   <div class="hero-stats">
     <div class="hero-stat"><div class="val">15</div><div class="lbl">Chapters</div></div>
     <div class="hero-stat"><div class="val">2110</div><div class="lbl">PYQ MCQ</div></div>
@@ -1155,11 +1154,11 @@ tailwind.config = {
 <!-- History & Offline Status (dynamically shown) -->
 <div class="max-w-3xl mx-auto px-4 mb-4" id="status-area"></div>
 
-<div class="max-w-3xl mx-auto px-4 mb-4" id="history-area" style="display:none;">
-  <div class="glass rounded-2xl p-4">
+<div class="max-w-3xl mx-auto px-4 mb-4" id="history-area" style="display:none;margin-top:8px !important;">
+  <div class="glass rounded-2xl" style="padding:12px 14px;">
     <div class="flex justify-between items-center mb-3">
-      <h3 class="font-black text-sm" style="color: var(--ink);">📊 Your Recent Tests</h3>
-      <button onclick="clearHistory()" class="text-xs px-3 py-1.5 rounded-lg font-bold" style="background: var(--chip-bg); color: var(--chip-text);">Clear</button>
+      <h3 class="font-black text-sm" style="color: var(--ink); margin:0;">📊 Your Recent Tests</h3>
+      <button onclick="clearHistory()" style="font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#f87171,#dc2626);color:#fff;border:none;cursor:pointer;box-shadow:0 1px 0 #b91c1c,0 2px 0 #991b1b,0 4px 10px -4px rgba(220,38,38,.45);letter-spacing:.3px;">CLEAR</button>
     </div>
     <div id="history-list"></div>
   </div>
