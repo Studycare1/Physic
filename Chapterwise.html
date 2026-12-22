@@ -1960,6 +1960,136 @@ tailwind.config = {
     padding-bottom: 80px !important;
   }
 
+
+  /* ══════════════════════════════════════════════
+     5 NEW FEATURES: Daily Quiz, Wrong Review, Notes,
+     Offline, Mock Test
+     ══════════════════════════════════════════════ */
+
+  /* Feature buttons row (homepage) */
+  .feature-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .feature-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 10px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 12.5px;
+    border: 1.5px solid rgba(255,255,255,.85);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(0,0,0,.15);
+  }
+  .feature-btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .feature-btn:active { transform: translateY(2px); }
+
+  .feature-btn.daily {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 #b45309, 0 3px 0 #92400e, 0 8px 16px -6px rgba(245,158,11,.55);
+  }
+  .feature-btn.mock {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 #047857, 0 3px 0 #065f46, 0 8px 16px -6px rgba(16,185,129,.55);
+  }
+  .feature-btn.mistakes {
+    background: linear-gradient(180deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 #b91c1c, 0 3px 0 #991b1b, 0 8px 16px -6px rgba(220,38,38,.55);
+  }
+  .feature-btn.notes {
+    background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 #6d28d9, 0 3px 0 #5b21b6, 0 8px 16px -6px rgba(124,58,237,.55);
+  }
+
+  /* Note button on each question */
+  .note-btn {
+    background: linear-gradient(180deg, #ede9fe, #ddd6fe);
+    border: 1px solid #c4b5fd;
+    color: #5b21b6;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 1px 0 #c4b5fd, 0 2px 4px rgba(124,58,237,.2);
+  }
+  .note-btn.has-note {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+    border-color: #d97706;
+    color: #fff;
+  }
+
+  /* Note editor modal textarea */
+  #note-textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid #ddd6fe;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+  }
+  #note-textarea:focus { border-color: #8b5cf6; }
+
+  /* Mistake card "practice" button */
+  .practice-btn {
+    background: linear-gradient(180deg, #34d399, #059669);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #047857, 0 4px 10px -4px rgba(16,185,129,.5);
+  }
+  .practice-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #047857; }
+
+  /* Offline banner enhanced */
+  .offline-banner {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    text-align: center;
+    background: linear-gradient(180deg, #fef3c7, #fde68a);
+    color: #78350f;
+    box-shadow: 0 2px 0 #d97706, 0 6px 12px -4px rgba(217,119,6,.35);
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .offline-banner.online {
+    background: linear-gradient(180deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    box-shadow: 0 2px 0 #10b981, 0 6px 12px -4px rgba(16,185,129,.35);
+  }
+
+  /* Mock test badge */
+  .mock-badge {
+    display: inline-block;
+    background: linear-gradient(180deg, #34d399, #059669);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    box-shadow: 0 2px 4px rgba(16,185,129,.35);
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -2006,6 +2136,17 @@ tailwind.config = {
 
 
 <!-- Homepage Top Chat Bar -->
+
+<!-- Feature Row (Daily / Mock / Mistakes / Notes) -->
+<div class="max-w-3xl mx-auto px-4" style="margin-top:8px;" id="feature-row">
+  <div class="feature-row">
+    <button class="feature-btn daily" onclick="startDailyQuiz()">🎲 Daily Quiz</button>
+    <button class="feature-btn mock" onclick="startMockTest()">📝 Mock Test</button>
+    <button class="feature-btn mistakes" onclick="openMistakesReview()">⚠️ My Mistakes</button>
+    <button class="feature-btn notes" onclick="openNotesList()">✏️ My Notes</button>
+  </div>
+</div>
+
 <div class="max-w-3xl mx-auto px-4" style="margin-top:10px;" id="homepage-chat-bar">
   <button onclick="openUserChat()" style="width:100%;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:900;font-size:14px;border:none;cursor:pointer;box-shadow:0 8px 20px -6px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;gap:10px;">
     <span style="font-size:20px;">💬</span> Chat with Admin
@@ -4386,6 +4527,408 @@ function setUserReaction(msgId, emoji) {
       if (picker) picker.remove();
     });
 }
+
+// ══════════════════════════════════════════════════════════
+// FEATURE 2: Daily Quiz / Random Challenge
+// ══════════════════════════════════════════════════════════
+function startDailyQuiz() {
+  // Check if already done today
+  const lastDaily = localStorage.getItem('studycare_last_daily');
+  const today = new Date().toDateString();
+  if (lastDaily === today) {
+    if (!confirm('Aaj ka Daily Quiz already complete ho chuka hai. Phir try karna chahte ho?')) return;
+  }
+  
+  // Build random 10 questions from all chapters
+  const allQ = [];
+  for (const chKey in pyqData) {
+    const ch = pyqData[chKey];
+    ['sectionA','sectionB','sectionC'].forEach(sec => {
+      if (ch[sec] && ch[sec].questions) {
+        ch[sec].questions.forEach((q, idx) => {
+          allQ.push({ ...q, _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx });
+        });
+      }
+    });
+  }
+  
+  // Shuffle
+  for (let i = allQ.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+  }
+  
+  const dailyQs = allQ.slice(0, 10);
+  
+  // Save as temporary chapter
+  window._dailyData = {
+    title: '🎲 Daily Challenge',
+    sectionA: { questions: dailyQs }
+  };
+  
+  // Start custom quiz
+  startCustomQuiz('daily', dailyQs, '🎲 Daily Challenge');
+  
+  localStorage.setItem('studycare_last_daily', today);
+  saveDailyHistory(new Date().toDateString());
+}
+
+function saveDailyHistory(date) {
+  const hist = JSON.parse(localStorage.getItem('studycare_daily_history') || '[]');
+  if (!hist.includes(date)) {
+    hist.push(date);
+    if (hist.length > 60) hist.shift();
+    localStorage.setItem('studycare_daily_history', JSON.stringify(hist));
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// FEATURE 17: Mock Test Full Paper (30 random Qs)
+// ══════════════════════════════════════════════════════════
+function startMockTest() {
+  if (!confirm('Mock Test — 30 random questions from all chapters.\nTime: 15 minutes.\n\nStart?')) return;
+  
+  const allQ = [];
+  for (const chKey in pyqData) {
+    const ch = pyqData[chKey];
+    ['sectionA','sectionB','sectionC'].forEach(sec => {
+      if (ch[sec] && ch[sec].questions) {
+        ch[sec].questions.forEach((q, idx) => {
+          allQ.push({ ...q, _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx });
+        });
+      }
+    });
+  }
+  
+  // Shuffle
+  for (let i = allQ.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+  }
+  
+  const mockQs = allQ.slice(0, 30);
+  startCustomQuiz('mock', mockQs, '📝 Mock Test (30 Qs)');
+}
+
+// ══════════════════════════════════════════════════════════
+// Shared: Custom Quiz Starter (Daily + Mock)
+// ══════════════════════════════════════════════════════════
+function startCustomQuiz(type, questions, title) {
+  // Name check
+  const nameInput = document.getElementById('username');
+  if (!userName || userName === 'Anonymous') {
+    const saved = localStorage.getItem('studycare_username');
+    if (saved) {
+      userName = saved;
+    } else {
+      alert('Pehle apna naam enter karo!');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+  }
+  
+  // Set up virtual chapter
+  window._customQuiz = {
+    type: type,
+    title: title,
+    questions: questions,
+    answers: new Array(questions.length).fill(null),
+    submitted: false,
+    timeLeft: questions.length * 30
+  };
+  
+  // Hide homepage, show quiz
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  document.body.classList.add('quiz-active');
+  
+  // Override getSectionQuestions temporarily
+  const origGet = getSectionQuestions;
+  window._customQuizOrigGet = origGet;
+  getSectionQuestions = function(tab) {
+    if (tab === 'sectionA' && window._customQuiz) return window._customQuiz.questions;
+    return origGet(tab);
+  };
+  
+  // Set state
+  currentChapter = '_custom_' + type;
+  currentTab = 'sectionA';
+  userAnswers = { sectionA: window._customQuiz.answers, sectionB: [], sectionC: [], ai: [] };
+  timeLeft = { sectionA: window._customQuiz.timeLeft, sectionB: 0, sectionC: 0, ai: 0 };
+  tabDone = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+  sectionSubmitted = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+  sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
+  
+  // Hide section tabs except A
+  ['sectionB','sectionC','ai'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.style.display = 'none';
+  });
+  
+  // Update header
+  document.getElementById('current-chapter-title').innerText = title;
+  document.getElementById('cnt-sectionA').innerText = questions.length;
+  
+  renderQuestions();
+  startTabTimer();
+  
+  // Scroll top
+  const qs = document.getElementById('quiz-screen');
+  if (qs) qs.scrollTop = 0;
+}
+
+// ══════════════════════════════════════════════════════════
+// FEATURE 8: Wrong Answers Review + Spaced Repetition
+// ══════════════════════════════════════════════════════════
+function openMistakesReview() {
+  const mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+  if (mistakes.length === 0) {
+    alert('Abhi tak koi mistake record nahi hui. Ek test submit karo!');
+    return;
+  }
+  
+  // Open notes-list modal with mistakes content
+  const modal = document.getElementById('notes-list-modal');
+  const content = document.getElementById('notes-list-content');
+  document.querySelector('#notes-list-modal h3').innerText = '⚠️ My Mistakes — Practice';
+  
+  const LETTERS = ['A','B','C','D'];
+  const seen = new Set();
+  const unique = mistakes.slice().reverse().filter(m => {
+    const k = (m.q || '').trim();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  
+  content.innerHTML = unique.map((m, i) => {
+    const opts = Array.isArray(m.o) ? m.o : [];
+    const corrIdx = LETTERS.indexOf(m.corr);
+    const corrText = opts[corrIdx] || '';
+    return `<div style="background:linear-gradient(145deg,#ffffff,#f4f8ff);border:1.5px solid #c7d8ff;border-radius:14px;padding:12px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:800;color:#6366f1;margin-bottom:4px;">${esc(m.chTitle || '')}</div>
+      <div style="font-weight:800;font-size:13px;color:#0f172a;line-height:1.45;margin-bottom:6px;">📝 ${esc(m.q)}</div>
+      <div style="font-size:11.5px;color:#475569;font-weight:700;margin-bottom:6px;">Aapka: <span style="color:#e0344d;">${esc(m.sel || '—')}</span> · Sahi: <span style="color:#059669;">${esc(m.corr)} — ${esc(corrText)}</span></div>
+      ${m.e ? `<div style="font-size:11px;color:#5b21b6;background:#ede9fe;padding:6px 10px;border-radius:8px;margin-bottom:6px;">🤖 ${esc(m.e)}</div>` : ''}
+      <button class="practice-btn" onclick="practiceSingleQuestion(${i})">🔁 Practice This</button>
+    </div>`;
+  }).join('');
+  
+  window._mistakesUnique = unique;
+  modal.classList.remove('hidden');
+}
+
+function practiceSingleQuestion(idx) {
+  const q = window._mistakesUnique[idx];
+  if (!q) return;
+  document.getElementById('notes-list-modal').classList.add('hidden');
+  
+  // Start custom quiz with 1 question
+  if (!userName || userName === 'Anonymous') {
+    const saved = localStorage.getItem('studycare_username');
+    if (saved) userName = saved;
+    else { alert('Pehle naam set karo'); return; }
+  }
+  
+  startCustomQuiz('practice', [q], '🔁 Practice: ' + (q.chTitle || 'Question'));
+}
+
+// ══════════════════════════════════════════════════════════
+// FEATURE 9: Notes / Highlight
+// ══════════════════════════════════════════════════════════
+window._notes = JSON.parse(localStorage.getItem('studycare_notes') || '{}');
+
+function noteKey(tab, idx) {
+  return currentChapter + '|' + tab + '|' + idx;
+}
+
+function hasNote(tab, idx) {
+  return !!window._notes[noteKey(tab, idx)];
+}
+
+function openNoteEditor(idx) {
+  const qs = getSectionQuestions(currentTab);
+  const q = qs[idx];
+  if (!q) return;
+  
+  const key = noteKey(currentTab, idx);
+  const existing = window._notes[key];
+  
+  document.getElementById('note-question-preview').innerText = 'Q' + (idx + 1) + ': ' + q.q.substring(0, 100) + (q.q.length > 100 ? '...' : '');
+  document.getElementById('note-textarea').value = existing ? existing.text : '';
+  document.getElementById('note-modal').classList.remove('hidden');
+  window._currentNoteIdx = idx;
+}
+
+function closeNoteModal() {
+  document.getElementById('note-modal').classList.add('hidden');
+  window._currentNoteIdx = null;
+}
+
+function saveNote() {
+  const text = document.getElementById('note-textarea').value.trim();
+  if (!text) {
+    alert('Note khali hai!');
+    return;
+  }
+  const idx = window._currentNoteIdx;
+  if (idx === null) return;
+  
+  const key = noteKey(currentTab, idx);
+  const qs = getSectionQuestions(currentTab);
+  const q = qs[idx];
+  
+  window._notes[key] = {
+    text: text,
+    question: q ? q.q : '',
+    chapter: currentChapter,
+    chapterTitle: pyqData[currentChapter] ? pyqData[currentChapter].title : '',
+    tab: currentTab,
+    idx: idx,
+    ts: Date.now()
+  };
+  
+  localStorage.setItem('studycare_notes', JSON.stringify(window._notes));
+  closeNoteModal();
+  renderQuestions();
+  alert('✅ Note saved!');
+}
+
+function deleteNote() {
+  const idx = window._currentNoteIdx;
+  if (idx === null) return;
+  const key = noteKey(currentTab, idx);
+  delete window._notes[key];
+  localStorage.setItem('studycare_notes', JSON.stringify(window._notes));
+  closeNoteModal();
+  renderQuestions();
+}
+
+function openNotesList() {
+  const notes = Object.values(window._notes);
+  if (notes.length === 0) {
+    alert('Abhi tak koi note nahi likha. Question pe 📝 Note button daba ke note add karo!');
+    return;
+  }
+  
+  const modal = document.getElementById('notes-list-modal');
+  const content = document.getElementById('notes-list-content');
+  document.querySelector('#notes-list-modal h3').innerText = '✏️ My Notes';
+  
+  content.innerHTML = notes.sort((a,b) => b.ts - a.ts).map((n, i) => `
+    <div style="background:linear-gradient(145deg,#f5f3ff,#ede9fe);border:1.5px solid #c4b5fd;border-radius:14px;padding:12px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:800;color:#7c3aed;margin-bottom:4px;">${esc(n.chapterTitle || '')} · ${esc(n.tab)} · Q${n.idx + 1}</div>
+      <div style="font-size:12px;color:#475569;margin-bottom:6px;font-weight:600;">📝 ${esc(n.question.substring(0, 100))}...</div>
+      <div style="font-size:13.5px;color:#0f172a;font-weight:700;background:#fff;padding:8px 10px;border-radius:8px;">${esc(n.text)}</div>
+    </div>
+  `).join('');
+  
+  modal.classList.remove('hidden');
+}
+
+function closeNotesList() {
+  document.getElementById('notes-list-modal').classList.add('hidden');
+}
+
+// ══════════════════════════════════════════════════════════
+// FEATURE 16: Offline Mode Enhanced
+// ══════════════════════════════════════════════════════════
+function updateOfflineBannerEnhanced() {
+  const area = document.getElementById('status-area');
+  if (!area) return;
+  const queue = JSON.parse(localStorage.getItem('studycare_pending') || '[]');
+  
+  if (!navigator.onLine) {
+    area.innerHTML = '<div class="offline-banner">📴 Offline Mode — Tests will sync when back online (' + queue.length + ' pending)</div>';
+  } else if (queue.length > 0) {
+    area.innerHTML = '<div class="offline-banner online" onclick="window._flushPendingSync()">✅ ' + queue.length + ' pending sync — Tap to sync</div>';
+  } else {
+    area.innerHTML = '';
+  }
+}
+
+// Override existing updateOfflineStatus to use enhanced
+window.addEventListener('load', () => {
+  setTimeout(updateOfflineBannerEnhanced, 500);
+});
+window.addEventListener('online', () => setTimeout(updateOfflineBannerEnhanced, 500));
+window.addEventListener('offline', updateOfflineBannerEnhanced);
+
+// ══════════════════════════════════════════════════════════
+// Hook Note button into renderQuestions
+// ══════════════════════════════════════════════════════════
+const _origRenderQuestions = renderQuestions;
+renderQuestions = function() {
+  _origRenderQuestions();
+  // Add note buttons after each question
+  document.querySelectorAll('.question-card').forEach((card, i) => {
+    if (card.querySelector('.note-btn')) return;
+    const noteBtn = document.createElement('button');
+    const has = hasNote(currentTab, i);
+    noteBtn.className = 'note-btn' + (has ? ' has-note' : '');
+    noteBtn.innerHTML = (has ? '📝 Note (saved)' : '📝 Add Note');
+    noteBtn.setAttribute('data-note-idx', i);
+    noteBtn.onclick = (e) => { e.stopPropagation(); openNoteEditor(i); };
+    card.appendChild(noteBtn);
+  });
+};
+
+// ══════════════════════════════════════════════════════════
+// Hook: Cleanup custom quiz on exit
+// ══════════════════════════════════════════════════════════
+const _origExitQuiz = exitQuiz;
+exitQuiz = function() {
+  // Restore tabs
+  ['sectionA','sectionB','sectionC','ai'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.style.display = '';
+  });
+  // Restore getSectionQuestions
+  if (window._customQuizOrigGet) {
+    getSectionQuestions = window._customQuizOrigGet;
+    window._customQuizOrigGet = null;
+  }
+  window._customQuiz = null;
+  _origExitQuiz();
+};
+
+// ══════════════════════════════════════════════════════════
+// Hook: Save custom quiz results
+// ══════════════════════════════════════════════════════════
+const _origSubmitCurrentSection = window.submitCurrentSection;
+window.submitCurrentSection = function() {
+  if (window._customQuiz && currentChapter.startsWith('_custom_')) {
+    // Custom quiz result
+    const qs = window._customQuiz.questions;
+    const answers = userAnswers[currentTab] || [];
+    let score = 0, correct = 0, wrong = 0, skipped = 0;
+    qs.forEach((q, i) => {
+      const ua = answers[i];
+      if (ua == null) skipped++;
+      else if (ua === q.a) { score++; correct++; }
+      else wrong++;
+    });
+    const percentage = Math.round((score / qs.length) * 100);
+    sectionScores[currentTab] = { score, correct, wrong, skipped, total: qs.length, percentage };
+    sectionSubmitted[currentTab] = true;
+    clearInterval(timerInterval);
+    
+    // Save to history
+    saveHistory({
+      chapter: window._customQuiz.title,
+      chapterKey: currentChapter,
+      section: 'Custom',
+      tab: 'sectionA',
+      pct: percentage,
+      score, total: qs.length,
+      date: new Date().toLocaleString()
+    });
+    
+    renderQuestions();
+    return;
+  }
+  _origSubmitCurrentSection();
+};
 </script>
 
 <!-- Studycare AI Explanation Modal -->
@@ -4399,6 +4942,34 @@ function setUserReaction(msgId, emoji) {
       <button onclick="closeAIExp()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
     </div>
     <div id="ai-exp-body" style="padding:16px;overflow-y:auto;background:#f8faff;max-height:65vh;"></div>
+  </div>
+</div>
+
+
+<!-- Note Editor Modal -->
+<div id="note-modal" class="hidden fixed inset-0 z-[200] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeNoteModal()">
+  <div class="card p-5 w-full max-w-md" style="border-radius:22px;">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-lg" style="color: var(--ink);">📝 Note</h3>
+      <button onclick="closeNoteModal()" class="btn-back" style="border-radius:10px;">✕</button>
+    </div>
+    <div id="note-question-preview" class="text-xs p-3 rounded-xl mb-3" style="background:var(--chip-bg);color:var(--chip-text);font-weight:700;"></div>
+    <textarea id="note-textarea" placeholder="Apna note likho... (formula, trick, ya reminder)"></textarea>
+    <div class="flex gap-2 mt-3">
+      <button onclick="saveNote()" class="btn-3d btn-3d-green" style="flex:1;">💾 Save Note</button>
+      <button onclick="deleteNote()" class="btn-3d" style="background:linear-gradient(180deg,#f0546a,#e0344d 55%,#b71f3b 100%);">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notes List Modal -->
+<div id="notes-list-modal" class="hidden fixed inset-0 z-[200] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeNotesList()">
+  <div class="card p-5 w-full max-w-2xl" style="max-height:85vh;overflow-y:auto;border-radius:22px;">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-lg" style="color: var(--ink);">✏️ My Notes</h3>
+      <button onclick="closeNotesList()" class="btn-back" style="border-radius:10px;">✕</button>
+    </div>
+    <div id="notes-list-content"></div>
   </div>
 </div>
 
