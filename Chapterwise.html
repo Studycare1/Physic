@@ -291,6 +291,61 @@ tailwind.config = {
   .reaction-pill { display:inline-block; background:#fff; border:1px solid #e0e7ff; border-radius:999px; padding:2px 8px; font-size:13px; margin-top:4px; box-shadow:0 2px 4px rgba(0,0,0,.08); }
   .edited-tag { font-size:10px; opacity:.7; font-style:italic; }
 
+
+  .ai-card {
+    background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid #bae6fd;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 30px -12px rgba(14,165,233,.35);
+  }
+  .ai-card .ai-title {
+    font-weight: 900;
+    color: #0369a1;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ai-tip {
+    font-size: 13px;
+    color: #0c4a6e;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .ai-advice-item {
+    background: rgba(255,255,255,.7);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #075985;
+    border-left: 4px solid #38bdf8;
+  }
+  .weak-chip {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 2px;
+  }
+  .strong-chip {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 2px;
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -331,6 +386,26 @@ tailwind.config = {
       <button onclick="clearHistory()" class="text-xs px-3 py-1.5 rounded-lg font-bold" style="background: var(--chip-bg); color: var(--chip-text);">Clear</button>
     </div>
     <div id="history-list"></div>
+  </div>
+</div>
+
+<div class="max-w-3xl mx-auto px-4 mt-4" id="ai-coach-area">
+  <button id="ai-coach-btn" onclick="openAICoach()" style="width:100%;padding:16px;border-radius:20px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#a855f7);color:#fff;font-weight:900;font-size:15px;border:none;cursor:pointer;box-shadow:0 12px 30px -8px rgba(99,102,241,.45);display:flex;align-items:center;justify-content:center;gap:10px;">
+    <span style="font-size:20px;">🤖</span> AI Study Coach — Aaj kya padhna hai?
+  </button>
+</div>
+
+<!-- AI Coach Modal -->
+<div id="ai-coach-modal" class="hidden fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeAICoach()">
+  <div class="card p-0 w-full max-w-lg" style="max-height:88vh;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
+    <div style="background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h3 style="font-weight:900;color:#fff;font-size:18px;margin:0;">🤖 AI Study Coach</h3>
+        <div style="font-size:11px;color:#e0f2fe;font-weight:700;">Personalized for you</div>
+      </div>
+      <button onclick="closeAICoach()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+    <div id="ai-coach-content" style="padding:16px;overflow-y:auto;background:#f8faff;max-height:65vh;"></div>
   </div>
 </div>
 
@@ -2037,6 +2112,139 @@ function shareWithAdmin() {
     },
     ts: Date.now(), seenByUser: true, seenByAdmin: false
   }).then(() => alert('✅ Result sent to Admin!')).catch(err => alert('❌ Error: ' + err.message));
+}
+
+// ══════════════════════════════════════════════════
+// AI STUDY COACH (rule-based smart system)
+// ══════════════════════════════════════════════════
+
+function openAICoach() {
+  document.getElementById('ai-coach-modal').classList.remove('hidden');
+  renderAICoach();
+}
+function closeAICoach() {
+  document.getElementById('ai-coach-modal').classList.add('hidden');
+}
+
+function getAIAnalytics() {
+  const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+  const prog = JSON.parse(localStorage.getItem('studycare_progress') || '{}');
+  const byChapter = {};
+  hist.forEach(h => {
+    if (!byChapter[h.chapter]) byChapter[h.chapter] = { scores: [], total: 0, count: 0 };
+    byChapter[h.chapter].scores.push(h.pct);
+    byChapter[h.chapter].total += h.pct;
+    byChapter[h.chapter].count++;
+  });
+  const chapters = Object.entries(byChapter).map(([name, d]) => ({
+    name, avg: Math.round(d.total / d.count), count: d.count
+  })).sort((a,b) => a.avg - b.avg);
+  return { hist, prog, chapters };
+}
+
+function renderAICoach() {
+  const box = document.getElementById('ai-coach-content');
+  if (!box) return;
+  const { hist, prog, chapters } = getAIAnalytics();
+
+  if (hist.length === 0) {
+    box.innerHTML = `
+      <div class="ai-card">
+        <div class="ai-title">👋 Welcome!</div>
+        <div class="ai-tip">Abhi tak koi test nahi diya. Start karo pehle test se — main aapki performance dekh kar personalized plan banaunga!</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-title">🎯 Recommended First Step</div>
+        <div class="ai-advice-item">Ch 1 — Electric Charges & Fields (Section A: 53 Qs)</div>
+        <div class="ai-advice-item">Timer 30 sec/Q hai — jaldi karo!</div>
+      </div>
+    `;
+    return;
+  }
+
+  const avgAll = Math.round(hist.reduce((s, h) => s + h.pct, 0) / hist.length);
+  const best = Math.max(...hist.map(h => h.pct));
+  const weak = chapters.filter(c => c.avg < 60).slice(0, 3);
+  const strong = chapters.filter(c => c.avg >= 70).slice(0, 3);
+
+  let html = '';
+
+  // Overview card
+  html += `
+    <div class="ai-card">
+      <div class="ai-title">📊 Aapka Performance Summary</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+        <div style="flex:1;min-width:100px;background:rgba(255,255,255,.7);border-radius:12px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:#0ea5e9;">${avgAll}%</div>
+          <div style="font-size:10px;font-weight:700;color:#64748b;">Average</div>
+        </div>
+        <div style="flex:1;min-width:100px;background:rgba(255,255,255,.7);border-radius:12px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:#10b981;">${best}%</div>
+          <div style="font-size:10px;font-weight:700;color:#64748b;">Best Score</div>
+        </div>
+        <div style="flex:1;min-width:100px;background:rgba(255,255,255,.7);border-radius:12px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:900;color:#a855f7;">${hist.length}</div>
+          <div style="font-size:10px;font-weight:700;color:#64748b;">Tests Given</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // AI Advice based on average
+  let advice = '';
+  if (avgAll >= 80) advice = '🌟 Aap topper level par ho! Ab speed par focus karo aur 90%+ target rakho.';
+  else if (avgAll >= 60) advice = '👍 Achha kar rahe ho! Weak chapters par focus karke 80%+ kar sakte ho.';
+  else if (avgAll >= 40) advice = '📚 Theek hai, lekin practice badhao. Roz 20 questions karo.';
+  else advice = '💪 Shuruaat hai — tension mat lo! Pehle easy chapters se practice karo.';
+  html += `<div class="ai-card"><div class="ai-title">🤖 AI Advice</div><div class="ai-tip">${advice}</div></div>`;
+
+  // Weak chapters
+  if (weak.length > 0) {
+    html += `<div class="ai-card"><div class="ai-title">⚠️ Weak Chapters (Focus Here)</div><div>`;
+    weak.forEach(w => {
+      html += `<span class="weak-chip">${w.name.substring(0, 30)} — ${w.avg}%</span>`;
+    });
+    html += `</div><div class="ai-tip" style="margin-top:8px;">In chapters ko dobara padho aur Retry Wrong Only karo.</div></div>`;
+  }
+
+  // Strong chapters
+  if (strong.length > 0) {
+    html += `<div class="ai-card"><div class="ai-title">✅ Strong Chapters</div><div>`;
+    strong.forEach(s => {
+      html += `<span class="strong-chip">${s.name.substring(0, 30)} — ${s.avg}%</span>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // Daily target suggestion
+  const todayTarget = avgAll >= 70 ? 30 : (avgAll >= 40 ? 20 : 10);
+  const todayDone = hist.filter(h => new Date(h.date).toDateString() === new Date().toDateString()).length;
+  const targetPct = Math.min(100, Math.round((todayDone / todayTarget) * 100));
+  html += `
+    <div class="ai-card">
+      <div class="ai-title">🎯 Aaj ka Target</div>
+      <div class="ai-tip">${todayTarget} tests aaj ke liye target hai. Ab tak: <b>${todayDone}</b></div>
+      <div style="height:10px;background:#e0f2fe;border-radius:999px;overflow:hidden;margin-top:8px;">
+        <div style="height:100%;width:${targetPct}%;background:linear-gradient(90deg,#0ea5e9,#6366f1);border-radius:999px;transition:width .4s ease;"></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:#64748b;margin-top:4px;">${targetPct}% complete</div>
+    </div>
+  `;
+
+  // Last test feedback
+  if (hist.length > 0) {
+    const last = hist[0];
+    html += `
+      <div class="ai-card">
+        <div class="ai-title">📝 Last Test Feedback</div>
+        <div class="ai-advice-item">${last.chapter} — ${last.section}</div>
+        <div class="ai-advice-item">Score: ${last.score}/${last.total} (${last.pct}%)</div>
+        <div class="ai-tip" style="margin-top:6px;">${last.pct >= 70 ? 'Shabash! Is chapter ko aage badhao.' : 'Is chapter ko dobara practice karo.'}</div>
+      </div>
+    `;
+  }
+
+  box.innerHTML = html;
 }
 </script>
 </body>
