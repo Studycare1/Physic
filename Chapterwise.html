@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - Physics Champion 2026 (Chapter Wise)</title>
+<title>Studycare - Physics PYQ MCQ (Chapter Wise)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b5cff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1297,7 +1297,7 @@ tailwind.config = {
         <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md flex-shrink-0 text-xs">PH</div>
         <div class="min-w-0 flex-1">
           <div class="text-[11px] font-semibold leading-tight" style="color: var(--muted);" id="current-chapter-title">Chapter 1 <span id="progress" class="text-primary font-black"></span></div>
-          <div class="text-xs font-extrabold truncate" style="color: var(--ink);" id="quiz-username-display">Physics Champion 2026</div>
+          <div class="text-xs font-extrabold truncate" style="color: var(--ink);" id="quiz-username-display">Physics PYQ MCQ</div>
         </div>
       </div>
       <div class="progress-ring flex-shrink-0" title="Current section progress">
@@ -1631,7 +1631,7 @@ function startChapter(ch) {
   window.scrollTo(0, 0);
   document.getElementById('current-chapter-title').innerText = chData.title;
   const quizNameEl = document.getElementById('quiz-username-display');
-  if (quizNameEl && userName) quizNameEl.innerText = 'Physics Champion 2026 — ' + userName;
+  if (quizNameEl && userName) quizNameEl.innerText = 'Physics PYQ MCQ — ' + userName;
   document.getElementById('cnt-sectionA').innerText = aQ.length;
   document.getElementById('cnt-sectionB').innerText = bQ.length;
   document.getElementById('cnt-sectionC').innerText = cQ.length;
@@ -1989,10 +1989,10 @@ function shareResult() {
   if (!score) return;
   const ch = pyqData[currentChapter].title;
   const sec = currentTab === 'ai' ? 'AI Questions' : ({ sectionA: 'Section A', sectionB: 'Section B', sectionC: 'Section C' }[currentTab] || currentTab);
-  const text = '🎯 I scored ' + score.percentage + '% (' + score.score + '/' + score.total + ') in ' + ch + ' — ' + sec + ' on Studycare Physics Champion 2026! Can you beat me?';
+  const text = '🎯 I scored ' + score.percentage + '% (' + score.score + '/' + score.total + ') in ' + ch + ' — ' + sec + ' on Studycare Physics PYQ MCQ! Can you beat me?';
   const url = window.location.href.split('?')[0];
   if (navigator.share) {
-    navigator.share({ title: 'Studycare Physics Champion 2026', text: text, url: url }).catch(() => {});
+    navigator.share({ title: 'Studycare Physics PYQ MCQ', text: text, url: url }).catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text + ' ' + url).then(() => {
       alert('✅ Result copied to clipboard!\n\nPaste it in WhatsApp/Telegram to share.');
@@ -2366,7 +2366,7 @@ window.startChapter = function(ch) {
   document.getElementById('quiz-screen').classList.remove('hidden');
   document.getElementById('current-chapter-title').innerText = chData.title;
   const quizNameEl = document.getElementById('quiz-username-display');
-  if (quizNameEl && userName) quizNameEl.innerText = 'Physics Champion 2026 — ' + userName;
+  if (quizNameEl && userName) quizNameEl.innerText = 'Physics PYQ MCQ — ' + userName;
   document.getElementById('cnt-sectionA').innerText = aQ.length;
   document.getElementById('cnt-sectionB').innerText = bQ.length;
   document.getElementById('cnt-sectionC').innerText = cQ.length;
@@ -3275,7 +3275,7 @@ function generateCertificate(chapterTitle, score, pct) {
   ctx.fillText('Score: ' + score + ' (' + pct + '%)', 400, 410);
   // Footer
   ctx.font = '14px Georgia'; ctx.fillStyle = '#64748b';
-  ctx.fillText('Studycare Physics Champion 2026', 400, 480);
+  ctx.fillText('Studycare Physics PYQ MCQ', 400, 480);
   ctx.fillText(new Date().toLocaleDateString(), 400, 505);
   // Download
   canvas.toBlob(blob => {
