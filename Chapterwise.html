@@ -362,7 +362,6 @@ tailwind.config = {
 <script src="questions.js?v=30"></script>
 <script src="ai_questions.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
@@ -456,20 +455,6 @@ function animateCount(el, target, duration) {
 window._db = null;
 if (typeof firebase !== 'undefined' && typeof firebaseConfig !== 'undefined') {
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-
-  // === App Check (reCAPTCHA v3) ===
-  const RECAPTCHA_SITE_KEY = '6LdVdU4uAAAAAFkfJuBSL9qZ6iR7LlbSwrD6LO5T';
-
-  if (firebase.appCheck && RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY !== '6LdVdU4uAAAAAFkfJuBSL9qZ6iR7LlbSwrD6LO5T') {
-    try {
-      firebase.appCheck().activate(RECAPTCHA_SITE_KEY, true);
-    } catch (e) {
-      console.warn('App Check activation failed:', e);
-    }
-  } else {
-    console.warn('App Check: reCAPTCHA site key missing — App Check disabled');
-  }
-
   window._db = firebase.database();
 }
 window._userId = localStorage.getItem('studycare_userId');
@@ -477,101 +462,20 @@ if (!window._userId) {
   window._userId = 'u_' + Date.now() + '_' + Math.random().toString(36).substr(2,9);
   localStorage.setItem('studycare_userId', window._userId);
 }
-window._deviceInfo = null;
-window._initDeviceInfo = async function() {
-  const ua = navigator.userAgent;
-  let model = '', browser = '', browserVersion = '', os = '', osVersion = '';
-  
-  // Try User-Agent Client Hints API — gives actual model even with reduced UA
-  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-    try {
-      const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion', 'fullVersionList']);
-      if (hints.model && hints.model.length > 2) model = hints.model;
-      if (hints.platform) os = hints.platform;
-      if (hints.platformVersion) osVersion = hints.platformVersion;
-      if (hints.fullVersionList) {
-        const list = hints.fullVersionList;
-        const edge = list.find(h => h.brand === 'Microsoft Edge');
-        const chrome = list.find(h => h.brand === 'Google Chrome');
-        if (edge) { browser = 'Edge'; browserVersion = edge.version.split('.')[0]; }
-        else if (chrome) { browser = 'Chrome'; browserVersion = chrome.version.split('.')[0]; }
-      }
-    } catch(e) {}
-  }
-  
-  // Fallback UA parsing if Client Hints not available
-  if (!model || model.length <= 2) {
-    if (/iPhone/.test(ua)) model = 'iPhone';
-    else if (/iPad/.test(ua)) model = 'iPad';
-    else if (/Android/.test(ua)) {
-      const m = ua.match(/Android [\d.]+;\s*([^;)]+)/);
-      const candidate = m ? m[1].trim() : '';
-      if (candidate && candidate.length > 2 && candidate !== 'K') model = candidate;
-    }
-    else if (/Windows/.test(ua)) model = 'Windows PC';
-    else if (/Mac/.test(ua)) model = 'Mac';
-    else if (/Linux/.test(ua)) model = 'Linux PC';
-  }
-  
-  // If still no model, use generic device type
-  if (!model) {
-    if (/iPhone/.test(ua)) model = 'iPhone';
-    else if (/iPad/.test(ua)) model = 'iPad';
-    else if (/Android/.test(ua)) model = /Mobile/.test(ua) ? 'Android Phone' : 'Android Tablet';
-    else if (/Windows/.test(ua)) model = 'Windows PC';
-    else if (/Mac/.test(ua)) model = 'Mac';
-    else if (/Linux/.test(ua)) model = 'Linux PC';
-    else model = 'Unknown Device';
-  }
-  
-  if (!os) {
-    if (/iPhone|iPad/.test(ua)) os = 'iOS';
-    else if (/Android/.test(ua)) { const m = ua.match(/Android ([\d.]+)/); os = 'Android' + (m ? ' ' + m[1] : ''); }
-    else if (/Windows/.test(ua)) os = 'Windows';
-    else if (/Mac/.test(ua)) os = 'macOS';
-    else if (/Linux/.test(ua)) os = 'Linux';
-  }
-  
-  if (!browser) {
-    if (/Edg\//.test(ua)) { const m = ua.match(/Edg\/([\d.]+)/); browser = 'Edge'; browserVersion = m ? m[1].split('.')[0] : ''; }
-    else if (/Chrome\//.test(ua) && !/Edg/.test(ua)) { const m = ua.match(/Chrome\/([\d.]+)/); browser = 'Chrome'; browserVersion = m ? m[1].split('.')[0] : ''; }
-    else if (/Firefox\//.test(ua)) { const m = ua.match(/Firefox\/([\d.]+)/); browser = 'Firefox'; browserVersion = m ? m[1].split('.')[0] : ''; }
-    else if (/Safari\//.test(ua)) { const m = ua.match(/Version\/([\d.]+)/); browser = 'Safari'; browserVersion = m ? m[1].split('.')[0] : ''; }
-  }
-  
-  let deviceType = 'Desktop';
-  if (/iPhone|Android.*Mobile|Mobile.*Android/.test(ua)) deviceType = 'Mobile';
-  else if (/iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))) deviceType = 'Tablet';
-  
-  window._deviceInfo = {
-    model: model || 'Unknown Device',
-    browser: browser || 'Unknown Browser',
-    browserVersion,
-    os: os || 'Unknown OS',
-    osVersion,
-    deviceType,
-    screen: screen.width + 'x' + screen.height,
-    dpr: window.devicePixelRatio || 1,
-    lang: navigator.language,
-    touch: 'ontouchstart' in window,
-    platform: navigator.platform,
-    cores: navigator.hardwareConcurrency || 0,
-    memory: navigator.deviceMemory || 0,
-    ua: ua.substring(0, 250)
-  };
-  return window._deviceInfo;
-};
 window._getDeviceInfo = function() {
-  if (window._deviceInfo) return window._deviceInfo;
-  return {
-    model: 'Detecting...', browser: 'Detecting...', browserVersion: '',
-    os: 'Detecting...', osVersion: '',
-    deviceType: /iPhone|Android.*Mobile|Mobile/.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
-    screen: screen.width+'x'+screen.height, dpr: window.devicePixelRatio || 1,
-    lang: navigator.language, touch: 'ontouchstart' in window,
-    platform: navigator.platform, cores: navigator.hardwareConcurrency || 0,
-    memory: navigator.deviceMemory || 0, ua: navigator.userAgent.substring(0, 250)
-  };
+  const ua = navigator.userAgent;
+  let model = 'Unknown', browser = 'Unknown', os = 'Unknown';
+  if (/iPhone/.test(ua)) { model='iPhone'; os='iOS'; }
+  else if (/iPad/.test(ua)) { model='iPad'; os='iPadOS'; }
+  else if (/Android/.test(ua)) { const m=ua.match(/Android [\d.]+; ([^;)]+)/); model=m?m[1].trim():'Android'; os='Android'; }
+  else if (/Windows/.test(ua)) { model='Windows PC'; os='Windows'; }
+  else if (/Mac/.test(ua)) { model='Mac'; os='macOS'; }
+  else if (/Linux/.test(ua)) { model='Linux PC'; os='Linux'; }
+  if (/Chrome/.test(ua) && !/Edge/.test(ua)) browser='Chrome';
+  else if (/Firefox/.test(ua)) browser='Firefox';
+  else if (/Edg/.test(ua)) browser='Edge';
+  else if (/Safari/.test(ua)) browser='Safari';
+  return { model, browser, os, platform: navigator.platform, screen: screen.width+'x'+screen.height, lang: navigator.language };
 };
 window._clickTracker = {};
 document.addEventListener('change', function(e) {
@@ -663,8 +567,7 @@ window.addEventListener('online', () => { window._flushPendingSync(); });
 window.addEventListener('offline', () => { window._updateSyncBadge(); });
 setTimeout(() => { window._updateSyncBadge(); if (navigator.onLine) window._flushPendingSync(); }, 1500);
 
-window.addEventListener('load', async function() {
-  try { await window._initDeviceInfo(); } catch(e) {}
+window.addEventListener('load', function() {
   const savedName = localStorage.getItem('studycare_username');
   window._logVisit(savedName || 'Anonymous');
 });
