@@ -90,14 +90,14 @@ tailwind.config = {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 18px;
+    padding: 10px 22px;
     border-radius: 999px;
     background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(224,231,255,.65));
     border: 1px solid rgba(255,255,255,.9);
     box-shadow: 0 8px 24px rgba(59,130,246,.20), inset 0 1px 0 #fff;
     font-weight: 900;
     letter-spacing: 3px;
-    font-size: 11px;
+    font-size: 13px;
     text-transform: uppercase;
     color: #3730a3;
     margin-bottom: 18px;
@@ -106,7 +106,7 @@ tailwind.config = {
   @keyframes badgePop { from{opacity:0; transform:translateY(-10px) scale(.9)} to{opacity:1; transform:none} }
 
   .hero h1 {
-    font-size: 2.6rem;
+    font-size: 1.9rem;
     font-weight: 900;
     letter-spacing: -1px;
     line-height: 1.05;
@@ -125,7 +125,7 @@ tailwind.config = {
   }
   @keyframes heroIn { from{opacity:0; transform:translateY(20px) rotateX(10deg)} to{opacity:1; transform:none} }
 
-  @media (min-width: 768px) { .hero h1 { font-size: 3.6rem; } }
+  @media (min-width: 768px) { .hero h1 { font-size: 2.6rem; } }
 
   .hero p {
     color: var(--muted);
@@ -1141,7 +1141,7 @@ tailwind.config = {
 <!-- Hero -->
 <div class="hero">
   <div class="hero-badge">⚡ Studycare</div>
-  <h1>Physics Champion 2026</h1>
+  <h1>Physics PYQ till 2026 Chapterwise</h1>
   <p>Physics Chapterwise PYQ MCQ</p>
   <div class="hero-stats">
     <div class="hero-stat"><div class="val">15</div><div class="lbl">Chapters</div></div>
@@ -1211,9 +1211,24 @@ tailwind.config = {
       <input type="text" id="username" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg shadow-inner" placeholder="Enter your name to begin">
     </div>
 
-    <div id="welcome-message" class="hidden mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 font-bold text-lg flex justify-between items-center">
-      <span>👋 Welcome, <span id="display-username"></span>!</span>
-      <button onclick="changeName()" class="text-xs bg-white hover:bg-red-50 border border-red-200 text-red-600 px-3 py-1.5 rounded-lg font-bold">Change Name</button>
+    <div id="welcome-message" class="hidden mb-6 p-4 rounded-2xl font-black text-lg flex items-center justify-center"
+         style="background:linear-gradient(145deg,#e9fbf3 0%,#c9f5e1 100%);border:1.5px solid #10b981;box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 2px 0 #10b981, 0 4px 0 #059669, 0 10px 20px -6px rgba(16,185,129,.4);">
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:22px;">👋</span>
+        <span style="color:#065f46;">Welcome,</span>
+        <span id="display-username" style="
+          font-weight:900;
+          font-size:1.3rem;
+          letter-spacing:-0.3px;
+          background:linear-gradient(135deg,#7c3aed 0%,#db2777 50%,#f59e0b 100%);
+          -webkit-background-clip:text;
+          background-clip:text;
+          -webkit-text-fill-color:transparent;
+          filter:drop-shadow(0 2px 3px rgba(124,58,237,.35));
+          text-shadow:0 1px 0 rgba(255,255,255,.6);
+        "></span>
+      </span>
+      
     </div>
 
     <div class="space-y-4" id="chapters-list"></div>
