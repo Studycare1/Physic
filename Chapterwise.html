@@ -60,7 +60,6 @@ tailwind.config = {
   .btn-back:hover{ color:var(--blue); background:#f8faff; }
   .btn-back:active{ transform:translateY(3px); box-shadow:0 0 0 #c3d5ff,inset 0 1px 2px rgba(0,0,0,0.05); }
 
-  /* Tab buttons */
   .tab-bar{ display:flex; gap:10px; margin:0 0 18px; }
   .tab-btn{ flex:1; padding:13px 16px; border-radius:14px; font-weight:800; font-size:.95rem;
     border:1.5px solid #dbe6ff; background:linear-gradient(180deg,#ffffff,#eef3ff); color:#64748b;
@@ -72,6 +71,7 @@ tailwind.config = {
   .tab-btn .cnt{ font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
     background:rgba(11,92,255,.12); color:#0b5cff; }
   .tab-btn.active .cnt{ background:rgba(255,255,255,.25); color:#fff; }
+  .tab-btn.done{ opacity:.7; }
 
   .question-card{ background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%); border:1px solid #e3ebff;
     border-radius:22px; box-shadow:0 2px 4px rgba(15,23,42,.03),0 12px 28px rgba(11,92,255,.06);
@@ -142,7 +142,7 @@ tailwind.config = {
         <div class="text-2xl">⚛️</div>
         <div>
           <h4 class="text-primary font-bold mb-1">Select a Chapter to Start</h4>
-          <p class="text-sm text-slate-700">हर प्रश्न के लिए <b>30 सेकंड</b> का समय। <b>Brilliant PYQ</b> और <b>AI Questions</b> अलग-अलग tabs में हैं।</p>
+          <p class="text-sm text-slate-700">हर प्रश्न के लिए <b>30 सेकंड</b>। <b>Brilliant PYQ</b> और <b>AI Questions</b> के <b>अलग-अलग timers</b> हैं।</p>
         </div>
       </div>
     </div>
@@ -183,7 +183,6 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- TAB BAR -->
   <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4">
     <div class="tab-bar">
       <button class="tab-btn active" id="tab-pyq" onclick="switchTab('pyq')">
@@ -222,17 +221,24 @@ tailwind.config = {
         <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
         <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
       </div>
+      <div class="mt-5 grid grid-cols-2 gap-3 text-sm font-bold">
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-800" id="score-pyq">📗 PYQ: 0/0</div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800" id="score-ai">🤖 AI: 0/0</div>
+      </div>
     </div>
   </div>
 </div>
 
-<script src="questions.js?v=21"></script>
-<script src="ai_questions.js?v=21"></script>
+<script src="questions.js?v=22"></script>
+<script src="ai_questions.js?v=22"></script>
 <script>
 const LETTERS = ['A','B','C','D'];
 const SECONDS_PER_QUESTION = 30;
 let userName = "", currentChapter = null, currentTab = 'pyq';
-let userAnswers = {}, timeLeft = 0, timerInterval = null, submitted = false;
+let userAnswers = { pyq: [], ai: [] };
+let timeLeft = { pyq: 0, ai: 0 };
+let tabDone = { pyq: false, ai: false };
+let timerInterval = null, submitted = false;
 
 document.addEventListener('DOMContentLoaded', () => {
     const savedName = localStorage.getItem('studycare_username');
@@ -253,22 +259,25 @@ function renderChaptersList() {
         const pyqCount = ch.questions ? ch.questions.length : 0;
         const aiCh = aiData[key];
         const aiCount = (aiCh && aiCh.questions) ? aiCh.questions.length : 0;
-        const totalQ = pyqCount + aiCount;
-        const totalSec = totalQ * SECONDS_PER_QUESTION;
-        const mm = Math.floor(totalSec / 60), ss = totalSec % 60;
-        const timeStr = ss === 0 ? `${mm} Mins` : `${mm}m ${ss}s`;
+        const pyqTime = formatTime(pyqCount * SECONDS_PER_QUESTION);
+        const aiTime = formatTime(aiCount * SECONDS_PER_QUESTION);
         html += `
             <button class="chapter-btn" onclick="startChapter('${key}')">
                 <div class="flex justify-between items-center">
                     <div>
                         <h3 class="font-extrabold text-lg text-ink">${ch.title}</h3>
-                        <p class="text-sm text-slate-500 font-medium">${pyqCount} PYQ • ${aiCount} AI Qs • ${timeStr}</p>
+                        <p class="text-sm text-slate-500 font-medium">📗 ${pyqCount} PYQ (${pyqTime}) • 🤖 ${aiCount} AI (${aiTime})</p>
                     </div>
                     <span class="text-primary font-black text-2xl">→</span>
                 </div>
             </button>`;
     }
     listContainer.innerHTML = html;
+}
+
+function formatTime(sec) {
+    const m = Math.floor(sec/60), s = sec%60;
+    return s === 0 ? `${m}m` : `${m}m ${s}s`;
 }
 
 function startChapter(ch) {
@@ -283,16 +292,19 @@ function startChapter(ch) {
     }
     currentChapter = ch;
     currentTab = 'pyq';
-    userAnswers = { pyq: [], ai: [] };
     submitted = false;
 
     const pyqCh = pyqData[ch] || { questions: [] };
     const aiCh = aiData[ch] || { questions: [] };
-    userAnswers.pyq = new Array(pyqCh.questions.length).fill(null);
-    userAnswers.ai = new Array(aiCh.questions.length).fill(null);
-
-    const totalQ = pyqCh.questions.length + aiCh.questions.length;
-    timeLeft = totalQ * SECONDS_PER_QUESTION;
+    userAnswers = {
+        pyq: new Array(pyqCh.questions.length).fill(null),
+        ai: new Array(aiCh.questions.length).fill(null)
+    };
+    timeLeft = {
+        pyq: pyqCh.questions.length * SECONDS_PER_QUESTION,
+        ai: aiCh.questions.length * SECONDS_PER_QUESTION
+    };
+    tabDone = { pyq: false, ai: false };
 
     document.getElementById('start-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.remove('hidden');
@@ -303,9 +315,11 @@ function startChapter(ch) {
     document.getElementById('current-chapter-title').innerText = pyqCh.title || aiCh.title;
     document.getElementById('cnt-pyq').innerText = pyqCh.questions.length;
     document.getElementById('cnt-ai').innerText = aiCh.questions.length;
+    document.getElementById('tab-pyq').classList.remove('done');
+    document.getElementById('tab-ai').classList.remove('done');
 
     renderQuestions();
-    startTimer();
+    startTabTimer();
 }
 
 function renderQuestions() {
@@ -318,11 +332,12 @@ function renderQuestions() {
 
     const container = document.getElementById('all-questions-container');
     const qs = currentTab === 'pyq' ? pyqCh.questions : aiCh.questions;
+    const answers = userAnswers[currentTab];
     let html = '';
     qs.forEach((q, index) => {
         let optionsHTML = q.o.map((opt, i) => `
             <label class="block relative">
-                <input type="radio" name="q_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption('${currentTab}', ${index}, '${LETTERS[i]}')">
+                <input type="radio" name="q_${currentTab}_${index}" value="${LETTERS[i]}" class="option-radio" ${answers[index] === LETTERS[i] ? 'checked' : ''} onchange="selectOption(${index}, '${LETTERS[i]}')">
                 <div class="option-label">
                     <span class="letter-box">${LETTERS[i]}</span>
                     <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
@@ -336,18 +351,53 @@ function renderQuestions() {
     });
     container.innerHTML = html;
     updateProgress();
+    updateTimerDisplay();
 }
 
 function switchTab(tab) {
     if (submitted) return;
     currentTab = tab;
     renderQuestions();
+    startTabTimer();
 }
 
-function selectOption(tab, index, letter) {
+function startTabTimer() {
+    clearInterval(timerInterval);
+    if (tabDone[currentTab]) return;
+    timerInterval = setInterval(() => {
+        if (submitted) { clearInterval(timerInterval); return; }
+        if (timeLeft[currentTab] <= 0) {
+            clearInterval(timerInterval);
+            tabDone[currentTab] = true;
+            alert(`Time up for ${currentTab.toUpperCase()}!`);
+            markTabAnswers(currentTab);
+            document.getElementById('tab-' + currentTab).classList.add('done');
+            const other = currentTab === 'pyq' ? 'ai' : 'pyq';
+            if (!tabDone[other]) {
+                alert(`Switching to ${other.toUpperCase()} section.`);
+                switchTab(other);
+            } else {
+                submitQuiz();
+            }
+            return;
+        }
+        timeLeft[currentTab]--;
+        updateTimerDisplay();
+    }, 1000);
+    updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+    const display = document.getElementById('timer-display');
+    const t = timeLeft[currentTab];
+    const h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60;
+    display.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    if (t <= 60) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+}
+
+function selectOption(index, letter) {
     if (submitted) return;
-    if (!userAnswers[tab]) userAnswers[tab] = [];
-    userAnswers[tab][index] = letter;
+    userAnswers[currentTab][index] = letter;
     updateProgress();
 }
 
@@ -364,20 +414,6 @@ function updateProgress() {
     if (bar) bar.style.width = ((done/total)*100).toFixed(1) + '%';
 }
 
-function startTimer() {
-    const display = document.getElementById('timer-display');
-    clearInterval(timerInterval);
-    const updateTimer = () => {
-        if (timeLeft <= 0) { clearInterval(timerInterval); alert("Time up! Test submitted."); submitQuiz(); return; }
-        const h = Math.floor(timeLeft/3600), m = Math.floor((timeLeft%3600)/60), s = timeLeft%60;
-        display.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-        if (timeLeft <= 60) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
-        timeLeft--;
-    };
-    updateTimer();
-    timerInterval = setInterval(updateTimer, 1000);
-}
-
 function promptSubmit() {
     if (submitted) return;
     const pyqCh = pyqData[currentChapter] || { questions: [] };
@@ -392,24 +428,27 @@ function promptSubmit() {
 
 function submitQuiz() {
     if (submitted) return;
-    clearInterval(timerInterval);
     submitted = true;
+    clearInterval(timerInterval);
 
     const pyqCh = pyqData[currentChapter] || { questions: [] };
     const aiCh = aiData[currentChapter] || { questions: [] };
     let score = 0, correct = 0, wrong = 0, skipped = 0;
     const total = pyqCh.questions.length + aiCh.questions.length;
 
-    function scoreSet(tab, qs) {
-        qs.forEach((q, i) => {
-            const ua = (userAnswers[tab] || [])[i];
-            if (ua == null) skipped++;
-            else if (ua === q.a) { score++; correct++; }
-            else wrong++;
-        });
-    }
-    scoreSet('pyq', pyqCh.questions);
-    scoreSet('ai', aiCh.questions);
+    let pyqCorrect = 0, aiCorrect = 0;
+    pyqCh.questions.forEach((q, i) => {
+        const ua = userAnswers.pyq[i];
+        if (ua == null) skipped++;
+        else if (ua === q.a) { score++; correct++; pyqCorrect++; }
+        else wrong++;
+    });
+    aiCh.questions.forEach((q, i) => {
+        const ua = userAnswers.ai[i];
+        if (ua == null) skipped++;
+        else if (ua === q.a) { score++; correct++; aiCorrect++; }
+        else wrong++;
+    });
 
     const percentage = Math.round((score/total)*100);
     const scoreDisp = document.getElementById('inline-score-display');
@@ -420,25 +459,27 @@ function submitQuiz() {
     document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
     document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
     document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
+    document.getElementById('score-pyq').innerText = `📗 PYQ: ${pyqCorrect}/${pyqCh.questions.length}`;
+    document.getElementById('score-ai').innerText = `🤖 AI: ${aiCorrect}/${aiCh.questions.length}`;
 
-    // Mark answers in both tabs
-    markAnswers('pyq', pyqCh.questions);
-    markAnswers('ai', aiCh.questions);
-
+    // Mark current tab
+    markTabAnswers(currentTab);
     const btn = document.getElementById('submit-btn');
     btn.innerText = "✅ Test Submitted"; btn.disabled = true;
     setTimeout(() => scoreDisp.scrollIntoView({behavior:'smooth', block:'center'}), 100);
 }
 
-function markAnswers(tab, qs) {
+function markTabAnswers(tab) {
+    const ch = currentChapter;
+    const chData = tab === 'pyq' ? pyqData[ch] : aiData[ch];
+    if (!chData) return;
+    const qs = chData.questions || [];
     qs.forEach((q, index) => {
         const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
-        if (!card) return;
-        // Only mark cards visible in current tab
         const expBox = document.getElementById(`exp_${tab}_${index}`);
-        if (!expBox) return;
+        if (!card || !expBox) return;
         const labels = card.querySelectorAll('.option-label');
-        const ua = (userAnswers[tab] || [])[index];
+        const ua = userAnswers[tab][index];
         labels.forEach((label, optIdx) => {
             const letter = LETTERS[optIdx];
             label.style.pointerEvents = 'none';
