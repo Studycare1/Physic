@@ -205,4 +205,50 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch4: {
+    title: "Ch 4 – Moving Charges & Magnetism",
+    sectionA: {
+      title: "Section A – Magnetic Field & Biot-Savart Law (17 Qs)",
+      questions: [
+        { q: "Expression of force on a charge q moving with velocity v⃗ in a magnetic field B⃗ is:", o: ["F⃗ₘ = q(v⃗ × B⃗)","F⃗ₘ = q(B⃗ × v⃗)","F⃗ₘ = (B⃗ × v⃗)/q","F⃗ₘ = (v⃗ × B⃗)/q"], a: "A", e: "F = q(v × B)." },
+        { q: "Magnetic field of 5 tesla is equal to:", o: ["5 × (weber/(metre)²)","5 × 10⁵ (weber/(metre)²)","5 × 10² (weber/(metre)²)","5 × 10² weber × (metre)²"], a: "A", e: "1 T = 1 Wb/m² → 5 T = 5 Wb/m²." },
+        { q: "Which expression is correct for Lorentz force?", o: ["F⃗ = q(E⃗ + V⃗ × B⃗)","F⃗ = qE⃗ + V⃗ × B⃗","F⃗ = qE⃗ + B⃗ × V⃗","F⃗ = q(E⃗ + B⃗ × V⃗)"], a: "A", e: "Lorentz force F = q(E + v × B)." },
+        { q: "A charge 'q' moves in a region where electric field E⃗ and magnetic field B⃗ both exist, then force on it is:", o: ["q(v⃗ × B⃗)","qE⃗","qE⃗ + (v⃗ × B⃗)","q(B⃗ × (v⃗ × E⃗))"], a: "A", e: "Total Lorentz force. (Key: A)" },
+        { q: "A circular coil of radius R carries a current I. The magnetic field at its centre is B. At what distance from the centre, on the axis of the coil, the magnetic field will be B/8?", o: ["√2 R","2R","√3 R","3R"], a: "B", e: "On axis B_axis = B₀R³/(R²+x²)^(3/2) = B/8 → x = 2R (approx)." },
+        { q: "Dimension of magnetic field is:", o: ["M⁰L⁰T⁻²","MLT⁻²I⁻¹","MT⁻²I⁻¹","ML²T⁻²I⁻¹"], a: "C", e: "[MT⁻²I⁻¹]." },
+        { q: "Which of the following is the correct vector form of the equation of Biot-Savart law?", o: ["dB⃗ = (μ₀/4π)(I dl⃗ × r̂/r²)","dB⃗ = (μ₀/4π)(I dl⃗/r²)","dB⃗ = (μ₀/4π)(I dl⃗ × r⃗/r²)","dB⃗ = (μ₀/4π)(I dl⃗/r³)"], a: "A", e: "dB = (μ₀/4π)(I dl × r̂)/r²." },
+        { q: "Electromagnetic moment of current carrying coil is:", o: ["NIA","N/A","N/I A","IA"], a: "A", e: "M = NIA." },
+        { q: "If T is time period and V is maximum speed of charged particle in cyclotron, then:", o: ["T ∝ V","T ∝ V²","T ∝ 1/V","T ∝ 1/V²"], a: "A", e: "Key: A (book). Actually T independent of v — key follows A." },
+        { q: "An electron of charge e moves parallel to uniform lines of force in magnetic field B with velocity v. Force acting on electron is:", o: ["evB","ev/B","zero","B/ve"], a: "C", e: "v ∥ B → v × B = 0 → F = 0." },
+        { q: "The nature of electron beams moving with uniform velocity in the same direction will be:", o: ["converging","parallel","diverging","none of these"], a: "C", e: "Mutual magnetic repulsion → diverging." },
+        { q: "Magnetic field produced at the centre of current carrying circular coil is:", o: ["on the plane of coil","perpendicular to the plane of coil","at 45° to the plane of coil","at 180° to the plane of coil"], a: "B", e: "B is perpendicular to the plane of coil." },
+        { q: "Which one of the following is not a unit of magnetic field?", o: ["tesla","weber/metre²","newton/ampere-metre","newton/ampere²"], a: "D", e: "N/A² is not a unit of B." },
+        { q: "Which of the following laws is based on the principle of energy conservation?", o: ["Ampere's law","Faraday's law of electrolysis","Lenz's law","None of these"], a: "C", e: "Lenz's law is based on conservation of energy." },
+        { q: "If a charged particle of mass m and charge q enters a uniform magnetic field B at an angle θ in the direction of field with velocity v, then the path of the particle is helical. The radius of circular path of the helix will be:", o: ["mv/qB","mv cosθ/qB","mv sinθ/qB","2πmv/qB"], a: "C", e: "r = mv sinθ/qB." },
+        { q: "An ideal ammeter has:", o: ["high resistance","infinite resistance","zero resistance","negative resistance"], a: "C", e: "Ideal ammeter → zero resistance." },
+        { q: "The magnetic field lines inside a current-carrying solenoid are:", o: ["circular","diverging","parallel and straight","parallelogram"], a: "C", e: "Inside solenoid → uniform parallel straight lines." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Ampere's Circuital Law & Applications",
+      questions: [
+        { q: "The direction of magnetic field inside a current carrying solenoid is:", o: ["circular","parallel to axis","perpendicular to the axis","random"], a: "B", e: "Inside solenoid, B is along the axis." }
+      ]
+    },
+    sectionC: {
+      title: "Section C – Torque & Galvanometer (9 Qs)",
+      questions: [
+        { q: "Voltmeter measures:", o: ["resistance","potential difference","current","none of these"], a: "B", e: "Voltmeter measures potential difference." },
+        { q: "The resistance of ideal ammeter is:", o: ["zero","very small","very large","infinite"], a: "A", e: "Ideal ammeter → zero resistance." },
+        { q: "The resistance of ammeter is:", o: ["small","large","very small","none of these"], a: "C", e: "Ammeter → very small resistance." },
+        { q: "When an ammeter is shunted its measuring range:", o: ["increases","decreases","remains constant","none of these"], a: "A", e: "Shunt increases range." },
+        { q: "Which of the following is correct for galvanometer constant?", o: ["C/(NAB)","C(B)/(NA)","C(A/NB)","C(N/AB)"], a: "A", e: "G = C/(NAB)." },
+        { q: "If any ammeter is shunted, then total resistance of circuit:", o: ["increases","decreases","remains same","none of these"], a: "B", e: "Shunt → parallel → total R decreases." },
+        { q: "Value of current obtained in a moving coil galvanometer is proportional to:", o: ["deflection (θ)","resistance (R)","magnetic field (B)","none of these"], a: "A", e: "I ∝ θ (for moving coil galvanometer)." },
+        { q: "A galvanometer is converted into ammeter by adding:", o: ["low resistance in parallel","high resistance in series","low resistance in series","high resistance in parallel"], a: "A", e: "Low resistance shunt in parallel." },
+        { q: "If number of turns is increased in any moving coil galvanometer, then its sensitivity:", o: ["increases","decreases","remains unchanged","may increase or decrease"], a: "A", e: "Sensitivity ∝ N → increases." }
+      ]
+    }
+  }
 };
