@@ -5438,6 +5438,229 @@ function markDailyComplete(score, total) {
     localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
   } catch(e) {}
 }
+
+// ══════════════════════════════════════════════════
+// FIXED: Studycare AI Modal Open/Close
+// ══════════════════════════════════════════════════
+window.openAICoach = function() {
+  try {
+    const modal = document.getElementById('ai-coach-modal');
+    if (!modal) { alert('AI modal missing in HTML'); return; }
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    if (typeof renderAICoach === 'function') {
+      renderAICoach();
+    } else {
+      document.getElementById('ai-coach-content').innerHTML =
+        '<div class="ai-card"><div class="ai-title">🤖 Studycare AI</div><div class="ai-tip">Data load ho raha hai... Ek test submit karke wapas aao.</div></div>';
+    }
+  } catch(e) {
+    console.error('openAICoach error:', e);
+    alert('AI error: ' + e.message);
+  }
+};
+window.closeAICoach = function() {
+  const modal = document.getElementById('ai-coach-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.style.display = 'none';
+  }
+};
+
+// ══════════════════════════════════════════════════
+// FIXED: My Mistakes Review
+// ══════════════════════════════════════════════════
+window.openMistakesReview = function() {
+  try {
+    const mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+    if (mistakes.length === 0) {
+      alert('Abhi tak koi mistake record nahi hui. Pehle ek test submit karo!');
+      return;
+    }
+    const modal = document.getElementById('notes-list-modal');
+    if (!modal) { alert('Mistakes modal missing in HTML'); return; }
+    const content = document.getElementById('notes-list-content');
+    const titleEl = modal.querySelector('h3');
+    if (titleEl) titleEl.innerText = '⚠️ My Mistakes — Full Review';
+
+    const LETTERS = ['A','B','C','D'];
+    const seen = new Set();
+    const unique = mistakes.slice().reverse().filter(m => {
+      const k = (m.q || '').trim();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+
+    content.innerHTML = unique.map(m => {
+      const opts = Array.isArray(m.o) ? m.o : [];
+      const corrIdx = LETTERS.indexOf(m.corr);
+      const selIdx = LETTERS.indexOf(m.sel);
+      const corrText = opts[corrIdx] || '';
+      const selText = opts[selIdx] || '';
+
+      const optsHtml = opts.map((opt, i) => {
+        const L = LETTERS[i];
+        let bg = 'background:#f8fafc;border:1px solid #e2e8f0;';
+        let badge = '';
+        if (L === m.corr) {
+          bg = 'background:#e9fbf3;border:1.5px solid #10b981;';
+          badge = '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#059669;">✓ Correct</span>';
+        } else if (L === m.sel) {
+          bg = 'background:#fff1f2;border:1.5px solid #e0344d;';
+          badge = '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#b91c1c;">✗ Your Answer</span>';
+        }
+        return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;${bg}margin-bottom:5px;">
+          <span style="font-weight:900;font-size:12px;color:#1e40af;min-width:16px;">${L}.</span>
+          <span style="font-size:12.5px;color:#0f172a;font-weight:600;line-height:1.4;">${esc(opt)}</span>
+          ${badge}
+        </div>`;
+      }).join('');
+
+      return `<div style="background:linear-gradient(145deg,#ffffff,#f4f8ff);border:1.5px solid #c7d8ff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 14px -8px rgba(37,99,235,.25);">
+        <div style="font-size:11px;font-weight:800;color:#6366f1;margin-bottom:6px;">${esc(m.chTitle || '')}</div>
+        <div style="font-weight:800;font-size:13.5px;color:#0f172a;line-height:1.5;margin-bottom:10px;">📝 ${esc(m.q)}</div>
+        ${optsHtml}
+        <div style="margin-top:8px;font-size:12px;font-weight:800;color:#475569;">
+          Aapka jawab: <span style="color:#e0344d;">${esc(m.sel || '—')}${selText ? ' — ' + esc(selText) : ''}</span> &nbsp;·&nbsp; Sahi jawab: <span style="color:#059669;">${esc(m.corr)}${corrText ? ' — ' + esc(corrText) : ''}</span>
+        </div>
+        ${m.e ? `<div style="margin-top:8px;padding:9px 12px;border-radius:10px;background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-left:4px solid #7c3aed;"><div style="font-size:11px;font-weight:900;color:#5b21b6;margin-bottom:3px;">🤖 Studycare AI Explanation</div><div style="font-size:12.5px;color:#4c1d95;font-weight:600;line-height:1.5;">${esc(m.e)}</div></div>` : ''}
+      </div>`;
+    }).join('');
+
+    window._mistakesUnique = unique;
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+  } catch(e) {
+    console.error('openMistakesReview error:', e);
+    alert('Mistakes error: ' + e.message);
+  }
+};
+window.closeNotesList = function() {
+  const modal = document.getElementById('notes-list-modal');
+  if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
+};
+window.closeNoteModal = function() {
+  const modal = document.getElementById('note-modal');
+  if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
+};
+
+// ══════════════════════════════════════════════════
+// FIXED: Daily Quiz (20 PYQ auto)
+// ══════════════════════════════════════════════════
+window.autoInitDailyQuiz = function() {
+  try {
+    const today = new Date().toDateString();
+    const cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null');
+    if (cached && cached.date === today && cached.questions && cached.questions.length === 20) {
+      window._dailyData = cached;
+      return;
+    }
+    const allPyq = [];
+    if (typeof pyqData !== 'undefined') {
+      for (const chKey in pyqData) {
+        const ch = pyqData[chKey];
+        ['sectionA','sectionB','sectionC'].forEach(sec => {
+          if (ch[sec] && ch[sec].questions) {
+            ch[sec].questions.forEach((q) => {
+              if (!q || !q.q || !q.o) return;
+              allPyq.push({ q: q.q, o: q.o, a: q.a, e: q.e || '', _chKey: chKey, _chTitle: ch.title, _sec: sec });
+            });
+          }
+        });
+      }
+    }
+    for (let i = allPyq.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
+    }
+    const dailyQs = allPyq.slice(0, 20);
+    const cache = { date: today, questions: dailyQs, ts: Date.now() };
+    localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+    window._dailyData = cache;
+  } catch(e) {
+    console.error('autoInitDailyQuiz error:', e);
+  }
+};
+
+window.startCustomQuiz = function(type, questions, title) {
+  try {
+    if (!userName || userName === 'Anonymous') {
+      const saved = localStorage.getItem('studycare_username');
+      if (saved) userName = saved;
+      else { alert('Pehle apna naam enter karo!'); return; }
+    }
+    window._customQuiz = {
+      type: type,
+      title: title,
+      questions: questions,
+      answers: new Array(questions.length).fill(null),
+      submitted: false,
+      timeLeft: questions.length * 30
+    };
+    if (!window._customQuizOrigGet) {
+      window._customQuizOrigGet = getSectionQuestions;
+    }
+    window.getSectionQuestions = function(tab) {
+      if (window._customQuiz && tab === 'sectionA') return window._customQuiz.questions;
+      if (tab === 'sectionB' || tab === 'sectionC' || tab === 'ai') return [];
+      return window._customQuizOrigGet(tab);
+    };
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    document.body.classList.add('quiz-active');
+    window.currentChapter = '_custom_' + type;
+    window.currentTab = 'sectionA';
+    window.userAnswers = { sectionA: new Array(questions.length).fill(null), sectionB: [], sectionC: [], ai: [] };
+    window.timeLeft = { sectionA: questions.length * 30, sectionB: 0, sectionC: 0, ai: 0 };
+    window.tabDone = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+    window.sectionSubmitted = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+    window.sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
+
+    ['sectionB','sectionC','ai'].forEach(t => {
+      const el = document.getElementById('tab-' + t);
+      if (el) el.style.display = 'none';
+    });
+    const tabA = document.getElementById('tab-sectionA');
+    if (tabA) { tabA.style.display = ''; tabA.classList.add('active'); }
+
+    const titleEl = document.getElementById('current-chapter-title');
+    if (titleEl) titleEl.innerText = title;
+    const cntEl = document.getElementById('cnt-sectionA');
+    if (cntEl) cntEl.innerText = questions.length;
+
+    renderQuestions();
+    startTabTimer();
+    const qsEl = document.getElementById('quiz-screen');
+    if (qsEl) qsEl.scrollTop = 0;
+  } catch(e) {
+    console.error('startCustomQuiz error:', e);
+    alert('Quiz start error: ' + e.message);
+  }
+};
+
+window.startDailyQuiz = function() {
+  try {
+    if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+      autoInitDailyQuiz();
+    }
+    if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+      alert('Daily Quiz load nahi hua. Page reload karo.');
+      return;
+    }
+    const today = new Date().toDateString();
+    const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+    if (dailyHist[today]) {
+      if (!confirm('Aaj ka Daily Quiz complete ho chuka hai. Phir try karna chahte ho?')) return;
+    }
+    startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
+  } catch(e) {
+    console.error('startDailyQuiz error:', e);
+    alert('Daily Quiz error: ' + e.message);
+  }
+};
+
+setTimeout(() => { if (typeof autoInitDailyQuiz === 'function') autoInitDailyQuiz(); }, 600);
 </script>
 
 <!-- Studycare AI Explanation Modal -->
