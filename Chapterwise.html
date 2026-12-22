@@ -1288,7 +1288,7 @@ function renderChaptersListWithProgress() {
       const cls = best >= 70 ? '' : (best >= 40 ? 'mid' : 'low');
       badge = `<span class="progress-badge ${cls}">Best: ${best}%</span>`;
     }
-    html += '<button class="chapter-btn" onclick="startChapter('' + key + '')"><div class="flex justify-between items-center"><div><h3 class="font-extrabold text-lg" style="color: var(--ink);">' + ch.title + badge + '</h3><p class="text-sm font-medium" style="color: var(--muted);">📗 Section A: ' + aCount + ' Qs • Section B: ' + bCount + ' Qs</p></div><span class="text-primary font-black text-2xl">→</span></div></button>';
+    html += '<button class="chapter-btn" onclick="startChapter(\'' + key + '\')"><div class="flex justify-between items-center"><div><h3 class="font-extrabold text-lg" style="color: var(--ink);">' + ch.title + badge + '</h3><p class="text-sm font-medium" style="color: var(--muted);">📗 Section A: ' + aCount + ' Qs • Section B: ' + bCount + ' Qs</p></div><span class="text-primary font-black text-2xl">→</span></div></button>';
   }
   listContainer.innerHTML = html;
 }
