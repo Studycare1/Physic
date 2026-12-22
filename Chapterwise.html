@@ -492,18 +492,8 @@ tailwind.config = {
     box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
     position: relative;
   }
-  .option-radio:checked ~ .opt-dot {
-    background: linear-gradient(180deg, #4f9dff, #2563eb);
-    border-color: #1d4ed8;
-    box-shadow: 0 0 0 4px rgba(59,130,246,.18), inset 0 1px 0 rgba(255,255,255,.5);
-  }
-  .option-radio:checked ~ .opt-dot::after {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    background: #fff;
-  }
+  
+  
 
   /* letter box (A/B/C/D) */
   .letter-box {
@@ -835,68 +825,25 @@ tailwind.config = {
 
 
   /* ===== Selected Option — Halka Pink Highlight ===== */
-  .option-label.option-selected {
-    background: linear-gradient(145deg, #fff1f5 0%, #ffe4ec 100%) !important;
-    border-color: #f472b6 !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.95),
-      0 6px 16px -6px rgba(236,72,153,.35),
-      0 2px 0 rgba(236,72,153,.15) !important;
-    transform: translateY(-1px);
-  }
-  .option-label.option-selected .opt-dot {
-    background: linear-gradient(180deg, #f9a8d4, #ec4899) !important;
-    border-color: #db2777 !important;
-    box-shadow: 0 0 0 4px rgba(236,72,153,.18), inset 0 1px 0 rgba(255,255,255,.55) !important;
-  }
-  .option-label.option-selected .opt-dot::after {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    background: #fff;
-  }
-  .option-label.option-selected .letter-box {
-    color: #fff !important;
-    background: linear-gradient(180deg, #f472b6, #db2777) !important;
-    border-color: #be185d !important;
-  }
-  .option-label.option-selected .opt-text { font-weight: 800; }
+  
+  
+  
+  
+  
 
-  .dark .option-label.option-selected {
-    background: linear-gradient(145deg, #3b1a2e 0%, #2a1222 100%) !important;
-    border-color: #ec4899 !important;
-  }
+  .dark 
 
   /* ===== Correct (Green) after submit ===== */
   
-  .option-label.option-correct .opt-dot {
-    background: linear-gradient(180deg, #34d399, #059669) !important;
-    border-color: #047857 !important;
-  }
-  .option-label.option-correct .opt-dot::after {
-    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
-  }
-  .option-label.option-correct .letter-box {
-    color: #fff !important;
-    background: linear-gradient(180deg, #34d399, #059669) !important;
-    border-color: #047857 !important;
-  }
+  
+  
+  
 
   /* ===== Wrong (Red) after submit ===== */
   
-  .option-label.option-wrong .opt-dot {
-    background: linear-gradient(180deg, #f87171, #dc2626) !important;
-    border-color: #b91c1c !important;
-  }
-  .option-label.option-wrong .opt-dot::after {
-    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
-  }
-  .option-label.option-wrong .letter-box {
-    color: #fff !important;
-    background: linear-gradient(180deg, #f87171, #dc2626) !important;
-    border-color: #b91c1c !important;
-  }
+  
+  
+  
 
   /* ===== 3D Submit Button (extra glossy) ===== */
   #section-submit-btn {
@@ -931,43 +878,17 @@ tailwind.config = {
 
 
   /* ===== FINAL OPTION STATES (highest priority) ===== */
-  .option-label.option-correct {
-    background: linear-gradient(145deg, #e9fbf3 0%, #c9f5e1 100%) !important;
-    border-color: #10b981 !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px -6px rgba(16,185,129,.4) !important;
-  }
-  .option-label.option-correct .opt-dot {
-    background: linear-gradient(180deg, #34d399, #059669) !important;
-    border-color: #047857 !important;
-  }
-  .option-label.option-correct .opt-dot::after {
-    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
-  }
-  .option-label.option-correct .letter-box {
-    color: #fff !important;
-    background: linear-gradient(180deg, #34d399, #059669) !important;
-    border-color: #047857 !important;
-  }
-  .option-label.option-correct .opt-text { font-weight: 800; color: #064e3b !important; }
+  
+  
+  
+  
+  
 
-  .option-label.option-wrong {
-    background: linear-gradient(145deg, #fff1f2 0%, #ffe0e3 100%) !important;
-    border-color: #e0344d !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px -6px rgba(224,52,77,.4) !important;
-  }
-  .option-label.option-wrong .opt-dot {
-    background: linear-gradient(180deg, #f87171, #dc2626) !important;
-    border-color: #b91c1c !important;
-  }
-  .option-label.option-wrong .opt-dot::after {
-    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
-  }
-  .option-label.option-wrong .letter-box {
-    color: #fff !important;
-    background: linear-gradient(180deg, #f87171, #dc2626) !important;
-    border-color: #b91c1c !important;
-  }
-  .option-label.option-wrong .opt-text { font-weight: 800; color: #7f1d1d !important; }
+  
+  
+  
+  
+  
 
   .badge-correct, .badge-wrong {
     display: inline-block;
@@ -980,6 +901,100 @@ tailwind.config = {
   }
   .badge-correct { background: linear-gradient(180deg, #34d399, #059669); color: #fff; }
   .badge-wrong { background: linear-gradient(180deg, #f87171, #dc2626); color: #fff; }
+
+
+  /* ══════════════════════════════════════════
+     OPTION STATES — BULLETPROOF (highest specificity)
+     ══════════════════════════════════════════ */
+
+  /* Pre-submit: clicked option = PINK */
+  .option-label.option-selected {
+    background: linear-gradient(145deg, #fff1f5 0%, #ffe4ec 100%) !important;
+    border-color: #f472b6 !important;
+    box-shadow: inset 0 1px 0 #fff, 0 6px 16px -6px rgba(236,72,153,.4) !important;
+  }
+  .option-label.option-selected .opt-dot {
+    background: linear-gradient(180deg, #f9a8d4, #ec4899) !important;
+    border-color: #db2777 !important;
+  }
+  .option-label.option-selected .opt-dot::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
+  }
+  .option-label.option-selected .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #f472b6, #db2777) !important;
+    border-color: #be185d !important;
+  }
+
+  /* Post-submit: CORRECT = GREEN (sahi answer, chahe select kiya ho ya nahi) */
+  .option-label.option-correct,
+  .option-label.option-selected.option-correct {
+    background: linear-gradient(145deg, #e9fbf3 0%, #c9f5e1 100%) !important;
+    border-color: #10b981 !important;
+    box-shadow: inset 0 1px 0 #fff, 0 6px 16px -6px rgba(16,185,129,.45) !important;
+  }
+  .option-label.option-correct .opt-dot,
+  .option-label.option-selected.option-correct .opt-dot {
+    background: linear-gradient(180deg, #34d399, #059669) !important;
+    border-color: #047857 !important;
+  }
+  .option-label.option-correct .opt-dot::after,
+  .option-label.option-selected.option-correct .opt-dot::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
+  }
+  .option-label.option-correct .letter-box,
+  .option-label.option-selected.option-correct .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #34d399, #059669) !important;
+    border-color: #047857 !important;
+  }
+  .option-label.option-correct .opt-text,
+  .option-label.option-selected.option-correct .opt-text {
+    font-weight: 900 !important; color: #064e3b !important;
+  }
+
+  /* Post-submit: WRONG-SELECTED = RED */
+  .option-label.option-wrong,
+  .option-label.option-selected.option-wrong {
+    background: linear-gradient(145deg, #fff1f2 0%, #ffe0e3 100%) !important;
+    border-color: #e0344d !important;
+    box-shadow: inset 0 1px 0 #fff, 0 6px 16px -6px rgba(224,52,77,.45) !important;
+  }
+  .option-label.option-wrong .opt-dot,
+  .option-label.option-selected.option-wrong .opt-dot {
+    background: linear-gradient(180deg, #f87171, #dc2626) !important;
+    border-color: #b91c1c !important;
+  }
+  .option-label.option-wrong .opt-dot::after,
+  .option-label.option-selected.option-wrong .opt-dot::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
+  }
+  .option-label.option-wrong .letter-box,
+  .option-label.option-selected.option-wrong .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #f87171, #dc2626) !important;
+    border-color: #b91c1c !important;
+  }
+  .option-label.option-wrong .opt-text,
+  .option-label.option-selected.option-wrong .opt-text {
+    font-weight: 900 !important; color: #7f1d1d !important;
+  }
+
+  /* Badges */
+  .badge-correct, .badge-wrong {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    margin-left: auto !important;
+    white-space: nowrap;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  .badge-correct { background: linear-gradient(180deg, #34d399, #059669) !important; }
+  .badge-wrong   { background: linear-gradient(180deg, #f87171, #dc2626) !important; }
 
 </style>
 </head>
@@ -1492,17 +1507,18 @@ function renderQuestions() {
       let labelClass = 'option-label';
       let badge = '';
       if (isSubmitted) {
-        // POST-SUBMIT: Correct = green + ✓, Selected-Wrong = red + ✗, others = neutral
         if (letter === q.a) {
+          // Sahi answer → GREEN + ✓ Correct (chahe select kiya ho ya nahi)
           labelClass += ' option-correct';
           badge = '<span class="badge-correct">✓ Correct</span>';
-        } else if (isSelected && letter !== q.a) {
+        } else if (isSelected) {
+          // Aapne galat select kiya → RED + ✗ Your Answer
           labelClass += ' option-wrong';
           badge = '<span class="badge-wrong">✗ Your Answer</span>';
         }
-        // Unselected wrong options — no class, stays neutral white
+        // Baaki unselected galat options → neutral
       } else if (isSelected) {
-        // PRE-SUBMIT: pink highlight
+        // Pre-submit: pink
         labelClass += ' option-selected';
       }
       const inputDisabled = isSubmitted ? ' disabled' : '';
