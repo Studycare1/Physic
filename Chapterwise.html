@@ -1850,6 +1850,116 @@ tailwind.config = {
     color: #cbd5f5 !important;
   }
 
+
+  /* ═══════════════════════════════════════════
+     HERO TITLE — WHITE BOX + BLACK TEXT
+     ═══════════════════════════════════════════ */
+  .hero h1 {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+    line-height: 1.1 !important;
+    padding: 16px 28px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(145deg, #ffffff 0%, #f4f7ff 100%) !important;
+    border: 2px solid #d0dfff !important;
+    box-shadow:
+      inset 0 2px 0 #fff,
+      0 2px 0 #c3d4ff,
+      0 4px 0 #aec4ff,
+      0 6px 0 #97b3ff,
+      0 14px 28px -8px rgba(37,99,235,.35) !important;
+    -webkit-text-fill-color: initial !important;
+    background-clip: padding-box !important;
+    -webkit-background-clip: padding-box !important;
+    filter: none !important;
+    animation: none !important;
+    margin-bottom: 18px !important;
+  }
+  .hero h1 span:first-child {
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    letter-spacing: -0.8px !important;
+    background: none !important;
+    filter: none !important;
+  }
+  .hero h1 span:last-child {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* ═══════════════════════════════════════════
+     HERO STATS — compact & balanced
+     ═══════════════════════════════════════════ */
+  .hero-stats {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  .hero-stat {
+    padding: 8px 12px !important;
+    border-radius: 14px !important;
+    min-width: 72px !important;
+  }
+  .hero-stat .val {
+    font-size: 1.05rem !important;
+  }
+  .hero-stat .lbl {
+    font-size: 0.5rem !important;
+  }
+
+  /* ═══════════════════════════════════════════
+     GAP FIX — Chat / AI / Welcome / Chapters
+     ═══════════════════════════════════════════ */
+  #homepage-chat-bar { margin-top: 8px !important; }
+  #ai-coach-area { margin-top: 8px !important; margin-bottom: 6px !important; }
+  #history-area { margin-top: 6px !important; }
+  #status-area { margin-top: 4px !important; }
+  #start-screen { margin-top: 6px !important; }
+
+  #start-screen > .glass {
+    padding: 16px 14px !important;
+    border-radius: 20px !important;
+  }
+  #chapters-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .chapter-btn {
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Welcome box — compact */
+  #welcome-message {
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+    margin-bottom: 10px !important;
+    font-size: 16px !important;
+  }
+  #welcome-message span { gap: 6px !important; }
+  #display-username { font-size: 1.1rem !important; }
+
+  /* Install button — clean bottom */
+  #pwa-install-btn {
+    margin-top: 0 !important;
+  }
+
+  /* Overall page padding — balanced */
+  body.pb-24 {
+    padding-bottom: 80px !important;
+  }
+
 </style>
 </head>
 <body class="pb-24">
