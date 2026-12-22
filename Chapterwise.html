@@ -2729,6 +2729,20 @@ function updateTimerDisplay() {
 
 function selectOption(index, letter) {
   if (sectionSubmitted[currentTab]) return;
+  
+  // Mock test attempt limit check
+  if (window._mockTest && currentChapter && currentChapter.startsWith('_custom_mock')) {
+    // Count non-null answers
+    const currentAttempts = userAnswers[currentTab].filter(a => a !== null).length;
+    const isNewAttempt = userAnswers[currentTab][index] === null;
+    
+    if (isNewAttempt && currentAttempts >= window._mockTest.maxAttempts) {
+      alert('⚠️ 35 questions already attempted! 36th attempt par test auto-submit ho jayega.');
+      setTimeout(() => submitCurrentSection(), 100);
+      return;
+    }
+  }
+  
   userAnswers[currentTab][index] = letter;
   // Remove old pink highlight from this question's options
   const card = document.querySelector('.question-card[data-qindex="' + index + '"]');
@@ -4586,33 +4600,89 @@ function saveDailyHistory(date) {
 // FEATURE 17: Mock Test Full Paper (30 random Qs)
 // ══════════════════════════════════════════════════════════
 function startMockTest() {
-  if (!confirm('Mock Test — 30 random questions from all chapters.\nTime: 15 minutes.\n\nStart?')) return;
+  if (!confirm('📝 Mock Test — 70 questions (70% PYQ + 30% AI)\nTime: 35 minutes\nMax attempt: 35 questions\n\n36th pe click karte hi auto-submit ho jayega.\n\nStart?')) return;
   
-  const allQ = [];
+  // Gather all PYQ questions from all chapters
+  const pyqAll = [];
   for (const chKey in pyqData) {
     const ch = pyqData[chKey];
     ['sectionA','sectionB','sectionC'].forEach(sec => {
       if (ch[sec] && ch[sec].questions) {
         ch[sec].questions.forEach((q, idx) => {
-          allQ.push({ ...q, _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx });
+          pyqAll.push({ ...q, _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx, _fromAI: false });
         });
       }
     });
   }
   
-  // Shuffle
-  for (let i = allQ.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+  // Gather all AI questions
+  const aiAll = [];
+  if (typeof aiData !== 'undefined') {
+    for (const chKey in aiData) {
+      if (aiData[chKey] && aiData[chKey].questions) {
+        aiData[chKey].questions.forEach((q, idx) => {
+          const chTitle = (pyqData[chKey] ? pyqData[chKey].title : chKey);
+          aiAll.push({ ...q, _chKey: chKey, _chTitle: chTitle, _sec: 'ai', _idx: idx, _fromAI: true });
+        });
+      }
+    }
   }
   
-  const mockQs = allQ.slice(0, 30);
-  startCustomQuiz('mock', mockQs, '📝 Mock Test (30 Qs)');
+  // Shuffle both
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  shuffle(pyqAll);
+  shuffle(aiAll);
+  
+  // 70% PYQ = 49, 30% AI = 21
+  const PYQ_COUNT = 49;
+  const AI_COUNT = 21;
+  
+  const pickedPyq = pyqAll.slice(0, Math.min(PYQ_COUNT, pyqAll.length));
+  const pickedAI = aiAll.slice(0, Math.min(AI_COUNT, aiAll.length));
+  
+  // If AI insufficient, fill from PYQ
+  let mockQs = [...pickedPyq, ...pickedAI];
+  if (mockQs.length < 70) {
+    const remainingPyq = pyqAll.slice(pickedPyq.length, pickedPyq.length + (70 - mockQs.length));
+    mockQs = [...mockQs, ...remainingPyq];
+  }
+  
+  shuffle(mockQs);
+  
+  // Start custom quiz with special params
+  startCustomQuiz('mock', mockQs, '📝 Mock Test (70 Qs)');
+  
+  // Set special mode
+  window._mockTest = {
+    totalAllowed: 70,
+    maxAttempts: 35,
+    attempts: 0,
+    autoSubmitted: false
+  };
 }
 
-// ══════════════════════════════════════════════════════════
-// Shared: Custom Quiz Starter (Daily + Mock)
-// ══════════════════════════════════════════════════════════
+// Auto-submit on 36th attempt
+function checkMockAttemptLimit() {
+  if (!window._mockTest || !window._mockTest.autoSubmitted) return false;
+  
+  const attempts = userAnswers['sectionA'].filter(a => a !== null).length;
+  if (attempts > window._mockTest.maxAttempts) {
+    // Auto submit
+    window._mockTest.autoSubmitted = true;
+    alert('⚠️ 35 attempt limit reach ho gayi! Test auto-submit ho raha hai...');
+    setTimeout(() => submitCurrentSection(), 100);
+    return true;
+  }
+  return false;
+}
+
+
 function startCustomQuiz(type, questions, title) {
   // Name check
   const nameInput = document.getElementById('username');
@@ -4902,14 +4972,28 @@ window.submitCurrentSection = function() {
     const qs = window._customQuiz.questions;
     const answers = userAnswers[currentTab] || [];
     let score = 0, correct = 0, wrong = 0, skipped = 0;
+    const details = [];
+    
     qs.forEach((q, i) => {
       const ua = answers[i];
-      if (ua == null) skipped++;
-      else if (ua === q.a) { score++; correct++; }
-      else wrong++;
+      const corrIdx = ['A','B','C','D'].indexOf(q.a);
+      const corrText = q.o && q.o[corrIdx] ? q.o[corrIdx] : '';
+      const selText = ua && q.o ? q.o[['A','B','C','D'].indexOf(ua)] || '' : '';
+      
+      if (ua == null) {
+        skipped++;
+        details.push({ i, q: q.q, sel: null, corr: q.a, corrText, st: 'skip', explanation: q.e || '', fromAI: q._fromAI });
+      } else if (ua === q.a) {
+        score++; correct++;
+        details.push({ i, q: q.q, sel: ua, corr: q.a, corrText, st: 'ok', explanation: q.e || '', fromAI: q._fromAI });
+      } else {
+        wrong++;
+        details.push({ i, q: q.q, sel: ua, selText, corr: q.a, corrText, st: 'wrong', explanation: q.e || '', fromAI: q._fromAI });
+      }
     });
+    
     const percentage = Math.round((score / qs.length) * 100);
-    sectionScores[currentTab] = { score, correct, wrong, skipped, total: qs.length, percentage };
+    sectionScores[currentTab] = { score, correct, wrong, skipped, total: qs.length, percentage, details };
     sectionSubmitted[currentTab] = true;
     clearInterval(timerInterval);
     
@@ -4917,18 +5001,119 @@ window.submitCurrentSection = function() {
     saveHistory({
       chapter: window._customQuiz.title,
       chapterKey: currentChapter,
-      section: 'Custom',
+      section: 'Mock/Custom',
       tab: 'sectionA',
       pct: percentage,
       score, total: qs.length,
       date: new Date().toLocaleString()
     });
     
-    renderQuestions();
+    // Show detailed result
+    renderDetailedCustomResult(qs, details, score, correct, wrong, skipped, percentage, window._customQuiz.title);
     return;
   }
-  _origSubmitCurrentSection();
+  _origSubmitCurrentSection();_origSubmitCurrentSection();
 };
+
+// ══════════════════════════════════════════════════════════
+// Detailed result for Mock Test / Custom quizzes
+// ══════════════════════════════════════════════════════════
+function renderDetailedCustomResult(qs, details, score, correct, wrong, skipped, percentage, title) {
+  const container = document.getElementById('all-questions-container');
+  const LETTERS = ['A','B','C','D'];
+  
+  let html = `<div class="card p-5 mb-4" style="background:linear-gradient(145deg,#f0f9ff,#e0f2fe);border:1.5px solid #bae6fd;">
+    <div class="text-center mb-3">
+      <div style="font-size:28px;">🎯</div>
+      <div style="font-weight:900;font-size:20px;color:#0369a1;margin-top:4px;">${esc(title)}</div>
+      <div style="font-size:12px;color:#64748b;font-weight:700;">Test Complete!</div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;">
+      <div style="text-align:center;padding:10px 18px;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:88px;">
+        <div style="font-size:28px;font-weight:900;color:#0ea5e9;">${score}/${qs.length}</div>
+        <div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Score</div>
+      </div>
+      <div style="text-align:center;padding:10px 18px;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:88px;">
+        <div style="font-size:28px;font-weight:900;color:#10b981;">${percentage}%</div>
+        <div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Percentage</div>
+      </div>
+      <div style="text-align:center;padding:10px 18px;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:88px;">
+        <div style="font-size:16px;font-weight:900;color:#059669;">✅ ${correct}</div>
+        <div style="font-size:16px;font-weight:900;color:#e0344d;">❌ ${wrong}</div>
+        <div style="font-size:16px;font-weight:900;color:#64748b;">⚪ ${skipped}</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;text-align:center;">
+      <span style="font-size:13px;font-weight:800;color:#0369a1;">📊 ${percentage >= 70 ? 'Shabash! Good performance' : (percentage >= 40 ? 'Theek hai, aur practice karo' : 'Practice badhao, revision karo')}</span>
+    </div>
+  </div>`;
+  
+  // Detailed question cards
+  html += `<div class="card p-4 mb-4" style="background:#f8faff;">
+    <div style="font-weight:900;font-size:16px;color:#3730a3;margin-bottom:12px;">📋 Detailed Review</div>`;
+  
+  details.forEach((d, i) => {
+    const isCorrect = d.st === 'ok';
+    const isWrong = d.st === 'wrong';
+    const isSkip = d.st === 'skip';
+    const bg = isCorrect ? '#e9fbf3' : (isWrong ? '#fff1f2' : '#f1f5f9');
+    const border = isCorrect ? '#10b981' : (isWrong ? '#e0344d' : '#cbd5e1');
+    const icon = isCorrect ? '✅' : (isWrong ? '❌' : '⚪');
+    
+    html += `<div style="background:${bg};border:1.5px solid ${border};border-radius:14px;padding:12px;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;">
+        <div style="font-size:18px;">${icon}</div>
+        <div style="flex:1;">
+          <div style="font-weight:800;font-size:13px;color:#0f172a;line-height:1.4;">Q${i+1}. ${esc(d.q)}</div>
+          ${d.fromAI ? '<span class="mock-badge">🤖 AI</span>' : ''}
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:800;color:#475569;margin-bottom:4px;">
+        Aapka: <span style="color:${isCorrect ? '#059669' : (isWrong ? '#e0344d' : '#64748b')};">${d.sel || '—'}${d.selText ? ' — ' + esc(d.selText) : ''}</span>
+        ${!isCorrect ? ` · Sahi: <span style="color:#059669;">${d.corr}${d.corrText ? ' — ' + esc(d.corrText) : ''}</span>` : ''}
+      </div>
+      ${d.explanation ? `<div style="font-size:12px;color:#5b21b6;background:#ede9fe;padding:8px 10px;border-radius:8px;margin-top:6px;font-weight:600;">🤖 ${esc(d.explanation)}</div>` : ''}
+    </div>`;
+  });
+  
+  html += `</div>`;
+  
+  // Action buttons
+  html += `<div class="text-center mt-4 mb-6">
+    <button onclick="exitQuiz()" class="btn-3d" style="padding:14px 28px;font-weight:900;">🏠 Back to Home</button>
+  </div>`;
+  
+  container.innerHTML = html;
+  document.getElementById('progress-bar').style.width = '100%';
+  document.getElementById('progress').innerText = '(' + qs.length + '/' + qs.length + ')';
+  document.getElementById('timer-display').innerText = '00:00:00';
+  
+  // Scroll top
+  const qsEl = document.getElementById('quiz-screen');
+  if (qsEl) qsEl.scrollTop = 0;
+}
+
+// ══════════════════════════════════════════════════════════
+// Admin trigger: Mock Test notification from admin
+// ══════════════════════════════════════════════════════════
+if (window._db && window._userId) {
+  window._db.ref('studycare_physics/users/' + window._userId + '/mockTestTrigger').on('value', snap => {
+    const data = snap.val();
+    if (!data || !data.active) return;
+    
+    // Check if already seen
+    const lastSeen = localStorage.getItem('studycare_last_mock_trigger');
+    if (lastSeen === String(data.ts)) return;
+    localStorage.setItem('studycare_last_mock_trigger', String(data.ts));
+    
+    // Show popup
+    if (confirm('📝 Admin ne Mock Test bheja hai!\n\n' + (data.message || 'Kya aap abhi Mock Test dena chahte hain?') + '\n\nStart?')) {
+      startMockTest();
+      // Mark as seen
+      window._db.ref('studycare_physics/users/' + window._userId + '/mockTestTrigger/seen').set(true);
+    }
+  });
+}
 </script>
 
 <!-- Studycare AI Explanation Modal -->
