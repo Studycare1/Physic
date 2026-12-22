@@ -305,4 +305,124 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch6: {
+    title: "Ch 6 – Electromagnetic Induction",
+    sectionA: {
+      title: "Section A – Magnetic Flux & Faraday's Law (7 Qs)",
+      questions: [
+        { q: "In a closed circuit of resistance 10 Ω, the linked flux varies with time according to relation φ = 6t² − 5t + 1. At t = 0.25 second, the current (in ampere) flowing through the circuit is:", o: ["0.4","0.2","2.0","4.0"], a: "B", e: "e = −dφ/dt = −(12t−5); at t=0.25, e = 2V → I = e/R = 0.2 A." },
+        { q: "Lenz's law is associated with:", o: ["charge","mass","energy","principle of conservation of momentum"], a: "C", e: "Lenz's law → conservation of energy." },
+        { q: "S.I. unit of magnetic flux is:", o: ["weber","watt","tesla","joule"], a: "A", e: "Magnetic flux unit = weber (Wb)." },
+        { q: "If magnetic field B⃗ is perpendicular to surface area vector ds⃗, then magnetic flux on ds area will be:", o: ["B ds cosθ","B ds sinθ","B ds tanθ","zero"], a: "D", e: "When B ⊥ area vector → θ = 90° → flux = 0." },
+        { q: "A magnet is situated near a closed conductor. Current can be produced in the conductor if:", o: ["only magnet is in motion","only conductor is in motion","both magnet and conductor are in motion","there is relative motion between magnet and conductor"], a: "D", e: "EMF is induced only when there is relative motion (flux change)." },
+        { q: "If magnetic field is same but area of the loop is increased, then the flux:", o: ["increases","decreases","becomes zero","remains unchanged"], a: "A", e: "Φ = BA → A increased → flux increases." },
+        { q: "An example of natural electromagnetic induction is:", o: ["radio","television","battery charging","lightning strike"], a: "D", e: "Lightning is a natural example of electromagnetic induction." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Self & Mutual Induction and Eddy Currents (7 Qs)",
+      questions: [
+        { q: "One henry is equal to:", o: ["10³ mH","10⁶ mH","10⁻³ mH","10⁻⁶ mH"], a: "A", e: "1 H = 1000 mH = 10³ mH." },
+        { q: "SI unit of self inductance is:", o: ["coulomb","volt","ohm","henry"], a: "D", e: "Self inductance unit = henry (H)." },
+        { q: "When current in a coil changes from 5 A to 2 A in 0.1 s, an average voltage of 50 V is produced. The self-inductance of the coil is:", o: ["1.67 henry","6 henry","3 henry","0.67 henry"], a: "A", e: "e = L(ΔI/Δt) → 50 = L(3/0.1) → L = 1.67 H." },
+        { q: "The self-inductance of a choke coil is 5 henry. The current through it is increasing at a rate of 2 A s⁻¹. The self-induced emf in the choke coil will be:", o: ["2.5 V","5 V","−10 V","10 V"], a: "C", e: "e = −L(dI/dt) = −5 × 2 = −10 V." },
+        { q: "What is produced by induction coil?", o: ["High current","High voltage","Low current","Low voltage"], a: "B", e: "Induction coil produces high voltage." },
+        { q: "The self-inductance of a solenoid depends on:", o: ["The current flowing through its medium","The number of turns per unit length","The length of the solenoid","Both (B) and (C)"], a: "D", e: "L depends on turns per unit length and length (geometry)." },
+        { q: "Choke coil works on the principle of:", o: ["self induction","transient current","mutual induction","wattless current"], a: "A", e: "Choke coil → self induction." }
+      ]
+    }
+  }
+  ,
+  ch7: {
+    title: "Ch 7 – Alternating Current",
+    sectionA: {
+      title: "Section A – Alternating Current (19 Qs)",
+      questions: [
+        { q: "Capacitive reactance is:", o: ["ω/C","C/ω","ω·C","1/(ωC)"], a: "D", e: "X_C = 1/(ωC)." },
+        { q: "The relation between r.m.s. value of alternating current (I_rms) and peak value (I₀) is:", o: ["I_rms = 0.505 I₀","I_rms = 0.606 I₀","I_rms = 0.707 I₀","I_rms = 0.808 I₀"], a: "C", e: "I_rms = I₀/√2 = 0.707 I₀." },
+        { q: "Inductive reactance offered by an inductor of inductance L in A.C. circuit of angular frequency ω is:", o: ["ω/L","ω·L","1/(ωL)","L/ω"], a: "B", e: "X_L = ωL." },
+        { q: "In an alternating current circuit, phase difference between current I and voltage is φ. Wattless component of current is:", o: ["I cos φ","I tan φ","I sin φ","I cos² φ"], a: "C", e: "Wattless component = I sin φ." },
+        { q: "The ratio of root mean square (r.m.s.) value and peak value of an alternating current is:", o: ["√2","1/√2","1/2","2√2"], a: "B", e: "I_rms/I₀ = 1/√2." },
+        { q: "In A.C. circuit, current and voltage are i = 5 cos ωt and V = 200 sin ωt respectively. Power loss in circuit is:", o: ["20 W","40 W","1000 W","zero"], a: "D", e: "i and V are in quadrature (cos vs sin) → average power = 0." },
+        { q: "The relation between peak current I₀ and root mean square current I_rms is:", o: ["I₀ = √2 I_rms","I₀ = I_rms","I₀ = 2I_rms","I₀ = I_rms/√2"], a: "A", e: "I₀ = √2 I_rms." },
+        { q: "The unit of reactance is:", o: ["mho","ohm","farad","ampere"], a: "B", e: "Reactance → ohm." },
+        { q: "Hot wire ammeter measures:", o: ["peak value of A.C.","average value of A.C.","r.m.s. value of A.C.","none of these"], a: "C", e: "Hot wire ammeter → r.m.s. value." },
+        { q: "If the equation of an electric current is I = 0.6 sin 100πt, the frequency of electric current is:", o: ["50π","50","100π","100"], a: "B", e: "ω = 100π → f = ω/2π = 50 Hz." },
+        { q: "The ratio of peak value and r.m.s. value of AC is:", o: ["2","√2","1/√2","1/2"], a: "B", e: "I₀/I_rms = √2." },
+        { q: "The peak voltage of an A.C. is 440 volt. Its virtual voltage is:", o: ["220 V","440 V","220√2 V","440√2 V"], a: "C", e: "V_rms = 440/√2 = 220√2 V." },
+        { q: "Match: (i) Frequency of D.C. (ii) Choke coil (iii) Energy density of electric field (iv) 1 kWh:", o: ["(i)-C, (ii)-A, (iii)-B, (iv)-D","(i)-A, (ii)-B, (iii)-C, (iv)-D","(i)-B, (ii)-C, (iii)-D, (iv)-A","(i)-D, (ii)-A, (iii)-B, (iv)-C"], a: "A", e: "DC frequency → zero; choke coil → reduces AC current; energy density → ½ε₀E²; 1 kWh → 3.6×10⁶ J." },
+        { q: "The root mean square (r.m.s.) value of alternating current of equation I = 60 sin 100πt is:", o: ["60√2","30","100","Zero"], a: "wrong option", e: "I_rms = 60/√2 = 30√2 A; answer key: 'Wrong option (According to question I_r.m.s. = 60/√2)'." },
+        { q: "Mean value of alternating current in a full cycle is:", o: ["I","I/2","2I","zero"], a: "D", e: "Mean value over full cycle = 0." },
+        { q: "Current used in electroplating is:", o: ["DC","AC","both DC and AC","none of these"], a: "A", e: "Electroplating requires DC." },
+        { q: "The peak value of an alternating current is 10 A. Its root mean square value will be:", o: ["5 A","7.07 A","10 A","14.14 A"], a: "B", e: "I_rms = 10/√2 = 7.07 A." },
+        { q: "The voltage of domestic ac is 220 V. What does this represent?", o: ["Peak value voltage","Mean value voltage","Root mean voltage","Root mean square voltage"], a: "D", e: "220 V is r.m.s. value." },
+        { q: "In an ac circuit of capacitance the current from potential difference is:", o: ["forward","backward","both are in same phase","none of these"], a: "A", e: "In capacitor, current leads voltage by 90° → current is forward." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – L-C-R Series Circuit & L-C Oscillator (19 Qs)",
+      questions: [
+        { q: "Which of the following relations is correct for power factor?", o: ["Power factor = True average power × Apparent average power","Power factor = Apparent average power / True average power","Power factor = True average power / Apparent average power","Power factor = ½[True average power × Apparent average power]"], a: "C", e: "cosφ = True power / Apparent power." },
+        { q: "The power factor of L-R circuit is:", o: ["R² + ωL","R/√(R² + ω²L²)","R√(R² + ω²L²)","ωL/R"], a: "B", e: "cosφ = R/√(R² + ω²L²)." },
+        { q: "Impedance of L-R circuit is:", o: ["R² + ω²L²","√(R + ωL)","R + ωL","√(R² + ω²L²)"], a: "D", e: "Z = √(R² + ω²L²)." },
+        { q: "If φ is the phase difference between A.C. current and e.m.f., then the value of power factor is:", o: ["tan φ","cos² φ","sin φ","cos φ"], a: "D", e: "Power factor = cos φ." },
+        { q: "Dimensional formula of R.C. is:", o: ["M⁰L⁰T⁻¹","M⁰L⁰T⁻²","M⁰L⁰T⁰","M⁰L⁰T"], a: "D", e: "RC has dimension of time → [M⁰L⁰T]." },
+        { q: "The expression for real average power in an alternating current circuit is:", o: ["P_av = E_rms cos φ","P_av = I_rms cos φ","P_av = E_rms I_rms sin φ","P_av = E_rms I_rms cos φ"], a: "D", e: "P_av = E_rms I_rms cos φ." },
+        { q: "Power factor is equal to:", o: ["R/Z","Z/R","R·Z","W·L"], a: "A", e: "cosφ = R/Z." },
+        { q: "Phase difference in (L-R) Circuit is:", o: ["sin⁻¹(ωL/R)","cos⁻¹(ωL/R)","tan⁻¹(ωL/R)","tan⁻¹(R/ωL)"], a: "C", e: "φ = tan⁻¹(ωL/R)." },
+        { q: "Inductive reactance is:", o: ["X_L = 2πfL","X_L = 2πf²L","X_L = 2πfL²","X_L = 2πf²L²"], a: "A", e: "X_L = 2πfL = ωL." },
+        { q: "Inductive reactance for direct current is:", o: ["zero","infinity","ωL","1/(ωL)"], a: "A", e: "For DC, f = 0 → X_L = 0." },
+        { q: "For resonance condition in any L-C-R circuit, the phase-difference between applied voltage and current is:", o: ["π","π/2","π/4","zero"], a: "D", e: "At resonance, φ = 0." },
+        { q: "The phase difference between current and voltage in only capacitive alternating current circuit is:", o: ["0°","90°","180°","45°"], a: "B", e: "For pure capacitor → 90°." },
+        { q: "Unit of reactance is:", o: ["ohm","tesla","henry","farad"], a: "A", e: "Reactance unit → ohm." },
+        { q: "In AC circuit, power is lost in only:", o: ["resistance","inductance","capacitance","all of these"], a: "A", e: "Power loss occurs only in resistance." },
+        { q: "Which of the following is blocked by a capacitor?", o: ["AC","DC","Both AC and DC","Neither AC nor DC"], a: "B", e: "Capacitor blocks DC and passes AC." },
+        { q: "In a purely inductive circuit, the power factor is:", o: ["0","1","0.5","infinity"], a: "A", e: "For pure inductor → cosφ = 0." },
+        { q: "In resonance condition, the frequency of L-C circuit is:", o: ["(1/2π)√(1/LC)","2π√(1/LC)","2π√(LC)","(1/2π)√(LC)"], a: "A", e: "f = (1/2π)√(1/LC)." },
+        { q: "Unit of √(μ₀/ε₀) is:", o: ["newton/coulomb","ohm","henry","farad"], a: "B", e: "√(μ₀/ε₀) → impedance → ohm." },
+        { q: "If L and R represent inductance and resistance respectively, then the unit of L/R will be:", o: ["ohm","second","volt","ampere"], a: "B", e: "L/R → second (time constant)." }
+      ]
+    },
+    sectionC: {
+      title: "Section C – A.C. Generator & Transformer (8 Qs)",
+      questions: [
+        { q: "Which of the following is correct for transformer?", o: ["It converts A.C. into D.C.","It converts D.C. into A.C.","It increases or decreases D.C. voltage","It increases or decreases A.C. voltage"], a: "D", e: "Transformer increases or decreases AC voltage." },
+        { q: "Which quantity decreases in step-down transformer?", o: ["Current","Voltage","Power","Frequency"], a: "B", e: "Step-down → voltage decreases." },
+        { q: "If N₁ and N₂ are number of primary and secondary coils of a step-up transformer, then:", o: ["N₁ > N₂","N₂ > N₁","N₁ = N₂","N₁ = 0"], a: "B", e: "Step-up → N₂ > N₁." },
+        { q: "The working of dynamo is based on the principle of:", o: ["heating effect of current","electromagnetic induction","magnetic induction","electric induction"], a: "B", e: "Dynamo works on electromagnetic induction." },
+        { q: "Transformation ratio in transformer is:", o: ["V_S/V_P","V_P/V_S","1/(V_S·V_P)","1/(I_S·I_P)"], a: "A", e: "Transformation ratio = V_S/V_P." },
+        { q: "Which of the following is correct for step-up transformer?", o: ["V_S < V_P","V_S > V_P","V_S = V_P","V_S << V_P"], a: "B", e: "Step-up → V_S > V_P." },
+        { q: "In step-up transformer, the value of current in secondary coil compared to primary coil is:", o: ["equal","less","more","none of these"], a: "B", e: "Step-up → current in secondary is less." },
+        { q: "Which of the following devices is based on the principle of electromagnetic induction?", o: ["Voltmeter","Electric motor","Electric generator","Ammeter"], a: "C", e: "Electric generator → electromagnetic induction." }
+      ]
+    }
+  }
+  ,
+  ch8: {
+    title: "Ch 8 – Electromagnetic Waves",
+    sectionA: {
+      title: "Section A – Electromagnetic Waves (18 Qs)",
+      questions: [
+        { q: "Nature of electromagnetic waves is:", o: ["transverse","longitudinal","both transverse and longitudinal","mechanical"], a: "A", e: "EM waves are transverse in nature." },
+        { q: "Which of the following is not electromagnetic wave?", o: ["light waves","x-rays","sound waves","infrared rays"], a: "C", e: "Sound waves are mechanical, not EM." },
+        { q: "The dimensional formula for ½ε₀E² is identical to that of:", o: ["B²/(2μ₀)","½B²μ₀","μ₀²/(2B)","½Bμ₀²"], a: "A", e: "Electric energy density = magnetic energy density → B²/(2μ₀)." },
+        { q: "The unit of ratio of magnetic field B and electric field E, (B/E) is:", o: ["ms⁻¹","sm⁻¹","ms","ms⁻²"], a: "B", e: "B/E = 1/c → s/m = sm⁻¹." },
+        { q: "The direction of propagation of electromagnetic wave is:", o: ["parallel to B⃗","parallel to E⃗","parallel to B⃗ × E⃗","parallel to E⃗ × B⃗"], a: "D", e: "Direction of propagation → E⃗ × B⃗." },
+        { q: "Which among the following rays is not deflected by electric field?", o: ["X-ray","γ-ray","α-ray","Cathode ray"], a: "A, B", e: "X-ray and γ-ray (neutral EM waves) are not deflected. Book key: (A,B)." },
+        { q: "Statement I: Electromagnetic waves are transverse in nature. Statement II: Electromagnetic waves can be polarised.", o: ["Both statements are true and Statement II is the correct explanation of Statement I","Both statements are true, but Statement II is not the correct explanation of Statement I","Statement I is true, but Statement II is false","Statement I is false, but Statement II is true"], a: "A", e: "EM waves are transverse, hence can be polarised." },
+        { q: "Which of the following is correct for speed of electromagnetic wave in vacuum?", o: ["c = √(μ₀ε₀)","c = 1/√(μ₀ε₀)","c = √(ε₀/μ₀)","c = 1/√(ε₀/μ₀)"], a: "B", e: "c = 1/√(μ₀ε₀)." },
+        { q: "The formula for magnetic energy density for a solenoid is:", o: ["B²/(2μ₀)","B/(2μ₀)","2μ₀/B²","B/(4πμ₀)"], a: "A", e: "u_B = B²/(2μ₀)." },
+        { q: "Which one of the following electromagnetic radiations has minimum wavelength?", o: ["Ultraviolet","X-rays","Microwaves","γ-rays"], a: "D", e: "γ-rays have minimum wavelength." },
+        { q: "The phase difference between electric wave and magnetic wave in electromagnetic wave is:", o: ["π","π/2","π/3","Zero"], a: "D", e: "E⃗ and B⃗ are in phase → phase difference 0." },
+        { q: "The value of (μ₀ε₀)^(−1/2) is:", o: ["3 × 10⁸ cm/second","3 × 10¹⁰ cm/second","3 × 10⁸ m/second","3 × 10⁸ km/second"], a: "B", e: "c = 3 × 10⁸ m/s = 3 × 10¹⁰ cm/s." },
+        { q: "Which of the following is not an electromagnetic wave?", o: ["Alpha rays","Gamma rays","Infrared rays","X-rays"], a: "A", e: "Alpha rays are charged particles, not EM waves." },
+        { q: "The speed of electromagnetic wave in any material medium does not depend:", o: ["Upon its wavelength","Upon its frequency","Upon its intensity","Upon its permittivity"], a: "C", e: "Speed depends on medium (μ, ε), wavelength/frequency; not intensity." },
+        { q: "The dimensions of B₀²/μ₀ will be the same as that of:", o: ["energy density","work","electric flux","momentum"], a: "A", e: "B²/μ₀ → energy density." },
+        { q: "Who first explained electromagnetic waves mathematically?", o: ["Einstein","Faraday","Maxwell","Hertz"], a: "C", e: "Maxwell gave mathematical theory of EM waves." },
+        { q: "Remote control for televisions uses:", o: ["infrared waves","ultraviolet waves","radio waves","microwaves"], a: "A", e: "TV remote → infrared waves." },
+        { q: "The unit of displacement current is:", o: ["Am","A","ΩmA","C"], a: "B", e: "Displacement current unit = ampere (A)." }
+      ]
+    }
+  }
 };
