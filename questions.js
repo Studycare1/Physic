@@ -632,4 +632,53 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch13: {
+    title: "Ch 13 – Nuclei",
+    sectionA: {
+      title: "Section A – Nuclei (40 Qs)",
+      questions: [
+        { q: "Which of the following represents the α-decay of ᴬ_Z X?", o: ["ᴬ_Z X → ᴬ⁻⁴_{Z−2} Y + ⁴₂He","ᴬ_Z X → ᴬ⁻⁴_{Z+2} Y + ⁴₂He","ᴬ_Z X → ᴬ⁺⁴_{Z−2} Y + ⁴₂He","ᴬ_Z X → ᴬ⁺⁴_{Z+2} Y + ⁴₂He"], a: "A", e: "In α-decay, mass number decreases by 4 and atomic number by 2." },
+        { q: "Which of the following is not a fundamental particle?", o: ["neutron","proton","α-particle","electron"], a: "C", e: "α-particle is a helium nucleus (composite), not fundamental." },
+        { q: "The source of solar energy is:", o: ["nuclear fission","chemical reaction","annihilation of elementary particles","nuclear fusion"], a: "D", e: "Solar energy comes from nuclear fusion." },
+        { q: "The least stable nucleus is:", o: ["⁴₂He","¹²₆C","¹⁶₈O","⁵⁶₂₆Fe"], a: "A", e: "As per book key: (A) ⁴He." },
+        { q: "Atomic number decrease with the emission of α-particles from the nucleus by:", o: ["1","2","3","4"], a: "B", e: "α-emission reduces Z by 2." },
+        { q: "Cathode rays are:", o: ["electrons","protons","neutrons","none of these"], a: "A", e: "Cathode rays are stream of electrons." },
+        { q: "Density of nucleus is about:", o: ["2.29 × 10⁷ kg m⁻³","2.29 × 10⁻⁷ kg m⁻³","2.29 × 10¹⁷ kg m⁻³","2.29 × 10⁻¹⁷ kg m⁻³"], a: "C", e: "Nuclear density ≈ 2.29 × 10¹⁷ kg/m³." },
+        { q: "Which of the relations is correct for radioactive atom?", o: ["Half life = Average life","Half life = 2 × Average life","Half life = 1.6931 Average life","Half life = 0.6931 average life"], a: "D", e: "As per book key: Half life = 0.6931 × average life." },
+        { q: "β-rays are fast moving:", o: ["photons","protons","electrons","neutrons"], a: "C", e: "β-rays are fast moving electrons." },
+        { q: "1 amu is equal to:", o: ["1.6 × 10⁻²⁷ kg","1.6 × 10²⁷ kg","1.6 × 10⁻³¹ kg","1.6 × 10⁻¹⁹ kg"], a: "A", e: "1 amu ≈ 1.66 × 10⁻²⁷ kg ≈ 1.6 × 10⁻²⁷ kg." },
+        { q: "γ-rays are similar to:", o: ["α-rays","β-rays","cathode rays","X-rays"], a: "D", e: "Both γ-rays and X-rays are EM waves." },
+        { q: "Which of the following is correct for radioactive element?", o: ["T_av = λ/0.6931","T_av = 1/λ","T_av = (0.6931)λ","T_av = 1/λ²"], a: "B", e: "Average life T_av = 1/λ." },
+        { q: "Which of the following is not charged?", o: ["Photon","α-particle","β-particle","electron"], a: "A", e: "Photon is neutral." },
+        { q: "The atomic number and mass number for a specimen are Z and A respectively. The number of neutrons in the atom will be:", o: ["A","Z","A + Z","A − Z"], a: "D", e: "Neutrons = A − Z." },
+        { q: "The quantities, which remain conserved in a nuclear reaction—", o: ["Total charge","Angular momentum","Linear momentum","All of the above"], a: "D", e: "Charge, angular momentum and linear momentum all remain conserved." },
+        { q: "Which one of following is charge less?", o: ["Alpha particle","Beta particle","Photon particle","Proton"], a: "A", e: "As per book answer key: (A)." },
+        { q: "Time during which the amount of radioactive substance becomes half of its initial amount is called—", o: ["Average life","Half life","Decay constant","Time period"], a: "B", e: "Definition of half-life." },
+        { q: "β-rays are deflected in:", o: ["gravitational field","only in magnetic field","only in electric field","both magnetic and electric field"], a: "D", e: "Charged β-particles deflect in both electric and magnetic fields." },
+        { q: "Which one of the following has maximum penetrating power?", o: ["X-rays","Cathode rays","α-rays","γ-rays"], a: "D", e: "γ-rays have maximum penetrating power." },
+        { q: "The number of neutrons in an atom of ²³⁰₉₀Th is:", o: ["90","140","230","320"], a: "B", e: "Neutrons = 230 − 90 = 140." },
+        { q: "Statement-I: All nuclei are not a same size. Statement-II: The size of nucleus depends on atomic mass.", o: ["Both true, II correct explanation","Both true, II not correct","I true, II false","I false, II true"], a: "A", e: "As per book key: (A)." },
+        { q: "Statement-I: Energy is released in nuclear fusion. Statement-II: Total binding energy of the product is less than total binding energy of reactants in nuclear reaction for nuclear fusion.", o: ["Both true, II correct explanation","Both true, II not correct","I true, II false","I false, II true"], a: "C", e: "As per book key: (C) I true, II false." },
+        { q: "The relation between half-life time T₁/₂ and decay constant is:", o: ["T₁/₂ = 0.693/λ","T₁/₂ = λ/0.693","T₁/₂ = 0.693λ","T₁/₂ = 0.693λ²"], a: "A", e: "T₁/₂ = 0.693/λ." },
+        { q: "Which of the following is correct for α-particle?", o: ["electron","electromagnetic radiation","helium nucleus","hydrogen nucleus"], a: "A", e: "As per book answer key: (A)." },
+        { q: "Which of the following equations is correct?", o: ["²³⁸₉₂U → ²³⁴₉₀U + ⁴₂He","²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He","²³⁸₉₂U → ²³⁹₉₀Th + ⁴₂He","²³⁸₉₂U → ²⁴²₉₀Th + ⁴₂He"], a: "B", e: "α-decay of U-238 → Th-234 + He-4." },
+        { q: "Which of the following relations is correct for mass and energy?", o: ["m = E","m² = E","mc² = E","m = √(E/2)"], a: "C", e: "Einstein's mass-energy relation: E = mc²." },
+        { q: "X-rays are:", o: ["moving electron","moving positive ion","moving negative ion","electromagnetic waves"], a: "D", e: "X-rays are electromagnetic waves." },
+        { q: "The nucleus of any atom is made up of:", o: ["proton","proton and electron","α-particle","proton and neutron"], a: "D", e: "Nucleus = protons + neutrons." },
+        { q: "The unit of radioactivity is:", o: ["MeV","curie","a.m.u.","joule"], a: "B", e: "Curie (Ci) is the unit of radioactivity." },
+        { q: "The half-life of a radioactive isotope (²¹⁰Bi) is 5 days. The fraction of the nuclei undecayed at the end of 20 days will be:", o: ["1/2","1/4","1/5","1/16"], a: "D", e: "20/5 = 4 half-lives → (1/2)⁴ = 1/16." },
+        { q: "The function of moderator in nuclear reactor is to:", o: ["Slow the speed of neutrons","Fast the speed of neutrons","Slow the speed of electrons","Fast the speed of electrons"], a: "A", e: "Moderator slows down neutrons." },
+        { q: "Half-life of radioactive substance is:", o: ["0.6931 × λ","log 10²/λ","0.6931/λ","Averageage/0.6931"], a: "C", e: "T₁/₂ = 0.6931/λ." },
+        { q: "S.I. unit of decay constant is:", o: ["metre","hertz","per metre","metre²"], a: "D", e: "As per book answer key: (D)." },
+        { q: "What is the main difference between isotopes of the same element?", o: ["Number of protons","Number of neutrons","Number of electrons","Atomic number"], a: "B", e: "Isotopes differ in number of neutrons." },
+        { q: "Which one of the following is not a type of radioactive decay?", o: ["Alpha decay","Beta decay","Gamma decay","Muon decay"], a: "D", e: "Muon decay is not radioactive nuclear decay." },
+        { q: "Equivalent energy of 1 amu is:", o: ["190 MeV","139 MeV","913 MeV","931 MeV"], a: "D", e: "1 amu ≈ 931 MeV." },
+        { q: "The nuclear density is approximately:", o: ["independent of mass number","directly proportional to mass number","inversely proportional to mass number","directly proportional to A^(1/3)"], a: "A", e: "Nuclear density is nearly independent of mass number." },
+        { q: "How many joules of energy will be released due to mass defect of 1 mg?", o: ["9 × 10⁹ J","3 × 10⁵ J","9 × 10¹⁰ J","3 × 10³ J"], a: "C", e: "E = mc² = 10⁻⁶ × (3×10⁸)² = 9 × 10¹⁰ J." },
+        { q: "Which of the following are known as nucleons?", o: ["Only protons","Protons and electrons","Protons and neutrons","Neutrons and electrons"], a: "C", e: "Protons and neutrons together are called nucleons." },
+        { q: "Radioactivity was discovered by:", o: ["Marie Curie","Pierre Curie","Ernest Rutherford","Henri Becquerel"], a: "D", e: "Henri Becquerel discovered radioactivity." }
+      ]
+    }
+  }
 };
