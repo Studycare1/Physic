@@ -2041,7 +2041,12 @@ window.submitCurrentSection = function() {
       _lastWrong.push({ i, q: q.q, sel: ua, corr: q.a });
       try {
         const mk = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
-        mk.push({ q: q.q, o: q.o, sel: ua, corr: q.a, ch: currentChapter, ts: Date.now() });
+        mk.push({
+          q: q.q, o: q.o, e: q.e || '',
+          sel: ua, corr: q.a,
+          ch: currentChapter, chTitle: pyqData[currentChapter] ? pyqData[currentChapter].title : '',
+          ts: Date.now()
+        });
         if (mk.length > 50) mk.shift();
         localStorage.setItem('studycare_mistakes', JSON.stringify(mk));
       } catch(e) {}
@@ -3109,6 +3114,18 @@ function aiQuickAction(type) {
   btn.addEventListener('click', (e) => {
     if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
   }, true);
+})();
+
+// One-time cleanup: remove old mistakes without options/explanation
+(function(){
+  try {
+    const mk = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+    const clean = mk.filter(m => Array.isArray(m.o) && m.o.length === 4 && typeof m.e === 'string' && m.e.length > 0);
+    if (clean.length !== mk.length) {
+      localStorage.setItem('studycare_mistakes', JSON.stringify(clean));
+      console.log('🧹 Removed ' + (mk.length - clean.length) + ' old incomplete mistakes');
+    }
+  } catch(e){}
 })();
 </script>
 
