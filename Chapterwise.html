@@ -1285,7 +1285,6 @@ tailwind.config = {
   .chapter-btn .ch-card-flex {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
     gap: 10px;
     width: 100%;
   }
@@ -1772,7 +1771,7 @@ function renderChaptersList() {
           <h3 class="ch-card-title">${ch.title}</h3>
           <p class="ch-card-sub">📗 Section A: ${aCount} Qs • Section B: ${bCount} Qs</p>
         </div>
-        <span class="ch-card-arrow">→</span>
+        
       </div>
     </button>`;
   }
@@ -2460,7 +2459,7 @@ function renderChaptersListWithProgress() {
           <h3 class="ch-card-title">${ch.title}${badge}</h3>
           <p class="ch-card-sub">📗 Section A: ${aCount} Qs • Section B: ${bCount} Qs</p>
         </div>
-        <span class="ch-card-arrow">→</span>
+        
       </div>
     </button>`;
   }
