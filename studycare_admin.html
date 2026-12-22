@@ -814,7 +814,14 @@ function refreshLeaderboard() {
 }
 
 // === Start ===
-render();
+try {
+  console.log('Starting render...');
+  render();
+  console.log('Render complete!');
+} catch(e) {
+  console.error('RENDER CRASH:', e);
+  document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#e0344d;color:#fff;padding:16px;font-size:13px;font-family:monospace">RENDER CRASH: ' + e.message + '<br><br>' + (e.stack || '').replace(/\n/g,'<br>') + '</div>');
+}
 
 function exportCSV() {
   const results = _usersData.results || {};
