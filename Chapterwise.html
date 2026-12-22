@@ -3,15 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - English Champion 2026 (Chapter Wise)</title>
+<title>Studycare - Physics Champion 2026 (Chapter Wise)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
-  theme: { extend: {
-    fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
-    colors: { primary:'#0b5cff', primaryDark:'#073fd1', primaryLight:'#e7efff',
-      correct:'#0aa17a', wrong:'#e0344d', unattempted:'#94a3b8', ink:'#0f172a', paper:'#f4f7ff' }
-  }}
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0b5cff', primaryDark:'#073fd1', primaryLight:'#e7efff',
+        correct:'#0aa17a', wrong:'#e0344d', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f4f7ff'
+      }
+    }
+  }
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,30 +45,26 @@ tailwind.config = {
     font-weight:700; color:#fff; border-radius:16px; padding:.95rem 1.4rem;
     background:linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
     box-shadow:0 1px 0 #0a4bd6,0 2px 0 #083fb8,0 3px 0 #06349a,0 4px 0 #052a7c,0 10px 20px rgba(11,92,255,.35);
-    transition:transform .08s ease, box-shadow .08s ease; border:1px solid rgba(255,255,255,.25);
-    cursor:pointer; user-select:none; }
-  .btn-3d:hover{ transform:translateY(-1px); }
+    transition:transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow:0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer; }
+  .btn-3d:hover{ transform:translateY(-1px); filter:brightness(1.05); }
   .btn-3d:active{ transform:translateY(3px); box-shadow:0 1px 0 #052a7c,0 2px 0 #052a7c,inset 0 1px 2px rgba(0,0,0,.18); }
-  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
   .btn-3d-green{ background:linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
     box-shadow:0 1px 0 #0a8f6b,0 2px 0 #088a68,0 3px 0 #067656,0 4px 0 #056146,0 10px 20px rgba(10,161,122,.35); }
 
-  .subject-btn, .chapter-btn{
-    background:linear-gradient(180deg,#ffffff 0%, #f0f5ff 100%); border:1px solid #dbe6ff;
-    border-radius:20px; padding:18px 20px; text-align:left; cursor:pointer; width:100%; position:relative;
-    transition:all .1s ease;
-    box-shadow:0 1px 0 #c3d5ff,0 2px 0 #b1c7ff,0 3px 0 #9fb9ff,0 4px 0 #8daaff,0 8px 15px rgba(11,92,255,0.1); }
-  .subject-btn:hover, .chapter-btn:hover{ transform:translateY(-1px);
+  .chapter-btn{ background:linear-gradient(180deg,#ffffff 0%, #f0f5ff 100%); border:1px solid #dbe6ff;
+    border-radius:20px; padding:20px; text-align:left; transition:all 0.1s ease; cursor:pointer; width:100%;
+    position:relative; box-shadow:0 1px 0 #c3d5ff,0 2px 0 #b1c7ff,0 3px 0 #9fb9ff,0 4px 0 #8daaff,0 8px 15px rgba(11,92,255,0.1); }
+  .chapter-btn:hover{ transform:translateY(-1px);
     box-shadow:0 1px 0 #c3d5ff,0 2px 0 #b1c7ff,0 3px 0 #9fb9ff,0 5px 0 #8daaff,0 10px 20px rgba(11,92,255,0.15); }
-  .subject-btn:active, .chapter-btn:active{ transform:translateY(4px);
-    box-shadow:0 0 0 #c3d5ff,0 1px 0 #b1c7ff,inset 0 2px 4px rgba(0,0,0,0.05); }
-  .subject-icon{ width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-    font-size:26px; background:linear-gradient(180deg,#eef4ff,#dbe8ff); border:1px solid #c9d9ff; flex-shrink:0; }
+  .chapter-btn:active{ transform:translateY(4px); box-shadow:0 0 0 #c3d5ff,0 1px 0 #b1c7ff,inset 0 2px 4px rgba(0,0,0,0.05); }
 
   .btn-back{ display:inline-flex; align-items:center; gap:6px;
     background:linear-gradient(180deg,#ffffff 0%, #eef3ff 100%); color:#64748b; font-weight:700; font-size:.85rem;
     padding:8px 16px; border-radius:10px; border:1px solid #dbe6ff;
-    box-shadow:0 1px 0 #c3d5ff,0 2px 0 #b1c7ff,0 3px 0 #9fb9ff; transition:all .1s ease; cursor:pointer; }
+    box-shadow:0 1px 0 #c3d5ff,0 2px 0 #b1c7ff,0 3px 0 #9fb9ff; transition:all 0.1s ease; cursor:pointer; }
   .btn-back:hover{ color:var(--blue); background:#f8faff; }
   .btn-back:active{ transform:translateY(3px); box-shadow:0 0 0 #c3d5ff,inset 0 1px 2px rgba(0,0,0,0.05); }
 
@@ -102,9 +103,17 @@ tailwind.config = {
   .explanation-box.show{ display:block; animation:cardIn .3s ease both; }
   .explanation-box b{ color:#073fd1; }
 
+  .section-heading{ margin:28px 0 14px; padding:12px 18px; border-radius:14px;
+    background:linear-gradient(135deg,#eef4ff,#dbe8ff); border:1px solid #c9d9ff;
+    display:flex; align-items:center; gap:10px; font-weight:800; color:#0b5cff; font-size:1.02rem; }
+  .section-heading .dot{ width:10px; height:10px; border-radius:50%; background:#0b5cff; flex-shrink:0; }
+
+  .tag-pyq{ font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:#fff4e0; color:#b45309; border:1px solid #fde68a; margin-left:6px; }
+  .tag-ai{ font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:#e8f7f1; color:#0a7a5c; border:1px solid #b8ebd4; margin-left:6px; }
+
   .timer-pill{ background:linear-gradient(180deg,#ffffff,#eef3ff); color:#0b5cff; font-weight:800; font-size:1rem;
     padding:.45rem 1rem; border-radius:12px; border:1px solid #dbe6ff; font-variant-numeric:tabular-nums;
-    min-width:96px; text-align:center; box-shadow:0 2px 0 #d6e2ff; }
+    min-width:110px; text-align:center; box-shadow:0 2px 0 #d6e2ff; }
   .timer-warn{ color:#e0344d; animation:pulse 1.2s infinite; }
   @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
   .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
@@ -121,9 +130,9 @@ tailwind.config = {
     <div>
       <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
       <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
-        English <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Champion 2026</span>
+        Physics <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Champion 2026</span>
       </h1>
-      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">Chapter Wise Test</p>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">Chapter Wise Test • 30 sec per question</p>
     </div>
   </div>
 </div>
@@ -131,18 +140,16 @@ tailwind.config = {
 <!-- START SCREEN -->
 <div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
   <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
-
     <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
       <div class="flex items-start gap-3">
-        <div class="text-2xl">📚</div>
+        <div class="text-2xl">⚛️</div>
         <div>
-          <h4 class="text-primary font-bold mb-1">Select Subject → Chapter → Start</h4>
-          <p class="text-sm text-slate-700">हर चैप्टर का अपना टाइमर और सबमिट बटन है।</p>
+          <h4 class="text-primary font-bold mb-1">Select a Chapter to Start</h4>
+          <p class="text-sm text-slate-700">हर प्रश्न के लिए <b>30 सेकंड</b> का समय। हर चैप्टर का अपना टाइमर और सबमिट बटन है।</p>
         </div>
       </div>
     </div>
 
-    <!-- Name Input -->
     <div id="name-input-container">
       <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
       <input type="text" id="username"
@@ -154,17 +161,7 @@ tailwind.config = {
       👋 Welcome, <span id="display-username"></span>!
     </div>
 
-    <!-- SUBJECTS LIST -->
-    <div class="space-y-4" id="subjects-list"></div>
-
-    <!-- CHAPTERS LIST (hidden until subject selected) -->
-    <div class="hidden" id="chapters-view">
-      <button onclick="backToSubjects()" class="btn-back mb-4"><span class="text-lg">←</span> All Subjects</button>
-      <h3 id="selected-subject-title" class="text-xl font-extrabold text-ink mb-1"></h3>
-      <p class="text-sm text-slate-500 font-medium mb-4">Select a chapter to start the test</p>
-      <div class="space-y-4" id="chapters-list"></div>
-    </div>
-
+    <div class="space-y-4" id="chapters-list"></div>
   </div>
 </div>
 
@@ -173,10 +170,10 @@ tailwind.config = {
   <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">EN</div>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">PH</div>
         <div class="min-w-0">
-          <div class="text-xs text-slate-500 font-semibold" id="current-chapter-title">Chapter <span id="progress" class="text-primary font-black"></span></div>
-          <div class="text-sm font-extrabold text-ink truncate">English Champion 2026</div>
+          <div class="text-xs text-slate-500 font-semibold" id="current-chapter-title">Chapter 1 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Physics Champion 2026</div>
         </div>
       </div>
       <div id="timer-display" class="timer-pill">00:00</div>
@@ -219,251 +216,245 @@ tailwind.config = {
   </div>
 </div>
 
-<script src="questions.js"></script>
+<script src="questions.js?v=20"></script>
 <script>
 const LETTERS = ['A','B','C','D'];
-let userName = "", currentSubject = null, currentChapter = null;
-let userAnswers = [], timeLeft = 0, timerInterval = null, submitted = false;
+const SECONDS_PER_QUESTION = 30;
+let userName = "";
+let currentChapter = null;
+let userAnswers = [];
+let timeLeft = 0;
+let timerInterval = null;
+let submitted = false;
 
 document.addEventListener('DOMContentLoaded', () => {
-  const savedName = localStorage.getItem('studycare_username');
-  if (savedName) {
-    userName = savedName;
-    document.getElementById('name-input-container').classList.add('hidden');
-    document.getElementById('welcome-message').classList.remove('hidden');
-    document.getElementById('display-username').innerText = userName;
-  }
-  renderSubjects();
+    const savedName = localStorage.getItem('studycare_username');
+    if (savedName) {
+        userName = savedName;
+        document.getElementById('name-input-container').classList.add('hidden');
+        document.getElementById('welcome-message').classList.remove('hidden');
+        document.getElementById('display-username').innerText = userName;
+    }
+
+    const listContainer = document.getElementById('chapters-list');
+    let html = '';
+    for (const key in chapterData) {
+        const ch = chapterData[key];
+        const pyqCount = ch.pyq ? ch.pyq.length : 0;
+        const aiCount = ch.ai ? ch.ai.length : 0;
+        const qCount = pyqCount + aiCount;
+        const totalSec = qCount * SECONDS_PER_QUESTION;
+        const mm = Math.floor(totalSec / 60);
+        const ss = totalSec % 60;
+        const timeStr = ss === 0 ? `${mm} Mins` : `${mm}m ${ss}s`;
+        html += `
+            <button class="chapter-btn" onclick="startChapter('${key}')">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-extrabold text-lg text-ink">${ch.title}</h3>
+                        <p class="text-sm text-slate-500 font-medium">${pyqCount} PYQ • ${aiCount} AI Qs • ${timeStr}</p>
+                    </div>
+                    <span class="text-primary font-black text-2xl">→</span>
+                </div>
+            </button>
+        `;
+    }
+    listContainer.innerHTML = html;
 });
 
-function ensureName() {
-  const nameInput = document.getElementById('username');
-  if (nameInput && nameInput.value.trim()) {
-    userName = nameInput.value.trim();
-    localStorage.setItem('studycare_username', userName);
-    document.getElementById('name-input-container').classList.add('hidden');
-    document.getElementById('welcome-message').classList.remove('hidden');
-    document.getElementById('display-username').innerText = userName;
-  }
-  if (!userName) { alert("Please enter your name first!"); return false; }
-  return true;
+function startChapter(ch) {
+    const nameInput = document.getElementById('username');
+    if (nameInput && !nameInput.value.trim() && !userName) {
+        alert("Please enter your name first!");
+        return;
+    }
+    if (nameInput && nameInput.value.trim()) {
+        userName = nameInput.value.trim();
+        localStorage.setItem('studycare_username', userName);
+        document.getElementById('name-input-container').classList.add('hidden');
+        document.getElementById('welcome-message').classList.remove('hidden');
+        document.getElementById('display-username').innerText = userName;
+    }
+
+    currentChapter = ch;
+    const chData = chapterData[ch];
+    const allQ = buildQuestionList(chData);
+    userAnswers = new Array(allQ.length).fill(null);
+    submitted = false;
+    timeLeft = allQ.length * SECONDS_PER_QUESTION;
+
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    document.getElementById('inline-score-display').classList.add('hidden');
+    document.getElementById('submit-btn').style.display = 'inline-flex';
+    document.getElementById('submit-btn').disabled = false;
+    document.getElementById('submit-btn').innerHTML = '<span class="text-xl">✅</span> Submit Test';
+    document.getElementById('current-chapter-title').innerText = chData.title;
+
+    renderQuestions();
+    startTimer();
 }
 
-/* ---------- SUBJECTS ---------- */
-function renderSubjects() {
-  const container = document.getElementById('subjects-list');
-  let html = '';
-  for (const subjKey in subjectData) {
-    const s = subjectData[subjKey];
-    const chCount = Object.keys(s.chapters).length;
-    let qCount = 0;
-    for (const ck in s.chapters) qCount += s.chapters[ck].questions.length;
-    html += `
-      <button class="subject-btn" onclick="selectSubject('${subjKey}')">
-        <div class="flex justify-between items-center gap-3">
-          <div class="flex items-center gap-4">
-            <div class="subject-icon">${s.icon || '📘'}</div>
-            <div>
-              <h3 class="font-extrabold text-lg text-ink">${s.title}</h3>
-              <p class="text-sm text-slate-500 font-medium">${chCount} Chapters • ${qCount} Questions</p>
-            </div>
-          </div>
-          <span class="text-primary font-black text-2xl">→</span>
-        </div>
-      </button>`;
-  }
-  container.innerHTML = html;
-  document.getElementById('subjects-list').classList.remove('hidden');
-  document.getElementById('chapters-view').classList.add('hidden');
-}
-
-function selectSubject(subjKey) {
-  if (!ensureName()) return;
-  currentSubject = subjKey;
-  document.getElementById('subjects-list').classList.add('hidden');
-  document.getElementById('chapters-view').classList.remove('hidden');
-  document.getElementById('selected-subject-title').innerText = subjectData[subjKey].title;
-  renderChapters(subjKey);
-}
-
-function backToSubjects() {
-  document.getElementById('chapters-view').classList.add('hidden');
-  document.getElementById('subjects-list').classList.remove('hidden');
-}
-
-function renderChapters(subjKey) {
-  const container = document.getElementById('chapters-list');
-  const chapters = subjectData[subjKey].chapters;
-  let html = '';
-  for (const chKey in chapters) {
-    const ch = chapters[chKey];
-    const qCount = ch.questions.length;
-    html += `
-      <button class="chapter-btn" onclick="startChapter('${subjKey}','${chKey}')">
-        <div class="flex justify-between items-center">
-          <div>
-            <h3 class="font-extrabold text-lg text-ink">${ch.title}</h3>
-            <p class="text-sm text-slate-500 font-medium">${qCount} Questions • ${qCount} Mins</p>
-          </div>
-          <span class="text-primary font-black text-2xl">→</span>
-        </div>
-      </button>`;
-  }
-  container.innerHTML = html;
-}
-
-/* ---------- QUIZ ---------- */
-function startChapter(subjKey, chKey) {
-  if (!ensureName()) return;
-  currentSubject = subjKey;
-  currentChapter = chKey;
-  const qs = subjectData[subjKey].chapters[chKey].questions;
-  userAnswers = new Array(qs.length).fill(null);
-  submitted = false;
-  timeLeft = qs.length * 60;
-
-  document.getElementById('start-screen').classList.add('hidden');
-  document.getElementById('quiz-screen').classList.remove('hidden');
-  document.getElementById('inline-score-display').classList.add('hidden');
-  const btn = document.getElementById('submit-btn');
-  btn.style.display = 'inline-flex'; btn.disabled = false;
-  btn.innerHTML = '<span class="text-xl">✅</span> Submit Test';
-  document.getElementById('current-chapter-title').innerHTML =
-    subjectData[subjKey].chapters[chKey].title + ' <span id="progress" class="text-primary font-black"></span>';
-
-  renderQuestions();
-  startTimer();
+function buildQuestionList(chData) {
+    const list = [];
+    if (chData.pyq) chData.pyq.forEach(q => list.push({ ...q, _section: 'pyq' }));
+    if (chData.ai) chData.ai.forEach(q => list.push({ ...q, _section: 'ai' }));
+    return list;
 }
 
 function renderQuestions() {
-  const container = document.getElementById('all-questions-container');
-  const qs = subjectData[currentSubject].chapters[currentChapter].questions;
-  let html = '';
-  qs.forEach((q, index) => {
+    const container = document.getElementById('all-questions-container');
+    const chData = chapterData[currentChapter];
+    let html = '';
+    let qIndex = 0;
+
+    if (chData.pyq && chData.pyq.length) {
+        html += `<div class="section-heading"><span class="dot"></span>📗 Brilliant PYQ — Objective Questions</div>`;
+        chData.pyq.forEach((q) => {
+            html += renderOneQuestion(q, qIndex, 'pyq');
+            qIndex++;
+        });
+    }
+    if (chData.ai && chData.ai.length) {
+        html += `<div class="section-heading"><span class="dot"></span>🤖 AI Important Questions — Analysis Based</div>`;
+        chData.ai.forEach((q) => {
+            html += renderOneQuestion(q, qIndex, 'ai');
+            qIndex++;
+        });
+    }
+    container.innerHTML = html;
+    updateProgress();
+}
+
+function renderOneQuestion(q, index, section) {
     let optionsHTML = q.o.map((opt, i) => `
-      <label class="block relative">
-        <input type="radio" name="q_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
-        <div class="option-label">
-          <span class="letter-box">${LETTERS[i]}</span>
-          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
-        </div>
-      </label>`).join('');
-    html += `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
-      <div class="flex items-start mb-4"><span class="qnum-badge">${index+1}</span><div class="qtext flex-1 min-w-0">${q.q}</div></div>
-      <div class="flex flex-col gap-2.5">${optionsHTML}</div>
-      <div class="explanation-box" id="exp_${index}"></div>
-    </div>`;
-  });
-  container.innerHTML = html;
-  updateProgress();
+        <label class="block relative">
+            <input type="radio" name="q_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+            <div class="option-label">
+                <span class="letter-box">${LETTERS[i]}</span>
+                <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
+            </div>
+        </label>`).join('');
+    const tag = section === 'pyq'
+        ? `<span class="tag-pyq">PYQ</span>`
+        : `<span class="tag-ai">AI</span>`;
+    return `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+                <div class="flex items-start mb-4">
+                  <span class="qnum-badge">${index + 1}</span>
+                  <div class="qtext flex-1 min-w-0">${q.q}${tag}</div>
+                </div>
+                <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+                <div class="explanation-box" id="exp_${index}"></div>
+            </div>`;
 }
 
 function selectOption(index, letter) {
-  if (submitted) return;
-  userAnswers[index] = letter;
-  updateProgress();
+    if(submitted) return;
+    userAnswers[index] = letter;
+    updateProgress();
 }
 
 function updateProgress() {
-  const done = userAnswers.filter(a => a !== null).length;
-  const total = subjectData[currentSubject].chapters[currentChapter].questions.length;
-  const el = document.getElementById('progress');
-  if (el) el.innerText = `(${done}/${total})`;
-  const bar = document.getElementById('progress-bar');
-  if (bar) bar.style.width = ((done/total)*100).toFixed(1) + '%';
+    const done = userAnswers.filter(a => a !== null).length;
+    const total = userAnswers.length;
+    const el = document.getElementById('progress');
+    if(el) el.innerText = `(${done}/${total})`;
+    const bar = document.getElementById('progress-bar');
+    if(bar) bar.style.width = ((done/total)*100).toFixed(1) + '%';
 }
 
 function startTimer() {
-  const display = document.getElementById('timer-display');
-  clearInterval(timerInterval);
-  const updateTimer = () => {
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      alert("Time up! Test submitted.");
-      submitQuiz();
-      return;
-    }
-    const h = Math.floor(timeLeft/3600), m = Math.floor((timeLeft%3600)/60), s = timeLeft%60;
-    display.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-    if (timeLeft <= 60) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
-    timeLeft--;
-  };
-  updateTimer();
-  timerInterval = setInterval(updateTimer, 1000);
+    const display = document.getElementById('timer-display');
+    clearInterval(timerInterval);
+    const updateTimer = () => {
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert("Time up! Test submitted.");
+            submitQuiz();
+            return;
+        }
+        const h = Math.floor(timeLeft / 3600);
+        const m = Math.floor((timeLeft % 3600) / 60);
+        const s = timeLeft % 60;
+        display.innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        if(timeLeft <= 60) display.classList.add('timer-warn');
+        else display.classList.remove('timer-warn');
+        timeLeft--;
+    };
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
 }
 
 function promptSubmit() {
-  if (submitted) return;
-  const left = userAnswers.filter(a => a === null).length;
-  let msg = "Are you sure you want to submit your test?";
-  if (left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
-  if (confirm(msg)) submitQuiz();
+    if(submitted) return;
+    const left = userAnswers.filter(a => a === null).length;
+    let msg = "Are you sure you want to submit your test?";
+    if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+    if(confirm(msg)) submitQuiz();
 }
 
 function submitQuiz() {
-  if (submitted) return;
-  clearInterval(timerInterval);
-  submitted = true;
+    if (submitted) return;
+    clearInterval(timerInterval);
+    submitted = true;
 
-  let score = 0, correct = 0, wrong = 0, skipped = 0;
-  const qs = subjectData[currentSubject].chapters[currentChapter].questions;
-  const total = qs.length;
+    const allQ = buildQuestionList(chapterData[currentChapter]);
+    let score = 0, correct = 0, wrong = 0, skipped = 0;
+    const total = allQ.length;
 
-  qs.forEach((q, i) => {
-    const ua = userAnswers[i];
-    if (ua === null) skipped++;
-    else if (ua === q.a) { score++; correct++; }
-    else wrong++;
-  });
-
-  const percentage = Math.round((score/total)*100);
-  const scoreDisp = document.getElementById('inline-score-display');
-  scoreDisp.classList.remove('hidden');
-  document.getElementById('inline-score').innerText = score;
-  document.getElementById('inline-total').innerText = `SCORE / ${total}`;
-  document.getElementById('inline-percentage').innerText = percentage + '%';
-  document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
-  document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
-  document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
-
-  qs.forEach((q, index) => {
-    const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
-    if (!card) return;
-    const labels = card.querySelectorAll('.option-label');
-    const ua = userAnswers[index];
-    labels.forEach((label, optIdx) => {
-      const letter = LETTERS[optIdx];
-      label.style.pointerEvents = 'none';
-      if (letter === q.a) {
-        label.classList.add('option-correct');
-        if (!label.querySelector('.badge-correct')) {
-          const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b);
-        }
-      } else if (ua === letter && letter !== q.a) {
-        label.classList.add('option-wrong');
-        if (!label.querySelector('.badge-wrong')) {
-          const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b);
-        }
-      }
+    allQ.forEach((q, i) => {
+        const ua = userAnswers[i];
+        if (ua === null) skipped++;
+        else if (ua === q.a) { score++; correct++; }
+        else wrong++;
     });
-    // Show explanation
-    const expBox = document.getElementById(`exp_${index}`);
-    if (expBox && q.e) {
-      expBox.innerHTML = `<b>💡 Solution:</b> ${q.e}`;
-      expBox.classList.add('show');
-    }
-  });
 
-  const btn = document.getElementById('submit-btn');
-  btn.innerText = "✅ Test Submitted"; btn.disabled = true;
-  setTimeout(() => scoreDisp.scrollIntoView({behavior:'smooth', block:'center'}), 100);
+    const percentage = Math.round((score/total)*100);
+    const scoreDisp = document.getElementById('inline-score-display');
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText = score;
+    document.getElementById('inline-total').innerText = `SCORE / ${total}`;
+    document.getElementById('inline-percentage').innerText = percentage + '%';
+    document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
+
+    allQ.forEach((q, index) => {
+        const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
+        if(!card) return;
+        const labels = card.querySelectorAll('.option-label');
+        const ua = userAnswers[index];
+        labels.forEach((label, optIdx) => {
+            const letter = LETTERS[optIdx];
+            label.style.pointerEvents = 'none';
+            if (letter === q.a) {
+                label.classList.add('option-correct');
+                if (!label.querySelector('.badge-correct')) {
+                    const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b);
+                }
+            } else if (ua === letter && letter !== q.a) {
+                label.classList.add('option-wrong');
+                if (!label.querySelector('.badge-wrong')) {
+                    const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b);
+                }
+            }
+        });
+        const expBox = document.getElementById(`exp_${index}`);
+        if (expBox && q.e) {
+            expBox.innerHTML = `<b>💡 Solution:</b> ${q.e}`;
+            expBox.classList.add('show');
+        }
+    });
+
+    const btn = document.getElementById('submit-btn');
+    btn.innerText = "✅ Test Submitted"; btn.disabled = true;
+    setTimeout(() => scoreDisp.scrollIntoView({behavior:'smooth', block:'center'}), 100);
 }
 
 function exitQuiz() {
-  clearInterval(timerInterval);
-  document.getElementById('quiz-screen').classList.add('hidden');
-  document.getElementById('start-screen').classList.remove('hidden');
-  if (currentSubject) selectSubject(currentSubject);
+    clearInterval(timerInterval);
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
 }
 </script>
 </body>
