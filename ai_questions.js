@@ -7736,5 +7736,1077 @@ const aiData = {
         "e": "f = 1/(2π√(LC)) ≈ 159 Hz."
       }
     ]
+  },
+  "ch8": {
+    "title": "Ch 8 – Electromagnetic Waves",
+    "questions": [
+      {
+        "q": "Displacement current is produced due to:",
+        "o": [
+          "constant electric field",
+          "changing electric field",
+          "constant magnetic field",
+          "changing magnetic field"
+        ],
+        "a": "B",
+        "e": "I_d = ε₀ dΦ_E/dt (changing electric field)."
+      },
+      {
+        "q": "Displacement current is given by:",
+        "o": [
+          "I_d = ε₀ dΦ_E/dt",
+          "I_d = ε₀ Φ_E",
+          "I_d = (1/ε₀) dΦ_E/dt",
+          "I_d = ε₀ dΦ_E"
+        ],
+        "a": "A",
+        "e": "I_d = ε₀ dΦ_E/dt."
+      },
+      {
+        "q": "Between the plates of a charging capacitor, the current that exists is:",
+        "o": [
+          "conduction current",
+          "displacement current",
+          "both",
+          "none"
+        ],
+        "a": "B",
+        "e": "Inside dielectric, displacement current flows."
+      },
+      {
+        "q": "Maxwell's equations are in total:",
+        "o": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "a": "C",
+        "e": "Four Maxwell equations."
+      },
+      {
+        "q": "Ampere-Maxwell law is:",
+        "o": [
+          "∮B·dl = μ₀(I + I_d)",
+          "∮E·dl = 0",
+          "∮B·dA = 0",
+          "∮E·dA = q/ε₀"
+        ],
+        "a": "A",
+        "e": "Includes displacement current."
+      },
+      {
+        "q": "Maxwell's equation ∮E·dl = −dΦ_B/dt is:",
+        "o": [
+          "Gauss's law",
+          "Faraday's law",
+          "Ampere's law",
+          "Coulomb's law"
+        ],
+        "a": "B",
+        "e": "Faraday's law of induction."
+      },
+      {
+        "q": "Differential form of Gauss's law for electricity:",
+        "o": [
+          "∇·E⃗ = ρ/ε₀",
+          "∇·B⃗ = 0",
+          "∇×E⃗ = −∂B/∂t",
+          "∇×B⃗ = μ₀J + μ₀ε₀∂E/∂t"
+        ],
+        "a": "A",
+        "e": "∇·E⃗ = ρ/ε₀."
+      },
+      {
+        "q": "Maxwell's equation ∇·B⃗ = 0 implies:",
+        "o": [
+          "no electric monopole",
+          "no magnetic monopole",
+          "no charge",
+          "constant field"
+        ],
+        "a": "B",
+        "e": "No magnetic monopoles exist."
+      },
+      {
+        "q": "In an EM wave, E₀/B₀ equals:",
+        "o": [
+          "c",
+          "1/c",
+          "c²",
+          "1"
+        ],
+        "a": "A",
+        "e": "E₀/B₀ = c."
+      },
+      {
+        "q": "Direction of propagation of EM wave is:",
+        "o": [
+          "along E⃗",
+          "along B⃗",
+          "along E⃗ × B⃗",
+          "perpendicular to both E⃗ and B⃗ in no particular direction"
+        ],
+        "a": "C",
+        "e": "Direction of propagation = E⃗ × B⃗."
+      },
+      {
+        "q": "E⃗, B⃗ and direction of propagation of an EM wave are:",
+        "o": [
+          "coplanar",
+          "mutually perpendicular",
+          "at 45°",
+          "parallel"
+        ],
+        "a": "B",
+        "e": "All three mutually perpendicular."
+      },
+      {
+        "q": "In an EM wave, E⃗ and B⃗ are:",
+        "o": [
+          "out of phase by 90°",
+          "in phase",
+          "out of phase by 180°",
+          "out of phase by 45°"
+        ],
+        "a": "B",
+        "e": "E and B oscillate in phase."
+      },
+      {
+        "q": "Total energy density of EM wave is:",
+        "o": [
+          "½ε₀E²",
+          "B²/2μ₀",
+          "ε₀E²",
+          "½ε₀E² + B²/2μ₀"
+        ],
+        "a": "D",
+        "e": "u = ½ε₀E² + B²/(2μ₀)."
+      },
+      {
+        "q": "Average energy density of EM wave in terms of E₀:",
+        "o": [
+          "½ε₀E₀²",
+          "ε₀E₀²",
+          "2ε₀E₀²",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Average u = ½ε₀E₀²."
+      },
+      {
+        "q": "Ratio of electric energy density to magnetic energy density in an EM wave is:",
+        "o": [
+          "1:2",
+          "2:1",
+          "1:1",
+          "depends on frequency"
+        ],
+        "a": "C",
+        "e": "Both are equal in an EM wave."
+      },
+      {
+        "q": "Intensity of EM wave with peak field E₀ is:",
+        "o": [
+          "½ε₀E₀²c",
+          "ε₀E₀²c",
+          "2ε₀E₀²c",
+          "ε₀E₀²/c"
+        ],
+        "a": "A",
+        "e": "I = ½ε₀E₀²c."
+      },
+      {
+        "q": "Relation between rms values: E_rms =",
+        "o": [
+          "E₀",
+          "E₀/√2",
+          "√2 E₀",
+          "E₀/2"
+        ],
+        "a": "B",
+        "e": "E_rms = E₀/√2."
+      },
+      {
+        "q": "B_rms in terms of B₀:",
+        "o": [
+          "B₀",
+          "B₀/√2",
+          "√2 B₀",
+          "B₀/2"
+        ],
+        "a": "B",
+        "e": "B_rms = B₀/√2."
+      },
+      {
+        "q": "Momentum of EM wave with energy U is:",
+        "o": [
+          "Uc",
+          "U/c",
+          "U/c²",
+          "Uc²"
+        ],
+        "a": "B",
+        "e": "p = U/c."
+      },
+      {
+        "q": "Momentum of a photon of wavelength λ is:",
+        "o": [
+          "hλ",
+          "h/λ",
+          "hc/λ",
+          "λ/h"
+        ],
+        "a": "B",
+        "e": "p = h/λ."
+      },
+      {
+        "q": "Radiation pressure on a perfectly absorbing surface is:",
+        "o": [
+          "I/c",
+          "2I/c",
+          "I/2c",
+          "zero"
+        ],
+        "a": "A",
+        "e": "P = I/c (absorbed)."
+      },
+      {
+        "q": "Radiation pressure on a perfectly reflecting surface is:",
+        "o": [
+          "I/c",
+          "2I/c",
+          "I/2c",
+          "zero"
+        ],
+        "a": "B",
+        "e": "P = 2I/c (reflected)."
+      },
+      {
+        "q": "Radiation pressure in terms of electric field E is:",
+        "o": [
+          "ε₀E²",
+          "½ε₀E²",
+          "ε₀E²/2c",
+          "2ε₀E²"
+        ],
+        "a": "B",
+        "e": "For absorbing surface, P = ½ε₀E₀²."
+      },
+      {
+        "q": "Force on surface due to radiation equals:",
+        "o": [
+          "pressure × area",
+          "pressure / area",
+          "area / pressure",
+          "pressure + area"
+        ],
+        "a": "A",
+        "e": "F = P × A."
+      },
+      {
+        "q": "Momentum transferred to a perfectly reflecting surface is:",
+        "o": [
+          "E/c",
+          "2E/c",
+          "E/2c",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Twice the momentum (rebound)."
+      },
+      {
+        "q": "Solar constant is about:",
+        "o": [
+          "1.4 × 10³ W/m²",
+          "1.4 × 10⁻³ W/m²",
+          "1.4 W/m²",
+          "1.4 × 10⁶ W/m²"
+        ],
+        "a": "A",
+        "e": "Solar constant ≈ 1.4 kW/m²."
+      },
+      {
+        "q": "Poynting vector is defined as:",
+        "o": [
+          "S = (1/μ₀)(E⃗ × B⃗)",
+          "S = (1/ε₀)(E⃗ × B⃗)",
+          "S = μ₀(E⃗ × B⃗)",
+          "S = E⃗ · B⃗"
+        ],
+        "a": "A",
+        "e": "S⃗ = (1/μ₀)(E⃗ × B⃗)."
+      },
+      {
+        "q": "Direction of Poynting vector is:",
+        "o": [
+          "opposite to propagation",
+          "along direction of energy flow",
+          "perpendicular to E only",
+          "along B⃗"
+        ],
+        "a": "B",
+        "e": "Along energy propagation."
+      },
+      {
+        "q": "SI unit of Poynting vector is:",
+        "o": [
+          "W/m²",
+          "W/m",
+          "W",
+          "J/m²"
+        ],
+        "a": "A",
+        "e": "Poynting vector → W/m² (intensity)."
+      },
+      {
+        "q": "Average Poynting vector equals:",
+        "o": [
+          "intensity",
+          "amplitude",
+          "wavelength",
+          "frequency"
+        ],
+        "a": "A",
+        "e": "Average S⃗ = intensity."
+      },
+      {
+        "q": "Magnitude of Poynting vector at instant:",
+        "o": [
+          "EB/μ₀",
+          "EBμ₀",
+          "E/B",
+          "B/E"
+        ],
+        "a": "A",
+        "e": "S = EB/μ₀."
+      },
+      {
+        "q": "EM spectrum in order of increasing frequency:",
+        "o": [
+          "Radio < Microwave < IR < Visible < UV < X-ray < γ-ray",
+          "γ-ray < X-ray < UV < Visible < IR < Microwave < Radio",
+          "Radio < IR < Microwave < Visible < UV < X-ray < γ-ray",
+          "same for all"
+        ],
+        "a": "A",
+        "e": "Increasing frequency order."
+      },
+      {
+        "q": "EM spectrum in order of increasing wavelength:",
+        "o": [
+          "γ-ray < X-ray < UV < Visible < IR < Microwave < Radio",
+          "Radio < Microwave < IR < Visible < UV < X-ray < γ-ray",
+          "same for all",
+          "random"
+        ],
+        "a": "A",
+        "e": "Increasing wavelength order."
+      },
+      {
+        "q": "Radio wave wavelength range:",
+        "o": [
+          "< 0.1 Å",
+          "~4000 Å",
+          "~0.1 m to km",
+          "~10⁻¹⁰ m"
+        ],
+        "a": "C",
+        "e": "Radio waves: ~0.1 m to several km."
+      },
+      {
+        "q": "Microwave wavelength range:",
+        "o": [
+          "~1 mm to 30 cm",
+          "~4000 Å",
+          "~0.1 Å",
+          "~10⁻¹⁰ m"
+        ],
+        "a": "A",
+        "e": "Microwave: ~1 mm to 30 cm."
+      },
+      {
+        "q": "Infrared wavelength range:",
+        "o": [
+          "~700 nm to 1 mm",
+          "~400–700 nm",
+          "~10–400 nm",
+          "< 0.1 nm"
+        ],
+        "a": "A",
+        "e": "IR: 700 nm – 1 mm."
+      },
+      {
+        "q": "Visible light wavelength range:",
+        "o": [
+          "~400–700 nm",
+          "~700 nm to 1 mm",
+          "~10–400 nm",
+          "< 1 pm"
+        ],
+        "a": "A",
+        "e": "Visible: 400–700 nm."
+      },
+      {
+        "q": "UV wavelength range:",
+        "o": [
+          "~10–400 nm",
+          "~400–700 nm",
+          "~700 nm–1 mm",
+          "~1 mm to 30 cm"
+        ],
+        "a": "A",
+        "e": "UV: 10–400 nm."
+      },
+      {
+        "q": "X-ray wavelength range:",
+        "o": [
+          "~10⁻³ to 10 nm",
+          "~400–700 nm",
+          "~1 mm to 30 cm",
+          "~1 m to km"
+        ],
+        "a": "A",
+        "e": "X-ray: ~10⁻³ to 10 nm."
+      },
+      {
+        "q": "γ-ray wavelength range:",
+        "o": [
+          "< ~10⁻³ nm",
+          "~400 nm",
+          "~1 cm",
+          "~1 m"
+        ],
+        "a": "A",
+        "e": "γ-ray: < ~10⁻³ nm."
+      },
+      {
+        "q": "Which EM wave has shortest wavelength?",
+        "o": [
+          "Radio",
+          "Visible",
+          "γ-ray",
+          "IR"
+        ],
+        "a": "C",
+        "e": "γ-rays have shortest wavelength."
+      },
+      {
+        "q": "Which EM wave has highest frequency?",
+        "o": [
+          "Radio",
+          "γ-ray",
+          "IR",
+          "Visible"
+        ],
+        "a": "B",
+        "e": "γ-rays → highest frequency."
+      },
+      {
+        "q": "Which EM wave has lowest frequency?",
+        "o": [
+          "Radio",
+          "γ-ray",
+          "X-ray",
+          "Visible"
+        ],
+        "a": "A",
+        "e": "Radio waves → lowest frequency."
+      },
+      {
+        "q": "Which EM wave has longest wavelength?",
+        "o": [
+          "Radio",
+          "γ-ray",
+          "X-ray",
+          "UV"
+        ],
+        "a": "A",
+        "e": "Radio waves → longest wavelength."
+      },
+      {
+        "q": "Frequency range of visible light:",
+        "o": [
+          "~4×10¹⁴ to 7×10¹⁴ Hz",
+          "~10⁴ to 10⁶ Hz",
+          "~10⁹ to 10¹² Hz",
+          "~10¹⁶ to 10²⁰ Hz"
+        ],
+        "a": "A",
+        "e": "Visible: ~4–7 × 10¹⁴ Hz."
+      },
+      {
+        "q": "Frequency range of radio waves:",
+        "o": [
+          "~10⁴ to 10⁹ Hz",
+          "~10¹⁴ to 10¹⁵ Hz",
+          "~10¹⁶ to 10¹⁸ Hz",
+          "~10¹⁹ to 10²¹ Hz"
+        ],
+        "a": "A",
+        "e": "Radio: ~10⁴–10⁹ Hz."
+      },
+      {
+        "q": "Radio waves are used for:",
+        "o": [
+          "radio and TV communication",
+          "sterilization",
+          "cancer treatment",
+          "medical imaging"
+        ],
+        "a": "A",
+        "e": "Radio → communication."
+      },
+      {
+        "q": "Microwaves are used in:",
+        "o": [
+          "radar and microwave ovens",
+          "cancer treatment",
+          "X-ray imaging",
+          "visible light photography"
+        ],
+        "a": "A",
+        "e": "Microwaves → radar, ovens."
+      },
+      {
+        "q": "Infrared waves are used in:",
+        "o": [
+          "TV remote controls and night vision",
+          "sterilization",
+          "X-ray imaging",
+          "radar"
+        ],
+        "a": "A",
+        "e": "IR → remote controls, night vision, heating."
+      },
+      {
+        "q": "UV radiation is used for:",
+        "o": [
+          "sterilization of water/equipment",
+          "communication",
+          "cooking",
+          "radar"
+        ],
+        "a": "A",
+        "e": "UV → sterilization, germicidal lamps."
+      },
+      {
+        "q": "X-rays are used for:",
+        "o": [
+          "medical imaging (bones)",
+          "cooking",
+          "radio communication",
+          "heating"
+        ],
+        "a": "A",
+        "e": "X-rays → medical imaging."
+      },
+      {
+        "q": "γ-rays are used for:",
+        "o": [
+          "cancer treatment (radiotherapy)",
+          "cooking",
+          "TV remote",
+          "night vision"
+        ],
+        "a": "A",
+        "e": "γ-rays → radiotherapy."
+      },
+      {
+        "q": "Radar waves are in which region?",
+        "o": [
+          "Radio",
+          "Microwave",
+          "X-ray",
+          "Gamma"
+        ],
+        "a": "B",
+        "e": "Radar uses microwaves."
+      },
+      {
+        "q": "Night vision devices use:",
+        "o": [
+          "IR",
+          "UV",
+          "X-ray",
+          "γ-ray"
+        ],
+        "a": "A",
+        "e": "IR for night vision."
+      },
+      {
+        "q": "EM waves are produced by:",
+        "o": [
+          "stationary charge",
+          "uniformly moving charge",
+          "accelerating charge",
+          "static electric field"
+        ],
+        "a": "C",
+        "e": "Accelerating charge produces EM waves."
+      },
+      {
+        "q": "EM waves were first demonstrated experimentally by:",
+        "o": [
+          "Maxwell",
+          "Hertz",
+          "Faraday",
+          "Marconi"
+        ],
+        "a": "B",
+        "e": "Hertz demonstrated EM waves experimentally."
+      },
+      {
+        "q": "Frequency of EM waves emitted by a source equals:",
+        "o": [
+          "twice the source frequency",
+          "frequency of the source",
+          "half the source frequency",
+          "independent of source"
+        ],
+        "a": "B",
+        "e": "Frequency equals source frequency."
+      },
+      {
+        "q": "Oscillating electric dipole radiates EM waves with frequency:",
+        "o": [
+          "same as dipole oscillation",
+          "twice",
+          "half",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Same as oscillation frequency."
+      },
+      {
+        "q": "X-rays are produced by:",
+        "o": [
+          "deceleration of fast electrons",
+          "α-decay",
+          "nuclear fission",
+          "vibrating molecules"
+        ],
+        "a": "A",
+        "e": "Fast electron deceleration on metal target."
+      },
+      {
+        "q": "γ-rays are produced by:",
+        "o": [
+          "nuclear transitions",
+          "electron transitions",
+          "molecular vibration",
+          "electron collision"
+        ],
+        "a": "A",
+        "e": "Nuclear de-excitation → γ-rays."
+      },
+      {
+        "q": "Speed of EM waves in vacuum is:",
+        "o": [
+          "3 × 10⁸ m/s",
+          "3 × 10⁶ m/s",
+          "3 × 10¹⁰ m/s",
+          "3 × 10⁴ m/s"
+        ],
+        "a": "A",
+        "e": "c = 3 × 10⁸ m/s."
+      },
+      {
+        "q": "Speed of EM waves in a medium of refractive index n is:",
+        "o": [
+          "nc",
+          "c/n",
+          "c n²",
+          "c + n"
+        ],
+        "a": "B",
+        "e": "v = c/n."
+      },
+      {
+        "q": "When EM wave enters a medium from vacuum, frequency:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "C",
+        "e": "Frequency is constant across media."
+      },
+      {
+        "q": "When EM wave enters a medium from vacuum, wavelength:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "λ' = λ/n → decreases."
+      },
+      {
+        "q": "Refractive index of a medium in terms of EM wave speeds:",
+        "o": [
+          "n = v/c",
+          "n = c/v",
+          "n = cv",
+          "n = c²/v"
+        ],
+        "a": "B",
+        "e": "n = c/v."
+      },
+      {
+        "q": "Speed of light in vacuum is independent of:",
+        "o": [
+          "wavelength",
+          "frequency",
+          "amplitude",
+          "all of these"
+        ],
+        "a": "D",
+        "e": "Speed is constant c for all EM waves in vacuum."
+      },
+      {
+        "q": "Speed of radio waves in vacuum:",
+        "o": [
+          "3 × 10⁸ m/s",
+          "3 × 10⁴ m/s",
+          "3 × 10¹² m/s",
+          "depends on frequency"
+        ],
+        "a": "A",
+        "e": "Same as c."
+      },
+      {
+        "q": "Speed of X-rays in vacuum:",
+        "o": [
+          "3 × 10⁸ m/s",
+          "3 × 10⁶ m/s",
+          "depends on energy",
+          "3 × 10¹⁰ m/s"
+        ],
+        "a": "A",
+        "e": "Same as c."
+      },
+      {
+        "q": "Speed of γ-rays in vacuum:",
+        "o": [
+          "3 × 10⁸ m/s",
+          "3 × 10⁴ m/s",
+          "depends on wavelength",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Same as c."
+      },
+      {
+        "q": "Speed of EM waves in vacuum:",
+        "o": [
+          "depends on wavelength",
+          "depends on frequency",
+          "is constant",
+          "depends on amplitude"
+        ],
+        "a": "C",
+        "e": "Constant = c in vacuum."
+      },
+      {
+        "q": "Maxwell theoretically predicted:",
+        "o": [
+          "radioactivity",
+          "EM waves",
+          "photoelectric effect",
+          "nuclear fission"
+        ],
+        "a": "B",
+        "e": "Maxwell predicted EM waves."
+      },
+      {
+        "q": "EM waves are produced by:",
+        "o": [
+          "constant current",
+          "oscillating dipole",
+          "static charge",
+          "magnet at rest"
+        ],
+        "a": "B",
+        "e": "Oscillating dipole radiates EM waves."
+      },
+      {
+        "q": "General EM wave equation is of the form:",
+        "o": [
+          "E = E₀ sin(kx − ωt)",
+          "E = E₀ x",
+          "E = E₀ e^(−x)",
+          "E = E₀ (kx)"
+        ],
+        "a": "A",
+        "e": "Sinusoidal travelling wave."
+      },
+      {
+        "q": "Wave number k is related to wavelength by:",
+        "o": [
+          "k = 2π/λ",
+          "k = λ/2π",
+          "k = 2πλ",
+          "k = 1/λ"
+        ],
+        "a": "A",
+        "e": "k = 2π/λ."
+      },
+      {
+        "q": "Angular frequency ω is related to frequency ν by:",
+        "o": [
+          "ω = 2πν",
+          "ω = ν/2π",
+          "ω = 2π/ν",
+          "ω = ν"
+        ],
+        "a": "A",
+        "e": "ω = 2πν."
+      },
+      {
+        "q": "Phase velocity of EM wave is:",
+        "o": [
+          "ω/k",
+          "k/ω",
+          "ωk",
+          "1/(ωk)"
+        ],
+        "a": "A",
+        "e": "v = ω/k = c."
+      },
+      {
+        "q": "EM waves carry:",
+        "o": [
+          "only energy",
+          "only momentum",
+          "both energy and momentum",
+          "neither"
+        ],
+        "a": "C",
+        "e": "EM waves carry energy and momentum."
+      },
+      {
+        "q": "EM waves also carry:",
+        "o": [
+          "charge",
+          "mass",
+          "angular momentum",
+          "magnetic monopoles"
+        ],
+        "a": "C",
+        "e": "EM waves carry angular momentum (circular polarisation)."
+      },
+      {
+        "q": "EM waves are deflected by:",
+        "o": [
+          "electric field only",
+          "magnetic field only",
+          "both electric and magnetic fields",
+          "neither electric nor magnetic field"
+        ],
+        "a": "D",
+        "e": "EM waves are uncharged → not deflected."
+      },
+      {
+        "q": "EM waves can travel through:",
+        "o": [
+          "only medium",
+          "only vacuum",
+          "both vacuum and medium",
+          "only conductors"
+        ],
+        "a": "C",
+        "e": "Can travel through both; no medium needed."
+      },
+      {
+        "q": "Do EM waves require a medium to propagate?",
+        "o": [
+          "Yes",
+          "No",
+          "Only in vacuum",
+          "Only in air"
+        ],
+        "a": "B",
+        "e": "EM waves don't need a medium."
+      },
+      {
+        "q": "EM waves in vacuum travel at:",
+        "o": [
+          "same speed as sound",
+          "speed of light",
+          "speed greater than light",
+          "zero speed"
+        ],
+        "a": "B",
+        "e": "At speed of light c."
+      },
+      {
+        "q": "EM waves speed can be reduced by:",
+        "o": [
+          "increasing frequency",
+          "passing through a medium",
+          "increasing amplitude",
+          "changing polarisation"
+        ],
+        "a": "B",
+        "e": "In medium v = c/n < c."
+      },
+      {
+        "q": "EM waves propagate in vacuum with speed:",
+        "o": [
+          "c",
+          "c/2",
+          "2c",
+          "∞"
+        ],
+        "a": "A",
+        "e": "At c."
+      },
+      {
+        "q": "Which of the following is an EM wave?",
+        "o": [
+          "Sound wave",
+          "X-ray",
+          "Water wave",
+          "Seismic wave"
+        ],
+        "a": "B",
+        "e": "X-ray is an EM wave."
+      },
+      {
+        "q": "Which of the following is not an EM wave?",
+        "o": [
+          "Radio wave",
+          "Microwave",
+          "Ultrasound",
+          "X-ray"
+        ],
+        "a": "C",
+        "e": "Ultrasound is a mechanical (sound) wave."
+      },
+      {
+        "q": "Ratio of energy to momentum carried by EM wave is:",
+        "o": [
+          "c",
+          "1/c",
+          "c²",
+          "1"
+        ],
+        "a": "A",
+        "e": "E/p = c."
+      },
+      {
+        "q": "Pressure exerted by sunlight on Earth's surface is:",
+        "o": [
+          "significant",
+          "negligible",
+          "infinite",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Radiation pressure is very small."
+      },
+      {
+        "q": "The quantity ∇×B⃗ = μ₀J + μ₀ε₀ ∂E/∂t is:",
+        "o": [
+          "Gauss's law",
+          "Ampere-Maxwell law",
+          "Faraday's law",
+          "Coulomb's law"
+        ],
+        "a": "B",
+        "e": "Ampere-Maxwell law."
+      },
+      {
+        "q": "Displacement current has same unit as:",
+        "o": [
+          "charge",
+          "conduction current (ampere)",
+          "electric field",
+          "magnetic field"
+        ],
+        "a": "B",
+        "e": "Same as conduction current → ampere."
+      },
+      {
+        "q": "In an EM wave, the electric field and magnetic field have ratio (rms):",
+        "o": [
+          "E/B = c",
+          "E/B = 1/c",
+          "E/B = c²",
+          "E/B = 1"
+        ],
+        "a": "A",
+        "e": "E/B = c."
+      },
+      {
+        "q": "The smallest frequency EM wave is:",
+        "o": [
+          "γ-ray",
+          "X-ray",
+          "Radio wave",
+          "UV"
+        ],
+        "a": "C",
+        "e": "Radio waves have smallest frequency."
+      },
+      {
+        "q": "The energy of an EM wave in vacuum is divided equally between:",
+        "o": [
+          "E and B fields",
+          "charge and current",
+          "mass and momentum",
+          "positive and negative"
+        ],
+        "a": "A",
+        "e": "Equal energy in E and B fields."
+      },
+      {
+        "q": "In vacuum, an EM wave's intensity is:",
+        "o": [
+          "directly proportional to E₀²",
+          "inversely proportional to E₀²",
+          "independent of E₀",
+          "proportional to E₀"
+        ],
+        "a": "A",
+        "e": "I = ½ε₀E₀²c."
+      },
+      {
+        "q": "A plane EM wave has E along y-axis, B along z-axis. Direction of propagation is:",
+        "o": [
+          "+x",
+          "−x",
+          "+y",
+          "+z"
+        ],
+        "a": "A",
+        "e": "E × B → y × z = x → +x direction."
+      },
+      {
+        "q": "Radiowaves are reflected by:",
+        "o": [
+          "glass",
+          "ionosphere",
+          "wood",
+          "water"
+        ],
+        "a": "B",
+        "e": "Ionosphere reflects radio waves."
+      },
+      {
+        "q": "The frequency range of microwaves is about:",
+        "o": [
+          "10⁹ to 10¹² Hz",
+          "10¹⁴ to 10¹⁵ Hz",
+          "10⁴ to 10⁶ Hz",
+          "10¹⁶ to 10¹⁸ Hz"
+        ],
+        "a": "A",
+        "e": "Microwaves: ~10⁹–10¹² Hz."
+      }
+    ]
   }
 };
