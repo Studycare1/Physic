@@ -548,42 +548,12 @@ tailwind.config = {
   /* ===== FIX: Remove black ring + 3D Section Tabs + Clean Header ===== */
   .progress-ring { display: none !important; } /* black camera-like circle removed */
 
-  .tab-bar {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 6px;
-    background: linear-gradient(145deg, #eef4ff, #e0e9ff);
-    border-radius: 18px;
-    border: 1px solid #d0dfff;
-    box-shadow: inset 0 2px 4px rgba(37,99,235,.08), 0 6px 16px -8px rgba(37,99,235,.2);
-    scrollbar-width: none;
-    margin-bottom: 14px;
-  }
-  .dark .tab-bar {
-    background: linear-gradient(145deg, #182238, #111827);
-    border-color: #263552;
-  }
+  
+  .dark 
   .tab-bar::-webkit-scrollbar { display: none; }
 
-  .tab-btn {
-    flex: 1 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 10px 14px;
-    border-radius: 13px;
-    border: none;
-    background: transparent;
-    color: #475569;
-    font-weight: 800;
-    font-size: 13px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all .2s ease;
-  }
-  .dark .tab-btn { color: #cbd5e1; }
+  
+  .dark 
 
   .tab-btn.active {
     background: linear-gradient(180deg, #4f9dff 0%, #2563eb 100%);
@@ -753,6 +723,51 @@ tailwind.config = {
   /* Hide floating chat when user-chat-modal is open */
   body.chat-open #floating-chat-btn { display: none; }
 
+
+  .tab-bar {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    overflow-x: visible !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #eef4ff, #e0e9ff);
+    border-radius: 18px;
+    border: 1px solid #d0dfff;
+    box-shadow: inset 0 2px 4px rgba(37,99,235,.08), 0 6px 16px -8px rgba(37,99,235,.2);
+    margin-bottom: 12px;
+  }
+  .dark .tab-bar { background: linear-gradient(145deg, #182238, #111827); border-color: #263552; }
+
+  .tab-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 6px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-btn .cnt {
+    padding: 1px 5px !important;
+    font-size: 10px !important;
+    margin-left: 2px;
+  }
+  /* Mobile pe agar 4 tabs hain (sectionA/B/C/AI), to 2x2 grid */
+  @media (max-width: 420px) {
+    .tab-bar {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .tab-btn {
+      font-size: 11.5px !important;
+      padding: 8px 4px !important;
+    }
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -902,8 +917,6 @@ tailwind.config = {
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2">
       <button onclick="exitQuiz()" class="btn-back" style="background:linear-gradient(180deg,#ffffff,#e8f0ff);color:#1e3a8a;border:1.5px solid #c7d6ff;border-radius:14px;padding:9px 16px;font-weight:900;font-size:13px;box-shadow:0 1px 0 #b8ccff, 0 2px 0 #9bb8ff, 0 3px 0 #7ea3ff, 0 6px 14px rgba(37,99,235,.25);display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">←</span> Back to Chapters</button>
-      <button onclick="openUserChat()" class="btn-back" style="margin-left:auto;background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;box-shadow:0 3px 10px rgba(109,40,217,.35);">💬 Chat <span id="chat-unread" style="background:#e0344d;color:#fff;padding:1px 6px;border-radius:999px;font-size:10px;margin-left:4px;display:none">0</span></button>
-      <button onclick="openBookmarkModal()" class="btn-back" style="margin-left:8px;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;">📌 <span id="bm-count" style="background:var(--chip-bg);color:var(--chip-text);padding:1px 6px;border-radius:999px;font-size:10px;margin-left:2px">0</span></button>
     </div>
   </div>
 
