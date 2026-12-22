@@ -373,31 +373,32 @@ tailwind.config = {
 <!-- QUIZ SCREEN -->
 <div id="quiz-screen" class="hidden">
   <div class="sticky top-0 z-40 sticky-header backdrop-blur-xl shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0 flex-1">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md flex-shrink-0">PH</div>
+    
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md flex-shrink-0 text-xs">PH</div>
         <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold" style="color: var(--muted);" id="current-chapter-title">Chapter 1 <span id="progress" class="text-primary font-black"></span></div>
-          <div class="text-sm font-extrabold truncate" style="color: var(--ink);" id="quiz-username-display">Physics Champion 2026</div>
+          <div class="text-[11px] font-semibold leading-tight" style="color: var(--muted);" id="current-chapter-title">Chapter 1 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-xs font-extrabold truncate" style="color: var(--ink);" id="quiz-username-display">Physics Champion 2026</div>
         </div>
       </div>
-      <div class="progress-ring" title="Current section progress">
-        <svg width="42" height="42">
-          <circle class="bg" cx="21" cy="21" r="17"></circle>
-          <circle class="fg" id="ring-fg" cx="21" cy="21" r="17" stroke-dasharray="106.8" stroke-dashoffset="106.8"></circle>
+      <div class="progress-ring flex-shrink-0" title="Current section progress">
+        <svg width="36" height="36">
+          <circle class="bg" cx="18" cy="18" r="14"></circle>
+          <circle class="fg" id="ring-fg" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96"></circle>
         </svg>
         <div class="pct" id="ring-pct">0%</div>
       </div>
-      <div id="timer-display" class="timer-pill">00:00</div>
+      <div id="timer-display" class="timer-pill flex-shrink-0" style="font-size:.9rem;padding:.35rem .7rem;min-width:88px;">00:00</div>
+    </div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-2">
       <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2">
       <button onclick="exitQuiz()" class="btn-back"><span class="text-lg">←</span> Back to Chapters</button>
-      <button onclick="openFormulaModal()" class="btn-back formula-btn" style="color: #fff; border: none;">📐 Formulas</button>
-      <button onclick="openUserChat()" class="btn-back" style="margin-left:auto;background:linear-gradient(180deg,#a855f7,#7c3aed);color:#fff;border:none;">💬 Chat <span id="chat-unread" style="background:#e0344d;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;margin-left:4px;display:none">0</span></button>
-      <button onclick="openBookmarkModal()" class="btn-back" style="margin-left:auto">📌 Bookmarks <span id="bm-count" style="background:var(--chip-bg);color:var(--chip-text);padding:2px 8px;border-radius:999px;font-size:11px;margin-left:4px">0</span></button>
+      <button onclick="openUserChat()" class="btn-back" style="margin-left:auto;background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;box-shadow:0 3px 10px rgba(109,40,217,.35);">💬 Chat <span id="chat-unread" style="background:#e0344d;color:#fff;padding:1px 6px;border-radius:999px;font-size:10px;margin-left:4px;display:none">0</span></button>
+      <button onclick="openBookmarkModal()" class="btn-back" style="margin-left:8px;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;">📌 <span id="bm-count" style="background:var(--chip-bg);color:var(--chip-text);padding:1px 6px;border-radius:999px;font-size:10px;margin-left:2px">0</span></button>
     </div>
   </div>
 
@@ -776,6 +777,7 @@ function renderQuestions() {
     html += '</div>';
     html += '<div class="mt-5 flex flex-wrap justify-center gap-3">';
     html += '<button onclick="shareResult()" class="btn-3d"><span class="text-xl">📤</span> Share Result</button>';
+    html += '<button onclick="shareWithAdmin()" class="btn-3d" style="background:linear-gradient(180deg,#f59e0b,#d97706);box-shadow:0 1px 0 #b45309,0 2px 0 #92400e,0 3px 0 #78350f,0 10px 20px rgba(245,158,11,.35)"><span class="text-xl">📨</span> Share with Admin</button>';
     html += '<button onclick="startRetryWrong()" class="btn-3d retry-btn"><span class="text-xl">🔁</span> Retry Wrong Only</button>';
     html += '<button onclick="showWrongAnswers()" class="btn-3d" style="background:linear-gradient(180deg,#f0546a,#e0344d 55%,#b71f3b 100%)"><span class="text-xl">❌</span> Review Wrong Answers</button>';
     html += '</div></div>';
@@ -843,7 +845,7 @@ function updateProgress() {
   if (bar) bar.style.width = (total > 0 ? (done/total)*100 : 0).toFixed(1) + '%';
   const ring = document.getElementById('ring-fg');
   if (ring) {
-    const circumference = 2 * Math.PI * 17;
+    const circumference = 2 * Math.PI * 14;
     ring.style.strokeDashoffset = circumference - (circumference * pct / 100);
   }
   const ringPct = document.getElementById('ring-pct');
@@ -2016,6 +2018,26 @@ loadUserChat = function() {
     box.scrollTop = box.scrollHeight;
   });
 };
+
+// ===== Share Result with Admin (as card in chat) =====
+function shareWithAdmin() {
+  const score = sectionScores[currentTab];
+  if (!score) { alert('No result to share'); return; }
+  if (!window._db || !window._userId) { alert('Offline — try later'); return; }
+  const chTitle = pyqData[currentChapter].title;
+  const secTitle = getTabLabel(currentTab);
+  const cardText = `📊 Test Result\nChapter: ${chTitle}\nSection: ${secTitle}\nScore: ${score.score}/${score.total} (${score.percentage}%)\n✅ ${score.correct}  ❌ ${score.wrong}  ⚪ ${score.skipped}`;
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push({
+    from: 'user',
+    text: cardText,
+    isResultCard: true,
+    resultData: {
+      chapter: chTitle, section: secTitle, score: score.score, total: score.total,
+      percentage: score.percentage, correct: score.correct, wrong: score.wrong, skipped: score.skipped
+    },
+    ts: Date.now(), seenByUser: true, seenByAdmin: false
+  }).then(() => alert('✅ Result sent to Admin!')).catch(err => alert('❌ Error: ' + err.message));
+}
 </script>
 </body>
 </html>
