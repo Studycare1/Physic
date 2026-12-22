@@ -440,6 +440,7 @@ function renderUsers(app) {
       <div class="flex justify-center gap-3 mb-6 flex-wrap">
         <button onclick="loadAdminData()" class="btn-3d">🔄 Refresh</button>
         <button onclick="showLeaderboard()" class="btn-3d btn-3d-gold">🏆 Leaderboard</button>
+        <button onclick="exportCSV()" class="btn-3d">📥 Export CSV</button>
       </div>
 
       <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
@@ -800,6 +801,35 @@ function refreshLeaderboard() {
 
 // === Start ===
 render();
+
+function exportCSV() {
+  const results = _usersData.results || {};
+  const rows = Object.values(results).map(r => ({
+    name: r.name || 'Anonymous',
+    chapter: r.chapter || '',
+    section: r.sectionTitle || r.section || '',
+    score: r.score || 0,
+    total: r.total || 0,
+    percentage: r.percentage || 0,
+    correct: r.correct || 0,
+    wrong: r.wrong || 0,
+    skipped: r.skipped || 0,
+    device: r.device ? ((r.device.deviceType||'') + ' ' + (r.device.model||'') + ' ' + (r.device.browser||'')) : '',
+    date: r.dateStr || ''
+  }));
+  if (rows.length === 0) { alert('No data to export'); return; }
+  const headers = Object.keys(rows[0]);
+  let csv = headers.join(',') + '\n';
+  rows.forEach(r => {
+    csv += headers.map(h => '"' + String(r[h]).replace(/"/g, '""') + '"').join(',') + '\n';
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'studycare_results_' + new Date().toISOString().slice(0,10) + '.csv';
+  link.click();
+}
+
 </script>
 </body>
 </html>

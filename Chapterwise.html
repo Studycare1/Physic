@@ -313,6 +313,20 @@ tailwind.config = {
 
 </div>
 
+
+<!-- History & Offline Status (dynamically shown) -->
+<div class="max-w-3xl mx-auto px-4 mb-4" id="status-area"></div>
+
+<div class="max-w-3xl mx-auto px-4 mb-4" id="history-area" style="display:none;">
+  <div class="glass rounded-2xl p-4">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-sm" style="color: var(--ink);">📊 Your Recent Tests</h3>
+      <button onclick="clearHistory()" class="text-xs px-3 py-1.5 rounded-lg font-bold" style="background: var(--chip-bg); color: var(--chip-text);">Clear</button>
+    </div>
+    <div id="history-list"></div>
+  </div>
+</div>
+
 <!-- START SCREEN -->
 <div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
   <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
@@ -374,6 +388,7 @@ tailwind.config = {
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2">
       <button onclick="exitQuiz()" class="btn-back"><span class="text-lg">←</span> Back to Chapters</button>
+      <button onclick="openFormulaModal()" class="btn-back formula-btn" style="color: #fff; border: none;">📐 Formulas</button>
       <button onclick="openBookmarkModal()" class="btn-back" style="margin-left:auto">📌 Bookmarks <span id="bm-count" style="background:var(--chip-bg);color:var(--chip-text);padding:2px 8px;border-radius:999px;font-size:11px;margin-left:4px">0</span></button>
     </div>
   </div>
@@ -751,6 +766,7 @@ function renderQuestions() {
     html += '</div>';
     html += '<div class="mt-5 flex flex-wrap justify-center gap-3">';
     html += '<button onclick="shareResult()" class="btn-3d"><span class="text-xl">📤</span> Share Result</button>';
+    html += '<button onclick="showWrongAnswers()" class="btn-3d" style="background:linear-gradient(180deg,#f0546a,#e0344d 55%,#b71f3b 100%)"><span class="text-xl">❌</span> Review Wrong Answers</button>';
     html += '</div></div>';
   }
   container.innerHTML = html;
@@ -1188,6 +1204,263 @@ setTimeout(updateBookmarkCount, 100);
   style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
   document.head.appendChild(style);
 })();
+
+// ===== NEW FEATURES =====
+// 1. Chapter Progress (localStorage)
+function getChapterProgress() {
+  return JSON.parse(localStorage.getItem('studycare_progress') || '{}');
+}
+function saveChapterProgress(chKey, pct) {
+  const prog = getChapterProgress();
+  if (!prog[chKey] || pct > prog[chKey]) {
+    prog[chKey] = pct;
+    localStorage.setItem('studycare_progress', JSON.stringify(prog));
+  }
+}
+function getChapterBest(chKey) {
+  return getChapterProgress()[chKey];
+}
+
+// 2. History (localStorage)
+function getHistory() {
+  return JSON.parse(localStorage.getItem('studycare_history') || '[]');
+}
+function saveHistory(entry) {
+  const hist = getHistory();
+  hist.unshift(entry);
+  if (hist.length > 10) hist.length = 10;
+  localStorage.setItem('studycare_history', JSON.stringify(hist));
+  renderHistory();
+}
+function clearHistory() {
+  localStorage.removeItem('studycare_history');
+  renderHistory();
+}
+function renderHistory() {
+  const hist = getHistory();
+  const area = document.getElementById('history-area');
+  const list = document.getElementById('history-list');
+  if (!area || !list) return;
+  if (hist.length === 0) { area.style.display = 'none'; return; }
+  area.style.display = 'block';
+  list.innerHTML = hist.map(h => {
+    const cls = h.pct >= 70 ? 'ok' : (h.pct >= 40 ? 'mid' : 'low');
+    return `<div class="history-card"><div class="flex justify-between items-center"><div><div class="font-bold text-sm">${h.chapter}</div><div class="text-xs" style="color: var(--muted)">${h.section} · ${h.date}</div></div><div class="score-badge ${cls}">${h.pct}%</div></div></div>`;
+  }).join('');
+}
+
+// 3. Update chapter list with progress badge
+function renderChaptersListWithProgress() {
+  const listContainer = document.getElementById('chapters-list');
+  if (!listContainer) return;
+  let html = '';
+  for (const key in pyqData) {
+    const ch = pyqData[key];
+    const aCount = ch.sectionA ? ch.sectionA.questions.length : 0;
+    const bCount = ch.sectionB ? ch.sectionB.questions.length : 0;
+    const best = getChapterBest(key);
+    let badge = '';
+    if (best !== undefined) {
+      const cls = best >= 70 ? '' : (best >= 40 ? 'mid' : 'low');
+      badge = `<span class="progress-badge ${cls}">Best: ${best}%</span>`;
+    }
+    html += '<button class="chapter-btn" onclick="startChapter('' + key + '')"><div class="flex justify-between items-center"><div><h3 class="font-extrabold text-lg" style="color: var(--ink);">' + ch.title + badge + '</h3><p class="text-sm font-medium" style="color: var(--muted);">📗 Section A: ' + aCount + ' Qs • Section B: ' + bCount + ' Qs</p></div><span class="text-primary font-black text-2xl">→</span></div></button>';
+  }
+  listContainer.innerHTML = html;
+}
+
+// 4. Formula Sheet
+function openFormulaModal() {
+  const chData = pyqData[currentChapter];
+  const modal = document.getElementById('formula-modal');
+  const content = document.getElementById('formula-content');
+  let html = '';
+  if (chData && chData.formulas && chData.formulas.length > 0) {
+    html = chData.formulas.map(f => '<div class="formula-item"><b>' + f.name + ':</b> ' + f.formula + '</div>').join('');
+  } else {
+    html = '<div class="text-center py-6" style="color: var(--muted)">No formulas added for this chapter yet. Admin can add them in questions.js.</div>';
+  }
+  content.innerHTML = html;
+  modal.classList.remove('hidden');
+}
+function closeFormulaModal() {
+  document.getElementById('formula-modal').classList.add('hidden');
+}
+
+// 5. Wrong Answers
+let _lastWrong = [];
+function showWrongAnswers() {
+  const modal = document.getElementById('wrong-modal');
+  const content = document.getElementById('wrong-content');
+  if (_lastWrong.length === 0) {
+    content.innerHTML = '<div class="text-center py-6" style="color: var(--muted)">🎉 Koi galat jawab nahi!</div>';
+  } else {
+    content.innerHTML = _lastWrong.map(w => `
+      <div class="wrong-q-card">
+        <div class="font-bold text-sm mb-1">Q${w.i + 1}. ${w.q}</div>
+        <div class="text-xs" style="color: #e0344d">Your answer: <b>${w.sel || '—'}</b></div>
+        <div class="text-xs" style="color: #0aa17a">Correct: <b>${w.corr}</b></div>
+      </div>
+    `).join('');
+  }
+  modal.classList.remove('hidden');
+}
+function closeWrongModal() {
+  document.getElementById('wrong-modal').classList.add('hidden');
+}
+
+// 6. Offline banner
+function updateOfflineStatus() {
+  const area = document.getElementById('status-area');
+  if (!area) return;
+  const queue = JSON.parse(localStorage.getItem('studycare_pending') || '[]');
+  if (!navigator.onLine) {
+    area.innerHTML = '<div class="offline-banner">📴 You are offline — tests will sync when back online</div>';
+  } else if (queue.length > 0) {
+    area.innerHTML = '<div class="offline-banner" style="background: linear-gradient(180deg,#10b981,#059669)">📴 ' + queue.length + ' pending sync (tap to sync)</div>';
+    area.querySelector('.offline-banner').onclick = () => window._flushPendingSync();
+  } else {
+    area.innerHTML = '';
+  }
+}
+
+// 7. Render history & status on load
+window.addEventListener('load', () => {
+  renderHistory();
+  updateOfflineStatus();
+});
+window.addEventListener('online', () => setTimeout(updateOfflineStatus, 500));
+window.addEventListener('offline', updateOfflineStatus);
+setTimeout(() => {
+  if (typeof pyqData !== 'undefined') {
+    renderChaptersListWithProgress();
+  }
+}, 200);
+
+// 8. Override startChapter to include progress
+const _origStartChapter = startChapter;
+window.startChapter = function(ch) {
+  const nameInput = document.getElementById('username');
+  if (nameInput && !nameInput.value.trim() && !userName) { alert("Please enter your name first!"); return; }
+  if (nameInput && nameInput.value.trim()) {
+    userName = nameInput.value.trim();
+    localStorage.setItem('studycare_username', userName);
+    document.getElementById('name-input-container').classList.add('hidden');
+    document.getElementById('welcome-message').classList.remove('hidden');
+    document.getElementById('display-username').innerText = userName;
+    if (window._db) window._db.ref('studycare_physics/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
+  }
+  currentChapter = ch;
+  currentTab = 'sectionA';
+  const chData = pyqData[ch];
+  const aQ = chData.sectionA ? chData.sectionA.questions : [];
+  const bQ = chData.sectionB ? chData.sectionB.questions : [];
+  const cQ = chData.sectionC ? chData.sectionC.questions : [];
+  const aiQ = getSectionQuestions('ai');
+  userAnswers = { sectionA: new Array(aQ.length).fill(null), sectionB: new Array(bQ.length).fill(null), sectionC: new Array(cQ.length).fill(null), ai: new Array(aiQ.length).fill(null) };
+  timeLeft = { sectionA: aQ.length * SECONDS_PER_QUESTION, sectionB: bQ.length * SECONDS_PER_QUESTION, sectionC: cQ.length * SECONDS_PER_QUESTION, ai: aiQ.length * SECONDS_PER_QUESTION };
+  tabDone = { sectionA: false, sectionB: false, sectionC: false, ai: false };
+  sectionSubmitted = { sectionA: false, sectionB: false, sectionC: false, ai: false };
+  sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  document.getElementById('current-chapter-title').innerText = chData.title;
+  const quizNameEl = document.getElementById('quiz-username-display');
+  if (quizNameEl && userName) quizNameEl.innerText = 'Physics Champion 2026 — ' + userName;
+  document.getElementById('cnt-sectionA').innerText = aQ.length;
+  document.getElementById('cnt-sectionB').innerText = bQ.length;
+  document.getElementById('cnt-sectionC').innerText = cQ.length;
+  document.getElementById('cnt-ai').innerText = aiQ.length;
+  renderQuestions();
+  startTabTimer();
+};
+
+// 9. Override submitCurrentSection to save progress + history + wrong answers
+const _origSubmitCurrentSection = submitCurrentSection;
+window.submitCurrentSection = function() {
+  const tab = currentTab;
+  if (sectionSubmitted[tab]) return;
+  clearInterval(timerInterval);
+  tabDone[tab] = true;
+  sectionSubmitted[tab] = true;
+  const tabEl = document.getElementById('tab-' + tab);
+  if (tabEl) tabEl.classList.add('done');
+  const qs = getSectionQuestions(tab);
+  const answers = userAnswers[tab] || [];
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+  const total = qs.length;
+  _lastWrong = [];
+  qs.forEach((q, i) => {
+    const ua = answers[i];
+    if (ua == null) skipped++;
+    else if (ua === q.a) { score++; correct++; }
+    else {
+      wrong++;
+      _lastWrong.push({ i, q: q.q, sel: ua, corr: q.a });
+    }
+  });
+  const percentage = total > 0 ? Math.round((score/total)*100) : 0;
+  sectionScores[tab] = { score, correct, wrong, skipped, total, percentage };
+  // Save progress
+  saveChapterProgress(currentChapter, percentage);
+  // Save history
+  saveHistory({
+    chapter: pyqData[currentChapter].title,
+    section: getTabLabel(tab),
+    pct: percentage,
+    score: score,
+    total: total,
+    date: new Date().toLocaleString()
+  });
+  // Update chapter list progress badges
+  setTimeout(renderChaptersListWithProgress, 100);
+  // Firebase log
+  try {
+    if (window._db) {
+      const details = [];
+      qs.forEach((q, i) => {
+        const sel = answers[i] != null ? answers[i] : null;
+        const clicks = (window._clickTracker && window._clickTracker['q_' + tab + '_' + i]) || [];
+        details.push({ sec: tab, i, q: (q.q || '').substring(0,120), sel, corr: q.a, st: sel === null ? 'skip' : (sel === q.a ? 'ok' : 'wrong'), clicks: clicks.length, confused: clicks.length > 1 });
+      });
+      window._logResult({
+        userId: window._userId, name: userName || 'Anonymous',
+        chapter: pyqData[currentChapter].title, chapterKey: currentChapter,
+        section: tab, sectionTitle: getTabLabel(tab),
+        score, total, correct, wrong, skipped, percentage,
+        ts: Date.now(), dateStr: new Date().toLocaleString(),
+        device: window._getDeviceInfo(), details: details
+      });
+    }
+  } catch(e) { console.log('Firebase log error:', e); }
+  renderQuestions();
+  // Update history area
+  renderHistory();
+};
+
 </script>
+
+<!-- Formula Modal -->
+<div id="formula-modal" class="hidden fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this)closeFormulaModal()">
+  <div class="card p-5 w-full max-w-2xl">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-lg">📐 Formula Sheet</h3>
+      <button onclick="closeFormulaModal()" class="btn-back">✕ Close</button>
+    </div>
+    <div id="formula-content" class="formula-modal-content"></div>
+  </div>
+</div>
+
+<!-- Wrong Answers Modal -->
+<div id="wrong-modal" class="hidden fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this)closeWrongModal()">
+  <div class="card p-5 w-full max-w-2xl" style="max-height: 85vh; overflow-y: auto;">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-lg">❌ Wrong Answers</h3>
+      <button onclick="closeWrongModal()" class="btn-back">✕ Close</button>
+    </div>
+    <div id="wrong-content"></div>
+  </div>
+</div>
+
 </body>
 </html>
