@@ -4378,6 +4378,7 @@ function aiQuickAction(type) {
     } else if (type === 'mistakes') {
     const LETTERS = ['A','B','C','D'];
     let mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+    // Deduplicate by question text
     const seen = new Set();
     mistakes = mistakes.slice().reverse().filter(m => {
       const key = (m.q || '').trim();
@@ -4389,7 +4390,7 @@ function aiQuickAction(type) {
       box.innerHTML = `<div class="ai-card"><div class="ai-title">⚠️ Top Mistakes</div><div class="ai-tip">Abhi tak koi mistake record nahi hui. Ek test submit karo!</div></div>`;
       return;
     }
-    const top = mistakes.slice(-5).reverse();
+    const top = mistakes.slice(-10).reverse();
     const cards = top.map(m => {
       const opts = Array.isArray(m.o) ? m.o : [];
       const corrIdx = LETTERS.indexOf(m.corr);
@@ -4419,7 +4420,11 @@ function aiQuickAction(type) {
         <div style="margin-top:8px;padding:9px 12px;border-radius:10px;background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-left:4px solid #7c3aed;">
           <div style="font-size:11px;font-weight:900;color:#5b21b6;margin-bottom:3px;">🤖 Studycare AI Explanation</div>
           <div style="font-size:12.5px;color:#4c1d95;font-weight:600;line-height:1.5;">${esc(m.e)}</div>
-        </div>` : '';
+        </div>` : `
+        <div style="margin-top:8px;padding:9px 12px;border-radius:10px;background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-left:4px solid #7c3aed;">
+          <div style="font-size:11px;font-weight:900;color:#5b21b6;margin-bottom:3px;">🤖 Studycare AI Insight</div>
+          <div style="font-size:12.5px;color:#4c1d95;font-weight:600;line-height:1.5;">Sahi answer <b>${esc(m.corr)} — ${esc(corrText)}</b> hai. Aapne <b>${esc(m.sel || '—')}${selText ? ' — ' + esc(selText) : ''}</b> chuna tha. Chapter ka concept dobara revise karo.</div>
+        </div>`;
 
       return `<div style="background:linear-gradient(145deg,#ffffff,#f4f8ff);border:1.5px solid #c7d8ff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 14px -8px rgba(37,99,235,.25);">
         <div style="font-size:11px;font-weight:800;color:#6366f1;margin-bottom:6px;">${esc(m.chTitle || '')}</div>
@@ -4433,7 +4438,7 @@ function aiQuickAction(type) {
     }).join('');
     box.innerHTML = `<div class="ai-card"><div class="ai-title">⚠️ Recent Mistakes — Full Review</div>${cards}</div>`;
   }
-}
+
 
 
 
