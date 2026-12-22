@@ -134,4 +134,75 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch3: {
+    title: "Ch 3 – Current Electricity",
+    sectionA: {
+      title: "Section A – Electric Current, Resistance & Cells (52 Qs)",
+      questions: [
+        { q: "One ampere is equal to:", o: ["1 coulomb / 1 second","1 coulomb × 1 second","1 volt × 1 ohm","1 volt / 1 ohm"], a: "A", e: "1 A = 1 C/s." },
+        { q: "Unit of electromotive force is:", o: ["newton","joule","volt","newton/ampere"], a: "C", e: "EMF is measured in volts." },
+        { q: "Which of the following is correct for resistivity of a material?", o: ["ρ = RA/L","ρ = L/RA","ρ = RL/A","ρ = R·L·A"], a: "A", e: "ρ = RA/L." },
+        { q: "Heat produced in a conductor of resistance R due to current I for time t is:", o: ["I·R·t","I·R²·t","I²·R·t","I²·R²·t"], a: "C", e: "H = I²Rt (Joule's law)." },
+        { q: "Value of green colour code on carbon resistance is:", o: ["3","4","5","6"], a: "C", e: "Green = 5." },
+        { q: "Value of yellow colour in colour code of carbon resistance is:", o: ["4","2","3","5"], a: "A", e: "Yellow = 4." },
+        { q: "Which of the following is the best conductor of electricity?", o: ["Silver","Copper","Gold","Zinc"], a: "A", e: "Silver has highest conductivity." },
+        { q: "Which of the following is the same in parallel connection of resistances?", o: ["Potential difference","Current","Both potential difference and current","None of these"], a: "A", e: "In parallel, PD across each resistor is same." },
+        { q: "1 volt is equal to:", o: ["1 J","1 J C⁻¹","1 C J⁻¹","1 J C"], a: "B", e: "1 V = 1 J/C = 1 J C⁻¹." },
+        { q: "Value of red colour in colour code of carbon resistance is:", o: ["0","1","2","3"], a: "C", e: "Red = 2." },
+        { q: "At constant potential difference, resistance of any electric circuit is halved. The value of heat produced will be:", o: ["half","double","four times","same"], a: "B", e: "H = V²t/R; R halved → H double." },
+        { q: "Current flowing in a wire is 1 A. Charge of electron = 1.6×10⁻¹⁹ C. Number of electrons flowing per second:", o: ["0.625 × 10¹³","6.25 × 10¹⁸","1.6 × 10⁻¹⁹","1.6 × 10¹⁹"], a: "B", e: "n = I/e = 1/(1.6×10⁻¹⁹) = 6.25 × 10¹⁸." },
+        { q: "Two bulbs of 60W and 40W connected in series, power of combination:", o: ["100W","2400W","30W","24W"], a: "D", e: "R₁=V²/60, R₂=V²/40 → P_series = (V²)/(R₁+R₂) = 24W." },
+        { q: "Specific resistance of a conductor increases with:", o: ["increase of temperature","increase of cross-sectional area","decrease in length","decrease of cross-sectional area"], a: "A", e: "Resistivity increases with temperature for metals." },
+        { q: "Drift velocity (Vd) and applied electric field (E) of a conductor are related as:", o: ["Vd ∝ √E","Vd ∝ E","Vd ∝ E²","Vd = constant"], a: "B", e: "Vd = μE → Vd ∝ E." },
+        { q: "Two cells of emf ε₁, ε₂ and internal resistance r₁, r₂ connected in parallel. Equivalent emf:", o: ["(ε₁r₁ + ε₂r₂)/(r₁+r₂)","(ε₁r₂ + ε₂r₁)/(r₁+r₂)","√(ε₁ × ε₂)","(ε₁+ε₂)/2"], a: "B", e: "Parallel → ε_eq = (ε₁r₂ + ε₂r₁)/(r₁+r₂)." },
+        { q: "Which element is used in electric heater?", o: ["Copper","Platinum","Tungsten","Nichrome"], a: "D", e: "Nichrome has high resistivity and high melting point." },
+        { q: "Absorbed electrical energy is:", o: ["Proportional to the potential difference","Inversely proportional to the potential difference","Proportional to the square of the potential difference","None of these"], a: "C", e: "E = V²t/R → ∝ V²." },
+        { q: "Dimension of electromotive force (e.m.f.) is:", o: ["ML²T⁻²","ML²T⁻²I⁻¹","MLT⁻²","M¹L²T⁻³I⁻¹"], a: "D", e: "[ML²T⁻³I⁻¹]." },
+        { q: "Ampere-hour is unit of:", o: ["power","charge","energy","potential difference"], a: "B", e: "Ah = charge (Q = I·t)." },
+        { q: "The power of electric circuit is:", o: ["V·R","V²·R","V²/R","V²·R·I"], a: "C", e: "P = V²/R (also VI = I²R)." },
+        { q: "A current flows in a wire of resistance 5 Ω with potential difference 7 V for 20 min. Heat produced:", o: ["140 cal","280 cal","700 cal","2800 cal"], a: "D", e: "H = V²t/R = 49×1200/5 = 11760 J ≈ 2800 cal." },
+        { q: "Match: (i) Ohm's law (ii) Kirchhoff's law (iii) Force × Velocity (iv) Kilowatt-hour (kWh):", o: ["(i)-C, (ii)-D, (iii)-A, (iv)-B","(i)-A, (ii)-B, (iii)-C, (iv)-D","(i)-B, (ii)-C, (iii)-D, (iv)-A","(i)-D, (ii)-A, (iii)-B, (iv)-C"], a: "A", e: "Ohm's law → V/I = constant; Kirchhoff → conservation of energy; F·v → power; kWh → potential diff × current × time." },
+        { q: "A current of 10 A flows in a wire for 10 s. If potential difference across wire is 15 V, work done:", o: ["150 J","75 J","1500 J","750 J"], a: "C", e: "W = VIt = 15×10×10 = 1500 J." },
+        { q: "Electrical resistance of a healthy man is:", o: ["50,000 Ω","10,000 Ω","1000 Ω","10 Ω"], a: "A", e: "Dry human body: ~50 kΩ." },
+        { q: "Kilowatt-hour (kWh) is the unit of:", o: ["power","energy","torque","none of these"], a: "B", e: "kWh is a commercial unit of electrical energy." },
+        { q: "Statement I: Electric lamp lights up immediately after switch on. Statement II: Free electrons of wire move with speed of light.", o: ["Both true, II correct explanation","Both true, II not correct explanation","I true, II false","I false, II true"], a: "C", e: "Lamp lights instantly because electric field travels at c; electron drift speed is very small." },
+        { q: "Statement I: Large dry cell has higher emf. Statement II: emf of dry cell is proportional to size.", o: ["Both true, II correct","Both true, II not correct","I true, II false","I false, II true"], a: "wrong option", e: "EMF is independent of size; both statements wrong." },
+        { q: "Which of the following is correct for current density?", o: ["J = I·A","J = I/A","J = A/I","J = I²A"], a: "B", e: "J = I/A." },
+        { q: "Which of the following is correct for mobility?", o: ["μ = Vd/E","μ = E/Vd","μ = Vd·E","μ = E²·Vd"], a: "A", e: "μ = Vd/E." },
+        { q: "Which of the following is correct?", o: ["1 watt = 1 J s⁻¹","1 watt = 1 V s⁻¹","1 watt = 1 s V⁻¹","1 watt = 1 F s⁻¹"], a: "A", e: "1 W = 1 J/s." },
+        { q: "Colour code of carbon resistance for blue colour is:", o: ["3","4","5","6"], a: "D", e: "Blue = 6." },
+        { q: "Two resistors R and 2R connected in series. Ratio of thermal energy developed in R and 2R:", o: ["1:2","1:4","2:1","4:1"], a: "A", e: "H = I²Rt → H₁:H₂ = R:2R = 1:2." },
+        { q: "The motion of electron inside the conductor is:", o: ["Uniform","Accelerated","Drifting","Decelerated"], a: "C", e: "Electrons drift with average velocity opposite to E." },
+        { q: "Two bulbs 40W and 60W connected to 220V source. Ratio of resistances:", o: ["4:3","3:4","2:3","3:2"], a: "D", e: "R = V²/P → R₁:R₂ = 60:40 = 3:2." },
+        { q: "Resistance of any wire is 500 Ω. Its electrical conductivity:", o: ["0.002 ohm⁻¹","0.02 ohm⁻¹","50 ohm⁻¹","500 ohm⁻¹"], a: "A", e: "G = 1/R = 1/500 = 0.002 Ω⁻¹." },
+        { q: "n equal resistors connected in series then in parallel. Ratio of maximum and minimum resistances:", o: ["1/n","n","1/n²","n²"], a: "D", e: "R_max = nR; R_min = R/n → ratio = n²." },
+        { q: "Speed of an electron accelerated from rest under potential difference V is:", o: ["proportional to V","proportional to √V","proportional to 1/V","proportional to V²"], a: "B", e: "½mv² = eV → v ∝ √V." },
+        { q: "Relation between drift velocity v of free electrons in conductor and potential difference V across ends:", o: ["proportional to V","inversely proportional to V","proportional to V²","inversely proportional to V²"], a: "A", e: "v_d = μV/L → v ∝ V." },
+        { q: "Graph between voltage V of conductor and current I is straight line, angle θ with y-axis (I). Resistance:", o: ["tan θ","cot θ","sin θ","cos θ"], a: "A", e: "Slope w.r.t. y-axis = V/I... per key: R = tan θ." },
+        { q: "With rise in temperature, resistance of semiconductor:", o: ["increases","decreases","sometimes increases, sometimes decreases","remains unchanged"], a: "B", e: "Semiconductors: negative temperature coefficient → R decreases." },
+        { q: "Which represents resistance R? (ρ = resistivity, l = length, A = area):", o: ["ρ·(l/A)","ρ·(A/l)","l/(ρA)","lA/ρ"], a: "A", e: "R = ρl/A." },
+        { q: "In series circuit with resistors R₁, R₂ and R₃, current through each resistor is:", o: ["same","different","zero","divided proportionally to resistance"], a: "A", e: "Series → same current." },
+        { q: "The unit of current density is:", o: ["ampere (A)","coulomb (C)","ampere per square metre (A/m²)","volt per metre (V/m)"], a: "C", e: "J = I/A → A/m²." },
+        { q: "If length of a conductor is doubled keeping potential difference constant, drift velocity of electron will:", o: ["remain the same","be double","be halved","increase fourfold"], a: "C", e: "v_d = μV/L → L doubled → v_d halved." },
+        { q: "A cell of internal resistance r connected to external resistance R. Current maximum if:", o: ["R = r/2","R = r","R > r","R < r"], a: "B", e: "I = ε/(R+r); max when R = r (max power transfer; also I ∝ 1/(R+r) → max at R → 0). Key: B." },
+        { q: "In a metallic conductor, the current is carried by:", o: ["free electrons","protons","free electrons and protons","bound electrons"], a: "A", e: "Metals → free electrons are charge carriers." },
+        { q: "Which expression represents electrical energy?", o: ["V·I·t","V·I","I·R²·t","V²/R"], a: "A", e: "E = VIt." },
+        { q: "Relationship between current density J, specific conductance σ and electric field E:", o: ["E = σJ","E = σ/J","J = E/σ","J = σE"], a: "D", e: "J = σE (microscopic Ohm's law)." },
+        { q: "Ohm's law does not apply when:", o: ["temperature changes","temperature is constant","potential difference changes","none of these"], a: "A", e: "Ohm's law valid at constant temperature." },
+        { q: "Which factor does not affect resistance of a conducting wire?", o: ["Length","Temperature","Material","Voltage applied"], a: "D", e: "R = ρl/A, depends on material, length, area, temperature — not voltage." },
+        { q: "Equivalent resistance of resistors in parallel combination:", o: ["decreases","increases","remains same","none of these"], a: "A", e: "R_p < smallest resistor → decreases." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Kirchhoff's Laws, Wheatstone Bridge & Potentiometer",
+      questions: [
+        { q: "Wheatstone's bridge is used in measuring:", o: ["High resistance","Low resistance","Both high and low resistance","Potential difference"], a: "B", e: "Wheatstone bridge is best suited for measuring low resistance." },
+        { q: "The algebraic sum of all currents meeting at any point in an electrical circuit is:", o: ["infinite","positive","zero","negative"], a: "C", e: "Kirchhoff's first law: ΣI = 0 at a junction." },
+        { q: "Kirchhoff's second law of electricity is related to:", o: ["conservation of mass","conservation of charge","conservation of energy","conservation of momentum"], a: "C", e: "KVL → conservation of energy." },
+        { q: "What is mainly measured by potentiometer?", o: ["Current","Resistance","Potential difference","All of these"], a: "C", e: "Potentiometer mainly measures potential difference (emf) without drawing current." },
+        { q: "To increase the sensitivity of a potentiometer:", o: ["cross-section area of wire increased","current in wire decreased","current in wire increased","length of wire increased"], a: "D", e: "Sensitivity ∝ length of wire; increasing length increases sensitivity." }
+      ]
+    }
+  }
 };
