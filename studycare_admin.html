@@ -53,14 +53,23 @@ function renderUsers(app) {
       <div class="bg-green-50 p-4 rounded-lg"><div class="text-3xl font-bold text-green-700">${Object.keys(results).length}</div><div class="text-sm">Tests Taken</div></div>
       <div class="bg-purple-50 p-4 rounded-lg"><div class="text-3xl font-bold text-purple-700">${Object.keys(visits).length}</div><div class="text-sm">Total Visits</div></div>`;
     const userAgg = {};
+    // First seed from users node (all users, even without tests)
+    Object.entries(users).forEach(([uid, u]) => {
+      userAgg[uid] = { name: u.name || 'Unknown', tests: 0, score: 0, total: 0, lastTs: u.lastVisit || 0, device: u.device || {}, visits: 0 };
+    });
+    // Then aggregate results (tests taken)
     Object.values(results).forEach(r => {
-      if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name, tests: 0, score: 0, total: 0, lastTs: 0, device: r.device };
+      if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name, tests: 0, score: 0, total: 0, lastTs: 0, device: r.device, visits: 0 };
       userAgg[r.userId].tests++;
       userAgg[r.userId].score += r.score || 0;
       userAgg[r.userId].total += r.total || 0;
       userAgg[r.userId].lastTs = Math.max(userAgg[r.userId].lastTs, r.ts || 0);
-      userAgg[r.userId].name = r.name;
+      if (r.name) userAgg[r.userId].name = r.name;
       if (r.device) userAgg[r.userId].device = r.device;
+    });
+    // Count visits per user
+    Object.values(visits).forEach(v => {
+      if (v.userId && userAgg[v.userId]) userAgg[v.userId].visits++;
     });
     const ids = Object.keys(userAgg).sort((a,b) => userAgg[b].lastTs - userAgg[a].lastTs);
     const html = ids.map(uid => {
@@ -72,7 +81,7 @@ function renderUsers(app) {
             <div class="font-semibold">${u.name}</div>
             <div class="text-xs text-slate-500">${u.device?.model||''} · ${u.device?.browser||''} · ${u.lastTs?new Date(u.lastTs).toLocaleString():''}</div>
           </div>
-          <div class="text-right"><div class="text-sm font-bold">${u.tests} tests · ${pct}%</div></div>
+          <div class="text-right"><div class="text-sm font-bold">${u.tests} tests · ${pct}%</div><div class="text-xs text-slate-500">${u.visits} visits</div></div>
         </div></div>`;
     }).join('');
     document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No users yet</div>';
