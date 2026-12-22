@@ -737,6 +737,7 @@ function renderDetail(app) {
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold">Q${d.i+1} · ${d.q} ${cfTag}</div>
               <div class="text-xs mt-1" style="color: var(--text-muted);">Selected: <b>${d.sel || '—'}</b> · Correct: <b>${d.corr}</b></div>
+              ${d.st === 'wrong' ? `<button onclick="alert('Sahi answer: ${d.corr} hai. Student ko AI se samjhane ke liye Chapterwise me \'AI se samjho\' button active hai.')" style="margin-top:6px;padding:5px 12px;border-radius:8px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:800;font-size:11px;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(99,102,241,.35)">🤖 Explain</button>` : ''}
             </div>
           </div>
         </div>`;
