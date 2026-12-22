@@ -1123,6 +1123,24 @@ tailwind.config = {
     box-shadow: 0 2px 6px rgba(220,38,38,.4);
   }
 
+
+  /* ===== Fix: quiz-screen starts from top, hides homepage properly ===== */
+  #quiz-screen {
+    position: relative;
+    z-index: 5;
+    background: transparent;
+  }
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  .dark .sticky-header {
+    background: rgba(15,23,42,.82);
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -1580,6 +1598,18 @@ function startChapter(ch) {
   sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
+  // Hide homepage-only sections (chat bar, AI coach, recent tests, hero)
+  ['homepage-chat-bar','ai-coach-area','history-area','status-area'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.hero').forEach(h => h.style.display = 'none');
+  // Force scroll to very top so quiz header is visible
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  // Lock body scroll at top
+  document.body.style.paddingTop = '0';
   document.getElementById('current-chapter-title').innerText = chData.title;
   const quizNameEl = document.getElementById('quiz-username-display');
   if (quizNameEl && userName) quizNameEl.innerText = 'Physics Champion 2026 — ' + userName;
@@ -1858,6 +1888,13 @@ function exitQuiz() {
   clearInterval(timerInterval);
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('start-screen').classList.remove('hidden');
+  // Restore homepage sections
+  ['homepage-chat-bar','ai-coach-area','history-area','status-area'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = '';
+  });
+  document.querySelectorAll('.hero').forEach(h => h.style.display = '');
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function changeName() {
