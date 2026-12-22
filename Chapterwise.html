@@ -389,6 +389,7 @@ tailwind.config = {
     <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2">
       <button onclick="exitQuiz()" class="btn-back"><span class="text-lg">←</span> Back to Chapters</button>
       <button onclick="openFormulaModal()" class="btn-back formula-btn" style="color: #fff; border: none;">📐 Formulas</button>
+      <button onclick="openUserChat()" class="btn-back" style="margin-left:auto;background:linear-gradient(180deg,#a855f7,#7c3aed);color:#fff;border:none;">💬 Chat <span id="chat-unread" style="background:#e0344d;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;margin-left:4px;display:none">0</span></button>
       <button onclick="openBookmarkModal()" class="btn-back" style="margin-left:auto">📌 Bookmarks <span id="bm-count" style="background:var(--chip-bg);color:var(--chip-text);padding:2px 8px;border-radius:999px;font-size:11px;margin-left:4px">0</span></button>
     </div>
   </div>
@@ -1635,6 +1636,22 @@ function esc(s) {
       <button onclick="closeWrongModal()" class="btn-back">✕ Close</button>
     </div>
     <div id="wrong-content"></div>
+  </div>
+</div>
+
+
+<!-- User Chat Modal -->
+<div id="user-chat-modal" class="hidden fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this)closeUserChat()">
+  <div class="card p-5 w-full max-w-lg" style="max-height: 85vh; display:flex; flex-direction:column;">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-lg">💬 Chat with Admin</h3>
+      <button onclick="closeUserChat()" class="btn-back">✕ Close</button>
+    </div>
+    <div id="user-chat-messages" style="flex:1;overflow-y:auto;margin-bottom:12px;max-height:55vh;padding-right:4px;"></div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="user-chat-input" placeholder="Type your reply..." style="flex:1;padding:12px 14px;border-radius:12px;border:2px solid var(--card-border);font-size:14px;background:var(--input-bg);color:var(--ink);">
+      <button onclick="sendUserReply()" class="btn-3d" style="padding:12px 20px;">Send</button>
+    </div>
   </div>
 </div>
 
