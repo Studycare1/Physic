@@ -11535,5 +11535,1110 @@ const aiData = {
         "e": "Dark due to phase shift π on reflection."
       }
     ]
+  },
+  "ch11": {
+    "title": "Ch 11 – Dual Nature of Radiation & Matter",
+    "questions": [
+      {
+        "q": "Photoelectric effect was discovered by:",
+        "o": [
+          "Hertz",
+          "Einstein",
+          "Millikan",
+          "Planck"
+        ],
+        "a": "A",
+        "e": "Hertz discovered photoelectric effect (1887)."
+      },
+      {
+        "q": "Photoelectric effect was explained by:",
+        "o": [
+          "Hertz",
+          "Einstein",
+          "Millikan",
+          "Newton"
+        ],
+        "a": "B",
+        "e": "Einstein's photoelectric equation explained it."
+      },
+      {
+        "q": "Einstein's photoelectric equation is:",
+        "o": [
+          "K_max = hν − φ₀",
+          "K_max = hν + φ₀",
+          "K_max = hν",
+          "K_max = φ₀ − hν"
+        ],
+        "a": "A",
+        "e": "K_max = hν − φ₀."
+      },
+      {
+        "q": "Photoelectric emission occurs only if incident frequency is:",
+        "o": [
+          "less than threshold",
+          "greater than threshold",
+          "equal to threshold",
+          "any frequency"
+        ],
+        "a": "B",
+        "e": "ν > ν₀ (threshold frequency)."
+      },
+      {
+        "q": "Threshold frequency depends on:",
+        "o": [
+          "intensity of light",
+          "nature of metal",
+          "wavelength of light",
+          "angle of incidence"
+        ],
+        "a": "B",
+        "e": "Depends on metal's work function."
+      },
+      {
+        "q": "Work function is the minimum energy to:",
+        "o": [
+          "remove an electron from metal surface",
+          "accelerate an electron",
+          "ionise hydrogen",
+          "heat a metal"
+        ],
+        "a": "A",
+        "e": "Minimum energy to just eject electron."
+      },
+      {
+        "q": "Stopping potential is related to maximum kinetic energy by:",
+        "o": [
+          "eV₀ = K_max",
+          "eV₀ = 2K_max",
+          "V₀ = K_max",
+          "eV₀ = K_max/2"
+        ],
+        "a": "A",
+        "e": "eV₀ = K_max."
+      },
+      {
+        "q": "Stopping potential depends on:",
+        "o": [
+          "intensity",
+          "frequency",
+          "distance of source",
+          "area of cathode"
+        ],
+        "a": "B",
+        "e": "V₀ ∝ frequency of incident light."
+      },
+      {
+        "q": "Stopping potential is independent of:",
+        "o": [
+          "frequency",
+          "intensity",
+          "wavelength",
+          "metal's work function"
+        ],
+        "a": "B",
+        "e": "Independent of intensity."
+      },
+      {
+        "q": "Saturation photocurrent is proportional to:",
+        "o": [
+          "frequency",
+          "intensity of incident light",
+          "wavelength",
+          "stopping potential"
+        ],
+        "a": "B",
+        "e": "I_sat ∝ intensity (for ν > ν₀)."
+      },
+      {
+        "q": "Photoelectric current increases with:",
+        "o": [
+          "increased intensity of light",
+          "increased frequency",
+          "increased wavelength",
+          "increased stopping potential"
+        ],
+        "a": "A",
+        "e": "More intensity → more photons → more electrons."
+      },
+      {
+        "q": "Slope of K_max vs frequency graph is:",
+        "o": [
+          "h",
+          "φ₀",
+          "e",
+          "h/e"
+        ],
+        "a": "A",
+        "e": "Slope = h (Planck's constant)."
+      },
+      {
+        "q": "Intercept on frequency axis of K_max vs ν graph is:",
+        "o": [
+          "h",
+          "φ₀",
+          "ν₀ (threshold frequency)",
+          "e"
+        ],
+        "a": "C",
+        "e": "ν-intercept = threshold frequency."
+      },
+      {
+        "q": "Intercept on K_max axis of K_max vs ν graph is:",
+        "o": [
+          "h",
+          "−φ₀",
+          "φ₀",
+          "0"
+        ],
+        "a": "B",
+        "e": "Extrapolated intercept = −φ₀."
+      },
+      {
+        "q": "The slope of V₀ vs ν graph is:",
+        "o": [
+          "h/e",
+          "e/h",
+          "h",
+          "φ₀"
+        ],
+        "a": "A",
+        "e": "Slope = h/e."
+      },
+      {
+        "q": "Work function in eV when φ₀ = 3.2 × 10⁻¹⁹ J is:",
+        "o": [
+          "1 eV",
+          "2 eV",
+          "3 eV",
+          "4 eV"
+        ],
+        "a": "B",
+        "e": "φ₀/e = 3.2×10⁻¹⁹/1.6×10⁻¹⁹ = 2 eV."
+      },
+      {
+        "q": "1 eV equals:",
+        "o": [
+          "1.6 × 10⁻¹⁹ J",
+          "1.6 × 10⁻¹⁶ J",
+          "1.6 × 10⁻²¹ J",
+          "1.6 × 10⁻²⁵ J"
+        ],
+        "a": "A",
+        "e": "1 eV = 1.6 × 10⁻¹⁹ J."
+      },
+      {
+        "q": "Threshold wavelength is:",
+        "o": [
+          "λ₀ = hc/φ₀",
+          "λ₀ = hc × φ₀",
+          "λ₀ = φ₀/hc",
+          "λ₀ = h/φ₀"
+        ],
+        "a": "A",
+        "e": "λ₀ = hc/φ₀."
+      },
+      {
+        "q": "Photon is a:",
+        "o": [
+          "quantum of energy",
+          "quantum of mass",
+          "quantum of charge",
+          "quantum of momentum only"
+        ],
+        "a": "A",
+        "e": "Photon = quantum of EM radiation."
+      },
+      {
+        "q": "Energy of photon of frequency ν is:",
+        "o": [
+          "hν",
+          "h/ν",
+          "hν²",
+          "h²ν"
+        ],
+        "a": "A",
+        "e": "E = hν."
+      },
+      {
+        "q": "Energy of photon of wavelength λ is:",
+        "o": [
+          "hc/λ",
+          "hλ/c",
+          "h/cλ",
+          "hcλ"
+        ],
+        "a": "A",
+        "e": "E = hc/λ."
+      },
+      {
+        "q": "Momentum of photon of wavelength λ is:",
+        "o": [
+          "h/λ",
+          "hλ",
+          "hc/λ",
+          "λ/h"
+        ],
+        "a": "A",
+        "e": "p = h/λ."
+      },
+      {
+        "q": "Rest mass of photon is:",
+        "o": [
+          "zero",
+          "hν/c²",
+          "hν/c",
+          "h/λ"
+        ],
+        "a": "A",
+        "e": "Rest mass of photon = 0."
+      },
+      {
+        "q": "Effective (kinetic) mass of photon of frequency ν is:",
+        "o": [
+          "hν/c²",
+          "hν/c",
+          "hν",
+          "c²/hν"
+        ],
+        "a": "A",
+        "e": "m = E/c² = hν/c²."
+      },
+      {
+        "q": "Angular momentum of photon is:",
+        "o": [
+          "h/2π",
+          "h",
+          "2πh",
+          "h/π"
+        ],
+        "a": "A",
+        "e": "Photon spin angular momentum = h/2π."
+      },
+      {
+        "q": "Photon is:",
+        "o": [
+          "positively charged",
+          "negatively charged",
+          "neutral",
+          "depends on frequency"
+        ],
+        "a": "C",
+        "e": "Photon is uncharged."
+      },
+      {
+        "q": "Speed of all photons in vacuum is:",
+        "o": [
+          "3 × 10⁸ m/s",
+          "varies with energy",
+          "varies with frequency",
+          "zero"
+        ],
+        "a": "A",
+        "e": "All photons travel at c in vacuum."
+      },
+      {
+        "q": "Number of photons emitted per second from 100 W source of 500 nm light is about:",
+        "o": [
+          "2.5 × 10²⁰",
+          "2.5 × 10¹⁸",
+          "2.5 × 10²²",
+          "2.5 × 10¹⁶"
+        ],
+        "a": "A",
+        "e": "n = Pλ/hc = 100×500×10⁻⁹/(6.63×10⁻³⁴×3×10⁸) ≈ 2.5×10²⁰."
+      },
+      {
+        "q": "A 100 W bulb emits light of 600 nm. Number of photons emitted per second:",
+        "o": [
+          "~3 × 10²⁰",
+          "~3 × 10²⁰×10⁶",
+          "~3 × 10¹⁹",
+          "~3 × 10²¹"
+        ],
+        "a": "A",
+        "e": "n = Pλ/hc ≈ 3 × 10²⁰."
+      },
+      {
+        "q": "Intensity of light depends on:",
+        "o": [
+          "number of photons per second",
+          "frequency only",
+          "amplitude only",
+          "wavelength only"
+        ],
+        "a": "A",
+        "e": "Intensity ∝ photon flux."
+      },
+      {
+        "q": "Photoelectric emission is instantaneous because:",
+        "o": [
+          "photon transfers energy in single event",
+          "electrons are fast",
+          "metal heats up quickly",
+          "cathode is warm"
+        ],
+        "a": "A",
+        "e": "One photon transfers energy to one electron instantly."
+      },
+      {
+        "q": "In photoelectric effect, one photon ejects:",
+        "o": [
+          "one electron",
+          "two electrons",
+          "zero electrons",
+          "all electrons"
+        ],
+        "a": "A",
+        "e": "1 photon : 1 electron."
+      },
+      {
+        "q": "If frequency of incident light is doubled but intensity is halved, K_max:",
+        "o": [
+          "same",
+          "decreases",
+          "increases",
+          "depends on metal"
+        ],
+        "a": "C",
+        "e": "K_max = hν − φ₀; ν doubled → K_max increases (intensity doesn't affect K_max)."
+      },
+      {
+        "q": "If intensity doubled but frequency unchanged, K_max:",
+        "o": [
+          "doubles",
+          "halves",
+          "unchanged",
+          "zero"
+        ],
+        "a": "C",
+        "e": "K_max independent of intensity."
+      },
+      {
+        "q": "If intensity doubled but frequency unchanged, photocurrent:",
+        "o": [
+          "doubles",
+          "halves",
+          "unchanged",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Photocurrent ∝ intensity."
+      },
+      {
+        "q": "The unit of Planck's constant is:",
+        "o": [
+          "J·s",
+          "J/s",
+          "J·m",
+          "N·s/m"
+        ],
+        "a": "A",
+        "e": "h → J·s."
+      },
+      {
+        "q": "Value of Planck's constant is:",
+        "o": [
+          "6.626 × 10⁻³⁴ J·s",
+          "6.626 × 10⁻²⁸ J·s",
+          "6.626 × 10⁻⁴⁰ J·s",
+          "6.626 × 10⁻¹⁹ J·s"
+        ],
+        "a": "A",
+        "e": "h = 6.626 × 10⁻³⁴ J·s."
+      },
+      {
+        "q": "de Broglie wavelength of a particle is given by:",
+        "o": [
+          "λ = h/mv",
+          "λ = mv/h",
+          "λ = hmv",
+          "λ = h/v"
+        ],
+        "a": "A",
+        "e": "λ = h/(mv)."
+      },
+      {
+        "q": "de Broglie relation is:",
+        "o": [
+          "λ = h/p",
+          "λ = hp",
+          "λ = p/h",
+          "λ = h²/p"
+        ],
+        "a": "A",
+        "e": "λ = h/p."
+      },
+      {
+        "q": "de Broglie wavelength of an electron accelerated through potential V is:",
+        "o": [
+          "λ = h/√(2meV)",
+          "λ = √(2meV)/h",
+          "λ = h/meV",
+          "λ = √(h/meV)"
+        ],
+        "a": "A",
+        "e": "λ = h/√(2meV)."
+      },
+      {
+        "q": "de Broglie wavelength of a particle of kinetic energy K is:",
+        "o": [
+          "λ = h/√(2mK)",
+          "λ = h/√(mK)",
+          "λ = √(2mK)/h",
+          "λ = √(h/2mK)"
+        ],
+        "a": "A",
+        "e": "λ = h/√(2mK)."
+      },
+      {
+        "q": "de Broglie wavelength of a particle in terms of temperature T (thermal):",
+        "o": [
+          "λ = h/√(3mkT)",
+          "λ = h/√(mkT)",
+          "λ = √(3mkT)/h",
+          "λ = h/3mkT"
+        ],
+        "a": "A",
+        "e": "λ = h/√(3mkT)."
+      },
+      {
+        "q": "de Broglie wavelength of a macroscopic object is:",
+        "o": [
+          "observable",
+          "negligible",
+          "infinite",
+          "zero"
+        ],
+        "a": "B",
+        "e": "For large mass, λ ≈ 10⁻³⁴ m → undetectable."
+      },
+      {
+        "q": "For same kinetic energy, de Broglie wavelength of proton compared to electron is:",
+        "o": [
+          "larger",
+          "smaller",
+          "same",
+          "zero"
+        ],
+        "a": "B",
+        "e": "λ ∝ 1/√m → proton (heavier) has smaller λ."
+      },
+      {
+        "q": "For same momentum, de Broglie wavelength of proton compared to electron is:",
+        "o": [
+          "larger",
+          "smaller",
+          "same",
+          "zero"
+        ],
+        "a": "C",
+        "e": "λ = h/p → same p → same λ."
+      },
+      {
+        "q": "Ratio of de Broglie wavelengths of α-particle and proton with same K.E.:",
+        "o": [
+          "1:1",
+          "1:2",
+          "2:1",
+          "1:4"
+        ],
+        "a": "B",
+        "e": "λ ∝ 1/√m → α/proton = 1/2."
+      },
+      {
+        "q": "Ratio of de Broglie wavelengths of electron and proton with same K.E.:",
+        "o": [
+          "√(m_p/m_e)",
+          "√(m_e/m_p)",
+          "m_p/m_e",
+          "1"
+        ],
+        "a": "A",
+        "e": "λ ∝ 1/√m → λ_e/λ_p = √(m_p/m_e) ≈ 42.8."
+      },
+      {
+        "q": "Ratio of de Broglie wavelengths of proton and electron with same accelerating potential:",
+        "o": [
+          "√(m_p/m_e)",
+          "√(m_e/m_p)",
+          "1",
+          "42.8"
+        ],
+        "a": "B",
+        "e": "λ ∝ 1/√m → proton/electron = √(m_e/m_p) ≈ 1/42.8."
+      },
+      {
+        "q": "de Broglie wavelength of an electron at 100 V accelerating potential is about:",
+        "o": [
+          "1.23 Å",
+          "1.23 nm",
+          "1.23 pm",
+          "1.23 µm"
+        ],
+        "a": "A",
+        "e": "λ = 12.27/√V Å = 12.27/10 ≈ 1.23 Å."
+      },
+      {
+        "q": "The relation λ = 12.27/√V Å is for:",
+        "o": [
+          "protons",
+          "electrons",
+          "neutrons",
+          "α-particles"
+        ],
+        "a": "B",
+        "e": "For electrons λ = 12.27/√V Å."
+      },
+      {
+        "q": "de Broglie hypothesis was experimentally verified by:",
+        "o": [
+          "Davisson-Germer experiment",
+          "Millikan oil drop",
+          "Rutherford scattering",
+          "Thomson experiment"
+        ],
+        "a": "A",
+        "e": "Davisson-Germer verified de Broglie waves (electron diffraction)."
+      },
+      {
+        "q": "G.P. Thomson's experiment also confirmed:",
+        "o": [
+          "wave nature of electrons",
+          "particle nature of electrons",
+          "charge of electron",
+          "mass of electron"
+        ],
+        "a": "A",
+        "e": "Electron diffraction → wave nature."
+      },
+      {
+        "q": "For electron diffraction, wavelength is comparable to:",
+        "o": [
+          "atomic spacing in crystals",
+          "size of nucleus",
+          "size of electron",
+          "size of atom"
+        ],
+        "a": "A",
+        "e": "Electron λ ≈ lattice spacing → diffraction."
+      },
+      {
+        "q": "Heisenberg uncertainty principle states:",
+        "o": [
+          "Δx·Δp ≥ ħ/2",
+          "Δx·Δp ≥ h",
+          "Δx·Δp ≥ 0",
+          "Δx·ΔE ≥ h"
+        ],
+        "a": "A",
+        "e": "Δx·Δp ≥ ħ/2 (ħ = h/2π)."
+      },
+      {
+        "q": "Heisenberg uncertainty principle is a consequence of:",
+        "o": [
+          "wave nature of matter",
+          "particle nature of matter",
+          "charge quantization",
+          "wave-particle duality only for light"
+        ],
+        "a": "A",
+        "e": "Due to wave nature of particles."
+      },
+      {
+        "q": "Uncertainty principle formula is:",
+        "o": [
+          "Δx·Δp ≥ h/4π",
+          "Δx·Δp ≥ h",
+          "Δx·Δp = h",
+          "Δx·Δp ≤ h/4π"
+        ],
+        "a": "A",
+        "e": "Δx·Δp ≥ h/4π."
+      },
+      {
+        "q": "Uncertainty in position of a particle with uncertain momentum Δp is:",
+        "o": [
+          "Δx ≥ h/(4πΔp)",
+          "Δx ≤ h/(4πΔp)",
+          "Δx = h/(4πΔp)",
+          "Δx = 4πΔp/h"
+        ],
+        "a": "A",
+        "e": "Δx ≥ h/(4πΔp)."
+      },
+      {
+        "q": "Uncertainty principle is significant for:",
+        "o": [
+          "macroscopic objects",
+          "microscopic particles",
+          "both equally",
+          "none"
+        ],
+        "a": "B",
+        "e": "Significant only for microscopic particles."
+      },
+      {
+        "q": "Photoelectric effect can be explained by:",
+        "o": [
+          "wave theory of light",
+          "quantum (particle) theory",
+          "both wave and particle",
+          "neither"
+        ],
+        "a": "B",
+        "e": "Needs photon concept."
+      },
+      {
+        "q": "Work function of a metal is 2 eV. Threshold frequency is about:",
+        "o": [
+          "4.8 × 10¹⁴ Hz",
+          "5 × 10¹⁴ Hz",
+          "2 × 10¹⁴ Hz",
+          "1.6 × 10¹⁴ Hz"
+        ],
+        "a": "A",
+        "e": "ν₀ = φ₀/h = 2×1.6×10⁻¹⁹/6.63×10⁻³⁴ ≈ 4.8×10¹⁴ Hz."
+      },
+      {
+        "q": "Work function of platinum is about:",
+        "o": [
+          "6.3 eV",
+          "2.75 eV",
+          "2.3 eV",
+          "4.7 eV"
+        ],
+        "a": "A",
+        "e": "Platinum φ₀ ≈ 6.3 eV."
+      },
+      {
+        "q": "Work function of cesium is about:",
+        "o": [
+          "2.14 eV",
+          "5 eV",
+          "6.3 eV",
+          "0.5 eV"
+        ],
+        "a": "A",
+        "e": "Cesium: φ₀ ≈ 2.14 eV (lowest → used in photocells)."
+      },
+      {
+        "q": "Alkali metals are used in photocells because:",
+        "o": [
+          "low work function",
+          "high work function",
+          "good conductivity",
+          "high melting point"
+        ],
+        "a": "A",
+        "e": "Low φ₀ → photoelectric effect with visible light."
+      },
+      {
+        "q": "Incident light of 400 nm on metal φ₀ = 2 eV. K_max ≈",
+        "o": [
+          "1.1 eV",
+          "0.5 eV",
+          "2 eV",
+          "0 eV"
+        ],
+        "a": "A",
+        "e": "E = hc/λ = 3.1 eV; K_max = 3.1−2 = 1.1 eV."
+      },
+      {
+        "q": "A metal has threshold wavelength 6000 Å. Its work function is about:",
+        "o": [
+          "2.07 eV",
+          "3 eV",
+          "1.5 eV",
+          "4.5 eV"
+        ],
+        "a": "A",
+        "e": "φ₀ = hc/λ₀ = 1240/600 nm ≈ 2.07 eV."
+      },
+      {
+        "q": "If wavelength of light is doubled, energy of each photon:",
+        "o": [
+          "doubled",
+          "halved",
+          "quadrupled",
+          "unchanged"
+        ],
+        "a": "B",
+        "e": "E = hc/λ → halved."
+      },
+      {
+        "q": "If frequency of light is doubled, momentum of photon:",
+        "o": [
+          "doubled",
+          "halved",
+          "quadrupled",
+          "unchanged"
+        ],
+        "a": "A",
+        "e": "p = hν/c → doubled."
+      },
+      {
+        "q": "Photoelectric current is measured by:",
+        "o": [
+          "ammeter",
+          "galvanometer",
+          "voltmeter",
+          "ohmmeter"
+        ],
+        "a": "B",
+        "e": "Galvanometer measures small current (μA)."
+      },
+      {
+        "q": "In a photocell, cathode is made of:",
+        "o": [
+          "alkali metal",
+          "copper",
+          "iron",
+          "gold"
+        ],
+        "a": "A",
+        "e": "Alkali metal (low φ₀) for easy emission."
+      },
+      {
+        "q": "In a photocell, anode is:",
+        "o": [
+          "collector of electrons",
+          "emitter of electrons",
+          "made of alkali metal",
+          "made of platinum"
+        ],
+        "a": "A",
+        "e": "Anode collects photoelectrons."
+      },
+      {
+        "q": "Photocells are used in:",
+        "o": [
+          "burglar alarms and light meters",
+          "radio broadcasting",
+          "cooking",
+          "refrigeration"
+        ],
+        "a": "A",
+        "e": "Photocells in alarms, light meters, automatic doors."
+      },
+      {
+        "q": "A photon's energy in terms of wavelength in Å: E (eV) ≈",
+        "o": [
+          "12400/λ(Å)",
+          "1240/λ(Å)",
+          "12.4/λ(Å)",
+          "0.124/λ(Å)"
+        ],
+        "a": "A",
+        "e": "E(eV) = 12400/λ(Å)."
+      },
+      {
+        "q": "Photon of 12400 Å has energy:",
+        "o": [
+          "1 eV",
+          "10 eV",
+          "0.1 eV",
+          "100 eV"
+        ],
+        "a": "A",
+        "e": "E = 12400/12400 = 1 eV."
+      },
+      {
+        "q": "Number of photons emitted in 1 s by 1 mW source of 12400 Å:",
+        "o": [
+          "~10¹⁵",
+          "~10¹⁷",
+          "~10¹⁹",
+          "~10²¹"
+        ],
+        "a": "A",
+        "e": "E/photon = 1 eV = 1.6×10⁻¹⁹ J; n = 10⁻³/1.6×10⁻¹⁹ ≈ 6×10¹⁵."
+      },
+      {
+        "q": "Compton effect proves:",
+        "o": [
+          "particle nature of light",
+          "wave nature of light",
+          "wave nature of electrons",
+          "particle nature of electrons"
+        ],
+        "a": "A",
+        "e": "Compton scattering → particle nature of photons."
+      },
+      {
+        "q": "In Compton scattering, X-ray photon collides with:",
+        "o": [
+          "electron",
+          "proton",
+          "neutron",
+          "nucleus"
+        ],
+        "a": "A",
+        "e": "Photon collides with free electron."
+      },
+      {
+        "q": "Compton wavelength is:",
+        "o": [
+          "h/(m_e c)",
+          "h/(2m_e c)",
+          "hc/m_e",
+          "h m_e c"
+        ],
+        "a": "A",
+        "e": "λ_C = h/(m_e c) ≈ 2.43 pm."
+      },
+      {
+        "q": "Photoelectric effect is a proof of:",
+        "o": [
+          "particle nature of light",
+          "wave nature of light",
+          "both",
+          "neither"
+        ],
+        "a": "A",
+        "e": "Instantaneous emission → particle nature."
+      },
+      {
+        "q": "Interference is a proof of:",
+        "o": [
+          "particle nature",
+          "wave nature",
+          "both equally",
+          "neither"
+        ],
+        "a": "B",
+        "e": "Interference → wave nature."
+      },
+      {
+        "q": "de Broglie wavelength of a ball of mass 100 g moving at 10 m/s is:",
+        "o": [
+          "~6.6 × 10⁻³⁴ m",
+          "~6.6 × 10⁻³¹ m",
+          "~6.6 × 10⁻³⁵ m",
+          "~6.6 × 10⁻¹⁹ m"
+        ],
+        "a": "A",
+        "e": "λ = h/mv = 6.63×10⁻³⁴/(0.1×10) ≈ 6.6×10⁻³⁴ m."
+      },
+      {
+        "q": "de Broglie wavelength of an electron with velocity 2.2 × 10⁶ m/s is about:",
+        "o": [
+          "3.3 Å",
+          "3.3 nm",
+          "33 Å",
+          "0.33 Å"
+        ],
+        "a": "A",
+        "e": "λ = h/(mv) = 6.63×10⁻³⁴/(9.1×10⁻³¹ × 2.2×10⁶) ≈ 3.3×10⁻¹⁰ m = 3.3 Å."
+      },
+      {
+        "q": "The wave nature of matter is significant for:",
+        "o": [
+          "small mass particles",
+          "large mass objects",
+          "both",
+          "none"
+        ],
+        "a": "A",
+        "e": "λ = h/(mv) — significant only for tiny particles."
+      },
+      {
+        "q": "Heisenberg uncertainty principle involves:",
+        "o": [
+          "position and momentum",
+          "energy and charge",
+          "mass and charge",
+          "velocity and charge"
+        ],
+        "a": "A",
+        "e": "Δx·Δp ≥ ħ/2."
+      },
+      {
+        "q": "If position is measured precisely (Δx → 0), then momentum uncertainty Δp:",
+        "o": [
+          "becomes zero",
+          "becomes infinite",
+          "becomes constant",
+          "remains same"
+        ],
+        "a": "B",
+        "e": "Δp ≥ ħ/(2Δx) → ∞."
+      },
+      {
+        "q": "The product of uncertainties in position and momentum is:",
+        "o": [
+          "≥ ħ/2",
+          "= 0",
+          "≤ ħ/2",
+          "< ħ/2"
+        ],
+        "a": "A",
+        "e": "≥ ħ/2 (ħ = h/2π)."
+      },
+      {
+        "q": "Electron microscope uses electron waves because:",
+        "o": [
+          "electron λ is much smaller than light λ",
+          "electrons are faster",
+          "electrons are cheaper",
+          "light is not available"
+        ],
+        "a": "A",
+        "e": "Smaller wavelength → higher resolution."
+      },
+      {
+        "q": "Resolving power of electron microscope is high because:",
+        "o": [
+          "high accelerating voltage gives short λ",
+          "electron is charged",
+          "electron is heavier",
+          "light is coloured"
+        ],
+        "a": "A",
+        "e": "Higher V → shorter λ → better resolution."
+      },
+      {
+        "q": "For same accelerating potential, de Broglie wavelength of electron is:",
+        "o": [
+          "larger than proton",
+          "smaller than proton",
+          "same as proton",
+          "zero"
+        ],
+        "a": "A",
+        "e": "λ ∝ 1/√m → lighter → larger λ."
+      },
+      {
+        "q": "de Broglie wave is associated with:",
+        "o": [
+          "only electrons",
+          "only light",
+          "all moving material particles",
+          "only protons"
+        ],
+        "a": "C",
+        "e": "All moving matter has de Broglie wavelength."
+      },
+      {
+        "q": "Which of the following has the longest de Broglie wavelength?",
+        "o": [
+          "Electron",
+          "Proton",
+          "Neutron",
+          "α-particle"
+        ],
+        "a": "A",
+        "e": "λ ∝ 1/√m → electron lightest → longest λ."
+      },
+      {
+        "q": "Which of the following has the shortest de Broglie wavelength?",
+        "o": [
+          "Electron",
+          "Proton",
+          "Neutron",
+          "α-particle"
+        ],
+        "a": "D",
+        "e": "α-particle is heaviest → shortest λ."
+      },
+      {
+        "q": "de Broglie wavelength of a particle at rest is:",
+        "o": [
+          "0",
+          "infinite",
+          "h/m",
+          "h/2"
+        ],
+        "a": "B",
+        "e": "p = 0 → λ = ∞."
+      },
+      {
+        "q": "Thermal neutron wavelength at room temperature is of order:",
+        "o": [
+          "~1 Å",
+          "~1 nm",
+          "~1 pm",
+          "~1 fm"
+        ],
+        "a": "A",
+        "e": "Thermal neutrons λ ≈ 1 Å."
+      },
+      {
+        "q": "Photoelectric effect is a one-to-one interaction because:",
+        "o": [
+          "one photon knocks out one electron",
+          "one electron absorbs multiple photons",
+          "multiple photons knock one electron",
+          "electron emits photon"
+        ],
+        "a": "A",
+        "e": "Single photon transfers energy to single electron."
+      },
+      {
+        "q": "The classical wave theory fails to explain:",
+        "o": [
+          "photoelectric effect instantaneous emission",
+          "interference",
+          "diffraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Classical wave theory predicts a delay — not observed."
+      },
+      {
+        "q": "Millikan's experiment confirmed:",
+        "o": [
+          "Einstein's photoelectric equation",
+          "Thomson's model",
+          "Rutherford's model",
+          "Bohr's model"
+        ],
+        "a": "A",
+        "e": "Millikan verified Einstein's equation and measured h."
+      },
+      {
+        "q": "If K_max = 0, incident frequency equals:",
+        "o": [
+          "threshold frequency",
+          "zero",
+          "2ν₀",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "At ν = ν₀, K_max = 0."
+      },
+      {
+        "q": "Threshold frequency of a metal and its work function are related by:",
+        "o": [
+          "φ₀ = hν₀",
+          "φ₀ = h/ν₀",
+          "φ₀ = ν₀/h",
+          "φ₀ = hν₀²"
+        ],
+        "a": "A",
+        "e": "φ₀ = hν₀."
+      },
+      {
+        "q": "The stopping potential depends only on:",
+        "o": [
+          "frequency and work function",
+          "intensity",
+          "wavelength of light only",
+          "area of cathode"
+        ],
+        "a": "A",
+        "e": "eV₀ = hν − φ₀."
+      },
+      {
+        "q": "A photon of 10 eV collides with hydrogen atom in ground state. It:",
+        "o": [
+          "is absorbed",
+          "is not absorbed (no matching transition)",
+          "is scattered elastically",
+          "ionises the atom"
+        ],
+        "a": "B",
+        "e": "Ground state needs 10.2 eV for n=1→2; 10 eV doesn't match → not absorbed."
+      }
+    ]
   }
 };
