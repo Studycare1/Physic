@@ -607,80 +607,24 @@ tailwind.config = {
 
 
   /* ===== Floating Chat Button (Homepage + Global) ===== */
-  #floating-chat-btn {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    z-index: 45;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #a855f7 0%, #7c3aed 60%, #6d28d9 100%);
-    border: 2px solid rgba(255,255,255,.85);
-    color: #fff;
-    font-size: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 0 #5b21b6, 0 14px 28px -8px rgba(124,58,237,.55);
-    transition: left .25s ease, top .25s ease, transform .15s ease, box-shadow .15s ease;
-  }
-  #floating-chat-btn.dragging { transition: none !important; cursor: grabbing !important; }
-  #floating-chat-btn:hover { transform: translateY(-3px) scale(1.05); }
-  #floating-chat-btn:active { transform: translateY(2px) scale(.96); }
-  #floating-chat-btn .fc-badge {
-    position: absolute; top: -4px; right: -4px;
-    background: linear-gradient(180deg, #f0546a, #e0344d);
-    color: #fff; font-size: 11px; font-weight: 900;
-    padding: 2px 7px; border-radius: 999px;
-    box-shadow: 0 2px 6px rgba(224,52,77,.5);
-    border: 2px solid #fff; display: none;
-  }
-  #floating-chat-btn .fc-badge.show { display: inline-block; }
-  body.chat-open #floating-chat-btn { display: none; }
-  #floating-chat-btn:hover {
-    transform: translateY(-4px) scale(1.06);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.45),
-      0 6px 0 #5b21b6,
-      0 16px 32px -8px rgba(124,58,237,.65);
-  }
-  #floating-chat-btn:active {
-    transform: translateY(2px) scale(.97);
-    box-shadow: 0 2px 0 #5b21b6, inset 0 2px 6px rgba(0,0,0,.25);
-  }
-  #floating-chat-btn .fc-badge {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    background: linear-gradient(180deg, #f0546a, #e0344d);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 900;
-    padding: 2px 7px;
-    border-radius: 999px;
-    box-shadow: 0 2px 6px rgba(224,52,77,.5);
-    border: 2px solid #fff;
-    display: none;
-  }
-  #floating-chat-btn .fc-badge.show { display: inline-block; }
-  #floating-chat-btn .fc-pulse {
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid rgba(168,85,247,.6);
-    animation: fcPulse 2s ease-out infinite;
-    pointer-events: none;
-  }
+  
+  
+  
+  
+  
+  
+  body.chat-open 
+  
+  
+  
+  
+  
   @keyframes fcPulse {
     0% { transform: scale(.9); opacity: .8; }
     100% { transform: scale(1.35); opacity: 0; }
   }
   /* Hide floating chat when user-chat-modal is open */
-  body.chat-open #floating-chat-btn { display: none; }
+  body.chat-open 
 
 
   
@@ -1025,12 +969,7 @@ tailwind.config = {
 </div>
 
 <!-- Theme toggle -->
-<!-- Floating Chat Button (global — homepage + quiz) -->
-<button id="floating-chat-btn" onclick="openUserChat()" title="Chat with Admin">
-  <span class="fc-pulse"></span>
-  💬
-  <span class="fc-badge" id="fc-badge">0</span>
-</button>
+
 
 <!-- Hero -->
 <div class="hero">
@@ -2581,7 +2520,7 @@ if (window._db && window._userId) {
       }
     }
     // Sync floating chat badge
-    const fcBadge = document.getElementById('fc-badge');
+    const fcBadge = document.getElementById('fc-badge'); if (fcBadge) { /* unused */ }
     if (fcBadge) {
       if (unread > 0 && document.getElementById('user-chat-modal').classList.contains('hidden')) {
         fcBadge.classList.add('show');
@@ -3304,58 +3243,7 @@ function aiQuickAction(type) {
   }
 }
 
-// ===== Floating Chat Button: Draggable =====
-(function() {
-  const btn = document.getElementById('floating-chat-btn');
-  if (!btn) return;
-  let isDragging = false, moved = false;
-  let startX = 0, startY = 0, origLeft = 0, origTop = 0;
-  const saved = localStorage.getItem('studycare_fc_pos');
-  if (saved) {
-    try {
-      const p = JSON.parse(saved);
-      btn.style.left = p.left + 'px'; btn.style.top = p.top + 'px';
-      btn.style.right = 'auto'; btn.style.bottom = 'auto';
-    } catch(e) {}
-  }
-  function getPoint(e) {
-    if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    return { x: e.clientX, y: e.clientY };
-  }
-  function onDown(e) {
-    const p = getPoint(e); const rect = btn.getBoundingClientRect();
-    startX = p.x; startY = p.y; origLeft = rect.left; origTop = rect.top;
-    isDragging = true; moved = false; btn.classList.add('dragging');
-  }
-  function onMove(e) {
-    if (!isDragging) return;
-    const p = getPoint(e);
-    const dx = p.x - startX, dy = p.y - startY;
-    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-    let nl = Math.max(8, Math.min(window.innerWidth - btn.offsetWidth - 8, origLeft + dx));
-    let nt = Math.max(8, Math.min(window.innerHeight - btn.offsetHeight - 8, origTop + dy));
-    btn.style.left = nl + 'px'; btn.style.top = nt + 'px';
-    btn.style.right = 'auto'; btn.style.bottom = 'auto';
-    if (e.cancelable) e.preventDefault();
-  }
-  function onUp() {
-    if (!isDragging) return;
-    isDragging = false; btn.classList.remove('dragging');
-    if (moved) {
-      const rect = btn.getBoundingClientRect();
-      localStorage.setItem('studycare_fc_pos', JSON.stringify({ left: rect.left, top: rect.top }));
-    }
-  }
-  btn.addEventListener('mousedown', onDown);
-  document.addEventListener('mousemove', onMove);
-  document.addEventListener('mouseup', onUp);
-  btn.addEventListener('touchstart', onDown, { passive: true });
-  document.addEventListener('touchmove', onMove, { passive: false });
-  document.addEventListener('touchend', onUp);
-  btn.addEventListener('click', (e) => {
-    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
-  }, true);
-})();
+
 
 // One-time cleanup: remove old mistakes without options/explanation
 (function(){
