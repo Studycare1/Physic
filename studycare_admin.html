@@ -356,17 +356,7 @@
 <script>
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 
-// === App Check (reCAPTCHA v3) ===
-const RECAPTCHA_SITE_KEY = '6LdVdU4uAAAAAFkfJuBSL9qZ6iR7LlbSwrD6LO5T';
-if (firebase.appCheck && RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY !== '6LdVdU4uAAAAAFkfJuBSL9qZ6iR7LlbSwrD6LO5T') {
-  try {
-    firebase.appCheck().activate(RECAPTCHA_SITE_KEY, true);
-  } catch (e) {
-    console.warn('App Check activation failed:', e);
-  }
-} else {
-  console.warn('App Check: reCAPTCHA site key missing — App Check disabled');
-}
+// App Check initialized in firebase-config.js
 
 const db = firebase.database();
 
