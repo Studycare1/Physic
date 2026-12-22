@@ -574,4 +574,44 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch11: {
+    title: "Ch 11 – Dual Nature of Radiation & Matter",
+    sectionA: {
+      title: "Section A – Photoelectric Effect (18 Qs)",
+      questions: [
+        { q: "The rest mass of photon is:", o: ["zero","infinite","9.1 × 10⁻³¹ kg","1.6 × 10⁻²⁷ kg"], a: "A", e: "Rest mass of photon is zero." },
+        { q: "The number of photon of frequency 10¹⁴ Hz in radiation of 6.62 J will be:", o: ["10¹⁰","10¹⁵","10²⁰","10²⁵"], a: "C", e: "E = nhν → n = 6.62 / (6.62×10⁻³⁴ × 10¹⁴) = 10²⁰." },
+        { q: "The energy of emitted photo electron depends upon—", o: ["Intensity of light","Wavelength of light","Work-function","None of these"], a: "B", e: "As per book key: depends on wavelength of light." },
+        { q: "Electron-volt is an unit of:", o: ["charge","potential difference","current","energy"], a: "D", e: "eV is a unit of energy." },
+        { q: "Statement - I: Photon cannot be deflected by magnetic and electric field. Statement - II: Rest mass of photon is zero.", o: ["Both true, II correct explanation","Both true, II not correct","I true, II false","I false, II true"], a: "A", e: "Zero rest mass/charge → photon undeflected; II explains I." },
+        { q: "In photoelectric effect the maximum kinetic energy of emitted electron depends on:", o: ["Wavelength","Frequency","Intensity","Work function"], a: "B", e: "K_max = hν − φ₀ → depends on frequency." },
+        { q: "In laser ray, a photon stimulates the emission of another photon. The photons have:", o: ["same energy","same direction","same magnitude","all of these"], a: "D", e: "Stimulated emission → identical energy, direction & magnitude." },
+        { q: "Which of the following is the work-function of sodium?", o: ["ϕ₀ = 2.55 eV","ϕ₀ = 2.65 eV","ϕ₀ = 2.75 eV","ϕ₀ = 2.85 eV"], a: "C", e: "Sodium work function ≈ 2.75 eV." },
+        { q: "Energy of photon is equal to:", o: ["hν","h/ν","√(hν)","√(h/ν)"], a: "A", e: "E = hν." },
+        { q: "In photoelectric effect, the photoelectric current is independent of:", o: ["intensity of incident light","potential difference applied between two electrodes","the nature of emitter material","frequency of incident light"], a: "D", e: "As per book key: independent of frequency of incident light." },
+        { q: "Photocell is based on:", o: ["chemical effect of current","photo-electric effect","magnetic effect of current","electro-magnetic induction"], a: "B", e: "Photocell → photoelectric effect." },
+        { q: "An electron is accelerated to 5 volt potential difference. The energy gained by the electron will be:", o: ["5 joule","5 eV","5 erg","5 watt"], a: "B", e: "Energy = qV = 1e × 5V = 5 eV." },
+        { q: "In the phenomenon of photoelectric emission, on increasing the intensity of incident light, the photoelectric current:", o: ["increases","decreases","remains unchanged","first increases then remains constant"], a: "A", e: "Current ∝ intensity." },
+        { q: "The formula of kinetic mass of photon is:", o: ["hν/c","hν/c²","hc/ν","c²/hν"], a: "B", e: "m = E/c² = hν/c²." },
+        { q: "What is the energy of a photon with a wavelength of 500 nm? (Use c = 3 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ Js)", o: ["4 × 10⁻¹⁹ J","2.5 × 10⁻¹⁹ J","1.2 × 10⁻¹⁸ J","6.6 × 10⁻¹⁹ J"], a: "A", e: "E = hc/λ ≈ 3.98 × 10⁻¹⁹ J ≈ 4 × 10⁻¹⁹ J." },
+        { q: "The momentum (p) of photon is:", o: ["λ/h","h/λ","hc/λ","hλ"], a: "A", e: "Book answer key: (A) [Note: physically p = h/λ]." },
+        { q: "The maximum velocity of an electron emitted from a metal surface becomes two times when the frequency v of the incident light is doubled. The work function of the metal is:", o: ["2hv/3","hv/3","zero","hv/2"], a: "A", e: "Book key: (A) 2hν/3." },
+        { q: "The maximum kinetic energy of the photoelectrons varies:", o: ["linearly with the frequency and the intensity of the incident radiation","linearly with the frequency and is independent of the intensity of the incident radiation","inversely with the frequency and is independent of the intensity of the incident radiation","inversely with the intensity and is independent of the frequency of the incident radiation"], a: "B", e: "K_max = hν − φ₀ → linear with frequency, independent of intensity." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Dual Nature of Matter (8 Qs)",
+      questions: [
+        { q: "Dimension of Planck's constant is—", o: ["ML²T⁻¹","ML²T⁻²","MLT⁻¹","MLT⁻²"], a: "A", e: "[ML²T⁻¹]." },
+        { q: "Wavelength of a particle of mass m moving with velocity V is:", o: ["λ = mV/h","λ = h/mV","λ = hmV","λ = mV/h²"], a: "B", e: "λ = h/mV." },
+        { q: "A particle of mass m and charged q is accelerated through a potential V. The de-Broglie wavelength of particle will be—", o: ["Vh/√(2qm)","q/√(2mV)","h/√(2qmV)","mh/√(2qV)"], a: "C", e: "λ = h/√(2qmV)." },
+        { q: "The energy of a photon of wavelength λ is:", o: ["hcλ","hc/λ","hλ/c","λ/hc"], a: "B", e: "E = hc/λ." },
+        { q: "For same wavelength of electron and photon, which physical quantity will be same?", o: ["Velocity","Energy","Momentum","Angular momentum"], a: "C", e: "p = h/λ → same λ, same momentum." },
+        { q: "de Broglie wavelength is:", o: ["λ = hmv","λ = h/mv","λ = mc²/v","λ = hv"], a: "B", e: "λ = h/mv." },
+        { q: "The wavelength of de Broglie wave associated with any moving particle does not depend on:", o: ["mass","charge","velocity","momentum"], a: "B", e: "λ = h/mv → independent of charge." },
+        { q: "The ratio of de Broglie wavelength associated with two electrons accelerated through 49 V and 64 V is:", o: ["49/64","64/49","7/8","8/7"], a: "D", e: "λ ∝ 1/√V → ratio = √64 / √49 = 8/7." }
+      ]
+    }
+  }
 };
