@@ -380,10 +380,7 @@ function renderQuestions() {
     const score = sectionScores[currentTab];
 
     let html = '';
-
-    if (isSubmitted && score) {
-        html += '<div class="card p-5 mb-4 text-center"><div class="pill-heading mb-3">📊 ' + getTabLabel(currentTab) + ' — Result</div><div class="flex justify-center flex-wrap gap-8 items-center mt-2"><div><div class="text-4xl font-black text-primary">' + score.score + '</div><div class="text-xs text-slate-500 font-bold mt-1">/ ' + score.total + ' SCORE</div></div><div class="w-px h-12 bg-slate-200 hidden md:block"></div><div><div class="text-4xl font-black text-emerald-600">' + score.percentage + '%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div></div><div class="flex justify-center flex-wrap gap-3 mt-4 text-sm font-bold"><span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl">✅ ' + score.correct + ' Correct</span><span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl">❌ ' + score.wrong + ' Wrong</span><span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl">⚪ ' + score.skipped + ' Skipped</span></div></div>';
-    }
+    // (Top score block removed — score now shown below submit button)
 
     qs.forEach((q, index) => {
         const userAns = answers[index];
@@ -413,8 +410,31 @@ function renderQuestions() {
         html += '<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="' + index + '"><div class="flex items-start mb-4"><span class="qnum-badge">' + (index + 1) + '</span><div class="qtext flex-1 min-w-0">' + q.q + '</div></div><div class="flex flex-col gap-2.5">' + optionsHTML + '</div>' + expHtml + '</div>';
     });
 
-    if (!isSubmitted && qs.length > 0) {
-        html += '<div class="text-center mt-8 mb-6 px-4"><button class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmitSection()"><span class="text-xl">✅</span> Submit ' + getTabLabel(currentTab) + '</button></div>';
+    if (qs.length > 0) {
+        // Submit button — always shown; green before submit, red after
+        html += '<div class="text-center mt-8 mb-4 px-4" id="submit-area">';
+        if (!isSubmitted) {
+            html += '<button id="section-submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmitSection()"><span class="text-xl">✅</span> Submit ' + getTabLabel(currentTab) + '</button>';
+        } else {
+            html += '<button id="section-submit-btn" class="btn-3d w-full md:w-auto text-lg md:px-16" style="background:linear-gradient(180deg,#f0546a 0%,#e0344d 55%,#b71f3b 100%);box-shadow:0 1px 0 #b71f3b,0 2px 0 #991b1b,0 10px 20px rgba(224,52,77,.35);cursor:not-allowed;opacity:0.95" disabled><span class="text-xl">🔒</span> ' + getTabLabel(currentTab) + ' Submitted</button>';
+        }
+        html += '</div>';
+    }
+
+    // Score card — JUST BELOW the submit button (only when submitted)
+    if (isSubmitted && score) {
+        html += '<div class="card p-5 mb-4 text-center" id="section-score-card">';
+        html += '<div class="pill-heading mb-3">📊 ' + getTabLabel(currentTab) + ' — Result</div>';
+        html += '<div class="flex justify-center flex-wrap gap-8 items-center mt-2">';
+        html += '<div><div class="text-4xl font-black text-primary">' + score.score + '</div><div class="text-xs text-slate-500 font-bold mt-1">/ ' + score.total + ' SCORE</div></div>';
+        html += '<div class="w-px h-12 bg-slate-200 hidden md:block"></div>';
+        html += '<div><div class="text-4xl font-black text-emerald-600">' + score.percentage + '%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>';
+        html += '</div>';
+        html += '<div class="flex justify-center flex-wrap gap-3 mt-4 text-sm font-bold">';
+        html += '<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl">✅ ' + score.correct + ' Correct</span>';
+        html += '<span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl">❌ ' + score.wrong + ' Wrong</span>';
+        html += '<span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl">⚪ ' + score.skipped + ' Skipped</span>';
+        html += '</div></div>';
     }
 
     container.innerHTML = html;
@@ -552,6 +572,12 @@ function submitCurrentSection() {
     } catch(e) { console.log('Firebase log error:', e); }
 
     renderQuestions();
+    
+    // Auto-scroll to score card
+    setTimeout(() => {
+        const sc = document.getElementById('section-score-card');
+        if (sc) sc.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }, 150);
 }
 
 function exitQuiz() {
