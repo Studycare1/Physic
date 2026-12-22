@@ -1,16 +1,15 @@
 {
-  "name": "StudyCare Physics Test",
+  "name": "Studycare Physics Champion 2026",
   "short_name": "Physics",
-  "start_url": "./PhysicsTest.html",
+  "description": "Chapter-wise Physics tests for Class 12 - 2110 questions",
+  "start_url": "./Chapterwise.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#6366f1",
+  "background_color": "#0b5cff",
+  "theme_color": "#0b5cff",
+  "orientation": "portrait",
   "icons": [
-    {
-      "src": "logo.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ]
 }

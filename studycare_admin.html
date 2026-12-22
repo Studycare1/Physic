@@ -28,6 +28,7 @@ function render() {
   if (state.view === 'users') renderUsers(app);
   else if (state.view === 'attempts') renderAttempts(app);
   else if (state.view === 'detail') renderDetail(app);
+  else if (state.view === 'leaderboard') renderLeaderboard(app);
 }
 
 function renderUsers(app) {
@@ -165,6 +166,104 @@ function renderDetail(app) {
   });
 }
 render();
+
+
+// === Leaderboard ===
+function showLeaderboard() {
+  state.view = 'leaderboard';
+  state.selectedUserId = null;
+  state.selectedAttemptId = null;
+  render();
+}
+
+function renderLeaderboard(app) {
+  app.innerHTML = '<div class="max-w-6xl mx-auto">' +
+    '<button onclick="backToUsers()" class="mb-4 px-4 py-2 bg-slate-200 rounded font-bold">← Back to Users</button>' +
+    '<h1 class="text-2xl font-bold mb-4">🏆 Leaderboard</h1>' +
+    '<div class="bg-white rounded-lg shadow p-4 mb-4">' +
+    '<div class="flex gap-2 mb-4 flex-wrap items-center">' +
+    '<select id="lb-chapter" class="px-3 py-2 border rounded text-sm"><option value="">All Chapters</option></select>' +
+    '<select id="lb-time" class="px-3 py-2 border rounded text-sm"><option value="all">All Time</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option></select>' +
+    '<button onclick="refreshLeaderboard()" class="px-4 py-2 bg-primary text-white rounded text-sm font-bold">Apply</button>' +
+    '</div>' +
+    '<div id="lb-list">Loading...</div>' +
+    '</div></div>';
+  loadLeaderboardChapters();
+  refreshLeaderboard();
+}
+
+function loadLeaderboardChapters() {
+  db.ref('studycare_physics/results').once('value').then(function(snap) {
+    const results = snap.val() || {};
+    const chapters = {};
+    Object.values(results).forEach(function(r) {
+      if (r.chapterKey && r.chapter) chapters[r.chapterKey] = r.chapter;
+    });
+    const sel = document.getElementById('lb-chapter');
+    if (sel) {
+      let html = '<option value="">All Chapters</option>';
+      Object.keys(chapters).sort().forEach(function(k) {
+        html += '<option value="' + k + '">' + chapters[k] + '</option>';
+      });
+      sel.innerHTML = html;
+    }
+  });
+}
+
+function refreshLeaderboard() {
+  const chapterFilter = document.getElementById('lb-chapter') ? document.getElementById('lb-chapter').value : '';
+  const timeFilter = document.getElementById('lb-time') ? document.getElementById('lb-time').value : 'all';
+  
+  db.ref('studycare_physics/results').once('value').then(function(snap) {
+    const results = snap.val() || {};
+    const now = Date.now();
+    let cutoff = 0;
+    if (timeFilter === 'today') cutoff = now - 24 * 60 * 60 * 1000;
+    else if (timeFilter === 'week') cutoff = now - 7 * 24 * 60 * 60 * 1000;
+    else if (timeFilter === 'month') cutoff = now - 30 * 24 * 60 * 60 * 1000;
+    
+    const userScores = {};
+    Object.values(results).forEach(function(r) {
+      if (chapterFilter && r.chapterKey !== chapterFilter) return;
+      if (cutoff && (r.ts || 0) < cutoff) return;
+      if (!userScores[r.userId]) userScores[r.userId] = { name: r.name, totalScore: 0, totalQuestions: 0, tests: 0, bestPct: 0 };
+      userScores[r.userId].totalScore += r.score || 0;
+      userScores[r.userId].totalQuestions += r.total || 0;
+      userScores[r.userId].tests++;
+      if (r.name) userScores[r.userId].name = r.name;
+      const pct = r.percentage || 0;
+      if (pct > userScores[r.userId].bestPct) userScores[r.userId].bestPct = pct;
+    });
+    
+    const ranked = Object.values(userScores)
+      .filter(function(u) { return u.totalQuestions > 0; })
+      .map(function(u) { u.avgPct = Math.round((u.totalScore / u.totalQuestions) * 100); return u; })
+      .sort(function(a, b) { return b.avgPct - a.avgPct || b.totalScore - a.totalScore; })
+      .slice(0, 20);
+    
+    const list = document.getElementById('lb-list');
+    if (!list) return;
+    if (ranked.length === 0) {
+      list.innerHTML = '<div class="text-center py-8 text-slate-500">No results yet for this filter</div>';
+      return;
+    }
+    const medals = ['🥇', '🥈', '🥉'];
+    let html = '<div class="space-y-2">';
+    ranked.forEach(function(u, i) {
+      const medal = i < 3 ? medals[i] : ('#' + (i + 1));
+      html += '<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-slate-100">' +
+        '<div class="flex items-center gap-3">' +
+        '<div class="text-2xl font-black" style="min-width:42px">' + medal + '</div>' +
+        '<div><div class="font-bold">' + u.name + '</div><div class="text-xs text-slate-500">' + u.tests + ' tests · ' + u.totalScore + '/' + u.totalQuestions + ' correct · best ' + u.bestPct + '%</div></div>' +
+        '</div>' +
+        '<div class="text-right"><div class="text-2xl font-black text-emerald-600">' + u.avgPct + '%</div><div class="text-xs text-slate-500">avg score</div></div>' +
+        '</div>';
+    });
+    html += '</div>';
+    list.innerHTML = html;
+  });
+}
+
 </script>
 </body>
 </html>
