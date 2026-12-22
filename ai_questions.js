@@ -12640,5 +12640,1077 @@ const aiData = {
         "e": "Ground state needs 10.2 eV for n=1→2; 10 eV doesn't match → not absorbed."
       }
     ]
+  },
+  "ch12": {
+    "title": "Ch 12 – Atoms",
+    "questions": [
+      {
+        "q": "Rutherford's α-particle scattering experiment led to the discovery of:",
+        "o": [
+          "nucleus",
+          "electron",
+          "proton",
+          "neutron"
+        ],
+        "a": "A",
+        "e": "Rutherford discovered the nucleus."
+      },
+      {
+        "q": "In Rutherford's model, most of the atom's mass is concentrated in:",
+        "o": [
+          "electrons",
+          "nucleus",
+          "orbitals",
+          "empty space"
+        ],
+        "a": "B",
+        "e": "Nucleus has almost entire mass."
+      },
+      {
+        "q": "Size of nucleus compared to atom is:",
+        "o": [
+          "same",
+          "much smaller",
+          "much larger",
+          "slightly smaller"
+        ],
+        "a": "B",
+        "e": "Nucleus (~10⁻¹⁵ m) much smaller than atom (~10⁻¹⁰ m)."
+      },
+      {
+        "q": "Radius of atom is of order:",
+        "o": [
+          "10⁻¹⁰ m",
+          "10⁻¹⁵ m",
+          "10⁻⁶ m",
+          "10⁻² m"
+        ],
+        "a": "A",
+        "e": "~10⁻¹⁰ m (1 Å)."
+      },
+      {
+        "q": "Radius of nucleus is of order:",
+        "o": [
+          "10⁻¹⁰ m",
+          "10⁻¹⁵ m",
+          "10⁻⁶ m",
+          "10⁻² m"
+        ],
+        "a": "B",
+        "e": "~10⁻¹⁵ m (1 fm)."
+      },
+      {
+        "q": "Rutherford's model failed to explain:",
+        "o": [
+          "stability of atom",
+          "positive charge in nucleus",
+          "α-scattering",
+          "existence of electron"
+        ],
+        "a": "A",
+        "e": "Classical theory predicts electron spiralling into nucleus."
+      },
+      {
+        "q": "Rutherford's model could not explain:",
+        "o": [
+          "line spectrum of hydrogen",
+          "α-particle deflection",
+          "existence of nucleus",
+          "mass of atom"
+        ],
+        "a": "A",
+        "e": "Line spectrum needs Bohr's quantised orbits."
+      },
+      {
+        "q": "In α-scattering, most α-particles pass undeviated because:",
+        "o": [
+          "nucleus is small",
+          "nucleus is large",
+          "electrons repel them",
+          "atom is solid"
+        ],
+        "a": "A",
+        "e": "Most space is empty → less deflection."
+      },
+      {
+        "q": "Impact parameter is the:",
+        "o": [
+          "distance from nucleus at which α-particle would be aimed",
+          "total path length",
+          "mass of particle",
+          "angle of scattering"
+        ],
+        "a": "A",
+        "e": "Perpendicular distance of initial velocity line from nucleus."
+      },
+      {
+        "q": "α-particles are:",
+        "o": [
+          "helium nuclei",
+          "hydrogen nuclei",
+          "electrons",
+          "photons"
+        ],
+        "a": "A",
+        "e": "α = ⁴He nucleus."
+      },
+      {
+        "q": "Bohr model was proposed for:",
+        "o": [
+          "hydrogen atom only",
+          "all atoms",
+          "multi-electron atoms",
+          "nuclei"
+        ],
+        "a": "A",
+        "e": "Bohr model works for hydrogen and hydrogen-like ions."
+      },
+      {
+        "q": "Bohr's first postulate states electrons revolve in:",
+        "o": [
+          "stable circular orbits without radiating energy",
+          "spiraling orbits",
+          "elliptical orbits",
+          "random paths"
+        ],
+        "a": "A",
+        "e": "Electrons revolve in non-radiating orbits."
+      },
+      {
+        "q": "Bohr's second postulate: angular momentum is quantized as:",
+        "o": [
+          "L = nh/2π",
+          "L = nh",
+          "L = h/2πn",
+          "L = n²h/2π"
+        ],
+        "a": "A",
+        "e": "L = mvr = nh/2π."
+      },
+      {
+        "q": "Bohr's third postulate: radiation emitted when electron:",
+        "o": [
+          "jumps from higher to lower orbit",
+          "moves in same orbit",
+          "spirals inward",
+          "leaves atom"
+        ],
+        "a": "A",
+        "e": "Emission when electron jumps from n₂ → n₁."
+      },
+      {
+        "q": "Energy of radiation in Bohr model is:",
+        "o": [
+          "hν = E₂ − E₁",
+          "hν = E₁ + E₂",
+          "hν = E₁ × E₂",
+          "hν = 0"
+        ],
+        "a": "A",
+        "e": "hν = E₂ − E₁."
+      },
+      {
+        "q": "For hydrogen atom, energy in nth orbit is:",
+        "o": [
+          "E_n = −13.6/n² eV",
+          "E_n = −13.6 n² eV",
+          "E_n = 13.6/n eV",
+          "E_n = −13.6/n eV"
+        ],
+        "a": "A",
+        "e": "E_n = −13.6/n² eV."
+      },
+      {
+        "q": "Energy in ground state of hydrogen (n=1) is:",
+        "o": [
+          "−13.6 eV",
+          "0 eV",
+          "+13.6 eV",
+          "−3.4 eV"
+        ],
+        "a": "A",
+        "e": "E₁ = −13.6 eV."
+      },
+      {
+        "q": "Energy in n=3 orbit of hydrogen:",
+        "o": [
+          "−1.51 eV",
+          "−3.4 eV",
+          "−0.85 eV",
+          "−13.6 eV"
+        ],
+        "a": "A",
+        "e": "−13.6/9 ≈ −1.51 eV."
+      },
+      {
+        "q": "Energy in n=4 orbit of hydrogen:",
+        "o": [
+          "−0.85 eV",
+          "−1.51 eV",
+          "−3.4 eV",
+          "−13.6 eV"
+        ],
+        "a": "A",
+        "e": "−13.6/16 = −0.85 eV."
+      },
+      {
+        "q": "Ionization energy of hydrogen atom is:",
+        "o": [
+          "13.6 eV",
+          "3.4 eV",
+          "1.51 eV",
+          "10.2 eV"
+        ],
+        "a": "A",
+        "e": "Energy to remove electron from n=1 → 13.6 eV."
+      },
+      {
+        "q": "Ionization potential of hydrogen is:",
+        "o": [
+          "13.6 V",
+          "3.4 V",
+          "1 V",
+          "10.2 V"
+        ],
+        "a": "A",
+        "e": "13.6 V."
+      },
+      {
+        "q": "Excitation energy from n=1 to n=2 in H:",
+        "o": [
+          "10.2 eV",
+          "13.6 eV",
+          "3.4 eV",
+          "0.85 eV"
+        ],
+        "a": "A",
+        "e": "E₂ − E₁ = −3.4 − (−13.6) = 10.2 eV."
+      },
+      {
+        "q": "Excitation energy from n=1 to n=3:",
+        "o": [
+          "12.09 eV",
+          "10.2 eV",
+          "13.6 eV",
+          "0.85 eV"
+        ],
+        "a": "A",
+        "e": "13.6 − 1.51 = 12.09 eV."
+      },
+      {
+        "q": "Radius of nth Bohr orbit for hydrogen is:",
+        "o": [
+          "r_n = 0.53 n² Å",
+          "r_n = 0.53 n Å",
+          "r_n = 0.53/n Å",
+          "r_n = 0.53/n² Å"
+        ],
+        "a": "A",
+        "e": "r_n = 0.529 n² Å."
+      },
+      {
+        "q": "Radius of first Bohr orbit of hydrogen is:",
+        "o": [
+          "0.53 Å",
+          "1.06 Å",
+          "0.26 Å",
+          "2.12 Å"
+        ],
+        "a": "A",
+        "e": "r₁ = 0.53 Å."
+      },
+      {
+        "q": "Radius of n=3 orbit of hydrogen:",
+        "o": [
+          "4.77 Å",
+          "1.59 Å",
+          "0.53 Å",
+          "2.12 Å"
+        ],
+        "a": "A",
+        "e": "0.53 × 9 ≈ 4.77 Å."
+      },
+      {
+        "q": "Velocity of electron in nth orbit of hydrogen:",
+        "o": [
+          "v_n = (2.2 × 10⁶)/n m/s",
+          "v_n = 2.2 × 10⁶ × n m/s",
+          "v_n = 2.2 × 10⁶/n² m/s",
+          "v_n = c/n"
+        ],
+        "a": "A",
+        "e": "v_n ∝ 1/n → v₁ = 2.2 × 10⁶ m/s."
+      },
+      {
+        "q": "Velocity of electron in first Bohr orbit is about:",
+        "o": [
+          "2.2 × 10⁶ m/s",
+          "c/137",
+          "Both A and B",
+          "3 × 10⁸ m/s"
+        ],
+        "a": "C",
+        "e": "v₁ ≈ 2.2 × 10⁶ m/s = c/137."
+      },
+      {
+        "q": "v/c for electron in first Bohr orbit:",
+        "o": [
+          "1/137",
+          "1/100",
+          "1/10",
+          "1"
+        ],
+        "a": "A",
+        "e": "Fine structure constant ≈ 1/137."
+      },
+      {
+        "q": "Time period of electron in nth Bohr orbit:",
+        "o": [
+          "T_n ∝ n³",
+          "T_n ∝ n",
+          "T_n ∝ 1/n³",
+          "T_n ∝ n²"
+        ],
+        "a": "A",
+        "e": "T_n ∝ n³."
+      },
+      {
+        "q": "Frequency of revolution of electron in nth orbit:",
+        "o": [
+          "f_n ∝ 1/n³",
+          "f_n ∝ n³",
+          "f_n ∝ n",
+          "f_n ∝ 1/n"
+        ],
+        "a": "A",
+        "e": "f_n ∝ 1/n³."
+      },
+      {
+        "q": "Kinetic energy of electron in nth orbit of H:",
+        "o": [
+          "K = +13.6/n² eV",
+          "K = −13.6/n² eV",
+          "K = +27.2/n² eV",
+          "K = −27.2/n² eV"
+        ],
+        "a": "A",
+        "e": "K = +13.6/n² eV."
+      },
+      {
+        "q": "Potential energy of electron in nth orbit of H:",
+        "o": [
+          "U = −27.2/n² eV",
+          "U = −13.6/n² eV",
+          "U = +27.2/n² eV",
+          "U = +13.6/n² eV"
+        ],
+        "a": "A",
+        "e": "U = −27.2/n² eV."
+      },
+      {
+        "q": "Total energy of electron in nth orbit of H:",
+        "o": [
+          "E = −13.6/n² eV",
+          "E = +13.6/n² eV",
+          "E = −27.2/n² eV",
+          "E = 0"
+        ],
+        "a": "A",
+        "e": "E = −13.6/n² eV."
+      },
+      {
+        "q": "Relation between K, U and E for electron in orbit:",
+        "o": [
+          "E = −K, K = −U/2",
+          "E = K, K = U",
+          "E = U, K = 0",
+          "E = 2K = U"
+        ],
+        "a": "A",
+        "e": "E = −K, K = −U/2."
+      },
+      {
+        "q": "Binding energy of electron in nth orbit of H:",
+        "o": [
+          "13.6/n² eV",
+          "27.2/n² eV",
+          "13.6/n eV",
+          "n² × 13.6 eV"
+        ],
+        "a": "A",
+        "e": "BE = |E| = 13.6/n² eV."
+      },
+      {
+        "q": "Angular momentum of electron in nth orbit:",
+        "o": [
+          "mvr = nh/2π",
+          "mvr = nh",
+          "mvr = h/2π",
+          "mvr = n²h/2π"
+        ],
+        "a": "A",
+        "e": "mvr = nh/2π."
+      },
+      {
+        "q": "For hydrogen atom, total energy is negative because:",
+        "o": [
+          "electron is bound to nucleus",
+          "electron is free",
+          "energy is quantized",
+          "angular momentum is quantized"
+        ],
+        "a": "A",
+        "e": "Negative energy → bound system."
+      },
+      {
+        "q": "de Broglie wavelength of electron in nth Bohr orbit:",
+        "o": [
+          "λ = 2πr_n/n",
+          "λ = 2πr_n × n",
+          "λ = 2πr_n",
+          "λ = πr_n/n"
+        ],
+        "a": "A",
+        "e": "Orbit circumference = nλ → λ = 2πr_n/n."
+      },
+      {
+        "q": "Bohr's quantisation condition is equivalent to:",
+        "o": [
+          "standing wave pattern around nucleus",
+          "free wave propagation",
+          "particle collision",
+          "electron emission"
+        ],
+        "a": "A",
+        "e": "2πr = nλ (standing wave)."
+      },
+      {
+        "q": "For hydrogen-like ion with atomic number Z, energy in nth orbit:",
+        "o": [
+          "E_n = −13.6 Z²/n² eV",
+          "E_n = −13.6 Z/n² eV",
+          "E_n = −13.6/n² eV",
+          "E_n = −13.6 Z²/n eV"
+        ],
+        "a": "A",
+        "e": "E_n = −13.6 Z²/n² eV."
+      },
+      {
+        "q": "Radius of nth orbit of hydrogen-like ion:",
+        "o": [
+          "r_n = 0.53 n²/(Z) Å",
+          "r_n = 0.53 n² Z Å",
+          "r_n = 0.53 n/(Z) Å",
+          "r_n = 0.53 Z/n² Å"
+        ],
+        "a": "A",
+        "e": "r_n = 0.53 n²/(Z) Å."
+      },
+      {
+        "q": "For He⁺ (Z=2), ground state energy is:",
+        "o": [
+          "−54.4 eV",
+          "−13.6 eV",
+          "−27.2 eV",
+          "−6.8 eV"
+        ],
+        "a": "A",
+        "e": "−13.6 × 4 = −54.4 eV."
+      },
+      {
+        "q": "For Li²⁺ (Z=3), ground state energy is:",
+        "o": [
+          "−122.4 eV",
+          "−54.4 eV",
+          "−13.6 eV",
+          "−27.2 eV"
+        ],
+        "a": "A",
+        "e": "−13.6 × 9 = −122.4 eV."
+      },
+      {
+        "q": "For He⁺, first Bohr radius is:",
+        "o": [
+          "0.265 Å",
+          "0.53 Å",
+          "1.06 Å",
+          "2.12 Å"
+        ],
+        "a": "A",
+        "e": "0.53/2 ≈ 0.265 Å."
+      },
+      {
+        "q": "Rydberg formula for hydrogen spectral lines:",
+        "o": [
+          "1/λ = R(1/n₁² − 1/n₂²)",
+          "1/λ = R(1/n₂² − 1/n₁²)",
+          "1/λ = R(n₁² − n₂²)",
+          "1/λ = R n₁n₂"
+        ],
+        "a": "A",
+        "e": "1/λ = R(1/n₁² − 1/n₂²) for n₂ > n₁."
+      },
+      {
+        "q": "Value of Rydberg constant R is about:",
+        "o": [
+          "1.097 × 10⁷ m⁻¹",
+          "1.097 × 10⁻⁷ m⁻¹",
+          "3.29 × 10¹⁵ Hz",
+          "1.6 × 10⁻¹⁹ J"
+        ],
+        "a": "A",
+        "e": "R ≈ 1.097 × 10⁷ m⁻¹."
+      },
+      {
+        "q": "Rydberg constant in terms of energy is:",
+        "o": [
+          "13.6 eV",
+          "27.2 eV",
+          "3.4 eV",
+          "1.51 eV"
+        ],
+        "a": "A",
+        "e": "R × hc = 13.6 eV."
+      },
+      {
+        "q": "Spectral series of hydrogen in which n₁ = 1 is:",
+        "o": [
+          "Lyman",
+          "Balmer",
+          "Paschen",
+          "Brackett"
+        ],
+        "a": "A",
+        "e": "Lyman series → n₁ = 1, UV region."
+      },
+      {
+        "q": "Spectral series of hydrogen in which n₁ = 2 is:",
+        "o": [
+          "Lyman",
+          "Balmer",
+          "Paschen",
+          "Brackett"
+        ],
+        "a": "B",
+        "e": "Balmer series → n₁ = 2, visible region."
+      },
+      {
+        "q": "Spectral series in which n₁ = 3 is:",
+        "o": [
+          "Lyman",
+          "Balmer",
+          "Paschen",
+          "Brackett"
+        ],
+        "a": "C",
+        "e": "Paschen → n₁ = 3, IR region."
+      },
+      {
+        "q": "Spectral series in which n₁ = 4 is:",
+        "o": [
+          "Paschen",
+          "Brackett",
+          "Pfund",
+          "Humphreys"
+        ],
+        "a": "B",
+        "e": "Brackett → n₁ = 4, IR region."
+      },
+      {
+        "q": "Spectral series in which n₁ = 5 is:",
+        "o": [
+          "Brackett",
+          "Pfund",
+          "Humphreys",
+          "Balmer"
+        ],
+        "a": "B",
+        "e": "Pfund → n₁ = 5, IR region."
+      },
+      {
+        "q": "Spectral series in which n₁ = 6 is:",
+        "o": [
+          "Pfund",
+          "Humphreys",
+          "Brackett",
+          "Paschen"
+        ],
+        "a": "B",
+        "e": "Humphreys → n₁ = 6, far IR."
+      },
+      {
+        "q": "Lyman series lies in which region?",
+        "o": [
+          "Ultraviolet",
+          "Visible",
+          "Infrared",
+          "Microwave"
+        ],
+        "a": "A",
+        "e": "Lyman series → UV."
+      },
+      {
+        "q": "Balmer series lies in which region?",
+        "o": [
+          "Ultraviolet",
+          "Visible",
+          "Infrared",
+          "Microwave"
+        ],
+        "a": "B",
+        "e": "Balmer series → visible."
+      },
+      {
+        "q": "Paschen series lies in which region?",
+        "o": [
+          "UV",
+          "Visible",
+          "Infrared",
+          "Gamma"
+        ],
+        "a": "C",
+        "e": "Paschen series → IR."
+      },
+      {
+        "q": "First line of Lyman series is called:",
+        "o": [
+          "Lyman-α",
+          "Lyman-β",
+          "Lyman-γ",
+          "Ly-∞"
+        ],
+        "a": "A",
+        "e": "Lyman-α (n=2→1)."
+      },
+      {
+        "q": "Wavelength of Lyman-α is about:",
+        "o": [
+          "1216 Å",
+          "6563 Å",
+          "4861 Å",
+          "912 Å"
+        ],
+        "a": "A",
+        "e": "Lyman-α ≈ 1216 Å (UV)."
+      },
+      {
+        "q": "First line of Balmer series is called:",
+        "o": [
+          "H-α",
+          "H-β",
+          "H-γ",
+          "H-δ"
+        ],
+        "a": "A",
+        "e": "H-α (n=3→2) at 6563 Å."
+      },
+      {
+        "q": "Wavelength of H-α line of Balmer series is:",
+        "o": [
+          "6563 Å",
+          "4861 Å",
+          "4340 Å",
+          "4102 Å"
+        ],
+        "a": "A",
+        "e": "H-α ≈ 6563 Å (red)."
+      },
+      {
+        "q": "H-β line of Balmer series lies in:",
+        "o": [
+          "Blue-green region",
+          "Red region",
+          "UV region",
+          "IR region"
+        ],
+        "a": "A",
+        "e": "H-β at 4861 Å (blue-green)."
+      },
+      {
+        "q": "Which Balmer line is closest to visible blue?",
+        "o": [
+          "H-β",
+          "H-α",
+          "H-γ",
+          "H-δ"
+        ],
+        "a": "A",
+        "e": "H-β (4861 Å) blue-green."
+      },
+      {
+        "q": "The series limit of Lyman series is:",
+        "o": [
+          "912 Å",
+          "1216 Å",
+          "6563 Å",
+          "3646 Å"
+        ],
+        "a": "A",
+        "e": "n₂=∞ → 912 Å."
+      },
+      {
+        "q": "The series limit of Balmer series is:",
+        "o": [
+          "3646 Å",
+          "6563 Å",
+          "912 Å",
+          "4861 Å"
+        ],
+        "a": "A",
+        "e": "n₂=∞ → ~3646 Å."
+      },
+      {
+        "q": "Number of spectral lines possible when electron jumps from n=4 to n=1:",
+        "o": [
+          "6",
+          "4",
+          "3",
+          "10"
+        ],
+        "a": "A",
+        "e": "n(n−1)/2 = 4×3/2 = 6."
+      },
+      {
+        "q": "Number of spectral lines when electron jumps from n=5 to n=1:",
+        "o": [
+          "10",
+          "5",
+          "3",
+          "4"
+        ],
+        "a": "A",
+        "e": "5×4/2 = 10."
+      },
+      {
+        "q": "Number of lines in Balmer series from n=5 (visible lines):",
+        "o": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ],
+        "a": "A",
+        "e": "Transitions 5→2, 4→2, 3→2 = 3 lines."
+      },
+      {
+        "q": "Which series of hydrogen is completely in UV region?",
+        "o": [
+          "Lyman",
+          "Balmer",
+          "Paschen",
+          "Pfund"
+        ],
+        "a": "A",
+        "e": "Lyman → all lines in UV."
+      },
+      {
+        "q": "Longest wavelength line of Lyman series is:",
+        "o": [
+          "Lyman-α",
+          "Lyman-β",
+          "Lyman limit",
+          "Ly-γ"
+        ],
+        "a": "A",
+        "e": "n=2→1 (smallest energy gap)."
+      },
+      {
+        "q": "Shortest wavelength line of Lyman series is:",
+        "o": [
+          "Lyman limit",
+          "Lyman-α",
+          "Lyman-β",
+          "Ly-γ"
+        ],
+        "a": "A",
+        "e": "Series limit (n=∞→1)."
+      },
+      {
+        "q": "Energy difference between n=1 and n=2 of hydrogen:",
+        "o": [
+          "10.2 eV",
+          "13.6 eV",
+          "3.4 eV",
+          "0.85 eV"
+        ],
+        "a": "A",
+        "e": "10.2 eV."
+      },
+      {
+        "q": "Energy difference between n=2 and n=3 of hydrogen:",
+        "o": [
+          "1.89 eV",
+          "10.2 eV",
+          "3.4 eV",
+          "0.85 eV"
+        ],
+        "a": "A",
+        "e": "−1.51 − (−3.4) = 1.89 eV (H-α)."
+      },
+      {
+        "q": "Energy of H-α photon is about:",
+        "o": [
+          "1.89 eV",
+          "10.2 eV",
+          "13.6 eV",
+          "3.4 eV"
+        ],
+        "a": "A",
+        "e": "H-α (3→2) ≈ 1.89 eV."
+      },
+      {
+        "q": "Which transition produces longest wavelength in Balmer?",
+        "o": [
+          "3→2",
+          "4→2",
+          "5→2",
+          "∞→2"
+        ],
+        "a": "A",
+        "e": "Smallest energy gap → longest λ."
+      },
+      {
+        "q": "Which transition produces shortest wavelength in Balmer?",
+        "o": [
+          "∞→2",
+          "3→2",
+          "4→2",
+          "5→2"
+        ],
+        "a": "A",
+        "e": "Series limit."
+      },
+      {
+        "q": "Hydrogen atom can emit a photon of energy:",
+        "o": [
+          "10.2 eV",
+          "5 eV",
+          "8 eV",
+          "15 eV"
+        ],
+        "a": "A",
+        "e": "10.2 eV matches n=2→1 transition."
+      },
+      {
+        "q": "The ionization energy of He⁺ is:",
+        "o": [
+          "54.4 eV",
+          "13.6 eV",
+          "27.2 eV",
+          "6.8 eV"
+        ],
+        "a": "A",
+        "e": "Z² × 13.6 = 54.4 eV."
+      },
+      {
+        "q": "The ionization energy of Li²⁺ is:",
+        "o": [
+          "122.4 eV",
+          "54.4 eV",
+          "13.6 eV",
+          "27.2 eV"
+        ],
+        "a": "A",
+        "e": "Z² × 13.6 = 122.4 eV."
+      },
+      {
+        "q": "Wavelength emitted by hydrogen during n=2→1 transition:",
+        "o": [
+          "1216 Å",
+          "6563 Å",
+          "912 Å",
+          "4861 Å"
+        ],
+        "a": "A",
+        "e": "Lyman-α ≈ 1216 Å."
+      },
+      {
+        "q": "A hydrogen atom in ground state absorbs 10.2 eV photon. The electron moves to:",
+        "o": [
+          "n=2",
+          "n=3",
+          "n=4",
+          "n=∞"
+        ],
+        "a": "A",
+        "e": "10.2 eV → n=2."
+      },
+      {
+        "q": "A hydrogen atom in n=2 absorbs 1.89 eV photon. Electron moves to:",
+        "o": [
+          "n=3",
+          "n=4",
+          "n=2",
+          "n=∞"
+        ],
+        "a": "A",
+        "e": "n=2→3 needs 1.89 eV."
+      },
+      {
+        "q": "The wavelength of first line of Balmer series (H-α) in Å:",
+        "o": [
+          "6563",
+          "4861",
+          "4340",
+          "4102"
+        ],
+        "a": "A",
+        "e": "6563 Å."
+      },
+      {
+        "q": "Number of possible spectral lines when electrons are in n=3:",
+        "o": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "a": "A",
+        "e": "3(3−1)/2 = 3."
+      },
+      {
+        "q": "For electron in n=1 orbit, speed is:",
+        "o": [
+          "Maximum",
+          "Minimum",
+          "Zero",
+          "Same as n=2"
+        ],
+        "a": "A",
+        "e": "v ∝ 1/n → max at n=1."
+      },
+      {
+        "q": "For electron in higher n, kinetic energy:",
+        "o": [
+          "Decreases",
+          "Increases",
+          "Same",
+          "Zero"
+        ],
+        "a": "A",
+        "e": "K = 13.6/n² eV → decreases."
+      },
+      {
+        "q": "For electron in higher n, potential energy:",
+        "o": [
+          "Increases (less negative)",
+          "Decreases (more negative)",
+          "Same",
+          "Zero"
+        ],
+        "a": "A",
+        "e": "U = −27.2/n² eV → approaches 0."
+      },
+      {
+        "q": "When electron jumps from n=2 to n=1, energy is:",
+        "o": [
+          "Emitted",
+          "Absorbed",
+          "No change",
+          "Doubled"
+        ],
+        "a": "A",
+        "e": "Emission (E₂ > E₁, so energy is released)."
+      },
+      {
+        "q": "When electron jumps from n=1 to n=2, energy is:",
+        "o": [
+          "Absorbed",
+          "Emitted",
+          "No change",
+          "Zero"
+        ],
+        "a": "A",
+        "e": "Absorption."
+      },
+      {
+        "q": "Bohr model could not explain:",
+        "o": [
+          "fine structure of hydrogen spectrum",
+          "hydrogen spectrum",
+          "ionization energy",
+          "Bohr radius"
+        ],
+        "a": "A",
+        "e": "Could not explain fine structure and Zeeman effect."
+      },
+      {
+        "q": "Sommerfeld extended Bohr model to include:",
+        "o": [
+          "elliptical orbits",
+          "spherical orbits",
+          "random orbits",
+          "magnetic orbits"
+        ],
+        "a": "A",
+        "e": "Sommerfeld introduced elliptical orbits."
+      },
+      {
+        "q": "Zeeman effect refers to splitting of spectral lines in:",
+        "o": [
+          "magnetic field",
+          "electric field",
+          "both",
+          "neither"
+        ],
+        "a": "A",
+        "e": "Zeeman effect → magnetic field."
+      },
+      {
+        "q": "Stark effect refers to splitting of spectral lines in:",
+        "o": [
+          "electric field",
+          "magnetic field",
+          "gravitational field",
+          "both"
+        ],
+        "a": "A",
+        "e": "Stark effect → electric field."
+      },
+      {
+        "q": "Fine structure of hydrogen spectrum is explained by:",
+        "o": [
+          "relativistic corrections and spin",
+          "Newton's theory",
+          "Rutherford's model",
+          "Thomson's model"
+        ],
+        "a": "A",
+        "e": "Fine structure needs relativistic + spin corrections."
+      },
+      {
+        "q": "The Bohr magneton is:",
+        "o": [
+          "eh/4πm",
+          "eh/2πm",
+          "eh/m",
+          "h/em"
+        ],
+        "a": "A",
+        "e": "μ_B = eh/4πm."
+      },
+      {
+        "q": "The value of Bohr magneton is about:",
+        "o": [
+          "9.27 × 10⁻²⁴ J/T",
+          "9.27 × 10⁻²⁷ J/T",
+          "1.6 × 10⁻¹⁹ J/T",
+          "6.6 × 10⁻³⁴ J/T"
+        ],
+        "a": "A",
+        "e": "μ_B ≈ 9.27 × 10⁻²⁴ J/T."
+      },
+      {
+        "q": "Which of the following atoms are hydrogen-like?",
+        "o": [
+          "He⁺, Li²⁺, Be³⁺",
+          "H₂, O₂, N₂",
+          "Na, K, Li",
+          "He, Ne, Ar"
+        ],
+        "a": "A",
+        "e": "Single-electron ions → hydrogen-like."
+      }
+    ]
   }
 };
