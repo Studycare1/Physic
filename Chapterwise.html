@@ -1587,11 +1587,29 @@ if (window._db && window._userId) {
   window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage').on('value', snap => {
     const data = snap.val();
     if (!data || !data.text || data.seen) return;
+    // Play beep + vibrate
+    playPopupBeep();
     showPersonalMessage(data.text, () => {
       window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage/seen').set(true);
     });
   });
 }
+
+// Sound for popup
+function playPopupBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch(e) {}
+  if (navigator.vibrate) navigator.vibrate([150, 100, 150]);
+}
+
 
 function showPersonalMessage(msg, onSeen) {
   const old = document.getElementById('personal-msg-overlay');
