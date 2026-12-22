@@ -412,6 +412,15 @@
 </head>
 <body>
 
+<!-- Pull to Refresh Indicator -->
+<div id="ptr-indicator" style="position:fixed;top:0;left:0;right:0;height:0;background:linear-gradient(180deg,#e0e7ff,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:height 0.3s cubic-bezier(0.4,0,0.2,1);z-index:99999;pointer-events:none">
+  <div id="ptr-content" style="display:flex;align-items:center;gap:8px;font-weight:800;color:#4f46e5;font-size:13px;opacity:0;transition:opacity 0.2s">
+    <span id="ptr-icon" style="display:inline-block;transition:transform 0.3s">↓</span>
+    <span id="ptr-text">Pull down to refresh</span>
+  </div>
+</div>
+
+
 <div id="app"></div>
 
 <script>
@@ -1287,6 +1296,124 @@ function stopGlobalMockTest() {
   db.ref('studycare_physics/globalMockTest/active').set(false)
     .then(() => alert('⛔ Global mock test trigger stopped.'));
 }
+
+// ══════════════════════════════════════════════════════════
+// PULL TO REFRESH — Admin Panel
+// ══════════════════════════════════════════════════════════
+(function() {
+  const THRESHOLD = 80;
+  const MAX_PULL = 130;
+  let startY = 0;
+  let pullDistance = 0;
+  let isPulling = false;
+  let isRefreshing = false;
+  const indicator = document.getElementById('ptr-indicator');
+  const content = document.getElementById('ptr-content');
+  const icon = document.getElementById('ptr-icon');
+  const text = document.getElementById('ptr-text');
+  
+  if (!indicator) return;
+  
+  function forceRefresh() {
+    isRefreshing = true;
+    text.textContent = 'Refreshing...';
+    icon.textContent = '🔄';
+    icon.style.animation = 'ptrSpin 1s linear infinite';
+    indicator.style.height = '70px';
+    content.style.opacity = '1';
+    
+    // Clear caches and reload
+    (async () => {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch(e) { console.log('cache clear error:', e); }
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.href = url.toString();
+    })();
+  }
+  
+  function updateIndicator(dist) {
+    if (dist < 0) dist = 0;
+    const capped = Math.min(dist, MAX_PULL);
+    const height = Math.min(capped * 0.6, 80);
+    indicator.style.height = height + 'px';
+    const opacity = Math.min(capped / THRESHOLD, 1);
+    content.style.opacity = opacity.toString();
+    if (capped >= THRESHOLD) {
+      icon.textContent = '↻';
+      icon.style.transform = 'rotate(180deg)';
+      text.textContent = 'Release to refresh';
+    } else {
+      icon.textContent = '↓';
+      icon.style.transform = 'rotate(0deg)';
+      text.textContent = 'Pull down to refresh';
+    }
+  }
+  
+  function resetIndicator() {
+    indicator.style.height = '0';
+    content.style.opacity = '0';
+    icon.style.transform = 'rotate(0deg)';
+    icon.style.animation = '';
+    pullDistance = 0;
+    isPulling = false;
+  }
+  
+  document.addEventListener('touchstart', (e) => {
+    if (isRefreshing) return;
+    if (e.touches.length !== 1) return;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 0) return;
+    startY = e.touches[0].clientY;
+    isPulling = true;
+    pullDistance = 0;
+  }, { passive: true });
+  
+  document.addEventListener('touchmove', (e) => {
+    if (!isPulling || isRefreshing) return;
+    const currentY = e.touches[0].clientY;
+    const dist = currentY - startY;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 0) {
+      if (dist < 0) { pullDistance = 0; updateIndicator(0); }
+      return;
+    }
+    if (dist > 0) {
+      pullDistance = dist;
+      updateIndicator(dist);
+      if (e.cancelable) e.preventDefault();
+    } else {
+      pullDistance = 0;
+      updateIndicator(0);
+    }
+  }, { passive: false });
+  
+  document.addEventListener('touchend', () => {
+    if (!isPulling || isRefreshing) return;
+    if (pullDistance >= THRESHOLD) {
+      forceRefresh();
+    } else {
+      resetIndicator();
+    }
+  }, { passive: true });
+  
+  document.addEventListener('touchcancel', () => {
+    if (!isRefreshing) resetIndicator();
+  }, { passive: true });
+  
+  // Spin animation
+  const style = document.createElement('style');
+  style.textContent = '@keyframes ptrSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(style);
+})();
 </script>
 
 <!-- Chat Modal -->
