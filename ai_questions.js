@@ -1,838 +1,7740 @@
 // ai_questions.js — Studycare Physics Champion 2026
-// AI Analysis-Based Important Questions (Ch1–Ch5)
+// AI Analysis-Based Important Questions
 
 const aiData = {
-  ch1: {
-    title: "Ch 1 – Electric Charges & Fields",
-    questions: [
-        { q: "Force between two point charges in vacuum is F. If the medium of dielectric constant K is introduced, force becomes:", o: ["KF","F/K","F/K²","K²F"], a: "B", e: "F_medium = F_vacuum / K." },
-        { q: "Two identical charges separated by distance r repel with force F. If each charge is doubled and distance halved, new force is:", o: ["4F","8F","16F","32F"], a: "C", e: "F ∝ q²/r² → (2²)/(1/2)² = 4×4 = 16F." },
-        { q: "Coulomb force between two electrons placed 1 m apart is about:", o: ["2.3 × 10⁻²⁸ N","2.3 × 10⁻¹⁹ N","9 × 10⁹ N","1.6 × 10⁻¹⁹ N"], a: "A", e: "F = k e²/r² ≈ 9×10⁹ × (1.6×10⁻¹⁹)² ≈ 2.3×10⁻²⁸ N." },
-        { q: "The ratio of electrostatic force to gravitational force between two protons is of order:", o: ["10³⁶","10²⁰","10¹⁰","10⁻³⁶"], a: "A", e: "F_e/F_g ≈ 10³⁶ for protons." },
-        { q: "Three charges q, q, −q are placed at vertices of an equilateral triangle of side a. Net force on −q is:", o: ["kq²/a²","√3 kq²/a²","2kq²/a²","zero"], a: "B", e: "Two equal forces at 60° → resultant √3 kq²/a²." },
-        { q: "Two equal charges +q are placed at ±a on x-axis. Electric field at point (0, x) on perpendicular bisector is:", o: ["2kqx/(x²+a²)^(3/2)","kqx/(x²+a²)","2kq/(x²+a²)","zero"], a: "A", e: "E = 2kqx/(x²+a²)^(3/2), directed away from axis for positive charges." },
-        { q: "Electric field due to an infinite straight line charge of linear density λ at distance r is:", o: ["λ/(4πε₀r)","λ/(2πε₀r)","2λ/(πε₀r)","λr/(2πε₀)"], a: "B", e: "E = λ/(2πε₀r)." },
-        { q: "Electric field due to an infinite non-conducting sheet of surface charge density σ is:", o: ["σ/ε₀","σ/(2ε₀)","2σ/ε₀","zero"], a: "B", e: "E = σ/(2ε₀) for non-conducting sheet." },
-        { q: "Two infinite parallel sheets have charges +σ and −σ. Electric field between them and outside respectively are:", o: ["σ/ε₀ and σ/ε₀","σ/ε₀ and zero","σ/2ε₀ and zero","zero and σ/ε₀"], a: "B", e: "Between: σ/ε₀; outside fields cancel → 0." },
-        { q: "Electric field inside a uniformly charged non-conducting solid sphere (radius R, total Q) at distance r<R from centre is:", o: ["kQ/r²","kQr/R³","kQ/R²","zero"], a: "B", e: "E = kQr/R³ (∝ r inside)." },
-        { q: "Electric field outside a uniformly charged sphere of radius R and charge Q at distance r>R is:", o: ["kQr/R³","kQ/r²","kQ/R²","zero"], a: "B", e: "Behaves like point charge at centre → kQ/r²." },
-        { q: "Electric potential at the centre of a uniformly charged ring of radius R and charge Q is:", o: ["zero","kQ/R","kQ/R²","kQ/2R"], a: "B", e: "V = kQ/R at centre of ring." },
-        { q: "Electric field at the centre of a uniformly charged ring is:", o: ["zero","kQ/R²","kQ/R","maximum"], a: "A", e: "By symmetry, fields cancel at centre → 0." },
-        { q: "Electric field on the axis of a ring of radius R, charge Q at distance x from centre is:", o: ["kQx/(R²+x²)^(3/2)","kQ/(R²+x²)","kQx/(R+x)²","kQ/R²"], a: "A", e: "E_axis = kQx/(R²+x²)^(3/2)." },
-        { q: "A closed surface encloses charges +2q and −q. Net electric flux through surface is:", o: ["3q/ε₀","q/ε₀","q/2ε₀","zero"], a: "B", e: "Φ = q_net/ε₀ = q/ε₀." },
-        { q: "A uniform electric field E passes parallel to the axis of a hemisphere of radius R. Flux through curved surface is:", o: ["zero","πR²E","2πR²E","E/πR²"], a: "B", e: "Flux through hemisphere equals through circular base = πR²E." },
-        { q: "A square plate of side a is placed perpendicular to uniform field E. Flux through it is:", o: ["Ea","Ea²","E/a²","zero"], a: "B", e: "Φ = EA = Ea²." },
-        { q: "A charge q is placed at centre of a cube. Flux through one face is:", o: ["q/ε₀","q/6ε₀","q/3ε₀","q/8ε₀"], a: "B", e: "By symmetry, total q/ε₀ divides equally among 6 faces." },
-        { q: "A charge q is placed at a corner of a cube. Flux through the face opposite to that corner is:", o: ["q/ε₀","q/8ε₀","q/24ε₀","zero"], a: "C", e: "Corner charge shared by 8 cubes; opposite face gets q/(8×3ε₀)=q/24ε₀." },
-        { q: "A charge q is placed at the centre of an edge of a cube. Total flux through the cube is:", o: ["q/ε₀","q/2ε₀","q/4ε₀","q/8ε₀"], a: "C", e: "Edge centre shared by 4 cubes → q/(4ε₀)." },
-        { q: "Gauss's law is valid for a closed surface of:", o: ["spherical shape only","any arbitrary shape","cubical shape only","plane surface only"], a: "B", e: "Gauss's law holds for any closed surface shape." },
-        { q: "A uniform electric field E exists in a region. Net electric flux through any closed surface in that region is:", o: ["EA","E/A","zero","infinite"], a: "C", e: "No net charge enclosed → flux zero for uniform field." },
-        { q: "An electric dipole has charges +2 μC and −2 μC separated by 4 cm. Its dipole moment is:", o: ["8 × 10⁻⁸ C·m","4 × 10⁻⁸ C·m","2 × 10⁻⁸ C·m","8 × 10⁻⁶ C·m"], a: "A", e: "p = qd = 2×10⁻⁶ × 0.04 = 8×10⁻⁸ C·m." },
-        { q: "For a short electric dipole, electric field on its axial line at distance r (r>>a) is:", o: ["kp/r³","2kp/r³","kp/2r³","zero"], a: "B", e: "E_axial = 2kp/r³." },
-        { q: "Electric field at a point on equatorial line of a short dipole at distance r is:", o: ["kp/r³","2kp/r³","kp/r²","zero"], a: "A", e: "E_eq = kp/r³." },
-        { q: "Ratio of electric field on axial line to equatorial line of a short dipole at same distance is:", o: ["1:2","2:1","1:1","1:4"], a: "B", e: "E_axial : E_eq = 2:1." },
-        { q: "Electric potential on axial line of a short dipole is:", o: ["zero","kp/r²","2kp/r²","kp/r³"], a: "B", e: "V_axial = kp/r²; V_equatorial = 0." },
-        { q: "Torque on an electric dipole placed perpendicular to uniform electric field is:", o: ["zero","pE","pE/2","2pE"], a: "B", e: "τ = pE sin90° = pE." },
-        { q: "Potential energy of a dipole in uniform field is maximum when angle between p⃗ and E⃗ is:", o: ["0°","90°","180°","45°"], a: "C", e: "U = −pE cosθ; max (+pE) at θ=180°." },
-        { q: "Work done in rotating a dipole from stable equilibrium (θ=0°) to unstable equilibrium (θ=180°) is:", o: ["pE","2pE","zero","pE/2"], a: "B", e: "W = pE(1−cos180°) = 2pE." },
-        { q: "Net force on an electric dipole placed in a uniform electric field is:", o: ["zero","pE","2pE","qE"], a: "A", e: "Equal and opposite forces cancel → net force 0." },
-        { q: "Two equal positive point charges are placed at some separation. The electric field at midpoint is:", o: ["maximum","zero","kq/r²","2kq/r²"], a: "B", e: "Fields equal and opposite → cancel at midpoint." },
-        { q: "In electrostatics, electric field lines can:", o: ["form closed loops","never form closed loops","intersect each other","start from negative charge and end at positive"], a: "B", e: "Electrostatic field lines are open curves (start +, end −)." },
-        { q: "Work done in moving a charge along a closed path in an electrostatic field is:", o: ["qE","zero","infinite","2qE"], a: "B", e: "Electrostatic field is conservative → W_closed = 0." },
-        { q: "Electric potential energy of two point charges q₁ and q₂ separated by r is:", o: ["kq₁q₂/r","kq₁q₂/r²","zero","k(q₁+q₂)/r"], a: "A", e: "U = kq₁q₂/r." },
-        { q: "Three equal charges q are placed at vertices of equilateral triangle side a. Total electrostatic PE is:", o: ["kq²/a","2kq²/a","3kq²/a","zero"], a: "C", e: "Three pairs → U = 3kq²/a." },
-        { q: "A body carries charge 1.6 × 10⁻¹⁸ C. Number of electrons transferred is:", o: ["1","10","16","100"], a: "B", e: "n = 1.6×10⁻¹⁸ / 1.6×10⁻¹⁹ = 10." },
-        { q: "Which of the following charge values is not possible on an isolated body?", o: ["1.6 × 10⁻¹⁹ C","3.2 × 10⁻¹⁹ C","2.4 × 10⁻¹⁹ C","4.8 × 10⁻¹⁹ C"], a: "C", e: "2.4×10⁻¹⁹ C is not an integral multiple of e." },
-        { q: "Two charges 2 μC and 8 μC are separated by some distance. Ratio of forces acting on them is:", o: ["1:4","4:1","1:1","2:1"], a: "C", e: "By Newton's third law, forces are equal and opposite → 1:1." },
-        { q: "Force experienced by 1 coulomb charge at a point is 5 N. Electric field intensity at that point is:", o: ["5 N/C","0.2 N/C","25 N/C","10 N/C"], a: "A", e: "E = F/q = 5/1 = 5 N/C." },
-        { q: "Force on an electron placed in electric field 10⁴ N/C is:", o: ["1.6 × 10⁻¹⁵ N","1.6 × 10⁻²³ N","1.6 × 10⁻¹⁹ N","zero"], a: "A", e: "F = eE = 1.6×10⁻¹⁹ × 10⁴ = 1.6×10⁻¹⁵ N." },
-        { q: "Acceleration of a proton in uniform electric field 10⁵ N/C is about:", o: ["9.6 × 10¹² m/s²","9.6 × 10⁸ m/s²","1.6 × 10¹³ m/s²","zero"], a: "A", e: "a = qE/m = 1.6×10⁻¹⁹×10⁵ / 1.67×10⁻²⁷ ≈ 9.6×10¹² m/s²." },
-        { q: "Electric field at a distance 30 cm from a point charge 3 μC is:", o: ["3 × 10⁵ N/C","9 × 10⁵ N/C","1 × 10⁵ N/C","3 × 10³ N/C"], a: "A", e: "E = 9×10⁹ × 3×10⁻⁶ / (0.3)² = 3×10⁵ N/C." },
-        { q: "Electric field due to an isolated point charge varies with distance r as:", o: ["1/r","1/r²","1/r³","r²"], a: "B", e: "E = kq/r²." },
-        { q: "Coulomb force between two 1 C charges separated by 1 m in vacuum is:", o: ["9 × 10⁹ N","1 N","9 × 10⁻⁹ N","10⁹ N"], a: "A", e: "F = kq₁q₂/r² = 9×10⁹ × 1 × 1 / 1² = 9×10⁹ N." },
-        { q: "Two charges +2 μC and −2 μC are 10 cm apart. Electric field at midpoint is:", o: ["zero","1.44 × 10⁷ N/C toward −2 μC","7.2 × 10⁶ N/C toward +2 μC","1.44 × 10⁵ N/C"], a: "B", e: "Both fields add toward negative: E=2×9×10⁹×2×10⁻⁶/(0.05)²=1.44×10⁷ N/C." },
-        { q: "Electric field just outside a charged conductor surface with σ is:", o: ["σ/2ε₀ tangential","σ/ε₀ normal","zero","σ/4πε₀r²"], a: "B", e: "E = σ/ε₀, normal to surface." },
-        { q: "Two charged conductors connected by a wire will transfer charge until:", o: ["charges equal","potentials equal","radii equal","fields equal"], a: "B", e: "Charge flows until both have same potential." },
-        { q: "Surface charge density on a charged conductor is maximum at:", o: ["flat surface","sharp points/edges","centre","inside"], a: "B", e: "At sharp points, σ is largest." },
-        { q: "A conducting sphere of radius R carries charge Q. Surface charge density is:", o: ["Q/(4πR²)","Q/(2πR²)","Q/(4πε₀R²)","Q/(πR²)"], a: "A", e: "σ = Q/A = Q/(4πR²)." },
-        { q: "Force between two charges is F. If both charges and the separation are each doubled, force becomes:", o: ["F/2","F","2F","4F"], a: "B", e: "F ∝ q₁q₂/r² → (2×2)/(2²)=1 → remains F." },
-        { q: "Coulomb's law fails at very small distances (nuclear dimensions) because:", o: ["charge is quantized","strong nuclear force dominates","charges vanish","electric field is zero"], a: "B", e: "At ~10⁻¹⁵ m, strong nuclear force dominates over Coulomb force." },
-        { q: "Dielectric constant K of a medium in terms of forces is:", o: ["F_medium/F_vacuum","F_vacuum/F_medium","F_vacuum × F_medium","√F_medium"], a: "B", e: "K = F_vacuum / F_medium." },
-        { q: "Force between two charges in vacuum is F. In a medium of dielectric constant 2, force is:", o: ["2F","F/2","F/4","4F"], a: "B", e: "F' = F/K = F/2." },
-        { q: "Direction of electric field due to a positive charge is:", o: ["towards the charge","away from the charge","perpendicular","random"], a: "B", e: "Field points radially away from positive charge." },
-        { q: "A test charge used to measure electric field should be:", o: ["large","small enough not to disturb source field","negative only","infinite"], a: "B", e: "Test charge must be very small to avoid modifying the field." },
-        { q: "1 V/m is equal to:", o: ["1 N/C","1 N·m","1 C/N","1 J/C"], a: "A", e: "Both are units of electric field: 1 V/m = 1 N/C." },
-        { q: "Why do electric field lines never intersect each other?", o: ["They are parallel","Direction of field would be two values at intersection","They form loops","They start from negative"], a: "B", e: "Unique direction of E at a point prevents intersection." },
-        { q: "Dimension of permittivity of free space ε₀ is:", o: ["[M⁻¹L⁻³T⁴A²]","[ML³T⁻⁴A⁻²]","[M⁻¹L⁻³T²A²]","[MLT⁻²A⁻¹]"], a: "A", e: "ε₀ dimension: [M⁻¹L⁻³T⁴A²]." },
-        { q: "SI unit of electric flux is:", o: ["N·m²/C","N/(C·m²)","C/m²","N·m/C"], a: "A", e: "Φ unit = N·m²/C (or V·m)." },
-        { q: "Differential form of Gauss's law is:", o: ["∇·E⃗ = ρ/ε₀","∇×E⃗ = ρ/ε₀","∇·E⃗ = ρ ε₀","∇²E = 0"], a: "A", e: "∇·E⃗ = ρ/ε₀." },
-        { q: "Equipotential surfaces of an isolated point charge are:", o: ["planes","concentric spheres","cylinders","ellipsoids"], a: "B", e: "V constant at fixed r → concentric spheres." },
-        { q: "Electrostatic shielding is provided by:", o: ["a Faraday cage (conducting enclosure)","a dielectric slab","a magnet","an insulator"], a: "A", e: "Inside a conductor enclosure, E = 0 → Faraday cage." },
-        { q: "Charge on a conductor distributes itself so as to:", o: ["maximize electrostatic PE","minimize electrostatic PE","increase field inside","create tangential field"], a: "B", e: "Equilibrium corresponds to minimum electrostatic potential energy." },
-        { q: "Two identical conducting spheres with charges q₁ and q₂ are brought in contact and separated. Charge on each is:", o: ["q₁+q₂","(q₁+q₂)/2","(q₁−q₂)/2","q₁q₂"], a: "B", e: "Identical spheres share total charge equally." },
-        { q: "If a charged conductor is connected to earth, its potential becomes:", o: ["infinite","zero","negative","unchanged"], a: "B", e: "Earth acts as zero potential reservoir." },
-        { q: "Electric field at the surface of a conductor must be:", o: ["tangential","perpendicular (normal)","at 45°","zero always"], a: "B", e: "Any tangential component would move surface charges; E is normal." },
-        { q: "Value of Coulomb's constant k = 1/(4πε₀) is approximately:", o: ["9 × 10⁹ N·m²/C²","8.85 × 10⁻¹² N·m²/C²","1.6 × 10⁻¹⁹ N·m²/C²","3 × 10⁸ N·m²/C²"], a: "A", e: "k ≈ 9×10⁹ N·m²/C²." },
-        { q: "1 microcoulomb and 1 nanocoulomb respectively equal:", o: ["10⁻⁶ C and 10⁻⁹ C","10⁻³ C and 10⁻⁶ C","10⁻⁹ C and 10⁻⁶ C","10⁶ C and 10⁹ C"], a: "A", e: "μC = 10⁻⁶ C; nC = 10⁻⁹ C." },
-        { q: "An electric dipole placed in a non-uniform electric field experiences:", o: ["only torque","net force and torque","neither force nor torque","only force"], a: "B", e: "Non-uniform field → unequal forces → net force + torque." },
-        { q: "An electric dipole in a uniform electric field experiences:", o: ["net force only","net torque only","both net force and torque","neither"], a: "B", e: "Uniform field: net force zero, torque τ=pE sinθ." },
-        { q: "Electric field of a dipole at large distance r falls off as:", o: ["1/r","1/r²","1/r³","1/r⁴"], a: "C", e: "Dipole field ∝ 1/r³." },
-        { q: "Four charges +q, +q, −q, −q are placed alternately at corners of a square. Electric field at centre is:", o: ["maximum","zero","kq/r²","2kq/r²"], a: "B", e: "By symmetry, all contributions cancel → 0." },
-        { q: "A circular area of radius R lies in a uniform field E, with normal making 60° with E. Flux through it is:", o: ["EπR²","EπR²/2","EπR²√3/2","zero"], a: "B", e: "Φ = EA cos60° = EπR²/2." },
-        { q: "If electric field is parallel to a plane surface, flux through that surface is:", o: ["maximum","zero","EA","EA/2"], a: "B", e: "θ = 90° → cosθ = 0 → flux zero." },
-        { q: "Electric flux is a:", o: ["vector quantity","scalar quantity","tensor quantity","pseudovector"], a: "B", e: "Flux is a scalar (dot product)." },
-        { q: "SI unit of surface charge density is:", o: ["C/m","C/m²","C/m³","C·m"], a: "B", e: "σ = Q/A → C/m²." },
-        { q: "SI unit of volume charge density is:", o: ["C/m","C/m²","C/m³","C·m³"], a: "C", e: "ρ = Q/V → C/m³." },
-        { q: "SI unit of linear charge density is:", o: ["C/m","C/m²","C/m³","C·m"], a: "A", e: "λ = Q/L → C/m." },
-        { q: "Volume charge density inside a conductor in electrostatic equilibrium is:", o: ["maximum","zero","infinite","negative"], a: "B", e: "All excess charge resides on surface; inside ρ=0." },
-        { q: "Electric field lines in electrostatics start from and end at:", o: ["negative to positive","positive to negative","positive to positive","nowhere"], a: "B", e: "Field lines start on + and terminate on −." },
-        { q: "Electric field lines are always perpendicular to:", o: ["equipotential surfaces","conducting surfaces only","magnetic field","current direction"], a: "A", e: "E is normal to equipotential surfaces." },
-        { q: "A positive charge released from rest in uniform electric field moves:", o: ["opposite to field","along the field","perpendicular to field","in circle"], a: "B", e: "F = qE in direction of E for positive charge." },
-        { q: "A negative charge released from rest in uniform electric field moves:", o: ["along the field","opposite to field","perpendicular","random"], a: "B", e: "F = qE opposite to E for negative charge." },
-        { q: "Electric field at equatorial point of dipole is directed:", o: ["along p⃗","opposite to p⃗","perpendicular to p⃗","zero"], a: "B", e: "E_equatorial antiparallel to dipole moment p⃗." },
-        { q: "Work done in rotating a dipole by 90° from stable equilibrium is:", o: ["zero","pE","2pE","pE/2"], a: "B", e: "W = pE(1−cos90°) = pE." },
-        { q: "Dipole moment of charges +q and −q separated by 2a is:", o: ["qa","2qa","q/2a","4qa"], a: "B", e: "p = q × (2a) = 2qa." },
-        { q: "Electric field at midpoint between dipole charges +q and −q separated by 2a is:", o: ["zero","2kq/a² from + to −","kq/a² from − to +","kp/a³"], a: "B", e: "Both fields point from +q toward −q and add → 2kq/a²." },
-        { q: "Electric potential at midpoint between dipole charges +q and −q is:", o: ["2kq/a","kq/a","zero","kp/a²"], a: "C", e: "V = kq/a + k(−q)/a = 0." },
-        { q: "Dimension of electric dipole moment is:", o: ["[A L T]","[A T L⁻¹]","[A L² T]","[M L T A]"], a: "A", e: "p = charge × length → [A T][L] = [A L T]." },
-        { q: "A conductor has a cavity with no charge inside. Electric field inside cavity when conductor is charged is:", o: ["σ/ε₀","zero","infinite","same as outside"], a: "B", e: "No charge in cavity → E_cavity = 0 regardless of outer charge." },
-        { q: "A charge +q is placed inside a cavity of a neutral conductor. Induced charges on inner and outer surfaces are:", o: ["−q inner, +q outer","+q inner, −q outer","zero both","−q both"], a: "A", e: "Inner surface gets −q, outer surface gets +q." },
-        { q: "Coulomb's electrostatic force is:", o: ["non-central and non-conservative","central and conservative","central and non-conservative","non-central and conservative"], a: "B", e: "Acts along line joining charges (central) and work is path-independent (conservative)." },
-        { q: "Three 1 μC charges are placed at corners of equilateral triangle side 10 cm. Force on one charge is about:", o: ["0.9 N","1.56 N","2.7 N","zero"], a: "B", e: "F_pair = 9×10⁹×(10⁻⁶)²/(0.1)²=0.9 N; resultant at 60° → √3×0.9≈1.56 N." },
-        { q: "Four equal charges +q placed at corners of a square. Electric field at centre is:", o: ["maximum","zero","kq/r²","4kq/r²"], a: "B", e: "Symmetric contributions cancel pairwise → E_centre = 0." },
-        { q: "A charge q is placed at a corner of a cube. Total flux through the cube is:", o: ["q/ε₀","q/8ε₀","q/6ε₀","q/24ε₀"], a: "B", e: "Corner shared by 8 cubes; one cube gets q/(8ε₀)." },
-        { q: "If a closed surface encloses zero net charge, then electric field on the surface:", o: ["must be zero everywhere","need not be zero everywhere","must be infinite","must be uniform"], a: "B", e: "Zero net charge → net flux 0, but E can be nonzero locally (e.g., dipole)." },
-        { q: "Electric field due to a point charge q at distance r inside a medium of dielectric constant K is:", o: ["kq/r²","kq/(K r²)","K kq/r²","kKq/r"], a: "B", e: "E_medium = (1/4πε₀K)(q/r²)." },
-        { q: "Electric flux through a closed surface when a charge lies completely outside it is:", o: ["q/ε₀","zero","infinite","q/2ε₀"], a: "B", e: "No charge enclosed → flux = 0." },
-        { q: "Electric field at distance 2 m from a point charge 4 μC is:", o: ["9 × 10³ N/C","9 × 10⁹ N/C","3.6 × 10⁴ N/C","9 × 10⁵ N/C"], a: "A", e: "E = 9×10⁹ × 4×10⁻⁶ / 2² = 9×10³ N/C." }
-      ]
+  "ch1": {
+    "title": "Ch 1 – Electric Charges & Fields",
+    "questions": [
+      {
+        "q": "Force between two point charges in vacuum is F. If the medium of dielectric constant K is introduced, force becomes:",
+        "o": [
+          "KF",
+          "F/K",
+          "F/K²",
+          "K²F"
+        ],
+        "a": "B",
+        "e": "F_medium = F_vacuum / K."
+      },
+      {
+        "q": "Two identical charges separated by distance r repel with force F. If each charge is doubled and distance halved, new force is:",
+        "o": [
+          "4F",
+          "8F",
+          "16F",
+          "32F"
+        ],
+        "a": "C",
+        "e": "F ∝ q²/r² → (2²)/(1/2)² = 4×4 = 16F."
+      },
+      {
+        "q": "Coulomb force between two electrons placed 1 m apart is about:",
+        "o": [
+          "2.3 × 10⁻²⁸ N",
+          "2.3 × 10⁻¹⁹ N",
+          "9 × 10⁹ N",
+          "1.6 × 10⁻¹⁹ N"
+        ],
+        "a": "A",
+        "e": "F = k e²/r² ≈ 9×10⁹ × (1.6×10⁻¹⁹)² ≈ 2.3×10⁻²⁸ N."
+      },
+      {
+        "q": "The ratio of electrostatic force to gravitational force between two protons is of order:",
+        "o": [
+          "10³⁶",
+          "10²⁰",
+          "10¹⁰",
+          "10⁻³⁶"
+        ],
+        "a": "A",
+        "e": "F_e/F_g ≈ 10³⁶ for protons."
+      },
+      {
+        "q": "Three charges q, q, −q are placed at vertices of an equilateral triangle of side a. Net force on −q is:",
+        "o": [
+          "kq²/a²",
+          "√3 kq²/a²",
+          "2kq²/a²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Two equal forces at 60° → resultant √3 kq²/a²."
+      },
+      {
+        "q": "Two equal charges +q are placed at ±a on x-axis. Electric field at point (0, x) on perpendicular bisector is:",
+        "o": [
+          "2kqx/(x²+a²)^(3/2)",
+          "kqx/(x²+a²)",
+          "2kq/(x²+a²)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "E = 2kqx/(x²+a²)^(3/2), directed away from axis for positive charges."
+      },
+      {
+        "q": "Electric field due to an infinite straight line charge of linear density λ at distance r is:",
+        "o": [
+          "λ/(4πε₀r)",
+          "λ/(2πε₀r)",
+          "2λ/(πε₀r)",
+          "λr/(2πε₀)"
+        ],
+        "a": "B",
+        "e": "E = λ/(2πε₀r)."
+      },
+      {
+        "q": "Electric field due to an infinite non-conducting sheet of surface charge density σ is:",
+        "o": [
+          "σ/ε₀",
+          "σ/(2ε₀)",
+          "2σ/ε₀",
+          "zero"
+        ],
+        "a": "B",
+        "e": "E = σ/(2ε₀) for non-conducting sheet."
+      },
+      {
+        "q": "Two infinite parallel sheets have charges +σ and −σ. Electric field between them and outside respectively are:",
+        "o": [
+          "σ/ε₀ and σ/ε₀",
+          "σ/ε₀ and zero",
+          "σ/2ε₀ and zero",
+          "zero and σ/ε₀"
+        ],
+        "a": "B",
+        "e": "Between: σ/ε₀; outside fields cancel → 0."
+      },
+      {
+        "q": "Electric field inside a uniformly charged non-conducting solid sphere (radius R, total Q) at distance r<R from centre is:",
+        "o": [
+          "kQ/r²",
+          "kQr/R³",
+          "kQ/R²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "E = kQr/R³ (∝ r inside)."
+      },
+      {
+        "q": "Electric field outside a uniformly charged sphere of radius R and charge Q at distance r>R is:",
+        "o": [
+          "kQr/R³",
+          "kQ/r²",
+          "kQ/R²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Behaves like point charge at centre → kQ/r²."
+      },
+      {
+        "q": "Electric potential at the centre of a uniformly charged ring of radius R and charge Q is:",
+        "o": [
+          "zero",
+          "kQ/R",
+          "kQ/R²",
+          "kQ/2R"
+        ],
+        "a": "B",
+        "e": "V = kQ/R at centre of ring."
+      },
+      {
+        "q": "Electric field at the centre of a uniformly charged ring is:",
+        "o": [
+          "zero",
+          "kQ/R²",
+          "kQ/R",
+          "maximum"
+        ],
+        "a": "A",
+        "e": "By symmetry, fields cancel at centre → 0."
+      },
+      {
+        "q": "Electric field on the axis of a ring of radius R, charge Q at distance x from centre is:",
+        "o": [
+          "kQx/(R²+x²)^(3/2)",
+          "kQ/(R²+x²)",
+          "kQx/(R+x)²",
+          "kQ/R²"
+        ],
+        "a": "A",
+        "e": "E_axis = kQx/(R²+x²)^(3/2)."
+      },
+      {
+        "q": "A closed surface encloses charges +2q and −q. Net electric flux through surface is:",
+        "o": [
+          "3q/ε₀",
+          "q/ε₀",
+          "q/2ε₀",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Φ = q_net/ε₀ = q/ε₀."
+      },
+      {
+        "q": "A uniform electric field E passes parallel to the axis of a hemisphere of radius R. Flux through curved surface is:",
+        "o": [
+          "zero",
+          "πR²E",
+          "2πR²E",
+          "E/πR²"
+        ],
+        "a": "B",
+        "e": "Flux through hemisphere equals through circular base = πR²E."
+      },
+      {
+        "q": "A square plate of side a is placed perpendicular to uniform field E. Flux through it is:",
+        "o": [
+          "Ea",
+          "Ea²",
+          "E/a²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Φ = EA = Ea²."
+      },
+      {
+        "q": "A charge q is placed at centre of a cube. Flux through one face is:",
+        "o": [
+          "q/ε₀",
+          "q/6ε₀",
+          "q/3ε₀",
+          "q/8ε₀"
+        ],
+        "a": "B",
+        "e": "By symmetry, total q/ε₀ divides equally among 6 faces."
+      },
+      {
+        "q": "A charge q is placed at a corner of a cube. Flux through the face opposite to that corner is:",
+        "o": [
+          "q/ε₀",
+          "q/8ε₀",
+          "q/24ε₀",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Corner charge shared by 8 cubes; opposite face gets q/(8×3ε₀)=q/24ε₀."
+      },
+      {
+        "q": "A charge q is placed at the centre of an edge of a cube. Total flux through the cube is:",
+        "o": [
+          "q/ε₀",
+          "q/2ε₀",
+          "q/4ε₀",
+          "q/8ε₀"
+        ],
+        "a": "C",
+        "e": "Edge centre shared by 4 cubes → q/(4ε₀)."
+      },
+      {
+        "q": "Gauss's law is valid for a closed surface of:",
+        "o": [
+          "spherical shape only",
+          "any arbitrary shape",
+          "cubical shape only",
+          "plane surface only"
+        ],
+        "a": "B",
+        "e": "Gauss's law holds for any closed surface shape."
+      },
+      {
+        "q": "A uniform electric field E exists in a region. Net electric flux through any closed surface in that region is:",
+        "o": [
+          "EA",
+          "E/A",
+          "zero",
+          "infinite"
+        ],
+        "a": "C",
+        "e": "No net charge enclosed → flux zero for uniform field."
+      },
+      {
+        "q": "An electric dipole has charges +2 μC and −2 μC separated by 4 cm. Its dipole moment is:",
+        "o": [
+          "8 × 10⁻⁸ C·m",
+          "4 × 10⁻⁸ C·m",
+          "2 × 10⁻⁸ C·m",
+          "8 × 10⁻⁶ C·m"
+        ],
+        "a": "A",
+        "e": "p = qd = 2×10⁻⁶ × 0.04 = 8×10⁻⁸ C·m."
+      },
+      {
+        "q": "For a short electric dipole, electric field on its axial line at distance r (r>>a) is:",
+        "o": [
+          "kp/r³",
+          "2kp/r³",
+          "kp/2r³",
+          "zero"
+        ],
+        "a": "B",
+        "e": "E_axial = 2kp/r³."
+      },
+      {
+        "q": "Electric field at a point on equatorial line of a short dipole at distance r is:",
+        "o": [
+          "kp/r³",
+          "2kp/r³",
+          "kp/r²",
+          "zero"
+        ],
+        "a": "A",
+        "e": "E_eq = kp/r³."
+      },
+      {
+        "q": "Ratio of electric field on axial line to equatorial line of a short dipole at same distance is:",
+        "o": [
+          "1:2",
+          "2:1",
+          "1:1",
+          "1:4"
+        ],
+        "a": "B",
+        "e": "E_axial : E_eq = 2:1."
+      },
+      {
+        "q": "Electric potential on axial line of a short dipole is:",
+        "o": [
+          "zero",
+          "kp/r²",
+          "2kp/r²",
+          "kp/r³"
+        ],
+        "a": "B",
+        "e": "V_axial = kp/r²; V_equatorial = 0."
+      },
+      {
+        "q": "Torque on an electric dipole placed perpendicular to uniform electric field is:",
+        "o": [
+          "zero",
+          "pE",
+          "pE/2",
+          "2pE"
+        ],
+        "a": "B",
+        "e": "τ = pE sin90° = pE."
+      },
+      {
+        "q": "Potential energy of a dipole in uniform field is maximum when angle between p⃗ and E⃗ is:",
+        "o": [
+          "0°",
+          "90°",
+          "180°",
+          "45°"
+        ],
+        "a": "C",
+        "e": "U = −pE cosθ; max (+pE) at θ=180°."
+      },
+      {
+        "q": "Work done in rotating a dipole from stable equilibrium (θ=0°) to unstable equilibrium (θ=180°) is:",
+        "o": [
+          "pE",
+          "2pE",
+          "zero",
+          "pE/2"
+        ],
+        "a": "B",
+        "e": "W = pE(1−cos180°) = 2pE."
+      },
+      {
+        "q": "Net force on an electric dipole placed in a uniform electric field is:",
+        "o": [
+          "zero",
+          "pE",
+          "2pE",
+          "qE"
+        ],
+        "a": "A",
+        "e": "Equal and opposite forces cancel → net force 0."
+      },
+      {
+        "q": "Two equal positive point charges are placed at some separation. The electric field at midpoint is:",
+        "o": [
+          "maximum",
+          "zero",
+          "kq/r²",
+          "2kq/r²"
+        ],
+        "a": "B",
+        "e": "Fields equal and opposite → cancel at midpoint."
+      },
+      {
+        "q": "In electrostatics, electric field lines can:",
+        "o": [
+          "form closed loops",
+          "never form closed loops",
+          "intersect each other",
+          "start from negative charge and end at positive"
+        ],
+        "a": "B",
+        "e": "Electrostatic field lines are open curves (start +, end −)."
+      },
+      {
+        "q": "Work done in moving a charge along a closed path in an electrostatic field is:",
+        "o": [
+          "qE",
+          "zero",
+          "infinite",
+          "2qE"
+        ],
+        "a": "B",
+        "e": "Electrostatic field is conservative → W_closed = 0."
+      },
+      {
+        "q": "Electric potential energy of two point charges q₁ and q₂ separated by r is:",
+        "o": [
+          "kq₁q₂/r",
+          "kq₁q₂/r²",
+          "zero",
+          "k(q₁+q₂)/r"
+        ],
+        "a": "A",
+        "e": "U = kq₁q₂/r."
+      },
+      {
+        "q": "Three equal charges q are placed at vertices of equilateral triangle side a. Total electrostatic PE is:",
+        "o": [
+          "kq²/a",
+          "2kq²/a",
+          "3kq²/a",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Three pairs → U = 3kq²/a."
+      },
+      {
+        "q": "A body carries charge 1.6 × 10⁻¹⁸ C. Number of electrons transferred is:",
+        "o": [
+          "1",
+          "10",
+          "16",
+          "100"
+        ],
+        "a": "B",
+        "e": "n = 1.6×10⁻¹⁸ / 1.6×10⁻¹⁹ = 10."
+      },
+      {
+        "q": "Which of the following charge values is not possible on an isolated body?",
+        "o": [
+          "1.6 × 10⁻¹⁹ C",
+          "3.2 × 10⁻¹⁹ C",
+          "2.4 × 10⁻¹⁹ C",
+          "4.8 × 10⁻¹⁹ C"
+        ],
+        "a": "C",
+        "e": "2.4×10⁻¹⁹ C is not an integral multiple of e."
+      },
+      {
+        "q": "Two charges 2 μC and 8 μC are separated by some distance. Ratio of forces acting on them is:",
+        "o": [
+          "1:4",
+          "4:1",
+          "1:1",
+          "2:1"
+        ],
+        "a": "C",
+        "e": "By Newton's third law, forces are equal and opposite → 1:1."
+      },
+      {
+        "q": "Force experienced by 1 coulomb charge at a point is 5 N. Electric field intensity at that point is:",
+        "o": [
+          "5 N/C",
+          "0.2 N/C",
+          "25 N/C",
+          "10 N/C"
+        ],
+        "a": "A",
+        "e": "E = F/q = 5/1 = 5 N/C."
+      },
+      {
+        "q": "Force on an electron placed in electric field 10⁴ N/C is:",
+        "o": [
+          "1.6 × 10⁻¹⁵ N",
+          "1.6 × 10⁻²³ N",
+          "1.6 × 10⁻¹⁹ N",
+          "zero"
+        ],
+        "a": "A",
+        "e": "F = eE = 1.6×10⁻¹⁹ × 10⁴ = 1.6×10⁻¹⁵ N."
+      },
+      {
+        "q": "Acceleration of a proton in uniform electric field 10⁵ N/C is about:",
+        "o": [
+          "9.6 × 10¹² m/s²",
+          "9.6 × 10⁸ m/s²",
+          "1.6 × 10¹³ m/s²",
+          "zero"
+        ],
+        "a": "A",
+        "e": "a = qE/m = 1.6×10⁻¹⁹×10⁵ / 1.67×10⁻²⁷ ≈ 9.6×10¹² m/s²."
+      },
+      {
+        "q": "Electric field at a distance 30 cm from a point charge 3 μC is:",
+        "o": [
+          "3 × 10⁵ N/C",
+          "9 × 10⁵ N/C",
+          "1 × 10⁵ N/C",
+          "3 × 10³ N/C"
+        ],
+        "a": "A",
+        "e": "E = 9×10⁹ × 3×10⁻⁶ / (0.3)² = 3×10⁵ N/C."
+      },
+      {
+        "q": "Electric field due to an isolated point charge varies with distance r as:",
+        "o": [
+          "1/r",
+          "1/r²",
+          "1/r³",
+          "r²"
+        ],
+        "a": "B",
+        "e": "E = kq/r²."
+      },
+      {
+        "q": "Coulomb force between two 1 C charges separated by 1 m in vacuum is:",
+        "o": [
+          "9 × 10⁹ N",
+          "1 N",
+          "9 × 10⁻⁹ N",
+          "10⁹ N"
+        ],
+        "a": "A",
+        "e": "F = kq₁q₂/r² = 9×10⁹ × 1 × 1 / 1² = 9×10⁹ N."
+      },
+      {
+        "q": "Two charges +2 μC and −2 μC are 10 cm apart. Electric field at midpoint is:",
+        "o": [
+          "zero",
+          "1.44 × 10⁷ N/C toward −2 μC",
+          "7.2 × 10⁶ N/C toward +2 μC",
+          "1.44 × 10⁵ N/C"
+        ],
+        "a": "B",
+        "e": "Both fields add toward negative: E=2×9×10⁹×2×10⁻⁶/(0.05)²=1.44×10⁷ N/C."
+      },
+      {
+        "q": "Electric field just outside a charged conductor surface with σ is:",
+        "o": [
+          "σ/2ε₀ tangential",
+          "σ/ε₀ normal",
+          "zero",
+          "σ/4πε₀r²"
+        ],
+        "a": "B",
+        "e": "E = σ/ε₀, normal to surface."
+      },
+      {
+        "q": "Two charged conductors connected by a wire will transfer charge until:",
+        "o": [
+          "charges equal",
+          "potentials equal",
+          "radii equal",
+          "fields equal"
+        ],
+        "a": "B",
+        "e": "Charge flows until both have same potential."
+      },
+      {
+        "q": "Surface charge density on a charged conductor is maximum at:",
+        "o": [
+          "flat surface",
+          "sharp points/edges",
+          "centre",
+          "inside"
+        ],
+        "a": "B",
+        "e": "At sharp points, σ is largest."
+      },
+      {
+        "q": "A conducting sphere of radius R carries charge Q. Surface charge density is:",
+        "o": [
+          "Q/(4πR²)",
+          "Q/(2πR²)",
+          "Q/(4πε₀R²)",
+          "Q/(πR²)"
+        ],
+        "a": "A",
+        "e": "σ = Q/A = Q/(4πR²)."
+      },
+      {
+        "q": "Force between two charges is F. If both charges and the separation are each doubled, force becomes:",
+        "o": [
+          "F/2",
+          "F",
+          "2F",
+          "4F"
+        ],
+        "a": "B",
+        "e": "F ∝ q₁q₂/r² → (2×2)/(2²)=1 → remains F."
+      },
+      {
+        "q": "Coulomb's law fails at very small distances (nuclear dimensions) because:",
+        "o": [
+          "charge is quantized",
+          "strong nuclear force dominates",
+          "charges vanish",
+          "electric field is zero"
+        ],
+        "a": "B",
+        "e": "At ~10⁻¹⁵ m, strong nuclear force dominates over Coulomb force."
+      },
+      {
+        "q": "Dielectric constant K of a medium in terms of forces is:",
+        "o": [
+          "F_medium/F_vacuum",
+          "F_vacuum/F_medium",
+          "F_vacuum × F_medium",
+          "√F_medium"
+        ],
+        "a": "B",
+        "e": "K = F_vacuum / F_medium."
+      },
+      {
+        "q": "Force between two charges in vacuum is F. In a medium of dielectric constant 2, force is:",
+        "o": [
+          "2F",
+          "F/2",
+          "F/4",
+          "4F"
+        ],
+        "a": "B",
+        "e": "F' = F/K = F/2."
+      },
+      {
+        "q": "Direction of electric field due to a positive charge is:",
+        "o": [
+          "towards the charge",
+          "away from the charge",
+          "perpendicular",
+          "random"
+        ],
+        "a": "B",
+        "e": "Field points radially away from positive charge."
+      },
+      {
+        "q": "A test charge used to measure electric field should be:",
+        "o": [
+          "large",
+          "small enough not to disturb source field",
+          "negative only",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Test charge must be very small to avoid modifying the field."
+      },
+      {
+        "q": "1 V/m is equal to:",
+        "o": [
+          "1 N/C",
+          "1 N·m",
+          "1 C/N",
+          "1 J/C"
+        ],
+        "a": "A",
+        "e": "Both are units of electric field: 1 V/m = 1 N/C."
+      },
+      {
+        "q": "Why do electric field lines never intersect each other?",
+        "o": [
+          "They are parallel",
+          "Direction of field would be two values at intersection",
+          "They form loops",
+          "They start from negative"
+        ],
+        "a": "B",
+        "e": "Unique direction of E at a point prevents intersection."
+      },
+      {
+        "q": "Dimension of permittivity of free space ε₀ is:",
+        "o": [
+          "[M⁻¹L⁻³T⁴A²]",
+          "[ML³T⁻⁴A⁻²]",
+          "[M⁻¹L⁻³T²A²]",
+          "[MLT⁻²A⁻¹]"
+        ],
+        "a": "A",
+        "e": "ε₀ dimension: [M⁻¹L⁻³T⁴A²]."
+      },
+      {
+        "q": "SI unit of electric flux is:",
+        "o": [
+          "N·m²/C",
+          "N/(C·m²)",
+          "C/m²",
+          "N·m/C"
+        ],
+        "a": "A",
+        "e": "Φ unit = N·m²/C (or V·m)."
+      },
+      {
+        "q": "Differential form of Gauss's law is:",
+        "o": [
+          "∇·E⃗ = ρ/ε₀",
+          "∇×E⃗ = ρ/ε₀",
+          "∇·E⃗ = ρ ε₀",
+          "∇²E = 0"
+        ],
+        "a": "A",
+        "e": "∇·E⃗ = ρ/ε₀."
+      },
+      {
+        "q": "Equipotential surfaces of an isolated point charge are:",
+        "o": [
+          "planes",
+          "concentric spheres",
+          "cylinders",
+          "ellipsoids"
+        ],
+        "a": "B",
+        "e": "V constant at fixed r → concentric spheres."
+      },
+      {
+        "q": "Electrostatic shielding is provided by:",
+        "o": [
+          "a Faraday cage (conducting enclosure)",
+          "a dielectric slab",
+          "a magnet",
+          "an insulator"
+        ],
+        "a": "A",
+        "e": "Inside a conductor enclosure, E = 0 → Faraday cage."
+      },
+      {
+        "q": "Charge on a conductor distributes itself so as to:",
+        "o": [
+          "maximize electrostatic PE",
+          "minimize electrostatic PE",
+          "increase field inside",
+          "create tangential field"
+        ],
+        "a": "B",
+        "e": "Equilibrium corresponds to minimum electrostatic potential energy."
+      },
+      {
+        "q": "Two identical conducting spheres with charges q₁ and q₂ are brought in contact and separated. Charge on each is:",
+        "o": [
+          "q₁+q₂",
+          "(q₁+q₂)/2",
+          "(q₁−q₂)/2",
+          "q₁q₂"
+        ],
+        "a": "B",
+        "e": "Identical spheres share total charge equally."
+      },
+      {
+        "q": "If a charged conductor is connected to earth, its potential becomes:",
+        "o": [
+          "infinite",
+          "zero",
+          "negative",
+          "unchanged"
+        ],
+        "a": "B",
+        "e": "Earth acts as zero potential reservoir."
+      },
+      {
+        "q": "Electric field at the surface of a conductor must be:",
+        "o": [
+          "tangential",
+          "perpendicular (normal)",
+          "at 45°",
+          "zero always"
+        ],
+        "a": "B",
+        "e": "Any tangential component would move surface charges; E is normal."
+      },
+      {
+        "q": "Value of Coulomb's constant k = 1/(4πε₀) is approximately:",
+        "o": [
+          "9 × 10⁹ N·m²/C²",
+          "8.85 × 10⁻¹² N·m²/C²",
+          "1.6 × 10⁻¹⁹ N·m²/C²",
+          "3 × 10⁸ N·m²/C²"
+        ],
+        "a": "A",
+        "e": "k ≈ 9×10⁹ N·m²/C²."
+      },
+      {
+        "q": "1 microcoulomb and 1 nanocoulomb respectively equal:",
+        "o": [
+          "10⁻⁶ C and 10⁻⁹ C",
+          "10⁻³ C and 10⁻⁶ C",
+          "10⁻⁹ C and 10⁻⁶ C",
+          "10⁶ C and 10⁹ C"
+        ],
+        "a": "A",
+        "e": "μC = 10⁻⁶ C; nC = 10⁻⁹ C."
+      },
+      {
+        "q": "An electric dipole placed in a non-uniform electric field experiences:",
+        "o": [
+          "only torque",
+          "net force and torque",
+          "neither force nor torque",
+          "only force"
+        ],
+        "a": "B",
+        "e": "Non-uniform field → unequal forces → net force + torque."
+      },
+      {
+        "q": "An electric dipole in a uniform electric field experiences:",
+        "o": [
+          "net force only",
+          "net torque only",
+          "both net force and torque",
+          "neither"
+        ],
+        "a": "B",
+        "e": "Uniform field: net force zero, torque τ=pE sinθ."
+      },
+      {
+        "q": "Electric field of a dipole at large distance r falls off as:",
+        "o": [
+          "1/r",
+          "1/r²",
+          "1/r³",
+          "1/r⁴"
+        ],
+        "a": "C",
+        "e": "Dipole field ∝ 1/r³."
+      },
+      {
+        "q": "Four charges +q, +q, −q, −q are placed alternately at corners of a square. Electric field at centre is:",
+        "o": [
+          "maximum",
+          "zero",
+          "kq/r²",
+          "2kq/r²"
+        ],
+        "a": "B",
+        "e": "By symmetry, all contributions cancel → 0."
+      },
+      {
+        "q": "A circular area of radius R lies in a uniform field E, with normal making 60° with E. Flux through it is:",
+        "o": [
+          "EπR²",
+          "EπR²/2",
+          "EπR²√3/2",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Φ = EA cos60° = EπR²/2."
+      },
+      {
+        "q": "If electric field is parallel to a plane surface, flux through that surface is:",
+        "o": [
+          "maximum",
+          "zero",
+          "EA",
+          "EA/2"
+        ],
+        "a": "B",
+        "e": "θ = 90° → cosθ = 0 → flux zero."
+      },
+      {
+        "q": "Electric flux is a:",
+        "o": [
+          "vector quantity",
+          "scalar quantity",
+          "tensor quantity",
+          "pseudovector"
+        ],
+        "a": "B",
+        "e": "Flux is a scalar (dot product)."
+      },
+      {
+        "q": "SI unit of surface charge density is:",
+        "o": [
+          "C/m",
+          "C/m²",
+          "C/m³",
+          "C·m"
+        ],
+        "a": "B",
+        "e": "σ = Q/A → C/m²."
+      },
+      {
+        "q": "SI unit of volume charge density is:",
+        "o": [
+          "C/m",
+          "C/m²",
+          "C/m³",
+          "C·m³"
+        ],
+        "a": "C",
+        "e": "ρ = Q/V → C/m³."
+      },
+      {
+        "q": "SI unit of linear charge density is:",
+        "o": [
+          "C/m",
+          "C/m²",
+          "C/m³",
+          "C·m"
+        ],
+        "a": "A",
+        "e": "λ = Q/L → C/m."
+      },
+      {
+        "q": "Volume charge density inside a conductor in electrostatic equilibrium is:",
+        "o": [
+          "maximum",
+          "zero",
+          "infinite",
+          "negative"
+        ],
+        "a": "B",
+        "e": "All excess charge resides on surface; inside ρ=0."
+      },
+      {
+        "q": "Electric field lines in electrostatics start from and end at:",
+        "o": [
+          "negative to positive",
+          "positive to negative",
+          "positive to positive",
+          "nowhere"
+        ],
+        "a": "B",
+        "e": "Field lines start on + and terminate on −."
+      },
+      {
+        "q": "Electric field lines are always perpendicular to:",
+        "o": [
+          "equipotential surfaces",
+          "conducting surfaces only",
+          "magnetic field",
+          "current direction"
+        ],
+        "a": "A",
+        "e": "E is normal to equipotential surfaces."
+      },
+      {
+        "q": "A positive charge released from rest in uniform electric field moves:",
+        "o": [
+          "opposite to field",
+          "along the field",
+          "perpendicular to field",
+          "in circle"
+        ],
+        "a": "B",
+        "e": "F = qE in direction of E for positive charge."
+      },
+      {
+        "q": "A negative charge released from rest in uniform electric field moves:",
+        "o": [
+          "along the field",
+          "opposite to field",
+          "perpendicular",
+          "random"
+        ],
+        "a": "B",
+        "e": "F = qE opposite to E for negative charge."
+      },
+      {
+        "q": "Electric field at equatorial point of dipole is directed:",
+        "o": [
+          "along p⃗",
+          "opposite to p⃗",
+          "perpendicular to p⃗",
+          "zero"
+        ],
+        "a": "B",
+        "e": "E_equatorial antiparallel to dipole moment p⃗."
+      },
+      {
+        "q": "Work done in rotating a dipole by 90° from stable equilibrium is:",
+        "o": [
+          "zero",
+          "pE",
+          "2pE",
+          "pE/2"
+        ],
+        "a": "B",
+        "e": "W = pE(1−cos90°) = pE."
+      },
+      {
+        "q": "Dipole moment of charges +q and −q separated by 2a is:",
+        "o": [
+          "qa",
+          "2qa",
+          "q/2a",
+          "4qa"
+        ],
+        "a": "B",
+        "e": "p = q × (2a) = 2qa."
+      },
+      {
+        "q": "Electric field at midpoint between dipole charges +q and −q separated by 2a is:",
+        "o": [
+          "zero",
+          "2kq/a² from + to −",
+          "kq/a² from − to +",
+          "kp/a³"
+        ],
+        "a": "B",
+        "e": "Both fields point from +q toward −q and add → 2kq/a²."
+      },
+      {
+        "q": "Electric potential at midpoint between dipole charges +q and −q is:",
+        "o": [
+          "2kq/a",
+          "kq/a",
+          "zero",
+          "kp/a²"
+        ],
+        "a": "C",
+        "e": "V = kq/a + k(−q)/a = 0."
+      },
+      {
+        "q": "Dimension of electric dipole moment is:",
+        "o": [
+          "[A L T]",
+          "[A T L⁻¹]",
+          "[A L² T]",
+          "[M L T A]"
+        ],
+        "a": "A",
+        "e": "p = charge × length → [A T][L] = [A L T]."
+      },
+      {
+        "q": "A conductor has a cavity with no charge inside. Electric field inside cavity when conductor is charged is:",
+        "o": [
+          "σ/ε₀",
+          "zero",
+          "infinite",
+          "same as outside"
+        ],
+        "a": "B",
+        "e": "No charge in cavity → E_cavity = 0 regardless of outer charge."
+      },
+      {
+        "q": "A charge +q is placed inside a cavity of a neutral conductor. Induced charges on inner and outer surfaces are:",
+        "o": [
+          "−q inner, +q outer",
+          "+q inner, −q outer",
+          "zero both",
+          "−q both"
+        ],
+        "a": "A",
+        "e": "Inner surface gets −q, outer surface gets +q."
+      },
+      {
+        "q": "Coulomb's electrostatic force is:",
+        "o": [
+          "non-central and non-conservative",
+          "central and conservative",
+          "central and non-conservative",
+          "non-central and conservative"
+        ],
+        "a": "B",
+        "e": "Acts along line joining charges (central) and work is path-independent (conservative)."
+      },
+      {
+        "q": "Three 1 μC charges are placed at corners of equilateral triangle side 10 cm. Force on one charge is about:",
+        "o": [
+          "0.9 N",
+          "1.56 N",
+          "2.7 N",
+          "zero"
+        ],
+        "a": "B",
+        "e": "F_pair = 9×10⁹×(10⁻⁶)²/(0.1)²=0.9 N; resultant at 60° → √3×0.9≈1.56 N."
+      },
+      {
+        "q": "Four equal charges +q placed at corners of a square. Electric field at centre is:",
+        "o": [
+          "maximum",
+          "zero",
+          "kq/r²",
+          "4kq/r²"
+        ],
+        "a": "B",
+        "e": "Symmetric contributions cancel pairwise → E_centre = 0."
+      },
+      {
+        "q": "A charge q is placed at a corner of a cube. Total flux through the cube is:",
+        "o": [
+          "q/ε₀",
+          "q/8ε₀",
+          "q/6ε₀",
+          "q/24ε₀"
+        ],
+        "a": "B",
+        "e": "Corner shared by 8 cubes; one cube gets q/(8ε₀)."
+      },
+      {
+        "q": "If a closed surface encloses zero net charge, then electric field on the surface:",
+        "o": [
+          "must be zero everywhere",
+          "need not be zero everywhere",
+          "must be infinite",
+          "must be uniform"
+        ],
+        "a": "B",
+        "e": "Zero net charge → net flux 0, but E can be nonzero locally (e.g., dipole)."
+      },
+      {
+        "q": "Electric field due to a point charge q at distance r inside a medium of dielectric constant K is:",
+        "o": [
+          "kq/r²",
+          "kq/(K r²)",
+          "K kq/r²",
+          "kKq/r"
+        ],
+        "a": "B",
+        "e": "E_medium = (1/4πε₀K)(q/r²)."
+      },
+      {
+        "q": "Electric flux through a closed surface when a charge lies completely outside it is:",
+        "o": [
+          "q/ε₀",
+          "zero",
+          "infinite",
+          "q/2ε₀"
+        ],
+        "a": "B",
+        "e": "No charge enclosed → flux = 0."
+      },
+      {
+        "q": "Electric field at distance 2 m from a point charge 4 μC is:",
+        "o": [
+          "9 × 10³ N/C",
+          "9 × 10⁹ N/C",
+          "3.6 × 10⁴ N/C",
+          "9 × 10⁵ N/C"
+        ],
+        "a": "A",
+        "e": "E = 9×10⁹ × 4×10⁻⁶ / 2² = 9×10³ N/C."
+      }
+    ]
   },
-
-  ch2: {
-    title: "Ch 2 – Electrostatic Potential & Capacitance",
-    questions: [
-        { q: "Electric potential at the centre of a uniformly charged ring of radius R and charge Q is:", o: ["zero","kQ/R","kQ/R²","kQ/2R"], a: "B", e: "All elements equidistant R → V = kQ/R." },
-        { q: "Four equal charges +q are placed at corners of a square of side a. Potential at centre is:", o: ["zero","4kq/(a/√2)","kq/a","2kq/a"], a: "B", e: "Each at distance a/√2 → V = 4kq/(a/√2)." },
-        { q: "Work done in moving a charge q along an equipotential surface is:", o: ["qV","zero","qV/2","infinite"], a: "B", e: "ΔV = 0 → W = qΔV = 0." },
-        { q: "Potential at the midpoint between charges +Q and −Q separated by 2a is:", o: ["kQ/a","2kQ/a","zero","kQ/2a"], a: "C", e: "V = kQ/a + k(−Q)/a = 0." },
-        { q: "Potential at an axial point (distance r >> a) of a dipole is:", o: ["kp/r³","kp/r²","2kp/r²","zero"], a: "B", e: "V_axial = kp/r²." },
-        { q: "Potential on the equatorial line of a dipole at any point is:", o: ["kp/r²","2kp/r²","kp/r³","zero"], a: "D", e: "Equatorial potential is always zero." },
-        { q: "Electric potential at a point due to two point charges q₁ and q₂ at distances r₁ and r₂ is:", o: ["k(q₁+q₂)/(r₁+r₂)","k(q₁/r₁ + q₂/r₂)","kq₁q₂/(r₁r₂)","k(q₁−q₂)/(r₁−r₂)"], a: "B", e: "Scalar sum: V = kq₁/r₁ + kq₂/r₂." },
-        { q: "Electrostatic PE of a system of two charges q₁ and q₂ separated by r is:", o: ["kq₁q₂/r","kq₁q₂/r²","zero","k(q₁+q₂)/r"], a: "A", e: "U = kq₁q₂/r." },
-        { q: "Three equal charges q at vertices of an equilateral triangle of side a. Total PE is:", o: ["kq²/a","2kq²/a","3kq²/a","zero"], a: "C", e: "Three pairs → U = 3kq²/a." },
-        { q: "Potential at the centre of a uniformly charged spherical shell of radius R and charge Q is:", o: ["zero","kQ/R","kQ/R²","kQ/2R"], a: "B", e: "Inside shell V is constant = kQ/R." },
-        { q: "Potential inside a uniformly charged non-conducting sphere at distance r<R from centre (total Q, radius R) is:", o: ["kQ/r","kQ(3R²−r²)/(2R³)","kQ/R²","zero"], a: "B", e: "V = kQ(3R²−r²)/(2R³)." },
-        { q: "Potential outside a uniformly charged sphere of radius R and charge Q at distance r>R is:", o: ["kQ/R","kQ/r²","kQ/r","zero"], a: "C", e: "Behaves like point charge: V = kQ/r." },
-        { q: "Potential at the surface of a charged sphere of radius R and charge Q is:", o: ["kQ/R²","kQ/r²","kQ/R","zero"], a: "C", e: "V_surface = kQ/R." },
-        { q: "Work done in bringing a charge q from infinity to a point at potential V is:", o: ["qV","q/V","V/q","zero"], a: "A", e: "W = qV." },
-        { q: "In a uniform electric field E along x-axis, potential gradient dV/dx equals:", o: ["+E","−E","zero","E²"], a: "B", e: "E = −dV/dx → dV/dx = −E." },
-        { q: "Potential at the centre of a uniformly charged disc of radius R and surface charge density σ is:", o: ["σR/2ε₀","σR/ε₀","σ/2ε₀","σR²/2ε₀"], a: "A", e: "V = σR/(2ε₀) at centre of disc." },
-        { q: "PE of an electric dipole in a uniform electric field is:", o: ["pE cosθ","−pE cosθ","pE sinθ","zero"], a: "B", e: "U = −pE cosθ." },
-        { q: "Torque on an electric dipole of moment p in field E at angle θ is:", o: ["pE sinθ","pE cosθ","pE tanθ","zero"], a: "A", e: "τ = pE sinθ." },
-        { q: "PE of a dipole in stable equilibrium (θ = 0°) is:", o: ["+pE","−pE","zero","2pE"], a: "B", e: "U = −pE cos0° = −pE." },
-        { q: "PE of a dipole in unstable equilibrium (θ = 180°) is:", o: ["−pE","+pE","zero","pE/2"], a: "B", e: "U = −pE cos180° = +pE." },
-        { q: "Work done to rotate a dipole from θ = 0° to θ = 180° is:", o: ["pE","2pE","zero","pE/2"], a: "B", e: "W = pE(1 − cos180°) = 2pE." },
-        { q: "Force between plates of a parallel plate capacitor with charge Q and area A is:", o: ["Q²/(2ε₀A)","Q²/(ε₀A)","Q/(ε₀A)","zero"], a: "A", e: "F = Q²/(2ε₀A)." },
-        { q: "Electric field between plates of a parallel plate capacitor is:", o: ["V·d","V/d","Vd²","d/V"], a: "B", e: "E = V/d (uniform between plates)." },
-        { q: "Charge density on plates of a parallel plate capacitor is:", o: ["σ = Q·A","σ = Q/A","σ = A/Q","σ = Q·d"], a: "B", e: "σ = Q/A." },
-        { q: "Charge on a capacitor is Q = CV. If V is doubled, Q becomes:", o: ["Q/2","Q","2Q","4Q"], a: "C", e: "Q ∝ V at constant C." },
-        { q: "Capacitance of a parallel plate capacitor is C. If area is doubled and separation is also doubled, C becomes:", o: ["C","2C","C/2","4C"], a: "A", e: "C ∝ A/d → (2)/(2) = 1 → remains C." },
-        { q: "A parallel plate capacitor with plate separation d has capacitance C. If a metal slab of thickness t is inserted, new capacitance is:", o: ["C","C·d/(d−t)","C(d−t)/d","C·t/d"], a: "B", e: "C' = ε₀A/(d−t) = C·d/(d−t)." },
-        { q: "A dielectric slab of thickness t and dielectric constant K is inserted between plates. New capacitance is:", o: ["C","ε₀A/(d−t+t/K)","C·K","C/K"], a: "B", e: "C' = ε₀A/(d−t+t/K)." },
-        { q: "Two capacitors 2 μF and 3 μF in series. Equivalent capacitance is:", o: ["5 μF","1.2 μF","6 μF","0.83 μF"], a: "B", e: "1/C = 1/2 + 1/3 = 5/6 → C = 6/5 = 1.2 μF." },
-        { q: "Two capacitors 2 μF and 3 μF in parallel. Equivalent is:", o: ["1.2 μF","5 μF","6 μF","0.83 μF"], a: "B", e: "C_p = 2+3 = 5 μF." },
-        { q: "Three equal capacitors C in series. Equivalent is:", o: ["3C","C/3","C","C/9"], a: "B", e: "1/C_s = 3/C → C_s = C/3." },
-        { q: "Three equal capacitors C in parallel. Equivalent is:", o: ["C/3","C","3C","9C"], a: "C", e: "C_p = 3C." },
-        { q: "Two capacitors C and 2C in series. Equivalent is:", o: ["3C","2C/3","C/3","C/2"], a: "B", e: "1/C_s = 1/C + 1/2C = 3/2C → C_s = 2C/3." },
-        { q: "Two capacitors C and 2C in parallel. Equivalent is:", o: ["2C/3","3C","C/3","C"], a: "B", e: "C_p = C + 2C = 3C." },
-        { q: "Energy stored in a capacitor can be expressed as:", o: ["½CV²","CV²","2CV²","CV"], a: "A", e: "U = ½CV² (also ½QV = Q²/2C)." },
-        { q: "Energy density of an electric field in vacuum is:", o: ["½ε₀E²","ε₀E²","½ε₀E","2ε₀E²"], a: "A", e: "u = ½ε₀E²." },
-        { q: "Energy density inside a dielectric medium of constant K is:", o: ["½ε₀E²","½Kε₀E²","Kε₀E²","2Kε₀E²"], a: "B", e: "u = ½Kε₀E²." },
-        { q: "Energy stored in a capacitor can also be written as:", o: ["Q²/(2C)","Q²C","Q/2C","2QC"], a: "A", e: "U = Q²/(2C)." },
-        { q: "Two charged capacitors connected in parallel share charge until:", o: ["charges equal","potentials equal","energies equal","radii equal"], a: "B", e: "Equilibrium → same potential across both." },
-        { q: "When two capacitors are connected, energy is always:", o: ["gained","lost (as heat)","unchanged","infinite"], a: "B", e: "Some energy is always lost as heat/radiation during redistribution." },
-        { q: "Work done by a battery in charging a capacitor C to voltage V is:", o: ["½CV²","CV²","2CV²","CV"], a: "B", e: "Battery supplies W = CV²; half stored, half dissipated." },
-        { q: "Heat dissipated while charging a capacitor through a resistor is:", o: ["½CV²","CV²","zero","2CV²"], a: "A", e: "Equal to energy stored: ½CV²." },
-        { q: "Capacitance of an isolated spherical conductor of radius R is:", o: ["4πε₀R²","4πε₀R","4πε₀/R","ε₀R"], a: "B", e: "C = 4πε₀R." },
-        { q: "Capacitance per unit length of a cylindrical capacitor (inner a, outer b) is:", o: ["2πε₀/ln(b/a)","πε₀/ln(b/a)","4πε₀/ln(b/a)","2πε₀·ln(b/a)"], a: "A", e: "C/L = 2πε₀/ln(b/a)." },
-        { q: "Capacitance of two concentric spherical shells (radii a, b with b>a) is:", o: ["4πε₀ab/(b−a)","4πε₀a²/(b−a)","4πε₀(a+b)","4πε₀/(b−a)"], a: "A", e: "C = 4πε₀ab/(b−a)." },
-        { q: "Capacitance of Earth (radius 6400 km) is about:", o: ["711 μF","71 μF","7 μF","7.11 mF"], a: "A", e: "C = 4πε₀R ≈ 711 μF." },
-        { q: "Dielectric constant K of a medium is defined as:", o: ["C_medium/C_vacuum","C_vacuum/C_medium","C_medium + C_vacuum","C_medium × C_vacuum"], a: "A", e: "K = C_medium/C_vacuum = ε/ε₀." },
-        { q: "Maximum safe voltage across a capacitor with dielectric strength Emax and separation d is:", o: ["Emax/d","Emax·d","Emax/d²","d/Emax"], a: "B", e: "V_max = Emax × d." },
-        { q: "A capacitor is charged and battery disconnected. A dielectric K is inserted. New potential is:", o: ["V₀","KV₀","V₀/K","V₀K²"], a: "C", e: "Q fixed → V' = V₀/K." },
-        { q: "A capacitor stays connected to battery. Dielectric K inserted. New charge is:", o: ["Q₀","Q₀/K","KQ₀","Q₀K²"], a: "C", e: "V fixed → Q' = KQ₀." },
-        { q: "A capacitor is disconnected from battery and dielectric inserted. New energy is:", o: ["U₀","KU₀","U₀/K","U₀K²"], a: "C", e: "Q fixed → U' = U₀/K." },
-        { q: "A capacitor stays connected to battery while dielectric K is inserted. New energy is:", o: ["U₀","U₀/K","KU₀","2U₀"], a: "C", e: "V fixed → U' = KU₀." },
-        { q: "Force between plates of a charged capacitor is F. If separation is halved (charge fixed), new force is:", o: ["F/2","F","2F","4F"], a: "B", e: "F = Q²/(2ε₀A) independent of d." },
-        { q: "In series combination of capacitors, voltage across each is proportional to:", o: ["C","1/C","C²","√C"], a: "B", e: "V ∝ 1/C since Q is same." },
-        { q: "In series combination of capacitors, charge on each is:", o: ["different","same","zero","proportional to C"], a: "B", e: "Series → same charge." },
-        { q: "In parallel combination of capacitors, charge on each is proportional to:", o: ["1/C","C","C²","√C"], a: "B", e: "V same → Q ∝ C." },
-        { q: "Capacitance of parallel plates with partially filled dielectric of area A/2 (K, remaining air) is:", o: ["ε₀A/d","(K+1)ε₀A/(2d)","Kε₀A/d","ε₀A/(Kd)"], a: "B", e: "Two halves in parallel: C = (K+1)ε₀A/(2d)." },
-        { q: "Two capacitors C and 2C charged to potentials V and 2V respectively are connected. Final common potential is:", o: ["V","5V/3","3V/2","2V"], a: "B", e: "V_f = (CV + 2C·2V)/(C+2C) = 5V/3." },
-        { q: "Energy density of electric field at a point where E = 10⁴ N/C in air (ε₀ = 8.85×10⁻¹²):", o: ["4.4 × 10⁻⁴ J/m³","8.85 × 10⁻⁴ J/m³","4.4 × 10⁻⁸ J/m³","1.77 × 10⁻³ J/m³"], a: "A", e: "u = ½ε₀E² = ½×8.85×10⁻¹² × 10⁸ ≈ 4.4×10⁻⁴ J/m³." },
-        { q: "Two identical capacitors C are charged to V and −V, then connected. Final energy is:", o: ["CV²","½CV²","zero","2CV²"], a: "C", e: "Charges cancel → Q=0, V=0, all energy dissipated." },
-        { q: "Equipotential surfaces around a point charge are:", o: ["planes","concentric spheres","cylinders","ellipsoids"], a: "B", e: "V constant at fixed r → concentric spheres." },
-        { q: "Equipotential surface of a uniform electric field consists of:", o: ["spheres","planes perpendicular to E","cylinders along E","hemispheres"], a: "B", e: "V decreases along E; equipotential planes are ⊥ to E." },
-        { q: "Potential at infinity is taken as:", o: ["infinite","zero","kQ/R","undefined"], a: "B", e: "Reference: V(∞) = 0." },
-        { q: "Potential at a point due to a dipole at angle θ with dipole axis is:", o: ["kp cosθ/r²","kp sinθ/r²","kp/r²","zero"], a: "A", e: "V = kp cosθ/r²." },
-        { q: "Four equal positive charges +q at corners of a square. Potential at centre is:", o: ["zero","4kq/(a/√2)","kq/a","2kq/a"], a: "B", e: "Each at distance a/√2 → V = 4kq/(a/√2) = 4√2 kq/a." },
-        { q: "Four charges +q, +q, −q, −q at corners of a square. Potential at centre is:", o: ["zero","2kq/(a/√2)","4kq/(a/√2)","kq/a"], a: "A", e: "+q and −q pairs cancel → V_centre = 0." },
-        { q: "Four equal charges +q at corners of a square. E at centre is:", o: ["maximum","zero","kq/r²","4kq/r²"], a: "B", e: "By symmetry, all contributions cancel → E = 0." },
-        { q: "Two identical conducting spheres with charges Q and 2Q are touched and separated. Charge on each is:", o: ["Q","1.5Q","3Q","2Q"], a: "B", e: "Total 3Q shared equally → 1.5Q each." },
-        { q: "PE of two concentric spherical shells with charges Q₁ (inner) and Q₂ (outer, radius R):", o: ["kQ₁Q₂/R","kQ₁Q₂/2R","zero","2kQ₁Q₂/R"], a: "A", e: "U = kQ₁Q₂/R (when Q₂ on outer, Q₁ on inner)." },
-        { q: "A capacitor is kept connected to battery. Moving plates further apart (d doubled) means:", o: ["C doubles, Q doubles","C halves, Q halves","C halves, Q same","C doubles, Q same"], a: "B", e: "C ∝ 1/d → C/2. V same → Q = CV → Q/2." },
-        { q: "A capacitor is charged and disconnected. Moving plates further apart means:", o: ["V doubles, Q same","V same, Q halves","V halves, Q same","V doubles, Q doubles"], a: "A", e: "Q fixed → C ∝ 1/d halves → V = Q/C doubles." },
-        { q: "Dimensional formula of capacitance is:", o: ["[M⁻¹L⁻²T⁴A²]","[ML²T⁻²A⁻²]","[M⁻¹L⁻³T⁴A²]","[ML²T⁻⁴A²]"], a: "A", e: "C = Q/V → [M⁻¹L⁻²T⁴A²]." },
-        { q: "Parallel plate capacitor: A = 1 m², d = 1 mm, V = 100 V. Charge is about:", o: ["8.85 × 10⁻⁷ C","8.85 × 10⁻⁶ C","8.85 × 10⁻⁹ C","8.85 × 10⁻⁴ C"], a: "A", e: "C = ε₀A/d = 8.85×10⁻⁹ F → Q = CV = 8.85×10⁻⁷ C." },
-        { q: "Two charged spheres of radii r and R connected by wire. Common potential depends on:", o: ["r only","R only","total charge and (r+R)","none"], a: "C", e: "C_total = 4πε₀(r+R); V = Q_total/C_total." },
-        { q: "A capacitor is disconnected from battery; a dielectric is inserted. Charge on plate:", o: ["increases","decreases","remains same","becomes zero"], a: "C", e: "Disconnected → Q unchanged." },
-        { q: "Two capacitors 2 μF, 4 μF in series across 100 V. Charge on each:", o: ["200 μC","133 μC","400 μC","100 μC"], a: "B", e: "C_s = 4/3 μF → Q = 133 μC." },
-        { q: "Energy of 100 μF capacitor at 200 V is:", o: ["1 J","2 J","4 J","0.5 J"], a: "B", e: "U = ½CV² = ½ × 100×10⁻⁶ × 4×10⁴ = 2 J." },
-        { q: "Work to charge a 10 μF capacitor from 100 V to 200 V is:", o: ["0.05 J","0.10 J","0.15 J","0.20 J"], a: "C", e: "W = ½C(V₂²−V₁²) = ½×10×10⁻⁶×(4−1)×10⁴ = 0.15 J." },
-        { q: "Three 3 μF caps in series → in parallel. Ratio C_parallel/C_series is:", o: ["1","3","9","27"], a: "C", e: "Parallel 9 μF; series 1 μF → ratio 9." },
-        { q: "Capacitance of Earth (R = 6400 km) is about:", o: ["711 μF","71 μF","7 μF","7 mF"], a: "A", e: "C = 4πε₀R ≈ 711 μF." },
-        { q: "Potential due to combination of +q and −q charges at perpendicular bisector:", o: ["kq/r + kq/r","zero","2kq/r","kq/2r"], a: "B", e: "Equal & opposite → V = 0 on perpendicular bisector." },
-        { q: "E at midpoint between +Q and +Q separated by d:", o: ["2kQ/d²","zero","kQ/d²","4kQ/d²"], a: "B", e: "Equal & opposite at midpoint → E = 0." },
-        { q: "PE of two interacting dipoles at distance r (collinear, aligned):", o: ["∝1/r","∝1/r²","∝1/r³","∝1/r⁴"], a: "C", e: "U ∝ 1/r³ for dipole-dipole." },
-        { q: "Work done in rotating a dipole from θ = 0° to θ = 60° is:", o: ["pE/2","pE","2pE","zero"], a: "A", e: "W = pE(1−cos60°) = pE/2." },
-        { q: "Two capacitors 3 μF and 6 μF in parallel, charged to 100 V, total energy:", o: ["0.045 J","0.045 mJ","0.045 J × 2","45 J"], a: "A", e: "C_p = 9 μF → U = ½×9×10⁻⁶×10⁴ = 0.045 J." },
-        { q: "Capacitance of parallel plate with A = 0.02 m², d = 2 mm is:", o: ["8.85 × 10⁻¹¹ F","8.85 × 10⁻¹² F","8.85 × 10⁻⁹ F","8.85 × 10⁻¹⁰ F"], a: "A", e: "C = ε₀A/d = 8.85×10⁻¹² × 0.02 / 0.002 = 8.85×10⁻¹¹ F." },
-        { q: "A 2 μF capacitor charged to 100 V, then connected to uncharged 3 μF. Final potential:", o: ["40 V","50 V","60 V","100 V"], a: "A", e: "Q = 200 μC; C_total = 5 μF → V = 40 V." },
-        { q: "Energy lost when 2 μF (100 V) is connected to 3 μF (uncharged):", o: ["0.004 J","0.006 J","0.01 J","0.002 J"], a: "A", e: "U_i = 0.01 J; U_f = ½×5×10⁻⁶×1600 = 0.004 J. Loss = 0.01−0.004 = 0.006 J — actually 0.006 J lost." },
-        { q: "If a dielectric K is placed between plates of a capacitor, the electric field (V fixed) inside:", o: ["increases K times","decreases K times","remains same","zero"], a: "C", e: "V fixed → E = V/d unchanged; D increases." },
-        { q: "If a dielectric K is inserted with Q fixed, the electric field inside:", o: ["increases","decreases by K","remains same","zero"], a: "B", e: "E' = E₀/K (Q fixed)." },
-        { q: "Ratio of charge on inner to outer surfaces of concentric shells forming spherical capacitor:", o: ["1:1","1:2","2:1","1:4"], a: "A", e: "Equal and opposite charges on the two shells." },
-        { q: "A capacitor stores energy U. If the charge on it is doubled, energy becomes:", o: ["U","2U","4U","U/4"], a: "C", e: "U = Q²/2C → Q doubled → U becomes 4U." },
-        { q: "Capacitor of C is charged to V. If V is doubled, energy becomes:", o: ["U","2U","4U","U/2"], a: "C", e: "U = ½CV² → V doubled → 4U." },
-        { q: "Two identical capacitors charged to V each are connected in parallel. Total energy:", o: ["½CV²","CV²","2CV²","4CV²"], a: "B", e: "Each ½CV² → total CV²." },
-        { q: "The energy of a capacitor divided by its charge gives:", o: ["V/2","V","2V","V²"], a: "A", e: "U/Q = (½QV)/Q = V/2." },
-        { q: "The ratio U/Q² for a capacitor equals:", o: ["1/C","1/(2C)","C","2C"], a: "B", e: "U = Q²/2C → U/Q² = 1/(2C)." },
-        { q: "In a circuit, work done by a battery charging capacitor C to V through R is:", o: ["½CV²","CV²","2CV²","zero"], a: "B", e: "Battery supplies CV²; ½CV² stored + ½CV² dissipated." },
-        { q: "A 1 μF capacitor is charged to 100 V. Number of electrons transferred to it is about:", o: ["6.25 × 10¹⁴","6.25 × 10¹²","6.25 × 10¹⁶","6.25 × 10¹⁰"], a: "A", e: "Q = 100 μC = 10⁻⁴ C → n = 10⁻⁴/1.6×10⁻¹⁹ ≈ 6.25×10¹⁴." },
-        { q: "The unit of electric field in terms of potential and distance is:", o: ["V·m","V/m","V·m²","V/m²"], a: "B", e: "E = V/d → V/m." },
-        { q: "When a capacitor is connected across a DC source for a long time:", o: ["current is maximum","current is zero (fully charged)","current is infinite","capacitor explodes"], a: "B", e: "After full charge, no current flows in DC circuit." },
-        { q: "A 5 μF capacitor charged to 20 V. Charge stored:", o: ["100 μC","4 μC","25 μC","400 μC"], a: "A", e: "Q = CV = 5×10⁻⁶ × 20 = 100 μC." },
-        { q: "A capacitor stores 8 J at 200 V. Its capacitance is:", o: ["100 μF","200 μF","400 μF","800 μF"], a: "C", e: "U = ½CV² → C = 2U/V² = 16/40000 = 400 μF." }
-      ]
+  "ch2": {
+    "title": "Ch 2 – Electrostatic Potential & Capacitance",
+    "questions": [
+      {
+        "q": "Electric potential at the centre of a uniformly charged ring of radius R and charge Q is:",
+        "o": [
+          "zero",
+          "kQ/R",
+          "kQ/R²",
+          "kQ/2R"
+        ],
+        "a": "B",
+        "e": "All elements equidistant R → V = kQ/R."
+      },
+      {
+        "q": "Four equal charges +q are placed at corners of a square of side a. Potential at centre is:",
+        "o": [
+          "zero",
+          "4kq/(a/√2)",
+          "kq/a",
+          "2kq/a"
+        ],
+        "a": "B",
+        "e": "Each at distance a/√2 → V = 4kq/(a/√2)."
+      },
+      {
+        "q": "Work done in moving a charge q along an equipotential surface is:",
+        "o": [
+          "qV",
+          "zero",
+          "qV/2",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "ΔV = 0 → W = qΔV = 0."
+      },
+      {
+        "q": "Potential at the midpoint between charges +Q and −Q separated by 2a is:",
+        "o": [
+          "kQ/a",
+          "2kQ/a",
+          "zero",
+          "kQ/2a"
+        ],
+        "a": "C",
+        "e": "V = kQ/a + k(−Q)/a = 0."
+      },
+      {
+        "q": "Potential at an axial point (distance r >> a) of a dipole is:",
+        "o": [
+          "kp/r³",
+          "kp/r²",
+          "2kp/r²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "V_axial = kp/r²."
+      },
+      {
+        "q": "Potential on the equatorial line of a dipole at any point is:",
+        "o": [
+          "kp/r²",
+          "2kp/r²",
+          "kp/r³",
+          "zero"
+        ],
+        "a": "D",
+        "e": "Equatorial potential is always zero."
+      },
+      {
+        "q": "Electric potential at a point due to two point charges q₁ and q₂ at distances r₁ and r₂ is:",
+        "o": [
+          "k(q₁+q₂)/(r₁+r₂)",
+          "k(q₁/r₁ + q₂/r₂)",
+          "kq₁q₂/(r₁r₂)",
+          "k(q₁−q₂)/(r₁−r₂)"
+        ],
+        "a": "B",
+        "e": "Scalar sum: V = kq₁/r₁ + kq₂/r₂."
+      },
+      {
+        "q": "Electrostatic PE of a system of two charges q₁ and q₂ separated by r is:",
+        "o": [
+          "kq₁q₂/r",
+          "kq₁q₂/r²",
+          "zero",
+          "k(q₁+q₂)/r"
+        ],
+        "a": "A",
+        "e": "U = kq₁q₂/r."
+      },
+      {
+        "q": "Three equal charges q at vertices of an equilateral triangle of side a. Total PE is:",
+        "o": [
+          "kq²/a",
+          "2kq²/a",
+          "3kq²/a",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Three pairs → U = 3kq²/a."
+      },
+      {
+        "q": "Potential at the centre of a uniformly charged spherical shell of radius R and charge Q is:",
+        "o": [
+          "zero",
+          "kQ/R",
+          "kQ/R²",
+          "kQ/2R"
+        ],
+        "a": "B",
+        "e": "Inside shell V is constant = kQ/R."
+      },
+      {
+        "q": "Potential inside a uniformly charged non-conducting sphere at distance r<R from centre (total Q, radius R) is:",
+        "o": [
+          "kQ/r",
+          "kQ(3R²−r²)/(2R³)",
+          "kQ/R²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "V = kQ(3R²−r²)/(2R³)."
+      },
+      {
+        "q": "Potential outside a uniformly charged sphere of radius R and charge Q at distance r>R is:",
+        "o": [
+          "kQ/R",
+          "kQ/r²",
+          "kQ/r",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Behaves like point charge: V = kQ/r."
+      },
+      {
+        "q": "Potential at the surface of a charged sphere of radius R and charge Q is:",
+        "o": [
+          "kQ/R²",
+          "kQ/r²",
+          "kQ/R",
+          "zero"
+        ],
+        "a": "C",
+        "e": "V_surface = kQ/R."
+      },
+      {
+        "q": "Work done in bringing a charge q from infinity to a point at potential V is:",
+        "o": [
+          "qV",
+          "q/V",
+          "V/q",
+          "zero"
+        ],
+        "a": "A",
+        "e": "W = qV."
+      },
+      {
+        "q": "In a uniform electric field E along x-axis, potential gradient dV/dx equals:",
+        "o": [
+          "+E",
+          "−E",
+          "zero",
+          "E²"
+        ],
+        "a": "B",
+        "e": "E = −dV/dx → dV/dx = −E."
+      },
+      {
+        "q": "Potential at the centre of a uniformly charged disc of radius R and surface charge density σ is:",
+        "o": [
+          "σR/2ε₀",
+          "σR/ε₀",
+          "σ/2ε₀",
+          "σR²/2ε₀"
+        ],
+        "a": "A",
+        "e": "V = σR/(2ε₀) at centre of disc."
+      },
+      {
+        "q": "PE of an electric dipole in a uniform electric field is:",
+        "o": [
+          "pE cosθ",
+          "−pE cosθ",
+          "pE sinθ",
+          "zero"
+        ],
+        "a": "B",
+        "e": "U = −pE cosθ."
+      },
+      {
+        "q": "Torque on an electric dipole of moment p in field E at angle θ is:",
+        "o": [
+          "pE sinθ",
+          "pE cosθ",
+          "pE tanθ",
+          "zero"
+        ],
+        "a": "A",
+        "e": "τ = pE sinθ."
+      },
+      {
+        "q": "PE of a dipole in stable equilibrium (θ = 0°) is:",
+        "o": [
+          "+pE",
+          "−pE",
+          "zero",
+          "2pE"
+        ],
+        "a": "B",
+        "e": "U = −pE cos0° = −pE."
+      },
+      {
+        "q": "PE of a dipole in unstable equilibrium (θ = 180°) is:",
+        "o": [
+          "−pE",
+          "+pE",
+          "zero",
+          "pE/2"
+        ],
+        "a": "B",
+        "e": "U = −pE cos180° = +pE."
+      },
+      {
+        "q": "Work done to rotate a dipole from θ = 0° to θ = 180° is:",
+        "o": [
+          "pE",
+          "2pE",
+          "zero",
+          "pE/2"
+        ],
+        "a": "B",
+        "e": "W = pE(1 − cos180°) = 2pE."
+      },
+      {
+        "q": "Force between plates of a parallel plate capacitor with charge Q and area A is:",
+        "o": [
+          "Q²/(2ε₀A)",
+          "Q²/(ε₀A)",
+          "Q/(ε₀A)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "F = Q²/(2ε₀A)."
+      },
+      {
+        "q": "Electric field between plates of a parallel plate capacitor is:",
+        "o": [
+          "V·d",
+          "V/d",
+          "Vd²",
+          "d/V"
+        ],
+        "a": "B",
+        "e": "E = V/d (uniform between plates)."
+      },
+      {
+        "q": "Charge density on plates of a parallel plate capacitor is:",
+        "o": [
+          "σ = Q·A",
+          "σ = Q/A",
+          "σ = A/Q",
+          "σ = Q·d"
+        ],
+        "a": "B",
+        "e": "σ = Q/A."
+      },
+      {
+        "q": "Charge on a capacitor is Q = CV. If V is doubled, Q becomes:",
+        "o": [
+          "Q/2",
+          "Q",
+          "2Q",
+          "4Q"
+        ],
+        "a": "C",
+        "e": "Q ∝ V at constant C."
+      },
+      {
+        "q": "Capacitance of a parallel plate capacitor is C. If area is doubled and separation is also doubled, C becomes:",
+        "o": [
+          "C",
+          "2C",
+          "C/2",
+          "4C"
+        ],
+        "a": "A",
+        "e": "C ∝ A/d → (2)/(2) = 1 → remains C."
+      },
+      {
+        "q": "A parallel plate capacitor with plate separation d has capacitance C. If a metal slab of thickness t is inserted, new capacitance is:",
+        "o": [
+          "C",
+          "C·d/(d−t)",
+          "C(d−t)/d",
+          "C·t/d"
+        ],
+        "a": "B",
+        "e": "C' = ε₀A/(d−t) = C·d/(d−t)."
+      },
+      {
+        "q": "A dielectric slab of thickness t and dielectric constant K is inserted between plates. New capacitance is:",
+        "o": [
+          "C",
+          "ε₀A/(d−t+t/K)",
+          "C·K",
+          "C/K"
+        ],
+        "a": "B",
+        "e": "C' = ε₀A/(d−t+t/K)."
+      },
+      {
+        "q": "Two capacitors 2 μF and 3 μF in series. Equivalent capacitance is:",
+        "o": [
+          "5 μF",
+          "1.2 μF",
+          "6 μF",
+          "0.83 μF"
+        ],
+        "a": "B",
+        "e": "1/C = 1/2 + 1/3 = 5/6 → C = 6/5 = 1.2 μF."
+      },
+      {
+        "q": "Two capacitors 2 μF and 3 μF in parallel. Equivalent is:",
+        "o": [
+          "1.2 μF",
+          "5 μF",
+          "6 μF",
+          "0.83 μF"
+        ],
+        "a": "B",
+        "e": "C_p = 2+3 = 5 μF."
+      },
+      {
+        "q": "Three equal capacitors C in series. Equivalent is:",
+        "o": [
+          "3C",
+          "C/3",
+          "C",
+          "C/9"
+        ],
+        "a": "B",
+        "e": "1/C_s = 3/C → C_s = C/3."
+      },
+      {
+        "q": "Three equal capacitors C in parallel. Equivalent is:",
+        "o": [
+          "C/3",
+          "C",
+          "3C",
+          "9C"
+        ],
+        "a": "C",
+        "e": "C_p = 3C."
+      },
+      {
+        "q": "Two capacitors C and 2C in series. Equivalent is:",
+        "o": [
+          "3C",
+          "2C/3",
+          "C/3",
+          "C/2"
+        ],
+        "a": "B",
+        "e": "1/C_s = 1/C + 1/2C = 3/2C → C_s = 2C/3."
+      },
+      {
+        "q": "Two capacitors C and 2C in parallel. Equivalent is:",
+        "o": [
+          "2C/3",
+          "3C",
+          "C/3",
+          "C"
+        ],
+        "a": "B",
+        "e": "C_p = C + 2C = 3C."
+      },
+      {
+        "q": "Energy stored in a capacitor can be expressed as:",
+        "o": [
+          "½CV²",
+          "CV²",
+          "2CV²",
+          "CV"
+        ],
+        "a": "A",
+        "e": "U = ½CV² (also ½QV = Q²/2C)."
+      },
+      {
+        "q": "Energy density of an electric field in vacuum is:",
+        "o": [
+          "½ε₀E²",
+          "ε₀E²",
+          "½ε₀E",
+          "2ε₀E²"
+        ],
+        "a": "A",
+        "e": "u = ½ε₀E²."
+      },
+      {
+        "q": "Energy density inside a dielectric medium of constant K is:",
+        "o": [
+          "½ε₀E²",
+          "½Kε₀E²",
+          "Kε₀E²",
+          "2Kε₀E²"
+        ],
+        "a": "B",
+        "e": "u = ½Kε₀E²."
+      },
+      {
+        "q": "Energy stored in a capacitor can also be written as:",
+        "o": [
+          "Q²/(2C)",
+          "Q²C",
+          "Q/2C",
+          "2QC"
+        ],
+        "a": "A",
+        "e": "U = Q²/(2C)."
+      },
+      {
+        "q": "Two charged capacitors connected in parallel share charge until:",
+        "o": [
+          "charges equal",
+          "potentials equal",
+          "energies equal",
+          "radii equal"
+        ],
+        "a": "B",
+        "e": "Equilibrium → same potential across both."
+      },
+      {
+        "q": "When two capacitors are connected, energy is always:",
+        "o": [
+          "gained",
+          "lost (as heat)",
+          "unchanged",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Some energy is always lost as heat/radiation during redistribution."
+      },
+      {
+        "q": "Work done by a battery in charging a capacitor C to voltage V is:",
+        "o": [
+          "½CV²",
+          "CV²",
+          "2CV²",
+          "CV"
+        ],
+        "a": "B",
+        "e": "Battery supplies W = CV²; half stored, half dissipated."
+      },
+      {
+        "q": "Heat dissipated while charging a capacitor through a resistor is:",
+        "o": [
+          "½CV²",
+          "CV²",
+          "zero",
+          "2CV²"
+        ],
+        "a": "A",
+        "e": "Equal to energy stored: ½CV²."
+      },
+      {
+        "q": "Capacitance of an isolated spherical conductor of radius R is:",
+        "o": [
+          "4πε₀R²",
+          "4πε₀R",
+          "4πε₀/R",
+          "ε₀R"
+        ],
+        "a": "B",
+        "e": "C = 4πε₀R."
+      },
+      {
+        "q": "Capacitance per unit length of a cylindrical capacitor (inner a, outer b) is:",
+        "o": [
+          "2πε₀/ln(b/a)",
+          "πε₀/ln(b/a)",
+          "4πε₀/ln(b/a)",
+          "2πε₀·ln(b/a)"
+        ],
+        "a": "A",
+        "e": "C/L = 2πε₀/ln(b/a)."
+      },
+      {
+        "q": "Capacitance of two concentric spherical shells (radii a, b with b>a) is:",
+        "o": [
+          "4πε₀ab/(b−a)",
+          "4πε₀a²/(b−a)",
+          "4πε₀(a+b)",
+          "4πε₀/(b−a)"
+        ],
+        "a": "A",
+        "e": "C = 4πε₀ab/(b−a)."
+      },
+      {
+        "q": "Capacitance of Earth (radius 6400 km) is about:",
+        "o": [
+          "711 μF",
+          "71 μF",
+          "7 μF",
+          "7.11 mF"
+        ],
+        "a": "A",
+        "e": "C = 4πε₀R ≈ 711 μF."
+      },
+      {
+        "q": "Dielectric constant K of a medium is defined as:",
+        "o": [
+          "C_medium/C_vacuum",
+          "C_vacuum/C_medium",
+          "C_medium + C_vacuum",
+          "C_medium × C_vacuum"
+        ],
+        "a": "A",
+        "e": "K = C_medium/C_vacuum = ε/ε₀."
+      },
+      {
+        "q": "Maximum safe voltage across a capacitor with dielectric strength Emax and separation d is:",
+        "o": [
+          "Emax/d",
+          "Emax·d",
+          "Emax/d²",
+          "d/Emax"
+        ],
+        "a": "B",
+        "e": "V_max = Emax × d."
+      },
+      {
+        "q": "A capacitor is charged and battery disconnected. A dielectric K is inserted. New potential is:",
+        "o": [
+          "V₀",
+          "KV₀",
+          "V₀/K",
+          "V₀K²"
+        ],
+        "a": "C",
+        "e": "Q fixed → V' = V₀/K."
+      },
+      {
+        "q": "A capacitor stays connected to battery. Dielectric K inserted. New charge is:",
+        "o": [
+          "Q₀",
+          "Q₀/K",
+          "KQ₀",
+          "Q₀K²"
+        ],
+        "a": "C",
+        "e": "V fixed → Q' = KQ₀."
+      },
+      {
+        "q": "A capacitor is disconnected from battery and dielectric inserted. New energy is:",
+        "o": [
+          "U₀",
+          "KU₀",
+          "U₀/K",
+          "U₀K²"
+        ],
+        "a": "C",
+        "e": "Q fixed → U' = U₀/K."
+      },
+      {
+        "q": "A capacitor stays connected to battery while dielectric K is inserted. New energy is:",
+        "o": [
+          "U₀",
+          "U₀/K",
+          "KU₀",
+          "2U₀"
+        ],
+        "a": "C",
+        "e": "V fixed → U' = KU₀."
+      },
+      {
+        "q": "Force between plates of a charged capacitor is F. If separation is halved (charge fixed), new force is:",
+        "o": [
+          "F/2",
+          "F",
+          "2F",
+          "4F"
+        ],
+        "a": "B",
+        "e": "F = Q²/(2ε₀A) independent of d."
+      },
+      {
+        "q": "In series combination of capacitors, voltage across each is proportional to:",
+        "o": [
+          "C",
+          "1/C",
+          "C²",
+          "√C"
+        ],
+        "a": "B",
+        "e": "V ∝ 1/C since Q is same."
+      },
+      {
+        "q": "In series combination of capacitors, charge on each is:",
+        "o": [
+          "different",
+          "same",
+          "zero",
+          "proportional to C"
+        ],
+        "a": "B",
+        "e": "Series → same charge."
+      },
+      {
+        "q": "In parallel combination of capacitors, charge on each is proportional to:",
+        "o": [
+          "1/C",
+          "C",
+          "C²",
+          "√C"
+        ],
+        "a": "B",
+        "e": "V same → Q ∝ C."
+      },
+      {
+        "q": "Capacitance of parallel plates with partially filled dielectric of area A/2 (K, remaining air) is:",
+        "o": [
+          "ε₀A/d",
+          "(K+1)ε₀A/(2d)",
+          "Kε₀A/d",
+          "ε₀A/(Kd)"
+        ],
+        "a": "B",
+        "e": "Two halves in parallel: C = (K+1)ε₀A/(2d)."
+      },
+      {
+        "q": "Two capacitors C and 2C charged to potentials V and 2V respectively are connected. Final common potential is:",
+        "o": [
+          "V",
+          "5V/3",
+          "3V/2",
+          "2V"
+        ],
+        "a": "B",
+        "e": "V_f = (CV + 2C·2V)/(C+2C) = 5V/3."
+      },
+      {
+        "q": "Energy density of electric field at a point where E = 10⁴ N/C in air (ε₀ = 8.85×10⁻¹²):",
+        "o": [
+          "4.4 × 10⁻⁴ J/m³",
+          "8.85 × 10⁻⁴ J/m³",
+          "4.4 × 10⁻⁸ J/m³",
+          "1.77 × 10⁻³ J/m³"
+        ],
+        "a": "A",
+        "e": "u = ½ε₀E² = ½×8.85×10⁻¹² × 10⁸ ≈ 4.4×10⁻⁴ J/m³."
+      },
+      {
+        "q": "Two identical capacitors C are charged to V and −V, then connected. Final energy is:",
+        "o": [
+          "CV²",
+          "½CV²",
+          "zero",
+          "2CV²"
+        ],
+        "a": "C",
+        "e": "Charges cancel → Q=0, V=0, all energy dissipated."
+      },
+      {
+        "q": "Equipotential surfaces around a point charge are:",
+        "o": [
+          "planes",
+          "concentric spheres",
+          "cylinders",
+          "ellipsoids"
+        ],
+        "a": "B",
+        "e": "V constant at fixed r → concentric spheres."
+      },
+      {
+        "q": "Equipotential surface of a uniform electric field consists of:",
+        "o": [
+          "spheres",
+          "planes perpendicular to E",
+          "cylinders along E",
+          "hemispheres"
+        ],
+        "a": "B",
+        "e": "V decreases along E; equipotential planes are ⊥ to E."
+      },
+      {
+        "q": "Potential at infinity is taken as:",
+        "o": [
+          "infinite",
+          "zero",
+          "kQ/R",
+          "undefined"
+        ],
+        "a": "B",
+        "e": "Reference: V(∞) = 0."
+      },
+      {
+        "q": "Potential at a point due to a dipole at angle θ with dipole axis is:",
+        "o": [
+          "kp cosθ/r²",
+          "kp sinθ/r²",
+          "kp/r²",
+          "zero"
+        ],
+        "a": "A",
+        "e": "V = kp cosθ/r²."
+      },
+      {
+        "q": "Four equal positive charges +q at corners of a square. Potential at centre is:",
+        "o": [
+          "zero",
+          "4kq/(a/√2)",
+          "kq/a",
+          "2kq/a"
+        ],
+        "a": "B",
+        "e": "Each at distance a/√2 → V = 4kq/(a/√2) = 4√2 kq/a."
+      },
+      {
+        "q": "Four charges +q, +q, −q, −q at corners of a square. Potential at centre is:",
+        "o": [
+          "zero",
+          "2kq/(a/√2)",
+          "4kq/(a/√2)",
+          "kq/a"
+        ],
+        "a": "A",
+        "e": "+q and −q pairs cancel → V_centre = 0."
+      },
+      {
+        "q": "Four equal charges +q at corners of a square. E at centre is:",
+        "o": [
+          "maximum",
+          "zero",
+          "kq/r²",
+          "4kq/r²"
+        ],
+        "a": "B",
+        "e": "By symmetry, all contributions cancel → E = 0."
+      },
+      {
+        "q": "Two identical conducting spheres with charges Q and 2Q are touched and separated. Charge on each is:",
+        "o": [
+          "Q",
+          "1.5Q",
+          "3Q",
+          "2Q"
+        ],
+        "a": "B",
+        "e": "Total 3Q shared equally → 1.5Q each."
+      },
+      {
+        "q": "PE of two concentric spherical shells with charges Q₁ (inner) and Q₂ (outer, radius R):",
+        "o": [
+          "kQ₁Q₂/R",
+          "kQ₁Q₂/2R",
+          "zero",
+          "2kQ₁Q₂/R"
+        ],
+        "a": "A",
+        "e": "U = kQ₁Q₂/R (when Q₂ on outer, Q₁ on inner)."
+      },
+      {
+        "q": "A capacitor is kept connected to battery. Moving plates further apart (d doubled) means:",
+        "o": [
+          "C doubles, Q doubles",
+          "C halves, Q halves",
+          "C halves, Q same",
+          "C doubles, Q same"
+        ],
+        "a": "B",
+        "e": "C ∝ 1/d → C/2. V same → Q = CV → Q/2."
+      },
+      {
+        "q": "A capacitor is charged and disconnected. Moving plates further apart means:",
+        "o": [
+          "V doubles, Q same",
+          "V same, Q halves",
+          "V halves, Q same",
+          "V doubles, Q doubles"
+        ],
+        "a": "A",
+        "e": "Q fixed → C ∝ 1/d halves → V = Q/C doubles."
+      },
+      {
+        "q": "Dimensional formula of capacitance is:",
+        "o": [
+          "[M⁻¹L⁻²T⁴A²]",
+          "[ML²T⁻²A⁻²]",
+          "[M⁻¹L⁻³T⁴A²]",
+          "[ML²T⁻⁴A²]"
+        ],
+        "a": "A",
+        "e": "C = Q/V → [M⁻¹L⁻²T⁴A²]."
+      },
+      {
+        "q": "Parallel plate capacitor: A = 1 m², d = 1 mm, V = 100 V. Charge is about:",
+        "o": [
+          "8.85 × 10⁻⁷ C",
+          "8.85 × 10⁻⁶ C",
+          "8.85 × 10⁻⁹ C",
+          "8.85 × 10⁻⁴ C"
+        ],
+        "a": "A",
+        "e": "C = ε₀A/d = 8.85×10⁻⁹ F → Q = CV = 8.85×10⁻⁷ C."
+      },
+      {
+        "q": "Two charged spheres of radii r and R connected by wire. Common potential depends on:",
+        "o": [
+          "r only",
+          "R only",
+          "total charge and (r+R)",
+          "none"
+        ],
+        "a": "C",
+        "e": "C_total = 4πε₀(r+R); V = Q_total/C_total."
+      },
+      {
+        "q": "A capacitor is disconnected from battery; a dielectric is inserted. Charge on plate:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "C",
+        "e": "Disconnected → Q unchanged."
+      },
+      {
+        "q": "Two capacitors 2 μF, 4 μF in series across 100 V. Charge on each:",
+        "o": [
+          "200 μC",
+          "133 μC",
+          "400 μC",
+          "100 μC"
+        ],
+        "a": "B",
+        "e": "C_s = 4/3 μF → Q = 133 μC."
+      },
+      {
+        "q": "Energy of 100 μF capacitor at 200 V is:",
+        "o": [
+          "1 J",
+          "2 J",
+          "4 J",
+          "0.5 J"
+        ],
+        "a": "B",
+        "e": "U = ½CV² = ½ × 100×10⁻⁶ × 4×10⁴ = 2 J."
+      },
+      {
+        "q": "Work to charge a 10 μF capacitor from 100 V to 200 V is:",
+        "o": [
+          "0.05 J",
+          "0.10 J",
+          "0.15 J",
+          "0.20 J"
+        ],
+        "a": "C",
+        "e": "W = ½C(V₂²−V₁²) = ½×10×10⁻⁶×(4−1)×10⁴ = 0.15 J."
+      },
+      {
+        "q": "Three 3 μF caps in series → in parallel. Ratio C_parallel/C_series is:",
+        "o": [
+          "1",
+          "3",
+          "9",
+          "27"
+        ],
+        "a": "C",
+        "e": "Parallel 9 μF; series 1 μF → ratio 9."
+      },
+      {
+        "q": "Capacitance of Earth (R = 6400 km) is about:",
+        "o": [
+          "711 μF",
+          "71 μF",
+          "7 μF",
+          "7 mF"
+        ],
+        "a": "A",
+        "e": "C = 4πε₀R ≈ 711 μF."
+      },
+      {
+        "q": "Potential due to combination of +q and −q charges at perpendicular bisector:",
+        "o": [
+          "kq/r + kq/r",
+          "zero",
+          "2kq/r",
+          "kq/2r"
+        ],
+        "a": "B",
+        "e": "Equal & opposite → V = 0 on perpendicular bisector."
+      },
+      {
+        "q": "E at midpoint between +Q and +Q separated by d:",
+        "o": [
+          "2kQ/d²",
+          "zero",
+          "kQ/d²",
+          "4kQ/d²"
+        ],
+        "a": "B",
+        "e": "Equal & opposite at midpoint → E = 0."
+      },
+      {
+        "q": "PE of two interacting dipoles at distance r (collinear, aligned):",
+        "o": [
+          "∝1/r",
+          "∝1/r²",
+          "∝1/r³",
+          "∝1/r⁴"
+        ],
+        "a": "C",
+        "e": "U ∝ 1/r³ for dipole-dipole."
+      },
+      {
+        "q": "Work done in rotating a dipole from θ = 0° to θ = 60° is:",
+        "o": [
+          "pE/2",
+          "pE",
+          "2pE",
+          "zero"
+        ],
+        "a": "A",
+        "e": "W = pE(1−cos60°) = pE/2."
+      },
+      {
+        "q": "Two capacitors 3 μF and 6 μF in parallel, charged to 100 V, total energy:",
+        "o": [
+          "0.045 J",
+          "0.045 mJ",
+          "0.045 J × 2",
+          "45 J"
+        ],
+        "a": "A",
+        "e": "C_p = 9 μF → U = ½×9×10⁻⁶×10⁴ = 0.045 J."
+      },
+      {
+        "q": "Capacitance of parallel plate with A = 0.02 m², d = 2 mm is:",
+        "o": [
+          "8.85 × 10⁻¹¹ F",
+          "8.85 × 10⁻¹² F",
+          "8.85 × 10⁻⁹ F",
+          "8.85 × 10⁻¹⁰ F"
+        ],
+        "a": "A",
+        "e": "C = ε₀A/d = 8.85×10⁻¹² × 0.02 / 0.002 = 8.85×10⁻¹¹ F."
+      },
+      {
+        "q": "A 2 μF capacitor charged to 100 V, then connected to uncharged 3 μF. Final potential:",
+        "o": [
+          "40 V",
+          "50 V",
+          "60 V",
+          "100 V"
+        ],
+        "a": "A",
+        "e": "Q = 200 μC; C_total = 5 μF → V = 40 V."
+      },
+      {
+        "q": "Energy lost when 2 μF (100 V) is connected to 3 μF (uncharged):",
+        "o": [
+          "0.004 J",
+          "0.006 J",
+          "0.01 J",
+          "0.002 J"
+        ],
+        "a": "A",
+        "e": "U_i = 0.01 J; U_f = ½×5×10⁻⁶×1600 = 0.004 J. Loss = 0.01−0.004 = 0.006 J — actually 0.006 J lost."
+      },
+      {
+        "q": "If a dielectric K is placed between plates of a capacitor, the electric field (V fixed) inside:",
+        "o": [
+          "increases K times",
+          "decreases K times",
+          "remains same",
+          "zero"
+        ],
+        "a": "C",
+        "e": "V fixed → E = V/d unchanged; D increases."
+      },
+      {
+        "q": "If a dielectric K is inserted with Q fixed, the electric field inside:",
+        "o": [
+          "increases",
+          "decreases by K",
+          "remains same",
+          "zero"
+        ],
+        "a": "B",
+        "e": "E' = E₀/K (Q fixed)."
+      },
+      {
+        "q": "Ratio of charge on inner to outer surfaces of concentric shells forming spherical capacitor:",
+        "o": [
+          "1:1",
+          "1:2",
+          "2:1",
+          "1:4"
+        ],
+        "a": "A",
+        "e": "Equal and opposite charges on the two shells."
+      },
+      {
+        "q": "A capacitor stores energy U. If the charge on it is doubled, energy becomes:",
+        "o": [
+          "U",
+          "2U",
+          "4U",
+          "U/4"
+        ],
+        "a": "C",
+        "e": "U = Q²/2C → Q doubled → U becomes 4U."
+      },
+      {
+        "q": "Capacitor of C is charged to V. If V is doubled, energy becomes:",
+        "o": [
+          "U",
+          "2U",
+          "4U",
+          "U/2"
+        ],
+        "a": "C",
+        "e": "U = ½CV² → V doubled → 4U."
+      },
+      {
+        "q": "Two identical capacitors charged to V each are connected in parallel. Total energy:",
+        "o": [
+          "½CV²",
+          "CV²",
+          "2CV²",
+          "4CV²"
+        ],
+        "a": "B",
+        "e": "Each ½CV² → total CV²."
+      },
+      {
+        "q": "The energy of a capacitor divided by its charge gives:",
+        "o": [
+          "V/2",
+          "V",
+          "2V",
+          "V²"
+        ],
+        "a": "A",
+        "e": "U/Q = (½QV)/Q = V/2."
+      },
+      {
+        "q": "The ratio U/Q² for a capacitor equals:",
+        "o": [
+          "1/C",
+          "1/(2C)",
+          "C",
+          "2C"
+        ],
+        "a": "B",
+        "e": "U = Q²/2C → U/Q² = 1/(2C)."
+      },
+      {
+        "q": "In a circuit, work done by a battery charging capacitor C to V through R is:",
+        "o": [
+          "½CV²",
+          "CV²",
+          "2CV²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Battery supplies CV²; ½CV² stored + ½CV² dissipated."
+      },
+      {
+        "q": "A 1 μF capacitor is charged to 100 V. Number of electrons transferred to it is about:",
+        "o": [
+          "6.25 × 10¹⁴",
+          "6.25 × 10¹²",
+          "6.25 × 10¹⁶",
+          "6.25 × 10¹⁰"
+        ],
+        "a": "A",
+        "e": "Q = 100 μC = 10⁻⁴ C → n = 10⁻⁴/1.6×10⁻¹⁹ ≈ 6.25×10¹⁴."
+      },
+      {
+        "q": "The unit of electric field in terms of potential and distance is:",
+        "o": [
+          "V·m",
+          "V/m",
+          "V·m²",
+          "V/m²"
+        ],
+        "a": "B",
+        "e": "E = V/d → V/m."
+      },
+      {
+        "q": "When a capacitor is connected across a DC source for a long time:",
+        "o": [
+          "current is maximum",
+          "current is zero (fully charged)",
+          "current is infinite",
+          "capacitor explodes"
+        ],
+        "a": "B",
+        "e": "After full charge, no current flows in DC circuit."
+      }
+    ]
   },
-
-  ch3: {
-    title: "Ch 3 – Current Electricity",
-    questions: [
-        { q: "Three resistors 2 Ω, 3 Ω, 6 Ω are connected in parallel. Equivalent resistance is:", o: ["1 Ω","2 Ω","11 Ω","6 Ω"], a: "A", e: "1/R = 1/2 + 1/3 + 1/6 = 1 → R = 1 Ω." },
-        { q: "A wire of resistance R is stretched to double its length. New resistance is:", o: ["R/2","2R","4R","R/4"], a: "C", e: "R ∝ l² (volume constant) → length double → R becomes 4R." },
-        { q: "A wire of resistance R is uniformly compressed to half its length. New resistance:", o: ["R/4","R/2","2R","4R"], a: "A", e: "R ∝ l² → half length → R becomes R/4." },
-        { q: "A wire is drawn so that its diameter is halved. New resistance (original R):", o: ["4R","8R","16R","R/16"], a: "C", e: "r→r/2, l→4l → R ∝ l/r² → 16R." },
-        { q: "Two resistors R₁ and R₂ in parallel. Equivalent is:", o: ["R₁+R₂","R₁R₂/(R₁+R₂)","(R₁+R₂)/2","R₁−R₂"], a: "B", e: "R_p = R₁R₂/(R₁+R₂)." },
-        { q: "A cell of emf 2 V and internal resistance 1 Ω drives current through 1 Ω. Current:", o: ["0.5 A","1 A","2 A","4 A"], a: "B", e: "I = E/(R+r) = 2/2 = 1 A." },
-        { q: "A cell of emf 1.5 V and internal resistance 0.5 Ω has terminal voltage:", o: ["1.5 V always","1.5 V when current is zero","0 V always","0.5 V always"], a: "B", e: "Terminal V = E when I = 0 (open circuit)." },
-        { q: "n identical cells each of emf E and internal resistance r are in series. Net emf and resistance are:", o: ["E, r","nE, nr","nE, r/n","E/n, nr"], a: "B", e: "Series → nE, nr." },
-        { q: "n identical cells each of emf E and internal resistance r are in parallel. Net emf:", o: ["nE","E","E/n","n²E"], a: "B", e: "Parallel → emf = E; internal r = r/n." },
-        { q: "For maximum current through external R from a cell (emf E, internal r):", o: ["R = r","R >> r","R = 0","R = 2r"], a: "C", e: "I = E/(R+r), max when R → 0." },
-        { q: "For maximum power delivered to external R, condition is:", o: ["R = r","R = 0","R = 2r","R >> r"], a: "A", e: "Max power transfer when R = r; P_max = E²/(4r)." },
-        { q: "Efficiency of a cell delivering max power to external R is:", o: ["100%","50%","25%","75%"], a: "B", e: "At R = r, half power lost internally → 50% efficiency." },
-        { q: "1 kWh equals:", o: ["3.6 × 10⁶ J","3.6 × 10³ J","3.6 × 10⁹ J","3.6 J"], a: "A", e: "1 kWh = 1000×3600 = 3.6 × 10⁶ J." },
-        { q: "A 100 W bulb operates at 220 V. Its resistance is:", o: ["484 Ω","220 Ω","100 Ω","44 Ω"], a: "A", e: "R = V²/P = 220²/100 = 484 Ω." },
-        { q: "Two bulbs 100 W (220 V) and 60 W (220 V) connected in series across 220 V. Which glows brighter?", o: ["100 W bulb","60 W bulb","Both equally","None"], a: "B", e: "In series, P ∝ R; 60 W has higher R → brighter." },
-        { q: "Three bulbs 25 W, 60 W, 100 W (same rated V) in parallel across rated V. Which glows brightest?", o: ["25 W","60 W","100 W","All equal"], a: "C", e: "In parallel, P ∝ 1/R; 100 W has lowest R → brightest." },
-        { q: "Two resistors in series dissipate P₁ and P₂. Ratio P₁:P₂ is:", o: ["R₁:R₂","R₂:R₁","1:1","√R₁:√R₂"], a: "A", e: "Same current → P = I²R → ratio = R₁:R₂." },
-        { q: "Two resistors in parallel dissipate P₁ and P₂. Ratio P₁:P₂ is:", o: ["R₁:R₂","R₂:R₁","1:1","R₁²:R₂²"], a: "B", e: "Same V → P = V²/R → ratio = R₂:R₁." },
-        { q: "Resistance of a conductor depends on:", o: ["only current","length, area and material","only voltage","only temperature"], a: "B", e: "R = ρl/A." },
-        { q: "Temperature coefficient of resistance of metals is:", o: ["negative","positive","zero","infinite"], a: "B", e: "For metals, R increases with T → positive α." },
-        { q: "At 0 K, resistance of a superconductor is:", o: ["infinite","maximum","zero","finite"], a: "C", e: "Superconductors have zero resistance below critical temperature." },
-        { q: "Fuse wire is made of:", o: ["copper","tin-lead alloy with high resistivity & low mp","iron","tungsten"], a: "B", e: "Fuse wire: high resistivity, low melting point (tin-lead alloy)." },
-        { q: "A 60 W bulb at 240 V draws current:", o: ["0.25 A","0.5 A","0.4 A","4 A"], a: "A", e: "I = P/V = 60/240 = 0.25 A." },
-        { q: "Resistance of filament of a bulb at operating temperature compared to cold is:", o: ["same","lower","higher","zero"], a: "C", e: "Metallic filament → hot R is much higher." },
-        { q: "In a household wiring, appliances are connected in:", o: ["series","parallel","mixed","random"], a: "B", e: "Parallel → same voltage across each, independent operation." },
-        { q: "In house wiring, the earth wire is:", o: ["same as live","green-coloured safety wire at zero potential","always red","carries current always"], a: "B", e: "Green/yellow earth wire connects to body to protect from shock." },
-        { q: "Drift velocity of electrons in a metal is of order:", o: ["10⁶ m/s","10⁻⁴ m/s","10⁸ m/s","10² m/s"], a: "B", e: "Typical drift velocity ≈ 10⁻⁴ m/s." },
-        { q: "Current density is a:", o: ["scalar","vector","tensor","pseudovector"], a: "B", e: "J⃗ = I/A along the direction of current." },
-        { q: "A copper wire carrying current I is bent into a circle. Current density at any cross-section:", o: ["remains I/A","becomes zero","infinite","decreases"], a: "A", e: "Same cross-section area → same J = I/A." },
-        { q: "Relation between current I and drift velocity vd is:", o: ["I = neAvd","I = neAvd²","I = nA/vd","I = nvd/(eA)"], a: "A", e: "I = neAvd." },
-        { q: "If the temperature of a conductor increases, relaxation time τ:", o: ["increases","decreases","remains same","zero"], a: "B", e: "More collisions → τ decreases." },
-        { q: "Resistivity ρ is related to relaxation time τ by:", o: ["ρ = m/(ne²τ)","ρ = ne²τ/m","ρ = neτ/m","ρ = mτ/(ne²)"], a: "A", e: "ρ = m/(ne²τ)." },
-        { q: "Conductivity σ = 1/ρ in terms of mobility μ:", o: ["σ = neμ","σ = ne/μ","σ = ne²μ","σ = nμ/e"], a: "A", e: "σ = neμ where μ = eτ/m." },
-        { q: "When a metallic wire is heated, its resistance:", o: ["decreases","increases","remains same","becomes zero"], a: "B", e: "Metals → positive temperature coefficient → R increases." },
-        { q: "Kirchhoff's junction rule is based on:", o: ["conservation of energy","conservation of charge","conservation of momentum","conservation of mass"], a: "B", e: "ΣI = 0 at a junction → charge conservation." },
-        { q: "Kirchhoff's loop rule is based on:", o: ["conservation of charge","conservation of energy","conservation of momentum","conservation of mass"], a: "B", e: "ΣΔV = 0 around closed loop → energy conservation." },
-        { q: "In a balanced Wheatstone bridge (P/Q = R/S), galvanometer current is:", o: ["maximum","zero","half of total","infinite"], a: "B", e: "Balanced bridge → no current through galvanometer." },
-        { q: "Wheatstone bridge is best for measuring:", o: ["very high resistance","medium resistance (~1 Ω to 1 MΩ)","very low only","capacitance"], a: "B", e: "Accurate for moderate resistance range; both extreme ranges need other methods." },
-        { q: "A metre bridge is based on the principle of:", o: ["Ohm's law","Wheatstone bridge","Faraday's law","Ampere's law"], a: "B", e: "Meter bridge is a practical Wheatstone bridge." },
-        { q: "In a metre bridge experiment, balance point is at 40 cm from left with R = 6 Ω in left gap. S is:", o: ["4 Ω","9 Ω","6 Ω","3 Ω"], a: "B", e: "R/S = 40/60 → S = 6×60/40 = 9 Ω." },
-        { q: "End corrections in a metre bridge account for:", o: ["temperature","resistance of connecting wires and contacts","internal resistance of cell","EMF of cell"], a: "B", e: "End corrections account for end resistance / contact resistance." },
-        { q: "Potentiometer measures emf of a cell accurately because:", o: ["it draws no current at balance","it draws large current","it uses high voltage","it uses AC"], a: "A", e: "At balance point, no current drawn from cell → true EMF." },
-        { q: "Sensitivity of potentiometer increases with:", o: ["decreasing length","increasing length and decreasing current","increasing current","decreasing resistance"], a: "B", e: "Sensitivity ∝ length; also ∝ 1/current." },
-        { q: "The potential gradient of a potentiometer wire of length 10 m and potential difference 2 V is:", o: ["0.2 V/m","2 V/m","20 V/m","0.02 V/m"], a: "A", e: "k = V/L = 2/10 = 0.2 V/m." },
-        { q: "In a potentiometer, two cells of emf E₁ and E₂ give balance lengths l₁ and l₂. Then:", o: ["E₁/E₂ = l₁/l₂","E₁/E₂ = l₂/l₁","E₁/E₂ = (l₁/l₂)²","E₁/E₂ = l₁l₂"], a: "A", e: "E ∝ l at balance: E₁/E₂ = l₁/l₂." },
-        { q: "A potentiometer is preferred to a voltmeter because:", o: ["voltmeter is bulkier","voltmeter draws current from circuit","potentiometer uses AC","potentiometer is cheaper"], a: "B", e: "Voltmeter draws some current → measures terminal voltage not true EMF." },
-        { q: "A wire of resistivity ρ is cut into n equal parts. Resistivity of each part:", o: ["ρ/n","nρ","ρ","ρ/n²"], a: "C", e: "Resistivity is a material property — unchanged." },
-        { q: "A wire of resistance R is cut into n equal parts and connected in parallel. Equivalent is:", o: ["nR","R/n","R/n²","n²R"], a: "C", e: "Each R/n; n in parallel → R/n²." },
-        { q: "A cell of emf 12 V and internal resistance 2 Ω delivers current 0.5 A. Terminal voltage is:", o: ["12 V","11 V","10 V","13 V"], a: "B", e: "V = E − Ir = 12 − 1 = 11 V." },
-        { q: "A battery of 10 V is connected to a 5 Ω resistor. Power dissipated is:", o: ["2 W","20 W","50 W","100 W"], a: "B", e: "P = V²/R = 100/5 = 20 W." },
-        { q: "An electric heater rated 1000 W at 250 V. Its resistance is:", o: ["62.5 Ω","250 Ω","1000 Ω","125 Ω"], a: "A", e: "R = V²/P = 62500/1000 = 62.5 Ω." },
-        { q: "How much energy does a 100 W bulb consume in 10 hours?", o: ["1 kWh","10 kWh","100 kWh","0.1 kWh"], a: "A", e: "E = 100×10 = 1000 Wh = 1 kWh." },
-        { q: "A 1 kW heater runs 2 hrs/day for 30 days. Energy consumed:", o: ["60 kWh","30 kWh","120 kWh","15 kWh"], a: "A", e: "E = 1×2×30 = 60 kWh." },
-        { q: "A 100 W bulb and 60 W bulb in parallel across 220 V. Ratio of currents:", o: ["5:3","3:5","1:1","25:9"], a: "A", e: "I = P/V → I₁:I₂ = 100:60 = 5:3." },
-        { q: "The unit of resistivity is:", o: ["Ω","Ω·m","Ω/m","Ω·m²"], a: "B", e: "ρ = RA/L → Ω·m." },
-        { q: "Conductance is measured in:", o: ["ohm","mho (siemens)","farad","henry"], a: "B", e: "G = 1/R → mho (S)." },
-        { q: "If resistivity of a metal is 10⁻⁸ Ω·m and length 1 m, area 10⁻⁶ m², resistance is:", o: ["10⁻² Ω","10⁻³ Ω","10⁻¹ Ω","10 Ω"], a: "A", e: "R = ρl/A = 10⁻⁸ × 1 / 10⁻⁶ = 10⁻² Ω." },
-        { q: "Resistivity of a semiconductor with rise in temperature:", o: ["increases","decreases","remains same","becomes infinite"], a: "B", e: "Semiconductors → negative temperature coefficient." },
-        { q: "Manganin is used to make standard resistors because:", o: ["low resistivity, low α","high resistivity, low α","high α","low mp"], a: "B", e: "Manganin: high ρ and very low temperature coefficient." },
-        { q: "Carbon resistors are used for:", o: ["high-power circuits","low-power circuits","transformers","motors"], a: "B", e: "Carbon resistors are cheap, small, low-wattage." },
-        { q: "Two identical cells of emf E, internal r in parallel drive R. Current:", o: ["E/(R+r)","E/(R+r/2)","E/(R+2r)","2E/(R+r)"], a: "B", e: "Parallel → emf E, r/2 → I = E/(R+r/2)." },
-        { q: "Two identical cells in series drive R. Current:", o: ["E/(R+r)","E/(R+2r)","2E/(R+2r)","2E/(R+r)"], a: "C", e: "Series → emf 2E, r_total 2r → I = 2E/(R+2r)." },
-        { q: "Mixed grouping of cells is used when:", o: ["cells have different EMFs","external R is very large/small","cells have no internal resistance","only one cell"], a: "B", e: "Mixed grouping optimizes for extreme external resistances." },
-        { q: "The condition for maximum current from mixed grouping of cells (m rows of n cells each):", o: ["R = mr/n","R = nr/m","R = mnr","R = r/mn"], a: "A", e: "R = (m/n)r gives max current." },
-        { q: "The relation between V, E and internal drop: V = E − Ir. If I increases, V:", o: ["increases","decreases","constant","infinite"], a: "B", e: "More current → more internal drop → lower terminal V." },
-        { q: "A battery of emf 6 V, internal 1 Ω is short-circuited. Current:", o: ["6 A","5 A","1 A","0.5 A"], a: "A", e: "I_sc = E/r = 6/1 = 6 A." },
-        { q: "A current of 2 A flows through a 5 Ω resistor for 1 min. Heat produced:", o: ["600 J","1200 J","300 J","2400 J"], a: "B", e: "H = I²Rt = 4×5×60 = 1200 J." },
-        { q: "A heater of resistance 50 Ω operates at 100 V for 10 s. Heat produced:", o: ["2000 J","1000 J","5000 J","500 J"], a: "A", e: "H = V²t/R = 10000×10/50 = 2000 J." },
-        { q: "The resistance of a wire is R. Its length is doubled and area halved. New resistance:", o: ["R","2R","4R","8R"], a: "C", e: "R ∝ l/A → (2)/(1/2) → 4R." },
-        { q: "For a metallic wire, if the voltage across is doubled, the current:", o: ["doubles","halves","remains same","quadruples"], a: "A", e: "I = V/R, R constant → I doubles." },
-        { q: "Two identical resistors R in series across V. Power dissipated is:", o: ["V²/(4R)","V²/(2R)","V²/R","2V²/R"], a: "B", e: "R_eq = 2R → P = V²/(2R)." },
-        { q: "Two identical resistors R in parallel across V. Power dissipated is:", o: ["V²/R","V²/(2R)","2V²/R","V²/(4R)"], a: "C", e: "R_eq = R/2 → P = 2V²/R." },
-        { q: "The resistance of a wire at 0°C is 10 Ω; at 50°C if α = 0.004 /°C:", o: ["10 Ω","12 Ω","14 Ω","8 Ω"], a: "B", e: "R = R₀(1 + αΔT) = 10(1 + 0.2) = 12 Ω." },
-        { q: "In a typical house wiring, the neutral wire is:", o: ["red","blue or black","green","yellow"], a: "B", e: "Blue/black is neutral; red live; green/yellow earth." },
-        { q: "A fuse of rating 5 A in a 220 V line can safely handle power up to:", o: ["1100 W","220 W","4400 W","500 W"], a: "A", e: "P = VI = 220×5 = 1100 W." },
-        { q: "Resistance of a bulb is R at V. If the bulb is operated at V/2, its power:", o: ["same","half","one-fourth","double"], a: "C", e: "P = V²/R → V halved → P becomes P/4." },
-        { q: "An electric iron rated 500 W at 200 V runs at 100 V. Actual power:", o: ["500 W","250 W","125 W","1000 W"], a: "C", e: "P ∝ V² → V halved → P = 500/4 = 125 W." },
-        { q: "The current drawn by a 2 kW geyser at 220 V is about:", o: ["9 A","2 A","22 A","0.9 A"], a: "A", e: "I = P/V = 2000/220 ≈ 9 A." },
-        { q: "Two resistors 4 Ω and 6 Ω in series across 20 V. Current:", o: ["2 A","4 A","1 A","0.5 A"], a: "A", e: "R = 10 Ω → I = 2 A." },
-        { q: "Two resistors 4 Ω and 6 Ω in parallel across 12 V. Total current:", o: ["5 A","2 A","3 A","10 A"], a: "A", e: "R_p = 2.4 Ω → I = 12/2.4 = 5 A." },
-        { q: "A resistance of 2 Ω has tolerance 10%. Range of resistance:", o: ["1.8 to 2.2 Ω","1.9 to 2.1 Ω","1.0 to 3.0 Ω","2.0 to 2.2 Ω"], a: "A", e: "±10% of 2 = ±0.2 → 1.8 to 2.2 Ω." },
-        { q: "A carbon resistor with bands brown, black, red, gold has value:", o: ["1 kΩ ± 5%","100 Ω ± 5%","10 kΩ ± 5%","1 MΩ ± 5%"], a: "A", e: "Brown=1, Black=0, Red=×10² → 1000 Ω ± 5% = 1 kΩ ± 5%." },
-        { q: "A resistor with colour bands orange, orange, orange has value:", o: ["33 kΩ","3.3 kΩ","330 Ω","33 Ω"], a: "A", e: "Orange=3, Orange=3, Orange=×10³ → 33 kΩ." },
-        { q: "The maximum current that can flow through a 10 Ω resistor without exceeding 2 W is:", o: ["√0.2 A","√20 A","0.2 A","2 A"], a: "A", e: "P = I²R → I = √(P/R) = √0.2 A." },
-        { q: "Terminal voltage of a cell is greater than emf when:", o: ["current flows normally","cell is being charged (current driven backwards)","internal resistance is zero","always"], a: "B", e: "During charging, V = E + Ir > E." },
-        { q: "Resistance of a 1000 W heater at 100 V is:", o: ["10 Ω","100 Ω","1 Ω","1000 Ω"], a: "A", e: "R = V²/P = 10000/1000 = 10 Ω." },
-        { q: "The current in a conductor increases 10% when voltage increases by:", o: ["10%","100%","20%","5%"], a: "A", e: "I ∝ V → 10% increase in V → 10% in I." },
-        { q: "If R = 4 Ω and current 2 A, the voltage across is:", o: ["2 V","4 V","8 V","16 V"], a: "C", e: "V = IR = 8 V." },
-        { q: "A cell of emf 2 V, internal 0.5 Ω connected to 1.5 Ω. Terminal V:", o: ["1 V","1.5 V","2 V","1.2 V"], a: "B", e: "I = 2/2 = 1 A → V = E − Ir = 2 − 0.5 = 1.5 V." },
-        { q: "The equivalent resistance of three 6 Ω resistors in parallel is:", o: ["18 Ω","2 Ω","6 Ω","3 Ω"], a: "B", e: "6/3 = 2 Ω." },
-        { q: "The equivalent resistance of three 6 Ω resistors in series is:", o: ["2 Ω","6 Ω","18 Ω","3 Ω"], a: "C", e: "6+6+6 = 18 Ω." },
-        { q: "A 10 A current passes through a 0.5 Ω wire for 4 s. Heat produced:", o: ["100 J","200 J","400 J","800 J"], a: "B", e: "H = I²Rt = 100×0.5×4 = 200 J." },
-        { q: "A 1 Ω resistor is in parallel with a 1 Ω resistor, and this combination is in series with 1 Ω. Total R:", o: ["3 Ω","1.5 Ω","1 Ω","2 Ω"], a: "B", e: "1||1 = 0.5 → +1 = 1.5 Ω." },
-        { q: "A 2 Ω and 3 Ω resistor in parallel are in series with 4 Ω. Total R:", o: ["6 Ω","5.2 Ω","1.2 Ω","7 Ω"], a: "B", e: "2||3 = 1.2 → +4 = 5.2 Ω." },
-        { q: "If the resistance of a wire is doubled by stretching, its resistivity:", o: ["doubles","halves","unchanged","four times"], a: "C", e: "Resistivity depends on material only, unchanged." },
-        { q: "If a 40 W bulb and 100 W bulb are in series, voltage across which is higher?", o: ["40 W bulb","100 W bulb","Both equal","Zero"], a: "A", e: "Series: V ∝ R; 40 W bulb has larger R → larger V." },
-        { q: "A 60 W bulb rated at 220 V is operated at 110 V. Actual power:", o: ["60 W","30 W","15 W","120 W"], a: "C", e: "P ∝ V² → V halved → P = 60/4 = 15 W." },
-        { q: "The resistance of a copper wire is 5 Ω at 20°C. Its resistance at 0°C (α = 0.004/°C):", o: ["4.6 Ω","5.4 Ω","5.0 Ω","4.0 Ω"], a: "A", e: "R₀ = R/(1 + αΔT) = 5/(1 + 0.08) ≈ 4.63 Ω." }
-      ]
+  "ch3": {
+    "title": "Ch 3 – Current Electricity",
+    "questions": [
+      {
+        "q": "Three resistors 2 Ω, 3 Ω, 6 Ω are connected in parallel. Equivalent resistance is:",
+        "o": [
+          "1 Ω",
+          "2 Ω",
+          "11 Ω",
+          "6 Ω"
+        ],
+        "a": "A",
+        "e": "1/R = 1/2 + 1/3 + 1/6 = 1 → R = 1 Ω."
+      },
+      {
+        "q": "A wire of resistance R is stretched to double its length. New resistance is:",
+        "o": [
+          "R/2",
+          "2R",
+          "4R",
+          "R/4"
+        ],
+        "a": "C",
+        "e": "R ∝ l² (volume constant) → length double → R becomes 4R."
+      },
+      {
+        "q": "A wire of resistance R is uniformly compressed to half its length. New resistance:",
+        "o": [
+          "R/4",
+          "R/2",
+          "2R",
+          "4R"
+        ],
+        "a": "A",
+        "e": "R ∝ l² → half length → R becomes R/4."
+      },
+      {
+        "q": "A wire is drawn so that its diameter is halved. New resistance (original R):",
+        "o": [
+          "4R",
+          "8R",
+          "16R",
+          "R/16"
+        ],
+        "a": "C",
+        "e": "r→r/2, l→4l → R ∝ l/r² → 16R."
+      },
+      {
+        "q": "Two resistors R₁ and R₂ in parallel. Equivalent is:",
+        "o": [
+          "R₁+R₂",
+          "R₁R₂/(R₁+R₂)",
+          "(R₁+R₂)/2",
+          "R₁−R₂"
+        ],
+        "a": "B",
+        "e": "R_p = R₁R₂/(R₁+R₂)."
+      },
+      {
+        "q": "A cell of emf 2 V and internal resistance 1 Ω drives current through 1 Ω. Current:",
+        "o": [
+          "0.5 A",
+          "1 A",
+          "2 A",
+          "4 A"
+        ],
+        "a": "B",
+        "e": "I = E/(R+r) = 2/2 = 1 A."
+      },
+      {
+        "q": "A cell of emf 1.5 V and internal resistance 0.5 Ω has terminal voltage:",
+        "o": [
+          "1.5 V always",
+          "1.5 V when current is zero",
+          "0 V always",
+          "0.5 V always"
+        ],
+        "a": "B",
+        "e": "Terminal V = E when I = 0 (open circuit)."
+      },
+      {
+        "q": "n identical cells each of emf E and internal resistance r are in series. Net emf and resistance are:",
+        "o": [
+          "E, r",
+          "nE, nr",
+          "nE, r/n",
+          "E/n, nr"
+        ],
+        "a": "B",
+        "e": "Series → nE, nr."
+      },
+      {
+        "q": "n identical cells each of emf E and internal resistance r are in parallel. Net emf:",
+        "o": [
+          "nE",
+          "E",
+          "E/n",
+          "n²E"
+        ],
+        "a": "B",
+        "e": "Parallel → emf = E; internal r = r/n."
+      },
+      {
+        "q": "For maximum current through external R from a cell (emf E, internal r):",
+        "o": [
+          "R = r",
+          "R >> r",
+          "R = 0",
+          "R = 2r"
+        ],
+        "a": "C",
+        "e": "I = E/(R+r), max when R → 0."
+      },
+      {
+        "q": "For maximum power delivered to external R, condition is:",
+        "o": [
+          "R = r",
+          "R = 0",
+          "R = 2r",
+          "R >> r"
+        ],
+        "a": "A",
+        "e": "Max power transfer when R = r; P_max = E²/(4r)."
+      },
+      {
+        "q": "Efficiency of a cell delivering max power to external R is:",
+        "o": [
+          "100%",
+          "50%",
+          "25%",
+          "75%"
+        ],
+        "a": "B",
+        "e": "At R = r, half power lost internally → 50% efficiency."
+      },
+      {
+        "q": "1 kWh equals:",
+        "o": [
+          "3.6 × 10⁶ J",
+          "3.6 × 10³ J",
+          "3.6 × 10⁹ J",
+          "3.6 J"
+        ],
+        "a": "A",
+        "e": "1 kWh = 1000×3600 = 3.6 × 10⁶ J."
+      },
+      {
+        "q": "A 100 W bulb operates at 220 V. Its resistance is:",
+        "o": [
+          "484 Ω",
+          "220 Ω",
+          "100 Ω",
+          "44 Ω"
+        ],
+        "a": "A",
+        "e": "R = V²/P = 220²/100 = 484 Ω."
+      },
+      {
+        "q": "Two bulbs 100 W (220 V) and 60 W (220 V) connected in series across 220 V. Which glows brighter?",
+        "o": [
+          "100 W bulb",
+          "60 W bulb",
+          "Both equally",
+          "None"
+        ],
+        "a": "B",
+        "e": "In series, P ∝ R; 60 W has higher R → brighter."
+      },
+      {
+        "q": "Three bulbs 25 W, 60 W, 100 W (same rated V) in parallel across rated V. Which glows brightest?",
+        "o": [
+          "25 W",
+          "60 W",
+          "100 W",
+          "All equal"
+        ],
+        "a": "C",
+        "e": "In parallel, P ∝ 1/R; 100 W has lowest R → brightest."
+      },
+      {
+        "q": "Two resistors in series dissipate P₁ and P₂. Ratio P₁:P₂ is:",
+        "o": [
+          "R₁:R₂",
+          "R₂:R₁",
+          "1:1",
+          "√R₁:√R₂"
+        ],
+        "a": "A",
+        "e": "Same current → P = I²R → ratio = R₁:R₂."
+      },
+      {
+        "q": "Two resistors in parallel dissipate P₁ and P₂. Ratio P₁:P₂ is:",
+        "o": [
+          "R₁:R₂",
+          "R₂:R₁",
+          "1:1",
+          "R₁²:R₂²"
+        ],
+        "a": "B",
+        "e": "Same V → P = V²/R → ratio = R₂:R₁."
+      },
+      {
+        "q": "Resistance of a conductor depends on:",
+        "o": [
+          "only current",
+          "length, area and material",
+          "only voltage",
+          "only temperature"
+        ],
+        "a": "B",
+        "e": "R = ρl/A."
+      },
+      {
+        "q": "Temperature coefficient of resistance of metals is:",
+        "o": [
+          "negative",
+          "positive",
+          "zero",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "For metals, R increases with T → positive α."
+      },
+      {
+        "q": "At 0 K, resistance of a superconductor is:",
+        "o": [
+          "infinite",
+          "maximum",
+          "zero",
+          "finite"
+        ],
+        "a": "C",
+        "e": "Superconductors have zero resistance below critical temperature."
+      },
+      {
+        "q": "Fuse wire is made of:",
+        "o": [
+          "copper",
+          "tin-lead alloy with high resistivity & low mp",
+          "iron",
+          "tungsten"
+        ],
+        "a": "B",
+        "e": "Fuse wire: high resistivity, low melting point (tin-lead alloy)."
+      },
+      {
+        "q": "A 60 W bulb at 240 V draws current:",
+        "o": [
+          "0.25 A",
+          "0.5 A",
+          "0.4 A",
+          "4 A"
+        ],
+        "a": "A",
+        "e": "I = P/V = 60/240 = 0.25 A."
+      },
+      {
+        "q": "Resistance of filament of a bulb at operating temperature compared to cold is:",
+        "o": [
+          "same",
+          "lower",
+          "higher",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Metallic filament → hot R is much higher."
+      },
+      {
+        "q": "In a household wiring, appliances are connected in:",
+        "o": [
+          "series",
+          "parallel",
+          "mixed",
+          "random"
+        ],
+        "a": "B",
+        "e": "Parallel → same voltage across each, independent operation."
+      },
+      {
+        "q": "In house wiring, the earth wire is:",
+        "o": [
+          "same as live",
+          "green-coloured safety wire at zero potential",
+          "always red",
+          "carries current always"
+        ],
+        "a": "B",
+        "e": "Green/yellow earth wire connects to body to protect from shock."
+      },
+      {
+        "q": "Drift velocity of electrons in a metal is of order:",
+        "o": [
+          "10⁶ m/s",
+          "10⁻⁴ m/s",
+          "10⁸ m/s",
+          "10² m/s"
+        ],
+        "a": "B",
+        "e": "Typical drift velocity ≈ 10⁻⁴ m/s."
+      },
+      {
+        "q": "Current density is a:",
+        "o": [
+          "scalar",
+          "vector",
+          "tensor",
+          "pseudovector"
+        ],
+        "a": "B",
+        "e": "J⃗ = I/A along the direction of current."
+      },
+      {
+        "q": "A copper wire carrying current I is bent into a circle. Current density at any cross-section:",
+        "o": [
+          "remains I/A",
+          "becomes zero",
+          "infinite",
+          "decreases"
+        ],
+        "a": "A",
+        "e": "Same cross-section area → same J = I/A."
+      },
+      {
+        "q": "Relation between current I and drift velocity vd is:",
+        "o": [
+          "I = neAvd",
+          "I = neAvd²",
+          "I = nA/vd",
+          "I = nvd/(eA)"
+        ],
+        "a": "A",
+        "e": "I = neAvd."
+      },
+      {
+        "q": "If the temperature of a conductor increases, relaxation time τ:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "zero"
+        ],
+        "a": "B",
+        "e": "More collisions → τ decreases."
+      },
+      {
+        "q": "Resistivity ρ is related to relaxation time τ by:",
+        "o": [
+          "ρ = m/(ne²τ)",
+          "ρ = ne²τ/m",
+          "ρ = neτ/m",
+          "ρ = mτ/(ne²)"
+        ],
+        "a": "A",
+        "e": "ρ = m/(ne²τ)."
+      },
+      {
+        "q": "Conductivity σ = 1/ρ in terms of mobility μ:",
+        "o": [
+          "σ = neμ",
+          "σ = ne/μ",
+          "σ = ne²μ",
+          "σ = nμ/e"
+        ],
+        "a": "A",
+        "e": "σ = neμ where μ = eτ/m."
+      },
+      {
+        "q": "When a metallic wire is heated, its resistance:",
+        "o": [
+          "decreases",
+          "increases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "Metals → positive temperature coefficient → R increases."
+      },
+      {
+        "q": "Kirchhoff's junction rule is based on:",
+        "o": [
+          "conservation of energy",
+          "conservation of charge",
+          "conservation of momentum",
+          "conservation of mass"
+        ],
+        "a": "B",
+        "e": "ΣI = 0 at a junction → charge conservation."
+      },
+      {
+        "q": "Kirchhoff's loop rule is based on:",
+        "o": [
+          "conservation of charge",
+          "conservation of energy",
+          "conservation of momentum",
+          "conservation of mass"
+        ],
+        "a": "B",
+        "e": "ΣΔV = 0 around closed loop → energy conservation."
+      },
+      {
+        "q": "In a balanced Wheatstone bridge (P/Q = R/S), galvanometer current is:",
+        "o": [
+          "maximum",
+          "zero",
+          "half of total",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Balanced bridge → no current through galvanometer."
+      },
+      {
+        "q": "Wheatstone bridge is best for measuring:",
+        "o": [
+          "very high resistance",
+          "medium resistance (~1 Ω to 1 MΩ)",
+          "very low only",
+          "capacitance"
+        ],
+        "a": "B",
+        "e": "Accurate for moderate resistance range; both extreme ranges need other methods."
+      },
+      {
+        "q": "A metre bridge is based on the principle of:",
+        "o": [
+          "Ohm's law",
+          "Wheatstone bridge",
+          "Faraday's law",
+          "Ampere's law"
+        ],
+        "a": "B",
+        "e": "Meter bridge is a practical Wheatstone bridge."
+      },
+      {
+        "q": "In a metre bridge experiment, balance point is at 40 cm from left with R = 6 Ω in left gap. S is:",
+        "o": [
+          "4 Ω",
+          "9 Ω",
+          "6 Ω",
+          "3 Ω"
+        ],
+        "a": "B",
+        "e": "R/S = 40/60 → S = 6×60/40 = 9 Ω."
+      },
+      {
+        "q": "End corrections in a metre bridge account for:",
+        "o": [
+          "temperature",
+          "resistance of connecting wires and contacts",
+          "internal resistance of cell",
+          "EMF of cell"
+        ],
+        "a": "B",
+        "e": "End corrections account for end resistance / contact resistance."
+      },
+      {
+        "q": "Potentiometer measures emf of a cell accurately because:",
+        "o": [
+          "it draws no current at balance",
+          "it draws large current",
+          "it uses high voltage",
+          "it uses AC"
+        ],
+        "a": "A",
+        "e": "At balance point, no current drawn from cell → true EMF."
+      },
+      {
+        "q": "Sensitivity of potentiometer increases with:",
+        "o": [
+          "decreasing length",
+          "increasing length and decreasing current",
+          "increasing current",
+          "decreasing resistance"
+        ],
+        "a": "B",
+        "e": "Sensitivity ∝ length; also ∝ 1/current."
+      },
+      {
+        "q": "The potential gradient of a potentiometer wire of length 10 m and potential difference 2 V is:",
+        "o": [
+          "0.2 V/m",
+          "2 V/m",
+          "20 V/m",
+          "0.02 V/m"
+        ],
+        "a": "A",
+        "e": "k = V/L = 2/10 = 0.2 V/m."
+      },
+      {
+        "q": "In a potentiometer, two cells of emf E₁ and E₂ give balance lengths l₁ and l₂. Then:",
+        "o": [
+          "E₁/E₂ = l₁/l₂",
+          "E₁/E₂ = l₂/l₁",
+          "E₁/E₂ = (l₁/l₂)²",
+          "E₁/E₂ = l₁l₂"
+        ],
+        "a": "A",
+        "e": "E ∝ l at balance: E₁/E₂ = l₁/l₂."
+      },
+      {
+        "q": "A potentiometer is preferred to a voltmeter because:",
+        "o": [
+          "voltmeter is bulkier",
+          "voltmeter draws current from circuit",
+          "potentiometer uses AC",
+          "potentiometer is cheaper"
+        ],
+        "a": "B",
+        "e": "Voltmeter draws some current → measures terminal voltage not true EMF."
+      },
+      {
+        "q": "A wire of resistivity ρ is cut into n equal parts. Resistivity of each part:",
+        "o": [
+          "ρ/n",
+          "nρ",
+          "ρ",
+          "ρ/n²"
+        ],
+        "a": "C",
+        "e": "Resistivity is a material property — unchanged."
+      },
+      {
+        "q": "A wire of resistance R is cut into n equal parts and connected in parallel. Equivalent is:",
+        "o": [
+          "nR",
+          "R/n",
+          "R/n²",
+          "n²R"
+        ],
+        "a": "C",
+        "e": "Each R/n; n in parallel → R/n²."
+      },
+      {
+        "q": "A cell of emf 12 V and internal resistance 2 Ω delivers current 0.5 A. Terminal voltage is:",
+        "o": [
+          "12 V",
+          "11 V",
+          "10 V",
+          "13 V"
+        ],
+        "a": "B",
+        "e": "V = E − Ir = 12 − 1 = 11 V."
+      },
+      {
+        "q": "A battery of 10 V is connected to a 5 Ω resistor. Power dissipated is:",
+        "o": [
+          "2 W",
+          "20 W",
+          "50 W",
+          "100 W"
+        ],
+        "a": "B",
+        "e": "P = V²/R = 100/5 = 20 W."
+      },
+      {
+        "q": "An electric heater rated 1000 W at 250 V. Its resistance is:",
+        "o": [
+          "62.5 Ω",
+          "250 Ω",
+          "1000 Ω",
+          "125 Ω"
+        ],
+        "a": "A",
+        "e": "R = V²/P = 62500/1000 = 62.5 Ω."
+      },
+      {
+        "q": "How much energy does a 100 W bulb consume in 10 hours?",
+        "o": [
+          "1 kWh",
+          "10 kWh",
+          "100 kWh",
+          "0.1 kWh"
+        ],
+        "a": "A",
+        "e": "E = 100×10 = 1000 Wh = 1 kWh."
+      },
+      {
+        "q": "A 1 kW heater runs 2 hrs/day for 30 days. Energy consumed:",
+        "o": [
+          "60 kWh",
+          "30 kWh",
+          "120 kWh",
+          "15 kWh"
+        ],
+        "a": "A",
+        "e": "E = 1×2×30 = 60 kWh."
+      },
+      {
+        "q": "A 100 W bulb and 60 W bulb in parallel across 220 V. Ratio of currents:",
+        "o": [
+          "5:3",
+          "3:5",
+          "1:1",
+          "25:9"
+        ],
+        "a": "A",
+        "e": "I = P/V → I₁:I₂ = 100:60 = 5:3."
+      },
+      {
+        "q": "The unit of resistivity is:",
+        "o": [
+          "Ω",
+          "Ω·m",
+          "Ω/m",
+          "Ω·m²"
+        ],
+        "a": "B",
+        "e": "ρ = RA/L → Ω·m."
+      },
+      {
+        "q": "Conductance is measured in:",
+        "o": [
+          "ohm",
+          "mho (siemens)",
+          "farad",
+          "henry"
+        ],
+        "a": "B",
+        "e": "G = 1/R → mho (S)."
+      },
+      {
+        "q": "If resistivity of a metal is 10⁻⁸ Ω·m and length 1 m, area 10⁻⁶ m², resistance is:",
+        "o": [
+          "10⁻² Ω",
+          "10⁻³ Ω",
+          "10⁻¹ Ω",
+          "10 Ω"
+        ],
+        "a": "A",
+        "e": "R = ρl/A = 10⁻⁸ × 1 / 10⁻⁶ = 10⁻² Ω."
+      },
+      {
+        "q": "Resistivity of a semiconductor with rise in temperature:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes infinite"
+        ],
+        "a": "B",
+        "e": "Semiconductors → negative temperature coefficient."
+      },
+      {
+        "q": "Manganin is used to make standard resistors because:",
+        "o": [
+          "low resistivity, low α",
+          "high resistivity, low α",
+          "high α",
+          "low mp"
+        ],
+        "a": "B",
+        "e": "Manganin: high ρ and very low temperature coefficient."
+      },
+      {
+        "q": "Carbon resistors are used for:",
+        "o": [
+          "high-power circuits",
+          "low-power circuits",
+          "transformers",
+          "motors"
+        ],
+        "a": "B",
+        "e": "Carbon resistors are cheap, small, low-wattage."
+      },
+      {
+        "q": "Two identical cells of emf E, internal r in parallel drive R. Current:",
+        "o": [
+          "E/(R+r)",
+          "E/(R+r/2)",
+          "E/(R+2r)",
+          "2E/(R+r)"
+        ],
+        "a": "B",
+        "e": "Parallel → emf E, r/2 → I = E/(R+r/2)."
+      },
+      {
+        "q": "Two identical cells in series drive R. Current:",
+        "o": [
+          "E/(R+r)",
+          "E/(R+2r)",
+          "2E/(R+2r)",
+          "2E/(R+r)"
+        ],
+        "a": "C",
+        "e": "Series → emf 2E, r_total 2r → I = 2E/(R+2r)."
+      },
+      {
+        "q": "Mixed grouping of cells is used when:",
+        "o": [
+          "cells have different EMFs",
+          "external R is very large/small",
+          "cells have no internal resistance",
+          "only one cell"
+        ],
+        "a": "B",
+        "e": "Mixed grouping optimizes for extreme external resistances."
+      },
+      {
+        "q": "The condition for maximum current from mixed grouping of cells (m rows of n cells each):",
+        "o": [
+          "R = mr/n",
+          "R = nr/m",
+          "R = mnr",
+          "R = r/mn"
+        ],
+        "a": "A",
+        "e": "R = (m/n)r gives max current."
+      },
+      {
+        "q": "The relation between V, E and internal drop: V = E − Ir. If I increases, V:",
+        "o": [
+          "increases",
+          "decreases",
+          "constant",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "More current → more internal drop → lower terminal V."
+      },
+      {
+        "q": "A battery of emf 6 V, internal 1 Ω is short-circuited. Current:",
+        "o": [
+          "6 A",
+          "5 A",
+          "1 A",
+          "0.5 A"
+        ],
+        "a": "A",
+        "e": "I_sc = E/r = 6/1 = 6 A."
+      },
+      {
+        "q": "A current of 2 A flows through a 5 Ω resistor for 1 min. Heat produced:",
+        "o": [
+          "600 J",
+          "1200 J",
+          "300 J",
+          "2400 J"
+        ],
+        "a": "B",
+        "e": "H = I²Rt = 4×5×60 = 1200 J."
+      },
+      {
+        "q": "A heater of resistance 50 Ω operates at 100 V for 10 s. Heat produced:",
+        "o": [
+          "2000 J",
+          "1000 J",
+          "5000 J",
+          "500 J"
+        ],
+        "a": "A",
+        "e": "H = V²t/R = 10000×10/50 = 2000 J."
+      },
+      {
+        "q": "The resistance of a wire is R. Its length is doubled and area halved. New resistance:",
+        "o": [
+          "R",
+          "2R",
+          "4R",
+          "8R"
+        ],
+        "a": "C",
+        "e": "R ∝ l/A → (2)/(1/2) → 4R."
+      },
+      {
+        "q": "For a metallic wire, if the voltage across is doubled, the current:",
+        "o": [
+          "doubles",
+          "halves",
+          "remains same",
+          "quadruples"
+        ],
+        "a": "A",
+        "e": "I = V/R, R constant → I doubles."
+      },
+      {
+        "q": "Two identical resistors R in series across V. Power dissipated is:",
+        "o": [
+          "V²/(4R)",
+          "V²/(2R)",
+          "V²/R",
+          "2V²/R"
+        ],
+        "a": "B",
+        "e": "R_eq = 2R → P = V²/(2R)."
+      },
+      {
+        "q": "Two identical resistors R in parallel across V. Power dissipated is:",
+        "o": [
+          "V²/R",
+          "V²/(2R)",
+          "2V²/R",
+          "V²/(4R)"
+        ],
+        "a": "C",
+        "e": "R_eq = R/2 → P = 2V²/R."
+      },
+      {
+        "q": "The resistance of a wire at 0°C is 10 Ω; at 50°C if α = 0.004 /°C:",
+        "o": [
+          "10 Ω",
+          "12 Ω",
+          "14 Ω",
+          "8 Ω"
+        ],
+        "a": "B",
+        "e": "R = R₀(1 + αΔT) = 10(1 + 0.2) = 12 Ω."
+      },
+      {
+        "q": "In a typical house wiring, the neutral wire is:",
+        "o": [
+          "red",
+          "blue or black",
+          "green",
+          "yellow"
+        ],
+        "a": "B",
+        "e": "Blue/black is neutral; red live; green/yellow earth."
+      },
+      {
+        "q": "A fuse of rating 5 A in a 220 V line can safely handle power up to:",
+        "o": [
+          "1100 W",
+          "220 W",
+          "4400 W",
+          "500 W"
+        ],
+        "a": "A",
+        "e": "P = VI = 220×5 = 1100 W."
+      },
+      {
+        "q": "Resistance of a bulb is R at V. If the bulb is operated at V/2, its power:",
+        "o": [
+          "same",
+          "half",
+          "one-fourth",
+          "double"
+        ],
+        "a": "C",
+        "e": "P = V²/R → V halved → P becomes P/4."
+      },
+      {
+        "q": "An electric iron rated 500 W at 200 V runs at 100 V. Actual power:",
+        "o": [
+          "500 W",
+          "250 W",
+          "125 W",
+          "1000 W"
+        ],
+        "a": "C",
+        "e": "P ∝ V² → V halved → P = 500/4 = 125 W."
+      },
+      {
+        "q": "The current drawn by a 2 kW geyser at 220 V is about:",
+        "o": [
+          "9 A",
+          "2 A",
+          "22 A",
+          "0.9 A"
+        ],
+        "a": "A",
+        "e": "I = P/V = 2000/220 ≈ 9 A."
+      },
+      {
+        "q": "Two resistors 4 Ω and 6 Ω in series across 20 V. Current:",
+        "o": [
+          "2 A",
+          "4 A",
+          "1 A",
+          "0.5 A"
+        ],
+        "a": "A",
+        "e": "R = 10 Ω → I = 2 A."
+      },
+      {
+        "q": "Two resistors 4 Ω and 6 Ω in parallel across 12 V. Total current:",
+        "o": [
+          "5 A",
+          "2 A",
+          "3 A",
+          "10 A"
+        ],
+        "a": "A",
+        "e": "R_p = 2.4 Ω → I = 12/2.4 = 5 A."
+      },
+      {
+        "q": "A resistance of 2 Ω has tolerance 10%. Range of resistance:",
+        "o": [
+          "1.8 to 2.2 Ω",
+          "1.9 to 2.1 Ω",
+          "1.0 to 3.0 Ω",
+          "2.0 to 2.2 Ω"
+        ],
+        "a": "A",
+        "e": "±10% of 2 = ±0.2 → 1.8 to 2.2 Ω."
+      },
+      {
+        "q": "A carbon resistor with bands brown, black, red, gold has value:",
+        "o": [
+          "1 kΩ ± 5%",
+          "100 Ω ± 5%",
+          "10 kΩ ± 5%",
+          "1 MΩ ± 5%"
+        ],
+        "a": "A",
+        "e": "Brown=1, Black=0, Red=×10² → 1000 Ω ± 5% = 1 kΩ ± 5%."
+      },
+      {
+        "q": "A resistor with colour bands orange, orange, orange has value:",
+        "o": [
+          "33 kΩ",
+          "3.3 kΩ",
+          "330 Ω",
+          "33 Ω"
+        ],
+        "a": "A",
+        "e": "Orange=3, Orange=3, Orange=×10³ → 33 kΩ."
+      },
+      {
+        "q": "The maximum current that can flow through a 10 Ω resistor without exceeding 2 W is:",
+        "o": [
+          "√0.2 A",
+          "√20 A",
+          "0.2 A",
+          "2 A"
+        ],
+        "a": "A",
+        "e": "P = I²R → I = √(P/R) = √0.2 A."
+      },
+      {
+        "q": "Terminal voltage of a cell is greater than emf when:",
+        "o": [
+          "current flows normally",
+          "cell is being charged (current driven backwards)",
+          "internal resistance is zero",
+          "always"
+        ],
+        "a": "B",
+        "e": "During charging, V = E + Ir > E."
+      },
+      {
+        "q": "Resistance of a 1000 W heater at 100 V is:",
+        "o": [
+          "10 Ω",
+          "100 Ω",
+          "1 Ω",
+          "1000 Ω"
+        ],
+        "a": "A",
+        "e": "R = V²/P = 10000/1000 = 10 Ω."
+      },
+      {
+        "q": "The current in a conductor increases 10% when voltage increases by:",
+        "o": [
+          "10%",
+          "100%",
+          "20%",
+          "5%"
+        ],
+        "a": "A",
+        "e": "I ∝ V → 10% increase in V → 10% in I."
+      },
+      {
+        "q": "If R = 4 Ω and current 2 A, the voltage across is:",
+        "o": [
+          "2 V",
+          "4 V",
+          "8 V",
+          "16 V"
+        ],
+        "a": "C",
+        "e": "V = IR = 8 V."
+      },
+      {
+        "q": "A cell of emf 2 V, internal 0.5 Ω connected to 1.5 Ω. Terminal V:",
+        "o": [
+          "1 V",
+          "1.5 V",
+          "2 V",
+          "1.2 V"
+        ],
+        "a": "B",
+        "e": "I = 2/2 = 1 A → V = E − Ir = 2 − 0.5 = 1.5 V."
+      },
+      {
+        "q": "The equivalent resistance of three 6 Ω resistors in parallel is:",
+        "o": [
+          "18 Ω",
+          "2 Ω",
+          "6 Ω",
+          "3 Ω"
+        ],
+        "a": "B",
+        "e": "6/3 = 2 Ω."
+      },
+      {
+        "q": "The equivalent resistance of three 6 Ω resistors in series is:",
+        "o": [
+          "2 Ω",
+          "6 Ω",
+          "18 Ω",
+          "3 Ω"
+        ],
+        "a": "C",
+        "e": "6+6+6 = 18 Ω."
+      },
+      {
+        "q": "A 10 A current passes through a 0.5 Ω wire for 4 s. Heat produced:",
+        "o": [
+          "100 J",
+          "200 J",
+          "400 J",
+          "800 J"
+        ],
+        "a": "B",
+        "e": "H = I²Rt = 100×0.5×4 = 200 J."
+      },
+      {
+        "q": "A 1 Ω resistor is in parallel with a 1 Ω resistor, and this combination is in series with 1 Ω. Total R:",
+        "o": [
+          "3 Ω",
+          "1.5 Ω",
+          "1 Ω",
+          "2 Ω"
+        ],
+        "a": "B",
+        "e": "1||1 = 0.5 → +1 = 1.5 Ω."
+      },
+      {
+        "q": "A 2 Ω and 3 Ω resistor in parallel are in series with 4 Ω. Total R:",
+        "o": [
+          "6 Ω",
+          "5.2 Ω",
+          "1.2 Ω",
+          "7 Ω"
+        ],
+        "a": "B",
+        "e": "2||3 = 1.2 → +4 = 5.2 Ω."
+      },
+      {
+        "q": "If the resistance of a wire is doubled by stretching, its resistivity:",
+        "o": [
+          "doubles",
+          "halves",
+          "unchanged",
+          "four times"
+        ],
+        "a": "C",
+        "e": "Resistivity depends on material only, unchanged."
+      },
+      {
+        "q": "If a 40 W bulb and 100 W bulb are in series, voltage across which is higher?",
+        "o": [
+          "40 W bulb",
+          "100 W bulb",
+          "Both equal",
+          "Zero"
+        ],
+        "a": "A",
+        "e": "Series: V ∝ R; 40 W bulb has larger R → larger V."
+      },
+      {
+        "q": "A 60 W bulb rated at 220 V is operated at 110 V. Actual power:",
+        "o": [
+          "60 W",
+          "30 W",
+          "15 W",
+          "120 W"
+        ],
+        "a": "C",
+        "e": "P ∝ V² → V halved → P = 60/4 = 15 W."
+      },
+      {
+        "q": "The resistance of a copper wire is 5 Ω at 20°C. Its resistance at 0°C (α = 0.004/°C):",
+        "o": [
+          "4.6 Ω",
+          "5.4 Ω",
+          "5.0 Ω",
+          "4.0 Ω"
+        ],
+        "a": "A",
+        "e": "R₀ = R/(1 + αΔT) = 5/(1 + 0.08) ≈ 4.63 Ω."
+      },
+      {
+        "q": "A cell of emf 1.5 V, internal 0.5 Ω with 1.5 Ω external. Current:",
+        "o": [
+          "0.75 A",
+          "1 A",
+          "0.5 A",
+          "1.5 A"
+        ],
+        "a": "A",
+        "e": "I = E/(R+r) = 0.75 A."
+      },
+      {
+        "q": "Equivalent of (3Ω+3Ω series) in parallel with 3Ω:",
+        "o": [
+          "2 Ω",
+          "3 Ω",
+          "4.5 Ω",
+          "6 Ω"
+        ],
+        "a": "A",
+        "e": "6||3 = 2 Ω."
+      }
+    ]
   },
-
-  ch4: {
-    title: "Ch 4 – Moving Charges & Magnetism",
-    questions: [
-        { q: "Magnetic force on a moving charge is zero when angle between velocity and magnetic field is:", o: ["0° or 180°","90°","45°","60°"], a: "A", e: "F = qvB sinθ = 0 when θ = 0° or 180°." },
-        { q: "A charged particle enters a uniform magnetic field perpendicular to it. Its path is:", o: ["Straight line","Circle","Parabola","Helix"], a: "B", e: "v ⊥ B → magnetic force provides centripetal force → circle." },
-        { q: "A proton and an α-particle enter same magnetic field perpendicularly with same velocity. Ratio of radii is:", o: ["1 : 2","1 : 4","2 : 1","1 : 1"], a: "A", e: "r = mv/qB → r_p/r_α = (m/e)/(4m/2e) = 1/2." },
-        { q: "If kinetic energy of a charged particle moving perpendicular to magnetic field is doubled, radius of path becomes:", o: ["same","√2 times","2 times","4 times"], a: "B", e: "r ∝ √K → radius becomes √2 times." },
-        { q: "If momentum of a charged particle in magnetic field is doubled, radius of circular path:", o: ["halves","same","doubles","four times"], a: "C", e: "r = p/qB → p doubled → r doubled." },
-        { q: "Time period of revolution of a charged particle in uniform magnetic field depends on:", o: ["speed","radius","q/m and B","mass only"], a: "C", e: "T = 2πm/qB → depends on q/m and B." },
-        { q: "Cyclotron frequency of a charged particle is:", o: ["qB/2πm","2πm/qB","qB/m","mv/qB"], a: "A", e: "f = qB/(2πm)." },
-        { q: "A cyclotron cannot accelerate:", o: ["proton","α-particle","electron","neutron"], a: "D", e: "Neutron is neutral → cannot be accelerated by electric field." },
-        { q: "In a velocity selector, charged particle goes undeflected when:", o: ["v = E/B","v = EB","v = B/E","v = E²/B"], a: "A", e: "Electric force balances magnetic force: qE = qvB → v = E/B." },
-        { q: "An electron accelerated through potential V enters perpendicular magnetic field B. Radius of path is:", o: ["√(2mV/eB²)","√(2meV)/B","√(2mV)/eB","mV/eB"], a: "A", e: "r = √(2mV/eB²)." },
-        { q: "Magnetic force does no work on a moving charged particle because:", o: ["force is zero","force is always perpendicular to velocity","charge is small","field is uniform"], a: "B", e: "F ⊥ v → W = F·v = 0." },
-        { q: "Kinetic energy of a charged particle moving in a uniform magnetic field:", o: ["increases","decreases","remains constant","becomes zero"], a: "C", e: "Magnetic force does no work → KE constant." },
-        { q: "Direction of magnetic force on a positive charge moving in magnetic field is given by:", o: ["Fleming's left hand rule","Fleming's right hand rule","Lenz's law","Ohm's law"], a: "A", e: "Fleming's left hand rule gives force direction on moving charge/current." },
-        { q: "For a negative charge moving in magnetic field, magnetic force direction is:", o: ["same as positive charge","opposite to positive charge","perpendicular to both only","zero"], a: "B", e: "F = q(v × B); negative q reverses direction." },
-        { q: "A charged particle moving parallel to magnetic field experiences force:", o: ["maximum","zero","qvB","qvB/2"], a: "B", e: "v ∥ B → sinθ = 0 → F = 0." },
-        { q: "A charge at rest in a magnetic field experiences force:", o: ["qvB","zero","qE","infinite"], a: "B", e: "v = 0 → F = 0." },
-        { q: "Magnetic force on a moving charge is maximum when velocity is:", o: ["parallel to B","antiparallel to B","perpendicular to B","at 30° to B"], a: "C", e: "F = qvB sinθ; max at θ = 90°." },
-        { q: "SI unit of specific charge q/m is:", o: ["C/kg","kg/C","C·kg","N/C"], a: "A", e: "Specific charge unit = C/kg." },
-        { q: "Magnetic rigidity of a charged particle is given by:", o: ["p/qB","qB/p","pB/q","q/pB"], a: "A", e: "Rigidity = p/qB (radius of path)." },
-        { q: "Ratio of q/m for α-particle to proton is:", o: ["1 : 2","2 : 1","1 : 4","4 : 1"], a: "A", e: "α: q/m = 2e/4m = e/2m; proton: e/m → ratio 1:2." },
-        { q: "Magnetic field due to an infinitely long straight wire carrying current I at distance r is:", o: ["μ₀I/(2πr)","μ₀I/(4πr)","μ₀I/(2r)","μ₀I r/(2π)"], a: "A", e: "B = μ₀I/(2πr)." },
-        { q: "Magnetic field at the centre of a circular loop of radius R carrying current I is:", o: ["μ₀I/(2R)","μ₀I/(4πR)","μ₀I/(2πR)","μ₀I R/2"], a: "A", e: "B = μ₀I/(2R)." },
-        { q: "Magnetic field on the axis of a circular loop of radius R, current I, at distance x from centre is:", o: ["μ₀IR²/(2(R²+x²)^(3/2))","μ₀I/(2R)","μ₀I/(2πx)","μ₀IR/(2x²)"], a: "A", e: "B_axis = μ₀IR²/[2(R²+x²)^(3/2)]." },
-        { q: "Magnetic field at a point near one end of a semi-infinite straight wire at perpendicular distance r is:", o: ["μ₀I/(4πr)","μ₀I/(2πr)","μ₀I/(πr)","zero"], a: "A", e: "Semi-infinite wire: B = μ₀I/(4πr)." },
-        { q: "Magnetic field at the centre of a circular arc of radius R subtending angle θ (radian) is:", o: ["μ₀Iθ/(4πR)","μ₀I/(2R)","μ₀Iθ/(2R)","μ₀I/(4πRθ)"], a: "A", e: "B = μ₀Iθ/(4πR)." },
-        { q: "Magnetic field at the centre of a semicircular current loop of radius R is:", o: ["μ₀I/(4R)","μ₀I/(2R)","μ₀I/(2πR)","zero"], a: "A", e: "Half of full loop → μ₀I/(4R)." },
-        { q: "A point lies on the axis of a straight current carrying wire. Magnetic field at that point is:", o: ["maximum","zero","μ₀I/2πr","infinite"], a: "B", e: "dl ∥ r → dl × r = 0 → B = 0." },
-        { q: "According to Biot-Savart law, magnetic field dB is proportional to:", o: ["dl/r","dl/r²","dl²/r","r/dl²"], a: "B", e: "dB ∝ I dl sinθ / r²." },
-        { q: "Direction of magnetic field around a straight current carrying wire is given by:", o: ["Right hand thumb rule","Fleming's left hand rule","Lenz's law","Ampere's law"], a: "A", e: "Right hand thumb rule gives B direction around straight wire." },
-        { q: "Value of permeability of free space μ₀ is:", o: ["4π × 10⁻⁷ T·m/A","8.85 × 10⁻¹² F/m","9 × 10⁹ N·m²/C²","1.6 × 10⁻¹⁹ C"], a: "A", e: "μ₀ = 4π × 10⁻⁷ T·m/A." },
-        { q: "Magnetic field inside a toroid of N turns, radius r, current I is:", o: ["μ₀NI/(2πr)","μ₀NI/(2r)","μ₀I/(2πr)","μ₀NI r"], a: "A", e: "B = μ₀NI/(2πr)." },
-        { q: "Magnetic field inside a long solenoid with n turns per unit length is:", o: ["μ₀nI","μ₀nI/2","μ₀I/(2πn)","μ₀n²I"], a: "A", e: "B = μ₀nI." },
-        { q: "Magnetic field at the end of a long solenoid is:", o: ["μ₀nI","μ₀nI/2","2μ₀nI","zero"], a: "B", e: "At end → half of central value = μ₀nI/2." },
-        { q: "Force per unit length between two long parallel wires carrying currents I₁ and I₂ separated by d is:", o: ["μ₀I₁I₂/(2πd)","μ₀I₁I₂/(4πd)","μ₀(I₁+I₂)/(2πd)","μ₀I₁I₂ d/2π"], a: "A", e: "F/L = μ₀I₁I₂/(2πd)." },
-        { q: "Two parallel wires carrying currents in same direction:", o: ["attract each other","repel each other","no force","rotate"], a: "A", e: "Same direction currents → attractive force." },
-        { q: "Two parallel wires carrying currents in opposite directions:", o: ["attract","repel","no force","both attract and repel"], a: "B", e: "Opposite currents → repulsive force." },
-        { q: "The ampere is defined on the basis of:", o: ["force between two parallel current carrying wires","charge on electron","Ohm's law","Faraday's law"], a: "A", e: "1 A defined from force per metre between two long parallel wires." },
-        { q: "Two long parallel wires carry equal currents in opposite directions. Magnetic field at midpoint is:", o: ["zero","μ₀I/(πd)","μ₀I/(2πd)","2μ₀I/d"], a: "B", e: "Fields add: B = 2 × μ₀I/(2π(d/2)) = μ₀I/(πd)." },
-        { q: "Two long parallel wires carry equal currents in same direction. Magnetic field at midpoint is:", o: ["zero","μ₀I/(πd)","μ₀I/(2πd)","2μ₀I/d"], a: "A", e: "Equal and opposite fields cancel → B = 0." },
-        { q: "Magnetic field at the centre of a circular current loop is directed:", o: ["along plane of loop","perpendicular to plane of loop","radially outward","along radius"], a: "B", e: "B is normal to the plane of loop." },
-        { q: "Magnetic field lines around a straight current carrying wire are:", o: ["straight lines parallel to wire","concentric circles","radial lines","elliptical"], a: "B", e: "B lines are concentric circles around wire." },
-        { q: "Magnetic field due to a current element at a point along the line of element is:", o: ["maximum","zero","μ₀I/2πr","infinite"], a: "B", e: "dl ∥ r → sinθ = 0 → dB = 0." },
-        { q: "For a circular loop, if radius is increased keeping current same, magnetic field at centre:", o: ["increases","decreases","remains same","becomes infinite"], a: "B", e: "B = μ₀I/2R → R increases → B decreases." },
-        { q: "If current in a circular loop is doubled, magnetic field at centre:", o: ["halves","same","doubles","four times"], a: "C", e: "B ∝ I → doubled." },
-        { q: "If radius of a circular current loop is halved, magnetic field at centre:", o: ["halves","same","doubles","four times"], a: "C", e: "B ∝ 1/R → halved radius → doubled B." },
-        { q: "1 tesla is equal to:", o: ["1 N/(A·m)","1 N·A/m","1 A/(N·m)","1 Wb·m"], a: "A", e: "1 T = 1 N/(A·m)." },
-        { q: "1 gauss is equal to:", o: ["10⁻⁴ T","10⁴ T","10⁻² T","1 T"], a: "A", e: "1 gauss = 10⁻⁴ tesla." },
-        { q: "Ampere's circuital law is:", o: ["∮B⃗·dl⃗ = μ₀I_enclosed","∮E⃗·dl⃗ = q/ε₀","∮B⃗·dA⃗ = 0","∮B⃗·dl⃗ = μ₀I/r"], a: "A", e: "∮B·dl = μ₀I_enclosed." },
-        { q: "Ampere's circuital law is valid for:", o: ["only circular paths","any closed path","only straight paths","only solenoid"], a: "B", e: "Valid for any closed path." },
-        { q: "Magnetic field inside a hollow current carrying cylindrical conductor (no current inside cavity) is:", o: ["zero","μ₀I/2πr","μ₀Ir/2πR²","infinite"], a: "A", e: "No enclosed current inside → B = 0." },
-        { q: "Magnetic field outside a long cylindrical conductor carrying uniform current I at distance r>R is:", o: ["μ₀I/(2πr)","μ₀Ir/(2πR²)","μ₀I/(2R)","zero"], a: "A", e: "Outside behaves like line current: B = μ₀I/(2πr)." },
-        { q: "Magnetic field inside a solid cylindrical conductor of radius R carrying uniform current I at r<R is:", o: ["μ₀I/(2πr)","μ₀Ir/(2πR²)","μ₀I/(2R)","zero"], a: "B", e: "B = μ₀Ir/(2πR²)." },
-        { q: "Inside a long solenoid, magnetic field is:", o: ["zero","uniform","maximum at ends","radial"], a: "B", e: "Uniform and parallel to axis inside long solenoid." },
-        { q: "Magnetic field outside an ideal toroid is:", o: ["zero","μ₀NI/2πr","μ₀nI","infinite"], a: "A", e: "Outside toroid, enclosed current = 0 → B = 0." },
-        { q: "Ampere's circuital law is most useful when current distribution has:", o: ["no symmetry","high symmetry","random shape","only point charges"], a: "B", e: "Useful for symmetric current distributions." },
-        { q: "For a closed loop enclosing no current, ∮B⃗·dl⃗ is:", o: ["μ₀I","zero","infinite","negative"], a: "B", e: "No enclosed current → line integral zero." },
-        { q: "Force on a straight conductor of length L carrying current I in magnetic field B at angle θ is:", o: ["BIL sinθ","BIL cosθ","BIL tanθ","BIL"], a: "A", e: "F = BIL sinθ." },
-        { q: "Force on a current carrying conductor is maximum when it is:", o: ["parallel to B","perpendicular to B","at 45° to B","antiparallel"], a: "B", e: "F = BIL sinθ max at θ = 90°." },
-        { q: "Force on a current carrying conductor parallel to magnetic field is:", o: ["BIL","zero","BIL/2","2BIL"], a: "B", e: "θ = 0 → sinθ = 0 → F = 0." },
-        { q: "Force on a semicircular wire of radius R carrying current I in uniform magnetic field B (plane perpendicular to B) is:", o: ["BIR","2BIR","πBIR","zero"], a: "B", e: "Effective length = diameter = 2R → F = 2BIR." },
-        { q: "Net force on a closed current loop placed in uniform magnetic field is:", o: ["zero","BIL","2BIL","infinite"], a: "A", e: "Vector sum of forces on closed loop = 0 in uniform B." },
-        { q: "Torque on a rectangular current loop of N turns, area A, current I in field B at angle θ is:", o: ["NIAB sinθ","NIAB cosθ","NIAB tanθ","NIAB"], a: "A", e: "τ = NIAB sinθ." },
-        { q: "Torque on a current loop is maximum when angle between normal and magnetic field is:", o: ["0°","45°","90°","180°"], a: "C", e: "τ = NIAB sinθ max at θ = 90°." },
-        { q: "SI unit of magnetic dipole moment is:", o: ["A·m²","A/m","T·m","N/A"], a: "A", e: "Magnetic moment unit = A·m²." },
-        { q: "Moving coil galvanometer works on the principle of:", o: ["torque on current loop in magnetic field","electromagnetic induction","Hall effect","thermoelectric effect"], a: "A", e: "Galvanometer → torque on current carrying coil." },
-        { q: "In a moving coil galvanometer, restoring torque is proportional to:", o: ["current","deflection θ","magnetic field","area"], a: "B", e: "Restoring torque ∝ θ (spring)." },
-        { q: "Current sensitivity of a moving coil galvanometer is:", o: ["NAB/k","k/NAB","NABk","N/kAB"], a: "A", e: "θ/I = NAB/k." },
-        { q: "A galvanometer is converted into a voltmeter by connecting:", o: ["low resistance in series","high resistance in series","low resistance in parallel","high resistance in parallel"], a: "B", e: "High resistance in series → voltmeter." },
-        { q: "A galvanometer is converted into an ammeter by connecting:", o: ["low resistance in series","low resistance in parallel","high resistance in series","high resistance in parallel"], a: "B", e: "Low resistance shunt in parallel → ammeter." },
-        { q: "Shunt resistance S for converting galvanometer (G, Ig) to ammeter range I is:", o: ["IgG/(I−Ig)","G(I−Ig)/Ig","IgG/(I+Ig)","G/I"], a: "A", e: "S = IgG/(I−Ig)." },
-        { q: "Series resistance R for converting galvanometer (G, Vg) to voltmeter range V is:", o: ["G(V/Vg−1)","G(Vg/V−1)","GV/Vg","G/(V−Vg)"], a: "A", e: "R = G(V/Vg − 1)." },
-        { q: "Resistance of an ideal voltmeter is:", o: ["zero","finite","infinite","negative"], a: "C", e: "Ideal voltmeter → infinite resistance." },
-        { q: "The scale of a moving coil galvanometer is uniform because:", o: ["torque ∝ θ","torque ∝ I","torque ∝ I²","torque ∝ B²"], a: "B", e: "Torque ∝ I and restoring torque ∝ θ → θ ∝ I (linear)." },
-        { q: "Radial magnetic field in a moving coil galvanometer is used to:", o: ["make torque independent of coil orientation","decrease sensitivity","increase resistance","stop current"], a: "A", e: "Radial field makes torque always maximum and independent of angle." },
-        { q: "Soft iron core in a moving coil galvanometer is used to:", o: ["decrease magnetic field","increase magnetic field and make it radial","increase resistance","decrease torque"], a: "B", e: "Soft iron core strengthens field and makes it radial." },
-        { q: "Damping in a moving coil galvanometer is provided by:", o: ["air friction only","eddy currents in metal frame","spring","magnet"], a: "B", e: "Eddy currents in metal frame damp oscillations." },
-        { q: "Hall voltage across a conductor of thickness t, current I in magnetic field B is:", o: ["IB/(net)","I/(neBt)","neIB/t","IBt/(ne)"], a: "A", e: "V_H = IB/(n e t)." },
-        { q: "Sign of Hall voltage helps to determine:", o: ["type of charge carriers","mass of electron","resistance of wire","current direction only"], a: "A", e: "Hall sign → electrons or holes." },
-        { q: "Hall effect is used to measure:", o: ["carrier concentration","temperature only","EMF of cell","capacitance"], a: "A", e: "Used to determine n and mobility." },
-        { q: "For positive charge carriers, Hall voltage polarity is:", o: ["same as for electrons","opposite to that for electrons","always zero","infinite"], a: "B", e: "Positive carriers give opposite Hall sign." },
-        { q: "Magnetic dipole moment of a revolving electron is:", o: ["evr/2","evr","2evr","ev/r"], a: "A", e: "μ = evr/2." },
-        { q: "Bohr magneton is equal to:", o: ["eh/(4πm)","eh/(2πm)","eh/m","e/(4πmh)"], a: "A", e: "μ_B = eh/(4πm)." },
-        { q: "Torque on a magnetic dipole of moment M⃗ in magnetic field B⃗ is:", o: ["M⃗ × B⃗","M⃗ · B⃗","MB","M/B"], a: "A", e: "τ = M⃗ × B⃗." },
-        { q: "Potential energy of a magnetic dipole in uniform magnetic field is:", o: ["+M·B","−M·B","MB²","zero"], a: "B", e: "U = −M⃗ · B⃗." },
-        { q: "Work done in rotating a magnetic dipole from θ = 0° to θ = 180° in uniform field B is:", o: ["MB","2MB","zero","MB/2"], a: "B", e: "W = MB(1−cos180°) = 2MB." },
-        { q: "For a distant point, a current loop behaves as:", o: ["electric dipole","magnetic dipole","monopole","capacitor"], a: "B", e: "Current loop → magnetic dipole field at large distance." },
-        { q: "Voltage sensitivity of a moving coil galvanometer is:", o: ["NAB/(kG)","NABG/k","kG/NAB","NABkG"], a: "A", e: "Voltage sensitivity = NAB/(kG)." },
-        { q: "A galvanometer has G = 50 Ω and Ig = 1 mA. To convert it into 10 A ammeter, shunt resistance is about:", o: ["0.005 Ω","0.5 Ω","5 Ω","50 Ω"], a: "A", e: "S = IgG/(I−Ig) ≈ 10⁻³×50/10 = 0.005 Ω." },
-        { q: "A galvanometer has G = 50 Ω and Ig = 1 mA. To convert it into 10 V voltmeter, series resistance is about:", o: ["9950 Ω","9500 Ω","5000 Ω","10000 Ω"], a: "A", e: "R = G(V/Vg −1), Vg=IgG=0.05V → R≈50(200−1)=9950 Ω." },
-        { q: "Maximum kinetic energy of a charged particle in a cyclotron of radius R is:", o: ["q²B²R²/(2m)","qBR/m","qB²R²/(2m)","q²B²R²/m"], a: "A", e: "K_max = q²B²R²/(2m)." },
-        { q: "Ratio of cyclotron frequencies of α-particle and proton is:", o: ["1 : 2","2 : 1","1 : 4","4 : 1"], a: "A", e: "f ∝ q/m → α/proton = 1/2." },
-        { q: "Ratio of radii of α-particle and proton with same kinetic energy in same magnetic field is:", o: ["1 : 1","1 : 2","2 : 1","1 : 4"], a: "A", e: "r = √(2mK)/qB → α/proton = √4/2 = 1." },
-        { q: "Magnetic field at centre of a circular arc of 3/4 of a circle of radius R is:", o: ["3μ₀I/(8R)","μ₀I/(2R)","3μ₀I/(4R)","μ₀I/(8R)"], a: "A", e: "θ = 3π/2 → B = μ₀Iθ/(4πR) = 3μ₀I/(8R)." },
-        { q: "An electron moves at 30° to magnetic field B. Magnetic force on it is:", o: ["evB","evB/2","evB√3/2","zero"], a: "B", e: "F = evB sin30° = evB/2." },
-        { q: "Pitch of helical path of a charged particle in magnetic field is:", o: ["v cosθ × T","v sinθ × T","v × T","vT/sinθ"], a: "A", e: "Pitch = velocity component along B × time period = v cosθ T." },
-        { q: "Magnetic field lines:", o: ["start at north pole and end at south pole only","form closed loops","intersect each other","are always straight"], a: "B", e: "Magnetic field lines form closed continuous loops." },
-        { q: "Magnetic monopole:", o: ["exists in nature","does not exist","exists in magnets","exists in electrons"], a: "B", e: "Isolated magnetic monopoles do not exist." },
-        { q: "A current loop placed in a non-uniform magnetic field experiences:", o: ["only torque","net force and torque","neither force nor torque","only force"], a: "B", e: "Non-uniform B → unequal forces → net force + torque." },
-        { q: "A moving coil galvanometer converted to ammeter has resistance:", o: ["increased","decreased","same","infinite"], a: "B", e: "Shunt in parallel decreases effective resistance." }
-      ]
+  "ch4": {
+    "title": "Ch 4 – Moving Charges & Magnetism",
+    "questions": [
+      {
+        "q": "Magnetic force on a moving charge is zero when angle between velocity and magnetic field is:",
+        "o": [
+          "0° or 180°",
+          "90°",
+          "45°",
+          "60°"
+        ],
+        "a": "A",
+        "e": "F = qvB sinθ = 0 when θ = 0° or 180°."
+      },
+      {
+        "q": "A charged particle enters a uniform magnetic field perpendicular to it. Its path is:",
+        "o": [
+          "Straight line",
+          "Circle",
+          "Parabola",
+          "Helix"
+        ],
+        "a": "B",
+        "e": "v ⊥ B → magnetic force provides centripetal force → circle."
+      },
+      {
+        "q": "A proton and an α-particle enter same magnetic field perpendicularly with same velocity. Ratio of radii is:",
+        "o": [
+          "1 : 2",
+          "1 : 4",
+          "2 : 1",
+          "1 : 1"
+        ],
+        "a": "A",
+        "e": "r = mv/qB → r_p/r_α = (m/e)/(4m/2e) = 1/2."
+      },
+      {
+        "q": "If kinetic energy of a charged particle moving perpendicular to magnetic field is doubled, radius of path becomes:",
+        "o": [
+          "same",
+          "√2 times",
+          "2 times",
+          "4 times"
+        ],
+        "a": "B",
+        "e": "r ∝ √K → radius becomes √2 times."
+      },
+      {
+        "q": "If momentum of a charged particle in magnetic field is doubled, radius of circular path:",
+        "o": [
+          "halves",
+          "same",
+          "doubles",
+          "four times"
+        ],
+        "a": "C",
+        "e": "r = p/qB → p doubled → r doubled."
+      },
+      {
+        "q": "Time period of revolution of a charged particle in uniform magnetic field depends on:",
+        "o": [
+          "speed",
+          "radius",
+          "q/m and B",
+          "mass only"
+        ],
+        "a": "C",
+        "e": "T = 2πm/qB → depends on q/m and B."
+      },
+      {
+        "q": "Cyclotron frequency of a charged particle is:",
+        "o": [
+          "qB/2πm",
+          "2πm/qB",
+          "qB/m",
+          "mv/qB"
+        ],
+        "a": "A",
+        "e": "f = qB/(2πm)."
+      },
+      {
+        "q": "A cyclotron cannot accelerate:",
+        "o": [
+          "proton",
+          "α-particle",
+          "electron",
+          "neutron"
+        ],
+        "a": "D",
+        "e": "Neutron is neutral → cannot be accelerated by electric field."
+      },
+      {
+        "q": "In a velocity selector, charged particle goes undeflected when:",
+        "o": [
+          "v = E/B",
+          "v = EB",
+          "v = B/E",
+          "v = E²/B"
+        ],
+        "a": "A",
+        "e": "Electric force balances magnetic force: qE = qvB → v = E/B."
+      },
+      {
+        "q": "An electron accelerated through potential V enters perpendicular magnetic field B. Radius of path is:",
+        "o": [
+          "√(2mV/eB²)",
+          "√(2meV)/B",
+          "√(2mV)/eB",
+          "mV/eB"
+        ],
+        "a": "A",
+        "e": "r = √(2mV/eB²)."
+      },
+      {
+        "q": "Magnetic force does no work on a moving charged particle because:",
+        "o": [
+          "force is zero",
+          "force is always perpendicular to velocity",
+          "charge is small",
+          "field is uniform"
+        ],
+        "a": "B",
+        "e": "F ⊥ v → W = F·v = 0."
+      },
+      {
+        "q": "Kinetic energy of a charged particle moving in a uniform magnetic field:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains constant",
+          "becomes zero"
+        ],
+        "a": "C",
+        "e": "Magnetic force does no work → KE constant."
+      },
+      {
+        "q": "Direction of magnetic force on a positive charge moving in magnetic field is given by:",
+        "o": [
+          "Fleming's left hand rule",
+          "Fleming's right hand rule",
+          "Lenz's law",
+          "Ohm's law"
+        ],
+        "a": "A",
+        "e": "Fleming's left hand rule gives force direction on moving charge/current."
+      },
+      {
+        "q": "For a negative charge moving in magnetic field, magnetic force direction is:",
+        "o": [
+          "same as positive charge",
+          "opposite to positive charge",
+          "perpendicular to both only",
+          "zero"
+        ],
+        "a": "B",
+        "e": "F = q(v × B); negative q reverses direction."
+      },
+      {
+        "q": "A charged particle moving parallel to magnetic field experiences force:",
+        "o": [
+          "maximum",
+          "zero",
+          "qvB",
+          "qvB/2"
+        ],
+        "a": "B",
+        "e": "v ∥ B → sinθ = 0 → F = 0."
+      },
+      {
+        "q": "A charge at rest in a magnetic field experiences force:",
+        "o": [
+          "qvB",
+          "zero",
+          "qE",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "v = 0 → F = 0."
+      },
+      {
+        "q": "Magnetic force on a moving charge is maximum when velocity is:",
+        "o": [
+          "parallel to B",
+          "antiparallel to B",
+          "perpendicular to B",
+          "at 30° to B"
+        ],
+        "a": "C",
+        "e": "F = qvB sinθ; max at θ = 90°."
+      },
+      {
+        "q": "SI unit of specific charge q/m is:",
+        "o": [
+          "C/kg",
+          "kg/C",
+          "C·kg",
+          "N/C"
+        ],
+        "a": "A",
+        "e": "Specific charge unit = C/kg."
+      },
+      {
+        "q": "Magnetic rigidity of a charged particle is given by:",
+        "o": [
+          "p/qB",
+          "qB/p",
+          "pB/q",
+          "q/pB"
+        ],
+        "a": "A",
+        "e": "Rigidity = p/qB (radius of path)."
+      },
+      {
+        "q": "Ratio of q/m for α-particle to proton is:",
+        "o": [
+          "1 : 2",
+          "2 : 1",
+          "1 : 4",
+          "4 : 1"
+        ],
+        "a": "A",
+        "e": "α: q/m = 2e/4m = e/2m; proton: e/m → ratio 1:2."
+      },
+      {
+        "q": "Magnetic field due to an infinitely long straight wire carrying current I at distance r is:",
+        "o": [
+          "μ₀I/(2πr)",
+          "μ₀I/(4πr)",
+          "μ₀I/(2r)",
+          "μ₀I r/(2π)"
+        ],
+        "a": "A",
+        "e": "B = μ₀I/(2πr)."
+      },
+      {
+        "q": "Magnetic field at the centre of a circular loop of radius R carrying current I is:",
+        "o": [
+          "μ₀I/(2R)",
+          "μ₀I/(4πR)",
+          "μ₀I/(2πR)",
+          "μ₀I R/2"
+        ],
+        "a": "A",
+        "e": "B = μ₀I/(2R)."
+      },
+      {
+        "q": "Magnetic field on the axis of a circular loop of radius R, current I, at distance x from centre is:",
+        "o": [
+          "μ₀IR²/(2(R²+x²)^(3/2))",
+          "μ₀I/(2R)",
+          "μ₀I/(2πx)",
+          "μ₀IR/(2x²)"
+        ],
+        "a": "A",
+        "e": "B_axis = μ₀IR²/[2(R²+x²)^(3/2)]."
+      },
+      {
+        "q": "Magnetic field at a point near one end of a semi-infinite straight wire at perpendicular distance r is:",
+        "o": [
+          "μ₀I/(4πr)",
+          "μ₀I/(2πr)",
+          "μ₀I/(πr)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Semi-infinite wire: B = μ₀I/(4πr)."
+      },
+      {
+        "q": "Magnetic field at the centre of a circular arc of radius R subtending angle θ (radian) is:",
+        "o": [
+          "μ₀Iθ/(4πR)",
+          "μ₀I/(2R)",
+          "μ₀Iθ/(2R)",
+          "μ₀I/(4πRθ)"
+        ],
+        "a": "A",
+        "e": "B = μ₀Iθ/(4πR)."
+      },
+      {
+        "q": "Magnetic field at the centre of a semicircular current loop of radius R is:",
+        "o": [
+          "μ₀I/(4R)",
+          "μ₀I/(2R)",
+          "μ₀I/(2πR)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Half of full loop → μ₀I/(4R)."
+      },
+      {
+        "q": "A point lies on the axis of a straight current carrying wire. Magnetic field at that point is:",
+        "o": [
+          "maximum",
+          "zero",
+          "μ₀I/2πr",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "dl ∥ r → dl × r = 0 → B = 0."
+      },
+      {
+        "q": "According to Biot-Savart law, magnetic field dB is proportional to:",
+        "o": [
+          "dl/r",
+          "dl/r²",
+          "dl²/r",
+          "r/dl²"
+        ],
+        "a": "B",
+        "e": "dB ∝ I dl sinθ / r²."
+      },
+      {
+        "q": "Direction of magnetic field around a straight current carrying wire is given by:",
+        "o": [
+          "Right hand thumb rule",
+          "Fleming's left hand rule",
+          "Lenz's law",
+          "Ampere's law"
+        ],
+        "a": "A",
+        "e": "Right hand thumb rule gives B direction around straight wire."
+      },
+      {
+        "q": "Value of permeability of free space μ₀ is:",
+        "o": [
+          "4π × 10⁻⁷ T·m/A",
+          "8.85 × 10⁻¹² F/m",
+          "9 × 10⁹ N·m²/C²",
+          "1.6 × 10⁻¹⁹ C"
+        ],
+        "a": "A",
+        "e": "μ₀ = 4π × 10⁻⁷ T·m/A."
+      },
+      {
+        "q": "Magnetic field inside a toroid of N turns, radius r, current I is:",
+        "o": [
+          "μ₀NI/(2πr)",
+          "μ₀NI/(2r)",
+          "μ₀I/(2πr)",
+          "μ₀NI r"
+        ],
+        "a": "A",
+        "e": "B = μ₀NI/(2πr)."
+      },
+      {
+        "q": "Magnetic field inside a long solenoid with n turns per unit length is:",
+        "o": [
+          "μ₀nI",
+          "μ₀nI/2",
+          "μ₀I/(2πn)",
+          "μ₀n²I"
+        ],
+        "a": "A",
+        "e": "B = μ₀nI."
+      },
+      {
+        "q": "Magnetic field at the end of a long solenoid is:",
+        "o": [
+          "μ₀nI",
+          "μ₀nI/2",
+          "2μ₀nI",
+          "zero"
+        ],
+        "a": "B",
+        "e": "At end → half of central value = μ₀nI/2."
+      },
+      {
+        "q": "Force per unit length between two long parallel wires carrying currents I₁ and I₂ separated by d is:",
+        "o": [
+          "μ₀I₁I₂/(2πd)",
+          "μ₀I₁I₂/(4πd)",
+          "μ₀(I₁+I₂)/(2πd)",
+          "μ₀I₁I₂ d/2π"
+        ],
+        "a": "A",
+        "e": "F/L = μ₀I₁I₂/(2πd)."
+      },
+      {
+        "q": "Two parallel wires carrying currents in same direction:",
+        "o": [
+          "attract each other",
+          "repel each other",
+          "no force",
+          "rotate"
+        ],
+        "a": "A",
+        "e": "Same direction currents → attractive force."
+      },
+      {
+        "q": "Two parallel wires carrying currents in opposite directions:",
+        "o": [
+          "attract",
+          "repel",
+          "no force",
+          "both attract and repel"
+        ],
+        "a": "B",
+        "e": "Opposite currents → repulsive force."
+      },
+      {
+        "q": "The ampere is defined on the basis of:",
+        "o": [
+          "force between two parallel current carrying wires",
+          "charge on electron",
+          "Ohm's law",
+          "Faraday's law"
+        ],
+        "a": "A",
+        "e": "1 A defined from force per metre between two long parallel wires."
+      },
+      {
+        "q": "Two long parallel wires carry equal currents in opposite directions. Magnetic field at midpoint is:",
+        "o": [
+          "zero",
+          "μ₀I/(πd)",
+          "μ₀I/(2πd)",
+          "2μ₀I/d"
+        ],
+        "a": "B",
+        "e": "Fields add: B = 2 × μ₀I/(2π(d/2)) = μ₀I/(πd)."
+      },
+      {
+        "q": "Two long parallel wires carry equal currents in same direction. Magnetic field at midpoint is:",
+        "o": [
+          "zero",
+          "μ₀I/(πd)",
+          "μ₀I/(2πd)",
+          "2μ₀I/d"
+        ],
+        "a": "A",
+        "e": "Equal and opposite fields cancel → B = 0."
+      },
+      {
+        "q": "Magnetic field at the centre of a circular current loop is directed:",
+        "o": [
+          "along plane of loop",
+          "perpendicular to plane of loop",
+          "radially outward",
+          "along radius"
+        ],
+        "a": "B",
+        "e": "B is normal to the plane of loop."
+      },
+      {
+        "q": "Magnetic field lines around a straight current carrying wire are:",
+        "o": [
+          "straight lines parallel to wire",
+          "concentric circles",
+          "radial lines",
+          "elliptical"
+        ],
+        "a": "B",
+        "e": "B lines are concentric circles around wire."
+      },
+      {
+        "q": "Magnetic field due to a current element at a point along the line of element is:",
+        "o": [
+          "maximum",
+          "zero",
+          "μ₀I/2πr",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "dl ∥ r → sinθ = 0 → dB = 0."
+      },
+      {
+        "q": "For a circular loop, if radius is increased keeping current same, magnetic field at centre:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes infinite"
+        ],
+        "a": "B",
+        "e": "B = μ₀I/2R → R increases → B decreases."
+      },
+      {
+        "q": "If current in a circular loop is doubled, magnetic field at centre:",
+        "o": [
+          "halves",
+          "same",
+          "doubles",
+          "four times"
+        ],
+        "a": "C",
+        "e": "B ∝ I → doubled."
+      },
+      {
+        "q": "If radius of a circular current loop is halved, magnetic field at centre:",
+        "o": [
+          "halves",
+          "same",
+          "doubles",
+          "four times"
+        ],
+        "a": "C",
+        "e": "B ∝ 1/R → halved radius → doubled B."
+      },
+      {
+        "q": "1 tesla is equal to:",
+        "o": [
+          "1 N/(A·m)",
+          "1 N·A/m",
+          "1 A/(N·m)",
+          "1 Wb·m"
+        ],
+        "a": "A",
+        "e": "1 T = 1 N/(A·m)."
+      },
+      {
+        "q": "1 gauss is equal to:",
+        "o": [
+          "10⁻⁴ T",
+          "10⁴ T",
+          "10⁻² T",
+          "1 T"
+        ],
+        "a": "A",
+        "e": "1 gauss = 10⁻⁴ tesla."
+      },
+      {
+        "q": "Ampere's circuital law is:",
+        "o": [
+          "∮B⃗·dl⃗ = μ₀I_enclosed",
+          "∮E⃗·dl⃗ = q/ε₀",
+          "∮B⃗·dA⃗ = 0",
+          "∮B⃗·dl⃗ = μ₀I/r"
+        ],
+        "a": "A",
+        "e": "∮B·dl = μ₀I_enclosed."
+      },
+      {
+        "q": "Ampere's circuital law is valid for:",
+        "o": [
+          "only circular paths",
+          "any closed path",
+          "only straight paths",
+          "only solenoid"
+        ],
+        "a": "B",
+        "e": "Valid for any closed path."
+      },
+      {
+        "q": "Magnetic field inside a hollow current carrying cylindrical conductor (no current inside cavity) is:",
+        "o": [
+          "zero",
+          "μ₀I/2πr",
+          "μ₀Ir/2πR²",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "No enclosed current inside → B = 0."
+      },
+      {
+        "q": "Magnetic field outside a long cylindrical conductor carrying uniform current I at distance r>R is:",
+        "o": [
+          "μ₀I/(2πr)",
+          "μ₀Ir/(2πR²)",
+          "μ₀I/(2R)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Outside behaves like line current: B = μ₀I/(2πr)."
+      },
+      {
+        "q": "Magnetic field inside a solid cylindrical conductor of radius R carrying uniform current I at r<R is:",
+        "o": [
+          "μ₀I/(2πr)",
+          "μ₀Ir/(2πR²)",
+          "μ₀I/(2R)",
+          "zero"
+        ],
+        "a": "B",
+        "e": "B = μ₀Ir/(2πR²)."
+      },
+      {
+        "q": "Inside a long solenoid, magnetic field is:",
+        "o": [
+          "zero",
+          "uniform",
+          "maximum at ends",
+          "radial"
+        ],
+        "a": "B",
+        "e": "Uniform and parallel to axis inside long solenoid."
+      },
+      {
+        "q": "Magnetic field outside an ideal toroid is:",
+        "o": [
+          "zero",
+          "μ₀NI/2πr",
+          "μ₀nI",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "Outside toroid, enclosed current = 0 → B = 0."
+      },
+      {
+        "q": "Ampere's circuital law is most useful when current distribution has:",
+        "o": [
+          "no symmetry",
+          "high symmetry",
+          "random shape",
+          "only point charges"
+        ],
+        "a": "B",
+        "e": "Useful for symmetric current distributions."
+      },
+      {
+        "q": "For a closed loop enclosing no current, ∮B⃗·dl⃗ is:",
+        "o": [
+          "μ₀I",
+          "zero",
+          "infinite",
+          "negative"
+        ],
+        "a": "B",
+        "e": "No enclosed current → line integral zero."
+      },
+      {
+        "q": "Force on a straight conductor of length L carrying current I in magnetic field B at angle θ is:",
+        "o": [
+          "BIL sinθ",
+          "BIL cosθ",
+          "BIL tanθ",
+          "BIL"
+        ],
+        "a": "A",
+        "e": "F = BIL sinθ."
+      },
+      {
+        "q": "Force on a current carrying conductor is maximum when it is:",
+        "o": [
+          "parallel to B",
+          "perpendicular to B",
+          "at 45° to B",
+          "antiparallel"
+        ],
+        "a": "B",
+        "e": "F = BIL sinθ max at θ = 90°."
+      },
+      {
+        "q": "Force on a current carrying conductor parallel to magnetic field is:",
+        "o": [
+          "BIL",
+          "zero",
+          "BIL/2",
+          "2BIL"
+        ],
+        "a": "B",
+        "e": "θ = 0 → sinθ = 0 → F = 0."
+      },
+      {
+        "q": "Force on a semicircular wire of radius R carrying current I in uniform magnetic field B (plane perpendicular to B) is:",
+        "o": [
+          "BIR",
+          "2BIR",
+          "πBIR",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Effective length = diameter = 2R → F = 2BIR."
+      },
+      {
+        "q": "Net force on a closed current loop placed in uniform magnetic field is:",
+        "o": [
+          "zero",
+          "BIL",
+          "2BIL",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "Vector sum of forces on closed loop = 0 in uniform B."
+      },
+      {
+        "q": "Torque on a rectangular current loop of N turns, area A, current I in field B at angle θ is:",
+        "o": [
+          "NIAB sinθ",
+          "NIAB cosθ",
+          "NIAB tanθ",
+          "NIAB"
+        ],
+        "a": "A",
+        "e": "τ = NIAB sinθ."
+      },
+      {
+        "q": "Torque on a current loop is maximum when angle between normal and magnetic field is:",
+        "o": [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        "a": "C",
+        "e": "τ = NIAB sinθ max at θ = 90°."
+      },
+      {
+        "q": "SI unit of magnetic dipole moment is:",
+        "o": [
+          "A·m²",
+          "A/m",
+          "T·m",
+          "N/A"
+        ],
+        "a": "A",
+        "e": "Magnetic moment unit = A·m²."
+      },
+      {
+        "q": "Moving coil galvanometer works on the principle of:",
+        "o": [
+          "torque on current loop in magnetic field",
+          "electromagnetic induction",
+          "Hall effect",
+          "thermoelectric effect"
+        ],
+        "a": "A",
+        "e": "Galvanometer → torque on current carrying coil."
+      },
+      {
+        "q": "In a moving coil galvanometer, restoring torque is proportional to:",
+        "o": [
+          "current",
+          "deflection θ",
+          "magnetic field",
+          "area"
+        ],
+        "a": "B",
+        "e": "Restoring torque ∝ θ (spring)."
+      },
+      {
+        "q": "Current sensitivity of a moving coil galvanometer is:",
+        "o": [
+          "NAB/k",
+          "k/NAB",
+          "NABk",
+          "N/kAB"
+        ],
+        "a": "A",
+        "e": "θ/I = NAB/k."
+      },
+      {
+        "q": "A galvanometer is converted into a voltmeter by connecting:",
+        "o": [
+          "low resistance in series",
+          "high resistance in series",
+          "low resistance in parallel",
+          "high resistance in parallel"
+        ],
+        "a": "B",
+        "e": "High resistance in series → voltmeter."
+      },
+      {
+        "q": "A galvanometer is converted into an ammeter by connecting:",
+        "o": [
+          "low resistance in series",
+          "low resistance in parallel",
+          "high resistance in series",
+          "high resistance in parallel"
+        ],
+        "a": "B",
+        "e": "Low resistance shunt in parallel → ammeter."
+      },
+      {
+        "q": "Shunt resistance S for converting galvanometer (G, Ig) to ammeter range I is:",
+        "o": [
+          "IgG/(I−Ig)",
+          "G(I−Ig)/Ig",
+          "IgG/(I+Ig)",
+          "G/I"
+        ],
+        "a": "A",
+        "e": "S = IgG/(I−Ig)."
+      },
+      {
+        "q": "Series resistance R for converting galvanometer (G, Vg) to voltmeter range V is:",
+        "o": [
+          "G(V/Vg−1)",
+          "G(Vg/V−1)",
+          "GV/Vg",
+          "G/(V−Vg)"
+        ],
+        "a": "A",
+        "e": "R = G(V/Vg − 1)."
+      },
+      {
+        "q": "Resistance of an ideal voltmeter is:",
+        "o": [
+          "zero",
+          "finite",
+          "infinite",
+          "negative"
+        ],
+        "a": "C",
+        "e": "Ideal voltmeter → infinite resistance."
+      },
+      {
+        "q": "The scale of a moving coil galvanometer is uniform because:",
+        "o": [
+          "torque ∝ θ",
+          "torque ∝ I",
+          "torque ∝ I²",
+          "torque ∝ B²"
+        ],
+        "a": "B",
+        "e": "Torque ∝ I and restoring torque ∝ θ → θ ∝ I (linear)."
+      },
+      {
+        "q": "Radial magnetic field in a moving coil galvanometer is used to:",
+        "o": [
+          "make torque independent of coil orientation",
+          "decrease sensitivity",
+          "increase resistance",
+          "stop current"
+        ],
+        "a": "A",
+        "e": "Radial field makes torque always maximum and independent of angle."
+      },
+      {
+        "q": "Soft iron core in a moving coil galvanometer is used to:",
+        "o": [
+          "decrease magnetic field",
+          "increase magnetic field and make it radial",
+          "increase resistance",
+          "decrease torque"
+        ],
+        "a": "B",
+        "e": "Soft iron core strengthens field and makes it radial."
+      },
+      {
+        "q": "Damping in a moving coil galvanometer is provided by:",
+        "o": [
+          "air friction only",
+          "eddy currents in metal frame",
+          "spring",
+          "magnet"
+        ],
+        "a": "B",
+        "e": "Eddy currents in metal frame damp oscillations."
+      },
+      {
+        "q": "Hall voltage across a conductor of thickness t, current I in magnetic field B is:",
+        "o": [
+          "IB/(net)",
+          "I/(neBt)",
+          "neIB/t",
+          "IBt/(ne)"
+        ],
+        "a": "A",
+        "e": "V_H = IB/(n e t)."
+      },
+      {
+        "q": "Sign of Hall voltage helps to determine:",
+        "o": [
+          "type of charge carriers",
+          "mass of electron",
+          "resistance of wire",
+          "current direction only"
+        ],
+        "a": "A",
+        "e": "Hall sign → electrons or holes."
+      },
+      {
+        "q": "Hall effect is used to measure:",
+        "o": [
+          "carrier concentration",
+          "temperature only",
+          "EMF of cell",
+          "capacitance"
+        ],
+        "a": "A",
+        "e": "Used to determine n and mobility."
+      },
+      {
+        "q": "For positive charge carriers, Hall voltage polarity is:",
+        "o": [
+          "same as for electrons",
+          "opposite to that for electrons",
+          "always zero",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Positive carriers give opposite Hall sign."
+      },
+      {
+        "q": "Magnetic dipole moment of a revolving electron is:",
+        "o": [
+          "evr/2",
+          "evr",
+          "2evr",
+          "ev/r"
+        ],
+        "a": "A",
+        "e": "μ = evr/2."
+      },
+      {
+        "q": "Bohr magneton is equal to:",
+        "o": [
+          "eh/(4πm)",
+          "eh/(2πm)",
+          "eh/m",
+          "e/(4πmh)"
+        ],
+        "a": "A",
+        "e": "μ_B = eh/(4πm)."
+      },
+      {
+        "q": "Torque on a magnetic dipole of moment M⃗ in magnetic field B⃗ is:",
+        "o": [
+          "M⃗ × B⃗",
+          "M⃗ · B⃗",
+          "MB",
+          "M/B"
+        ],
+        "a": "A",
+        "e": "τ = M⃗ × B⃗."
+      },
+      {
+        "q": "Potential energy of a magnetic dipole in uniform magnetic field is:",
+        "o": [
+          "+M·B",
+          "−M·B",
+          "MB²",
+          "zero"
+        ],
+        "a": "B",
+        "e": "U = −M⃗ · B⃗."
+      },
+      {
+        "q": "Work done in rotating a magnetic dipole from θ = 0° to θ = 180° in uniform field B is:",
+        "o": [
+          "MB",
+          "2MB",
+          "zero",
+          "MB/2"
+        ],
+        "a": "B",
+        "e": "W = MB(1−cos180°) = 2MB."
+      },
+      {
+        "q": "For a distant point, a current loop behaves as:",
+        "o": [
+          "electric dipole",
+          "magnetic dipole",
+          "monopole",
+          "capacitor"
+        ],
+        "a": "B",
+        "e": "Current loop → magnetic dipole field at large distance."
+      },
+      {
+        "q": "Voltage sensitivity of a moving coil galvanometer is:",
+        "o": [
+          "NAB/(kG)",
+          "NABG/k",
+          "kG/NAB",
+          "NABkG"
+        ],
+        "a": "A",
+        "e": "Voltage sensitivity = NAB/(kG)."
+      },
+      {
+        "q": "A galvanometer has G = 50 Ω and Ig = 1 mA. To convert it into 10 A ammeter, shunt resistance is about:",
+        "o": [
+          "0.005 Ω",
+          "0.5 Ω",
+          "5 Ω",
+          "50 Ω"
+        ],
+        "a": "A",
+        "e": "S = IgG/(I−Ig) ≈ 10⁻³×50/10 = 0.005 Ω."
+      },
+      {
+        "q": "A galvanometer has G = 50 Ω and Ig = 1 mA. To convert it into 10 V voltmeter, series resistance is about:",
+        "o": [
+          "9950 Ω",
+          "9500 Ω",
+          "5000 Ω",
+          "10000 Ω"
+        ],
+        "a": "A",
+        "e": "R = G(V/Vg −1), Vg=IgG=0.05V → R≈50(200−1)=9950 Ω."
+      },
+      {
+        "q": "Maximum kinetic energy of a charged particle in a cyclotron of radius R is:",
+        "o": [
+          "q²B²R²/(2m)",
+          "qBR/m",
+          "qB²R²/(2m)",
+          "q²B²R²/m"
+        ],
+        "a": "A",
+        "e": "K_max = q²B²R²/(2m)."
+      },
+      {
+        "q": "Ratio of cyclotron frequencies of α-particle and proton is:",
+        "o": [
+          "1 : 2",
+          "2 : 1",
+          "1 : 4",
+          "4 : 1"
+        ],
+        "a": "A",
+        "e": "f ∝ q/m → α/proton = 1/2."
+      },
+      {
+        "q": "Ratio of radii of α-particle and proton with same kinetic energy in same magnetic field is:",
+        "o": [
+          "1 : 1",
+          "1 : 2",
+          "2 : 1",
+          "1 : 4"
+        ],
+        "a": "A",
+        "e": "r = √(2mK)/qB → α/proton = √4/2 = 1."
+      },
+      {
+        "q": "Magnetic field at centre of a circular arc of 3/4 of a circle of radius R is:",
+        "o": [
+          "3μ₀I/(8R)",
+          "μ₀I/(2R)",
+          "3μ₀I/(4R)",
+          "μ₀I/(8R)"
+        ],
+        "a": "A",
+        "e": "θ = 3π/2 → B = μ₀Iθ/(4πR) = 3μ₀I/(8R)."
+      },
+      {
+        "q": "An electron moves at 30° to magnetic field B. Magnetic force on it is:",
+        "o": [
+          "evB",
+          "evB/2",
+          "evB√3/2",
+          "zero"
+        ],
+        "a": "B",
+        "e": "F = evB sin30° = evB/2."
+      },
+      {
+        "q": "Pitch of helical path of a charged particle in magnetic field is:",
+        "o": [
+          "v cosθ × T",
+          "v sinθ × T",
+          "v × T",
+          "vT/sinθ"
+        ],
+        "a": "A",
+        "e": "Pitch = velocity component along B × time period = v cosθ T."
+      },
+      {
+        "q": "Magnetic field lines:",
+        "o": [
+          "start at north pole and end at south pole only",
+          "form closed loops",
+          "intersect each other",
+          "are always straight"
+        ],
+        "a": "B",
+        "e": "Magnetic field lines form closed continuous loops."
+      },
+      {
+        "q": "Magnetic monopole:",
+        "o": [
+          "exists in nature",
+          "does not exist",
+          "exists in magnets",
+          "exists in electrons"
+        ],
+        "a": "B",
+        "e": "Isolated magnetic monopoles do not exist."
+      },
+      {
+        "q": "A current loop placed in a non-uniform magnetic field experiences:",
+        "o": [
+          "only torque",
+          "net force and torque",
+          "neither force nor torque",
+          "only force"
+        ],
+        "a": "B",
+        "e": "Non-uniform B → unequal forces → net force + torque."
+      },
+      {
+        "q": "A moving coil galvanometer converted to ammeter has resistance:",
+        "o": [
+          "increased",
+          "decreased",
+          "same",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Shunt in parallel decreases effective resistance."
+      },
+      {
+        "q": "Charged particle at 60° to B. Force:",
+        "o": [
+          "qvB",
+          "qvB/2",
+          "qvB√3/2",
+          "zero"
+        ],
+        "a": "C",
+        "e": "F = qvB sin60°."
+      }
+    ]
   },
-
-  ch5: {
-    title: "Ch 5 – Magnetism & Matter",
-    questions: [
-        { q: "Magnetic field lines always form:", o: ["open curves","closed continuous loops","straight lines","radial lines"], a: "B", e: "Magnetic field lines form closed loops (no monopoles)." },
-        { q: "Isolated magnetic monopoles:", o: ["exist in nature","do not exist","exist in bar magnets","exist in electrons"], a: "B", e: "Magnetic monopoles do not exist; poles always occur in pairs." },
-        { q: "A bar magnet is cut into two equal halves perpendicular to its length. Each part is:", o: ["a monopole","a new dipole with reduced moment","non-magnetic","demagnetised"], a: "B", e: "Each half becomes an independent dipole with smaller moment." },
-        { q: "A bar magnet is cut into n equal parts along its length. Moment of each piece:", o: ["M","M/n","nM","M/n²"], a: "B", e: "Parallel cut → moment of each piece M/n." },
-        { q: "A bar magnet is cut into n equal parts transverse to its length. Moment of each piece:", o: ["M","M/n","nM","M/n²"], a: "B", e: "Transverse cut → each piece has moment M/n." },
-        { q: "Magnetic moment of a bar magnet depends on:", o: ["pole strength and length only","mass and volume","color","temperature only"], a: "A", e: "M = m × 2l (pole strength × magnetic length)." },
-        { q: "Magnetic length of a magnet is related to its geometrical length L by:", o: ["L_m = L","L_m = 5L/6","L_m = 6L/5","L_m = L/2"], a: "B", e: "Magnetic length ≈ 5/6 of geometrical length." },
-        { q: "SI unit of magnetic pole strength is:", o: ["A·m","A/m","A·m²","T"], a: "A", e: "Pole strength → A·m." },
-        { q: "Magnetic field due to a short bar magnet on its axial line at distance r is:", o: ["μ₀(2M)/(4πr³)","μ₀M/(4πr³)","μ₀M/(4πr²)","μ₀M/(2πr)"], a: "A", e: "B_axial = μ₀·2M/(4πr³)." },
-        { q: "Magnetic field due to a short bar magnet on its equatorial line at distance r is:", o: ["μ₀(2M)/(4πr³)","μ₀M/(4πr³)","μ₀M/(4πr²)","zero"], a: "B", e: "B_eq = μ₀M/(4πr³)." },
-        { q: "Ratio of axial to equatorial field of a short bar magnet at the same distance:", o: ["1:1","1:2","2:1","4:1"], a: "C", e: "B_axial : B_eq = 2 : 1." },
-        { q: "Magnetic field at a point on the axial line of a bar magnet is directed:", o: ["along M","opposite to M","perpendicular to M","zero"], a: "A", e: "On axial line, B is along magnetic moment." },
-        { q: "Magnetic field at a point on equatorial line of bar magnet is directed:", o: ["along M","opposite to M","perpendicular to M","zero"], a: "B", e: "On equatorial line, B is opposite to magnetic moment." },
-        { q: "Torque on a bar magnet of moment M placed in field B at angle θ with field is:", o: ["MB sinθ","MB cosθ","MB tanθ","zero"], a: "A", e: "τ = MB sinθ." },
-        { q: "Torque on a magnet is maximum when angle between M and B is:", o: ["0°","45°","90°","180°"], a: "C", e: "τ = MB sinθ max at 90°." },
-        { q: "Potential energy of a bar magnet in uniform field is minimum when:", o: ["M aligned with B","M opposite to B","M perpendicular to B","never"], a: "A", e: "U = −MB cosθ; min (−MB) at θ = 0°." },
-        { q: "Work done in rotating a magnet from θ = 0° to θ = 90° is:", o: ["MB","2MB","zero","MB/2"], a: "A", e: "W = MB(1−cos90°) = MB." },
-        { q: "Work done in rotating a magnet from θ = 0° to θ = 180° is:", o: ["MB","2MB","zero","MB/2"], a: "B", e: "W = MB(1−cos180°) = 2MB." },
-        { q: "Time period of oscillation of a magnet in horizontal field B_H is:", o: ["2π√(I/MB_H)","2π√(MB_H/I)","2π√(I/M)","2π√(MB_H)"], a: "A", e: "T = 2π√(I/MB_H)." },
-        { q: "If moment of inertia of a suspended magnet is doubled keeping other factors same, time period becomes:", o: ["same","√2 times","2 times","half"], a: "B", e: "T ∝ √I → T becomes √2 T." },
-        { q: "If magnetic moment of a magnet is quadrupled, its time period of oscillation:", o: ["halves","doubles","4 times","same"], a: "A", e: "T ∝ 1/√M → 4× M → T/2." },
-        { q: "Vibration magnetometer is used to compare:", o: ["magnetic moments of two magnets","electrical resistances","capacitances","masses"], a: "A", e: "Vibration magnetometer compares M of two magnets." },
-        { q: "Two magnets with moments M₁ and M₂ have same moment of inertia and same field B_H. Ratio of time periods T₁/T₂:", o: ["√(M₁/M₂)","√(M₂/M₁)","M₁/M₂","M₂/M₁"], a: "B", e: "T ∝ 1/√M → T₁/T₂ = √(M₂/M₁)." },
-        { q: "Tangent law relates B (external field) and B_H as:", o: ["B = B_H tanθ","B = B_H cosθ","B = B_H sinθ","B = B_H cotθ"], a: "A", e: "Tangent law: B = B_H tanθ." },
-        { q: "Magnetic potential due to a magnetic pole of strength m at distance r is:", o: ["μ₀m/(4πr)","μ₀m/(4πr²)","μ₀m/(4πr³)","zero"], a: "A", e: "V_m = μ₀m/(4πr)." },
-        { q: "Magnetic potential due to a dipole at point on equatorial line is:", o: ["zero","μ₀M/(4πr²)","μ₀M/(4πr³)","2μ₀M/(4πr²)"], a: "A", e: "Equatorial magnetic potential is zero." },
-        { q: "Magnetic potential on the axis of a short dipole is:", o: ["μ₀M/(4πr²)","μ₀M/(4πr³)","2μ₀M/(4πr²)","zero"], a: "A", e: "V_axial = μ₀M/(4πr²)." },
-        { q: "Neutral point is a point where:", o: ["magnet's field adds to earth's B_H","magnet's field cancels earth's B_H","field is maximum","field is zero due to magnet only"], a: "B", e: "At neutral point, magnet's field exactly cancels B_H." },
-        { q: "Number of neutral points on equatorial line of a bar magnet placed with N pointing North:", o: ["zero","one","two","infinite"], a: "C", e: "Two neutral points, symmetrically on either side of magnet." },
-        { q: "A magnet is placed with its N-pole pointing geographic North. Neutral points lie:", o: ["on axial line","on equatorial line","at both poles","inside magnet"], a: "B", e: "Neutral points on equatorial line when N → North." },
-        { q: "A magnet is placed with its N-pole pointing geographic South. Neutral points lie:", o: ["on equatorial line","on axial line","at poles","inside magnet"], a: "B", e: "Neutral points on axial line (N→South, so axial)." },
-        { q: "Magnetic length is the distance between:", o: ["two geometric ends","the two effective poles","centre and pole","two neutral points"], a: "B", e: "Magnetic length = distance between effective poles." },
-        { q: "Gauss A position corresponds to:", o: ["broadside-on position","end-on position","centre of magnet","neutral point"], a: "B", e: "Gauss A position = end-on (axial) position." },
-        { q: "Gauss B position corresponds to:", o: ["end-on position","broadside-on (equatorial) position","pole","neutral point"], a: "B", e: "Gauss B position = broadside-on (equatorial)." },
-        { q: "At end-on position, magnet field is:", o: ["along M","opposite to M","perpendicular to M","zero"], a: "A", e: "End-on (axial): B along magnetic moment." },
-        { q: "At broadside-on position, magnet field is:", o: ["along M","opposite to M","perpendicular to M","zero"], a: "B", e: "Broadside-on (equatorial): B opposite to M." },
-        { q: "A bar magnet is placed inside a uniform magnetic field. Net force on it is:", o: ["zero","MB","2MB","qE"], a: "A", e: "Uniform field → net force zero, torque τ=MB sinθ." },
-        { q: "A bar magnet placed in a non-uniform magnetic field experiences:", o: ["only torque","net force and torque","neither","only force"], a: "B", e: "Non-uniform field → unequal forces → net force + torque." },
-        { q: "A magnet of moment M is broken into two equal halves along its axis. The moments of parts are:", o: ["M, M","M/2, M/2","2M, 2M","0, 0"], a: "B", e: "Parallel cut → each piece has M/2." },
-        { q: "A bar magnet has length 10 cm and pole strength 20 A·m. Its magnetic moment is:", o: ["2 A·m²","20 A·m²","200 A·m²","0.2 A·m²"], a: "A", e: "M = m × 2l ≈ 20 × 0.1 = 2 A·m²." },
-        { q: "Earth's magnetic field at surface is of order:", o: ["10⁻⁵ T","10⁻¹⁰ T","1 T","10² T"], a: "A", e: "Earth's field ≈ 10⁻⁵ T (0.5 gauss)." },
-        { q: "Angle between geographic meridian and magnetic meridian is called:", o: ["dip","declination","horizontal component","inclination"], a: "B", e: "Declination (angle between the two meridians)." },
-        { q: "Angle made by earth's total magnetic field with horizontal is:", o: ["declination","angle of dip","azimuth","magnetic moment"], a: "B", e: "Angle of dip (inclination)." },
-        { q: "At magnetic equator, angle of dip is:", o: ["0°","45°","90°","180°"], a: "A", e: "At magnetic equator, B is horizontal → δ = 0°." },
-        { q: "At magnetic poles, angle of dip is:", o: ["0°","45°","90°","180°"], a: "C", e: "At poles, B is vertical → δ = 90°." },
-        { q: "Relation between B, B_H and dip δ is:", o: ["B_H = B cosδ","B_H = B sinδ","B_H = B tanδ","B_H = B/cosδ"], a: "A", e: "B_H = B cosδ." },
-        { q: "Relation between B, B_V and dip δ is:", o: ["B_V = B cosδ","B_V = B sinδ","B_V = B tanδ","B_V = B/cosδ"], a: "B", e: "B_V = B sinδ." },
-        { q: "Relation between B, B_H and B_V is:", o: ["B² = B_H² + B_V²","B = B_H + B_V","B² = B_H² − B_V²","B = B_H − B_V"], a: "A", e: "B² = B_H² + B_V²." },
-        { q: "If B_H = B_V at a place, angle of dip there is:", o: ["0°","30°","45°","90°"], a: "C", e: "tanδ = B_V/B_H = 1 → δ = 45°." },
-        { q: "At a place where dip is 60° and B_H is 3 × 10⁻⁵ T, total field B is:", o: ["3 × 10⁻⁵ T","6 × 10⁻⁵ T","3√2 × 10⁻⁵ T","2 × 10⁻⁵ T"], a: "B", e: "B = B_H/cos60° = 3×10⁻⁵/0.5 = 6×10⁻⁵ T." },
-        { q: "At a place, B_H = 0.4 G, B_V = 0.3 G. Total field B is:", o: ["0.5 G","0.7 G","0.1 G","0.25 G"], a: "A", e: "B = √(0.4² + 0.3²) = 0.5 G." },
-        { q: "Earth's horizontal component is zero at:", o: ["equator","magnetic poles","mid-latitude","tropics"], a: "B", e: "At poles, field is vertical → B_H = 0." },
-        { q: "Earth's vertical component is zero at:", o: ["magnetic poles","magnetic equator","mid-latitude","north pole"], a: "B", e: "At magnetic equator, field is horizontal → B_V = 0." },
-        { q: "The elements of earth's magnetism are:", o: ["declination, dip, B_H","B_H, B_V, B","B, M, τ","only dip"], a: "A", e: "Three elements: declination, dip, horizontal component." },
-        { q: "Magnetic susceptibility χ is defined as:", o: ["M/H","H/M","μ/H","H/μ"], a: "A", e: "χ = M/H (intensity of magnetisation / magnetising field)." },
-        { q: "SI unit of magnetic susceptibility is:", o: ["no unit (dimensionless)","A/m","T","H"], a: "A", e: "χ is dimensionless." },
-        { q: "Susceptibility of a diamagnetic material is:", o: ["small negative","small positive","large positive","infinite"], a: "A", e: "Diamagnetic: χ small negative." },
-        { q: "Susceptibility of a paramagnetic material is:", o: ["small negative","small positive","large positive","zero"], a: "B", e: "Paramagnetic: χ small positive." },
-        { q: "Susceptibility of a ferromagnetic material is:", o: ["small negative","small positive","large positive","zero"], a: "C", e: "Ferromagnetic: χ large positive." },
-        { q: "Relative permeability of diamagnetic material is:", o: ["slightly less than 1","slightly more than 1","very large","zero"], a: "A", e: "Diamagnetic: μr slightly < 1." },
-        { q: "Relative permeability of paramagnetic material is:", o: ["slightly less than 1","slightly more than 1","very large","zero"], a: "B", e: "Paramagnetic: μr slightly > 1." },
-        { q: "Relative permeability of ferromagnetic material is:", o: ["slightly less than 1","slightly more than 1","very large (>>1)","zero"], a: "C", e: "Ferromagnetic: μr >> 1." },
-        { q: "Diamagnetic substances are:", o: ["weakly attracted by magnet","weakly repelled by magnet","strongly attracted","strongly repelled"], a: "B", e: "Diamagnetic → weakly repelled." },
-        { q: "Paramagnetic substances are:", o: ["weakly repelled","weakly attracted","strongly attracted","neutral"], a: "B", e: "Paramagnetic → weakly attracted." },
-        { q: "Ferromagnetic substances are:", o: ["weakly repelled","weakly attracted","strongly attracted","neutral"], a: "C", e: "Ferromagnetic → strongly attracted." },
-        { q: "Which of the following is diamagnetic?", o: ["Water","Aluminium","Iron","Nickel"], a: "A", e: "Water is diamagnetic." },
-        { q: "Which of the following is paramagnetic?", o: ["Copper","Aluminium","Iron","Nickel"], a: "B", e: "Aluminium is paramagnetic." },
-        { q: "Which of the following is ferromagnetic?", o: ["Copper","Water","Cobalt","Bismuth"], a: "C", e: "Cobalt is ferromagnetic." },
-        { q: "Magnetic susceptibility of a diamagnetic material does not depend on:", o: ["temperature","field strength","field direction","shape"], a: "A", e: "χ_dia is almost temperature-independent." },
-        { q: "Curie's law for paramagnetic material states χ ∝", o: ["T","1/T","T²","1/T²"], a: "B", e: "χ = C/T (Curie's law)." },
-        { q: "Curie temperature is the temperature above which:", o: ["ferromagnetic becomes paramagnetic","paramagnetic becomes diamagnetic","diamagnetic becomes paramagnetic","substance becomes superconductor"], a: "A", e: "Above Curie temp, ferromagnetic → paramagnetic." },
-        { q: "At Curie temperature, susceptibility of a ferromagnetic material:", o: ["becomes infinite","drops sharply","remains constant","is zero"], a: "B", e: "At Curie point, ferromagnetism disappears; χ drops sharply." },
-        { q: "Hysteresis loop area represents:", o: ["energy lost per cycle per unit volume","magnetic moment","resistivity","susceptibility"], a: "A", e: "Area of hysteresis loop = energy dissipated per cycle per unit volume." },
-        { q: "Retentivity of a material is indicated by:", o: ["residual magnetism when H = 0","maximum H","slope of loop","area of loop"], a: "A", e: "Retentivity = residual magnetisation when external field is removed." },
-        { q: "Coercivity of a material is:", o: ["residual magnetism","reverse field needed to demagnetise","slope of loop","area of loop"], a: "B", e: "Coercivity = reverse H to reduce M to zero." },
-        { q: "For permanent magnets, we want:", o: ["high retentivity and high coercivity","low retentivity and low coercivity","high retentivity, low coercivity","low retentivity, high coercivity"], a: "A", e: "Permanent magnet: high retentivity + high coercivity." },
-        { q: "For electromagnets (soft iron cores), we want:", o: ["high retentivity, high coercivity","low retentivity, low coercivity","high retentivity, low coercivity","low retentivity, high coercivity"], a: "B", e: "Soft iron: low retentivity, low coercivity." },
-        { q: "Which material is best for electromagnet cores?", o: ["Steel","Soft iron","Alnico","Cobalt"], a: "B", e: "Soft iron: low coercivity → easy magnetisation." },
-        { q: "Which material is best for permanent magnets?", o: ["Soft iron","Steel or Alnico","Pure iron","Nickel only"], a: "B", e: "Steel/Alnico: high coercivity and retentivity." },
-        { q: "Magnetic domains exist in:", o: ["diamagnetic materials","paramagnetic materials","ferromagnetic materials","all materials"], a: "C", e: "Ferromagnetic materials have domains." },
-        { q: "In an unmagnetised ferromagnetic material, domains are:", o: ["all aligned","randomly oriented","opposite","zero"], a: "B", e: "Randomly oriented → net magnetisation zero." },
-        { q: "When a ferromagnetic material is magnetised, domains:", o: ["align in direction of external field","randomise","disappear","reverse permanently"], a: "A", e: "Domains align with applied field → net magnetisation." },
-        { q: "On heating a ferromagnetic material above its Curie point, domains:", o: ["grow larger","break up and material becomes paramagnetic","align strongly","reverse"], a: "B", e: "Thermal agitation breaks domain order → paramagnetic." },
-        { q: "Magnetic moment of a magnet is M. If it is bent into a semicircle, its new moment:", o: ["M","2M/π","πM","M/2"], a: "B", e: "Effective chord length 2R; new M = 2M/π." },
-        { q: "If a magnet is bent into a full circle, its magnetic moment is:", o: ["M","M/2","2M","zero"], a: "D", e: "Complete circle → poles coincide → M = 0." },
-        { q: "Magnetic field due to a solenoid is similar to that of:", o: ["a bar magnet","a point charge","an electric dipole","a straight wire"], a: "A", e: "Solenoid field resembles bar magnet field." },
-        { q: "The N-pole of a freely suspended bar magnet points towards:", o: ["geographic North","geographic South","east","west"], a: "A", e: "Earth's geographic north behaves like magnetic south pole; magnet's N points geographic north." },
-        { q: "The S-pole of a magnet placed on earth's surface points towards:", o: ["geographic North","geographic South","east","west"], a: "B", e: "S-pole points geographic south." },
-        { q: "Earth's geographic North pole behaves like a:", o: ["magnetic north pole","magnetic south pole","magnetic monopole","non-magnetic region"], a: "B", e: "Geographic north acts as magnetic south pole." },
-        { q: "A magnet of moment M is placed in field B at angle θ = 60° from B. Torque is:", o: ["MB/2","MB√3/2","MB","zero"], a: "B", e: "τ = MB sin60° = MB√3/2." },
-        { q: "A magnet of moment 2 A·m² is placed in field 5 T at 30°. Torque:", o: ["5 N·m","10 N·m","2 N·m","20 N·m"], a: "A", e: "τ = MB sin30° = 2×5×0.5 = 5 N·m." },
-        { q: "Two magnets of moments M and 2M are placed end-to-end along the same axis. Resultant moment:", o: ["M","2M","3M","M/3"], a: "C", e: "End-to-end → moments add → 3M." },
-        { q: "Two magnets of moments M and 2M placed antiparallel along same axis. Resultant moment:", o: ["M","2M","3M","M/3"], a: "A", e: "Antiparallel → difference → M." },
-        { q: "Magnetic moment of a uniformly magnetised cylinder is:", o: ["magnetisation × volume","magnetisation/volume","magnetisation × area","magnetisation × length"], a: "A", e: "M = intensity × volume." },
-        { q: "Intensity of magnetisation is defined as:", o: ["magnetic moment per unit volume","magnetic moment per unit area","pole strength per unit length","field per unit charge"], a: "A", e: "M_intensity = M/V → A/m." },
-        { q: "Unit of intensity of magnetisation is:", o: ["A/m","A·m","A·m²","T"], a: "A", e: "Intensity of magnetisation → A/m." },
-        { q: "Magnetic flux density B is related to H and M (intensity) by:", o: ["B = μ₀(H + M)","B = μ₀H","B = μ₀M","B = H/μ₀"], a: "A", e: "B = μ₀(H + M)." },
-        { q: "Relation between μ, μ₀ and χ is:", o: ["μ = μ₀(1 + χ)","μ = μ₀(1 − χ)","μ = μ₀ + χ","μ = μ₀/χ"], a: "A", e: "μ = μ₀(1 + χ) = μr μ₀." }
-      ]
+  "ch5": {
+    "title": "Ch 5 – Magnetism & Matter",
+    "questions": [
+      {
+        "q": "Magnetic field lines always form:",
+        "o": [
+          "open curves",
+          "closed continuous loops",
+          "straight lines",
+          "radial lines"
+        ],
+        "a": "B",
+        "e": "Magnetic field lines form closed loops (no monopoles)."
+      },
+      {
+        "q": "Isolated magnetic monopoles:",
+        "o": [
+          "exist in nature",
+          "do not exist",
+          "exist in bar magnets",
+          "exist in electrons"
+        ],
+        "a": "B",
+        "e": "Magnetic monopoles do not exist; poles always occur in pairs."
+      },
+      {
+        "q": "A bar magnet is cut into two equal halves perpendicular to its length. Each part is:",
+        "o": [
+          "a monopole",
+          "a new dipole with reduced moment",
+          "non-magnetic",
+          "demagnetised"
+        ],
+        "a": "B",
+        "e": "Each half becomes an independent dipole with smaller moment."
+      },
+      {
+        "q": "A bar magnet is cut into n equal parts along its length. Moment of each piece:",
+        "o": [
+          "M",
+          "M/n",
+          "nM",
+          "M/n²"
+        ],
+        "a": "B",
+        "e": "Parallel cut → moment of each piece M/n."
+      },
+      {
+        "q": "A bar magnet is cut into n equal parts transverse to its length. Moment of each piece:",
+        "o": [
+          "M",
+          "M/n",
+          "nM",
+          "M/n²"
+        ],
+        "a": "B",
+        "e": "Transverse cut → each piece has moment M/n."
+      },
+      {
+        "q": "Magnetic moment of a bar magnet depends on:",
+        "o": [
+          "pole strength and length only",
+          "mass and volume",
+          "color",
+          "temperature only"
+        ],
+        "a": "A",
+        "e": "M = m × 2l (pole strength × magnetic length)."
+      },
+      {
+        "q": "Magnetic length of a magnet is related to its geometrical length L by:",
+        "o": [
+          "L_m = L",
+          "L_m = 5L/6",
+          "L_m = 6L/5",
+          "L_m = L/2"
+        ],
+        "a": "B",
+        "e": "Magnetic length ≈ 5/6 of geometrical length."
+      },
+      {
+        "q": "SI unit of magnetic pole strength is:",
+        "o": [
+          "A·m",
+          "A/m",
+          "A·m²",
+          "T"
+        ],
+        "a": "A",
+        "e": "Pole strength → A·m."
+      },
+      {
+        "q": "Magnetic field due to a short bar magnet on its axial line at distance r is:",
+        "o": [
+          "μ₀(2M)/(4πr³)",
+          "μ₀M/(4πr³)",
+          "μ₀M/(4πr²)",
+          "μ₀M/(2πr)"
+        ],
+        "a": "A",
+        "e": "B_axial = μ₀·2M/(4πr³)."
+      },
+      {
+        "q": "Magnetic field due to a short bar magnet on its equatorial line at distance r is:",
+        "o": [
+          "μ₀(2M)/(4πr³)",
+          "μ₀M/(4πr³)",
+          "μ₀M/(4πr²)",
+          "zero"
+        ],
+        "a": "B",
+        "e": "B_eq = μ₀M/(4πr³)."
+      },
+      {
+        "q": "Ratio of axial to equatorial field of a short bar magnet at the same distance:",
+        "o": [
+          "1:1",
+          "1:2",
+          "2:1",
+          "4:1"
+        ],
+        "a": "C",
+        "e": "B_axial : B_eq = 2 : 1."
+      },
+      {
+        "q": "Magnetic field at a point on the axial line of a bar magnet is directed:",
+        "o": [
+          "along M",
+          "opposite to M",
+          "perpendicular to M",
+          "zero"
+        ],
+        "a": "A",
+        "e": "On axial line, B is along magnetic moment."
+      },
+      {
+        "q": "Magnetic field at a point on equatorial line of bar magnet is directed:",
+        "o": [
+          "along M",
+          "opposite to M",
+          "perpendicular to M",
+          "zero"
+        ],
+        "a": "B",
+        "e": "On equatorial line, B is opposite to magnetic moment."
+      },
+      {
+        "q": "Torque on a bar magnet of moment M placed in field B at angle θ with field is:",
+        "o": [
+          "MB sinθ",
+          "MB cosθ",
+          "MB tanθ",
+          "zero"
+        ],
+        "a": "A",
+        "e": "τ = MB sinθ."
+      },
+      {
+        "q": "Torque on a magnet is maximum when angle between M and B is:",
+        "o": [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        "a": "C",
+        "e": "τ = MB sinθ max at 90°."
+      },
+      {
+        "q": "Potential energy of a bar magnet in uniform field is minimum when:",
+        "o": [
+          "M aligned with B",
+          "M opposite to B",
+          "M perpendicular to B",
+          "never"
+        ],
+        "a": "A",
+        "e": "U = −MB cosθ; min (−MB) at θ = 0°."
+      },
+      {
+        "q": "Work done in rotating a magnet from θ = 0° to θ = 90° is:",
+        "o": [
+          "MB",
+          "2MB",
+          "zero",
+          "MB/2"
+        ],
+        "a": "A",
+        "e": "W = MB(1−cos90°) = MB."
+      },
+      {
+        "q": "Work done in rotating a magnet from θ = 0° to θ = 180° is:",
+        "o": [
+          "MB",
+          "2MB",
+          "zero",
+          "MB/2"
+        ],
+        "a": "B",
+        "e": "W = MB(1−cos180°) = 2MB."
+      },
+      {
+        "q": "Time period of oscillation of a magnet in horizontal field B_H is:",
+        "o": [
+          "2π√(I/MB_H)",
+          "2π√(MB_H/I)",
+          "2π√(I/M)",
+          "2π√(MB_H)"
+        ],
+        "a": "A",
+        "e": "T = 2π√(I/MB_H)."
+      },
+      {
+        "q": "If moment of inertia of a suspended magnet is doubled keeping other factors same, time period becomes:",
+        "o": [
+          "same",
+          "√2 times",
+          "2 times",
+          "half"
+        ],
+        "a": "B",
+        "e": "T ∝ √I → T becomes √2 T."
+      },
+      {
+        "q": "If magnetic moment of a magnet is quadrupled, its time period of oscillation:",
+        "o": [
+          "halves",
+          "doubles",
+          "4 times",
+          "same"
+        ],
+        "a": "A",
+        "e": "T ∝ 1/√M → 4× M → T/2."
+      },
+      {
+        "q": "Vibration magnetometer is used to compare:",
+        "o": [
+          "magnetic moments of two magnets",
+          "electrical resistances",
+          "capacitances",
+          "masses"
+        ],
+        "a": "A",
+        "e": "Vibration magnetometer compares M of two magnets."
+      },
+      {
+        "q": "Two magnets with moments M₁ and M₂ have same moment of inertia and same field B_H. Ratio of time periods T₁/T₂:",
+        "o": [
+          "√(M₁/M₂)",
+          "√(M₂/M₁)",
+          "M₁/M₂",
+          "M₂/M₁"
+        ],
+        "a": "B",
+        "e": "T ∝ 1/√M → T₁/T₂ = √(M₂/M₁)."
+      },
+      {
+        "q": "Tangent law relates B (external field) and B_H as:",
+        "o": [
+          "B = B_H tanθ",
+          "B = B_H cosθ",
+          "B = B_H sinθ",
+          "B = B_H cotθ"
+        ],
+        "a": "A",
+        "e": "Tangent law: B = B_H tanθ."
+      },
+      {
+        "q": "Magnetic potential due to a magnetic pole of strength m at distance r is:",
+        "o": [
+          "μ₀m/(4πr)",
+          "μ₀m/(4πr²)",
+          "μ₀m/(4πr³)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "V_m = μ₀m/(4πr)."
+      },
+      {
+        "q": "Magnetic potential due to a dipole at point on equatorial line is:",
+        "o": [
+          "zero",
+          "μ₀M/(4πr²)",
+          "μ₀M/(4πr³)",
+          "2μ₀M/(4πr²)"
+        ],
+        "a": "A",
+        "e": "Equatorial magnetic potential is zero."
+      },
+      {
+        "q": "Magnetic potential on the axis of a short dipole is:",
+        "o": [
+          "μ₀M/(4πr²)",
+          "μ₀M/(4πr³)",
+          "2μ₀M/(4πr²)",
+          "zero"
+        ],
+        "a": "A",
+        "e": "V_axial = μ₀M/(4πr²)."
+      },
+      {
+        "q": "Neutral point is a point where:",
+        "o": [
+          "magnet's field adds to earth's B_H",
+          "magnet's field cancels earth's B_H",
+          "field is maximum",
+          "field is zero due to magnet only"
+        ],
+        "a": "B",
+        "e": "At neutral point, magnet's field exactly cancels B_H."
+      },
+      {
+        "q": "Number of neutral points on equatorial line of a bar magnet placed with N pointing North:",
+        "o": [
+          "zero",
+          "one",
+          "two",
+          "infinite"
+        ],
+        "a": "C",
+        "e": "Two neutral points, symmetrically on either side of magnet."
+      },
+      {
+        "q": "A magnet is placed with its N-pole pointing geographic North. Neutral points lie:",
+        "o": [
+          "on axial line",
+          "on equatorial line",
+          "at both poles",
+          "inside magnet"
+        ],
+        "a": "B",
+        "e": "Neutral points on equatorial line when N → North."
+      },
+      {
+        "q": "A magnet is placed with its N-pole pointing geographic South. Neutral points lie:",
+        "o": [
+          "on equatorial line",
+          "on axial line",
+          "at poles",
+          "inside magnet"
+        ],
+        "a": "B",
+        "e": "Neutral points on axial line (N→South, so axial)."
+      },
+      {
+        "q": "Magnetic length is the distance between:",
+        "o": [
+          "two geometric ends",
+          "the two effective poles",
+          "centre and pole",
+          "two neutral points"
+        ],
+        "a": "B",
+        "e": "Magnetic length = distance between effective poles."
+      },
+      {
+        "q": "Gauss A position corresponds to:",
+        "o": [
+          "broadside-on position",
+          "end-on position",
+          "centre of magnet",
+          "neutral point"
+        ],
+        "a": "B",
+        "e": "Gauss A position = end-on (axial) position."
+      },
+      {
+        "q": "Gauss B position corresponds to:",
+        "o": [
+          "end-on position",
+          "broadside-on (equatorial) position",
+          "pole",
+          "neutral point"
+        ],
+        "a": "B",
+        "e": "Gauss B position = broadside-on (equatorial)."
+      },
+      {
+        "q": "At end-on position, magnet field is:",
+        "o": [
+          "along M",
+          "opposite to M",
+          "perpendicular to M",
+          "zero"
+        ],
+        "a": "A",
+        "e": "End-on (axial): B along magnetic moment."
+      },
+      {
+        "q": "At broadside-on position, magnet field is:",
+        "o": [
+          "along M",
+          "opposite to M",
+          "perpendicular to M",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Broadside-on (equatorial): B opposite to M."
+      },
+      {
+        "q": "A bar magnet is placed inside a uniform magnetic field. Net force on it is:",
+        "o": [
+          "zero",
+          "MB",
+          "2MB",
+          "qE"
+        ],
+        "a": "A",
+        "e": "Uniform field → net force zero, torque τ=MB sinθ."
+      },
+      {
+        "q": "A bar magnet placed in a non-uniform magnetic field experiences:",
+        "o": [
+          "only torque",
+          "net force and torque",
+          "neither",
+          "only force"
+        ],
+        "a": "B",
+        "e": "Non-uniform field → unequal forces → net force + torque."
+      },
+      {
+        "q": "A magnet of moment M is broken into two equal halves along its axis. The moments of parts are:",
+        "o": [
+          "M, M",
+          "M/2, M/2",
+          "2M, 2M",
+          "0, 0"
+        ],
+        "a": "B",
+        "e": "Parallel cut → each piece has M/2."
+      },
+      {
+        "q": "A bar magnet has length 10 cm and pole strength 20 A·m. Its magnetic moment is:",
+        "o": [
+          "2 A·m²",
+          "20 A·m²",
+          "200 A·m²",
+          "0.2 A·m²"
+        ],
+        "a": "A",
+        "e": "M = m × 2l ≈ 20 × 0.1 = 2 A·m²."
+      },
+      {
+        "q": "Earth's magnetic field at surface is of order:",
+        "o": [
+          "10⁻⁵ T",
+          "10⁻¹⁰ T",
+          "1 T",
+          "10² T"
+        ],
+        "a": "A",
+        "e": "Earth's field ≈ 10⁻⁵ T (0.5 gauss)."
+      },
+      {
+        "q": "Angle between geographic meridian and magnetic meridian is called:",
+        "o": [
+          "dip",
+          "declination",
+          "horizontal component",
+          "inclination"
+        ],
+        "a": "B",
+        "e": "Declination (angle between the two meridians)."
+      },
+      {
+        "q": "Angle made by earth's total magnetic field with horizontal is:",
+        "o": [
+          "declination",
+          "angle of dip",
+          "azimuth",
+          "magnetic moment"
+        ],
+        "a": "B",
+        "e": "Angle of dip (inclination)."
+      },
+      {
+        "q": "At magnetic equator, angle of dip is:",
+        "o": [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        "a": "A",
+        "e": "At magnetic equator, B is horizontal → δ = 0°."
+      },
+      {
+        "q": "At magnetic poles, angle of dip is:",
+        "o": [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        "a": "C",
+        "e": "At poles, B is vertical → δ = 90°."
+      },
+      {
+        "q": "Relation between B, B_H and dip δ is:",
+        "o": [
+          "B_H = B cosδ",
+          "B_H = B sinδ",
+          "B_H = B tanδ",
+          "B_H = B/cosδ"
+        ],
+        "a": "A",
+        "e": "B_H = B cosδ."
+      },
+      {
+        "q": "Relation between B, B_V and dip δ is:",
+        "o": [
+          "B_V = B cosδ",
+          "B_V = B sinδ",
+          "B_V = B tanδ",
+          "B_V = B/cosδ"
+        ],
+        "a": "B",
+        "e": "B_V = B sinδ."
+      },
+      {
+        "q": "Relation between B, B_H and B_V is:",
+        "o": [
+          "B² = B_H² + B_V²",
+          "B = B_H + B_V",
+          "B² = B_H² − B_V²",
+          "B = B_H − B_V"
+        ],
+        "a": "A",
+        "e": "B² = B_H² + B_V²."
+      },
+      {
+        "q": "If B_H = B_V at a place, angle of dip there is:",
+        "o": [
+          "0°",
+          "30°",
+          "45°",
+          "90°"
+        ],
+        "a": "C",
+        "e": "tanδ = B_V/B_H = 1 → δ = 45°."
+      },
+      {
+        "q": "At a place where dip is 60° and B_H is 3 × 10⁻⁵ T, total field B is:",
+        "o": [
+          "3 × 10⁻⁵ T",
+          "6 × 10⁻⁵ T",
+          "3√2 × 10⁻⁵ T",
+          "2 × 10⁻⁵ T"
+        ],
+        "a": "B",
+        "e": "B = B_H/cos60° = 3×10⁻⁵/0.5 = 6×10⁻⁵ T."
+      },
+      {
+        "q": "At a place, B_H = 0.4 G, B_V = 0.3 G. Total field B is:",
+        "o": [
+          "0.5 G",
+          "0.7 G",
+          "0.1 G",
+          "0.25 G"
+        ],
+        "a": "A",
+        "e": "B = √(0.4² + 0.3²) = 0.5 G."
+      },
+      {
+        "q": "Earth's horizontal component is zero at:",
+        "o": [
+          "equator",
+          "magnetic poles",
+          "mid-latitude",
+          "tropics"
+        ],
+        "a": "B",
+        "e": "At poles, field is vertical → B_H = 0."
+      },
+      {
+        "q": "Earth's vertical component is zero at:",
+        "o": [
+          "magnetic poles",
+          "magnetic equator",
+          "mid-latitude",
+          "north pole"
+        ],
+        "a": "B",
+        "e": "At magnetic equator, field is horizontal → B_V = 0."
+      },
+      {
+        "q": "The elements of earth's magnetism are:",
+        "o": [
+          "declination, dip, B_H",
+          "B_H, B_V, B",
+          "B, M, τ",
+          "only dip"
+        ],
+        "a": "A",
+        "e": "Three elements: declination, dip, horizontal component."
+      },
+      {
+        "q": "Magnetic susceptibility χ is defined as:",
+        "o": [
+          "M/H",
+          "H/M",
+          "μ/H",
+          "H/μ"
+        ],
+        "a": "A",
+        "e": "χ = M/H (intensity of magnetisation / magnetising field)."
+      },
+      {
+        "q": "SI unit of magnetic susceptibility is:",
+        "o": [
+          "no unit (dimensionless)",
+          "A/m",
+          "T",
+          "H"
+        ],
+        "a": "A",
+        "e": "χ is dimensionless."
+      },
+      {
+        "q": "Susceptibility of a diamagnetic material is:",
+        "o": [
+          "small negative",
+          "small positive",
+          "large positive",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "Diamagnetic: χ small negative."
+      },
+      {
+        "q": "Susceptibility of a paramagnetic material is:",
+        "o": [
+          "small negative",
+          "small positive",
+          "large positive",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Paramagnetic: χ small positive."
+      },
+      {
+        "q": "Susceptibility of a ferromagnetic material is:",
+        "o": [
+          "small negative",
+          "small positive",
+          "large positive",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Ferromagnetic: χ large positive."
+      },
+      {
+        "q": "Relative permeability of diamagnetic material is:",
+        "o": [
+          "slightly less than 1",
+          "slightly more than 1",
+          "very large",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Diamagnetic: μr slightly < 1."
+      },
+      {
+        "q": "Relative permeability of paramagnetic material is:",
+        "o": [
+          "slightly less than 1",
+          "slightly more than 1",
+          "very large",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Paramagnetic: μr slightly > 1."
+      },
+      {
+        "q": "Relative permeability of ferromagnetic material is:",
+        "o": [
+          "slightly less than 1",
+          "slightly more than 1",
+          "very large (>>1)",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Ferromagnetic: μr >> 1."
+      },
+      {
+        "q": "Diamagnetic substances are:",
+        "o": [
+          "weakly attracted by magnet",
+          "weakly repelled by magnet",
+          "strongly attracted",
+          "strongly repelled"
+        ],
+        "a": "B",
+        "e": "Diamagnetic → weakly repelled."
+      },
+      {
+        "q": "Paramagnetic substances are:",
+        "o": [
+          "weakly repelled",
+          "weakly attracted",
+          "strongly attracted",
+          "neutral"
+        ],
+        "a": "B",
+        "e": "Paramagnetic → weakly attracted."
+      },
+      {
+        "q": "Ferromagnetic substances are:",
+        "o": [
+          "weakly repelled",
+          "weakly attracted",
+          "strongly attracted",
+          "neutral"
+        ],
+        "a": "C",
+        "e": "Ferromagnetic → strongly attracted."
+      },
+      {
+        "q": "Which of the following is diamagnetic?",
+        "o": [
+          "Water",
+          "Aluminium",
+          "Iron",
+          "Nickel"
+        ],
+        "a": "A",
+        "e": "Water is diamagnetic."
+      },
+      {
+        "q": "Which of the following is paramagnetic?",
+        "o": [
+          "Copper",
+          "Aluminium",
+          "Iron",
+          "Nickel"
+        ],
+        "a": "B",
+        "e": "Aluminium is paramagnetic."
+      },
+      {
+        "q": "Which of the following is ferromagnetic?",
+        "o": [
+          "Copper",
+          "Water",
+          "Cobalt",
+          "Bismuth"
+        ],
+        "a": "C",
+        "e": "Cobalt is ferromagnetic."
+      },
+      {
+        "q": "Magnetic susceptibility of a diamagnetic material does not depend on:",
+        "o": [
+          "temperature",
+          "field strength",
+          "field direction",
+          "shape"
+        ],
+        "a": "A",
+        "e": "χ_dia is almost temperature-independent."
+      },
+      {
+        "q": "Curie's law for paramagnetic material states χ ∝",
+        "o": [
+          "T",
+          "1/T",
+          "T²",
+          "1/T²"
+        ],
+        "a": "B",
+        "e": "χ = C/T (Curie's law)."
+      },
+      {
+        "q": "Curie temperature is the temperature above which:",
+        "o": [
+          "ferromagnetic becomes paramagnetic",
+          "paramagnetic becomes diamagnetic",
+          "diamagnetic becomes paramagnetic",
+          "substance becomes superconductor"
+        ],
+        "a": "A",
+        "e": "Above Curie temp, ferromagnetic → paramagnetic."
+      },
+      {
+        "q": "At Curie temperature, susceptibility of a ferromagnetic material:",
+        "o": [
+          "becomes infinite",
+          "drops sharply",
+          "remains constant",
+          "is zero"
+        ],
+        "a": "B",
+        "e": "At Curie point, ferromagnetism disappears; χ drops sharply."
+      },
+      {
+        "q": "Hysteresis loop area represents:",
+        "o": [
+          "energy lost per cycle per unit volume",
+          "magnetic moment",
+          "resistivity",
+          "susceptibility"
+        ],
+        "a": "A",
+        "e": "Area of hysteresis loop = energy dissipated per cycle per unit volume."
+      },
+      {
+        "q": "Retentivity of a material is indicated by:",
+        "o": [
+          "residual magnetism when H = 0",
+          "maximum H",
+          "slope of loop",
+          "area of loop"
+        ],
+        "a": "A",
+        "e": "Retentivity = residual magnetisation when external field is removed."
+      },
+      {
+        "q": "Coercivity of a material is:",
+        "o": [
+          "residual magnetism",
+          "reverse field needed to demagnetise",
+          "slope of loop",
+          "area of loop"
+        ],
+        "a": "B",
+        "e": "Coercivity = reverse H to reduce M to zero."
+      },
+      {
+        "q": "For permanent magnets, we want:",
+        "o": [
+          "high retentivity and high coercivity",
+          "low retentivity and low coercivity",
+          "high retentivity, low coercivity",
+          "low retentivity, high coercivity"
+        ],
+        "a": "A",
+        "e": "Permanent magnet: high retentivity + high coercivity."
+      },
+      {
+        "q": "For electromagnets (soft iron cores), we want:",
+        "o": [
+          "high retentivity, high coercivity",
+          "low retentivity, low coercivity",
+          "high retentivity, low coercivity",
+          "low retentivity, high coercivity"
+        ],
+        "a": "B",
+        "e": "Soft iron: low retentivity, low coercivity."
+      },
+      {
+        "q": "Which material is best for electromagnet cores?",
+        "o": [
+          "Steel",
+          "Soft iron",
+          "Alnico",
+          "Cobalt"
+        ],
+        "a": "B",
+        "e": "Soft iron: low coercivity → easy magnetisation."
+      },
+      {
+        "q": "Which material is best for permanent magnets?",
+        "o": [
+          "Soft iron",
+          "Steel or Alnico",
+          "Pure iron",
+          "Nickel only"
+        ],
+        "a": "B",
+        "e": "Steel/Alnico: high coercivity and retentivity."
+      },
+      {
+        "q": "Magnetic domains exist in:",
+        "o": [
+          "diamagnetic materials",
+          "paramagnetic materials",
+          "ferromagnetic materials",
+          "all materials"
+        ],
+        "a": "C",
+        "e": "Ferromagnetic materials have domains."
+      },
+      {
+        "q": "In an unmagnetised ferromagnetic material, domains are:",
+        "o": [
+          "all aligned",
+          "randomly oriented",
+          "opposite",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Randomly oriented → net magnetisation zero."
+      },
+      {
+        "q": "When a ferromagnetic material is magnetised, domains:",
+        "o": [
+          "align in direction of external field",
+          "randomise",
+          "disappear",
+          "reverse permanently"
+        ],
+        "a": "A",
+        "e": "Domains align with applied field → net magnetisation."
+      },
+      {
+        "q": "On heating a ferromagnetic material above its Curie point, domains:",
+        "o": [
+          "grow larger",
+          "break up and material becomes paramagnetic",
+          "align strongly",
+          "reverse"
+        ],
+        "a": "B",
+        "e": "Thermal agitation breaks domain order → paramagnetic."
+      },
+      {
+        "q": "Magnetic moment of a magnet is M. If it is bent into a semicircle, its new moment:",
+        "o": [
+          "M",
+          "2M/π",
+          "πM",
+          "M/2"
+        ],
+        "a": "B",
+        "e": "Effective chord length 2R; new M = 2M/π."
+      },
+      {
+        "q": "If a magnet is bent into a full circle, its magnetic moment is:",
+        "o": [
+          "M",
+          "M/2",
+          "2M",
+          "zero"
+        ],
+        "a": "D",
+        "e": "Complete circle → poles coincide → M = 0."
+      },
+      {
+        "q": "Magnetic field due to a solenoid is similar to that of:",
+        "o": [
+          "a bar magnet",
+          "a point charge",
+          "an electric dipole",
+          "a straight wire"
+        ],
+        "a": "A",
+        "e": "Solenoid field resembles bar magnet field."
+      },
+      {
+        "q": "The N-pole of a freely suspended bar magnet points towards:",
+        "o": [
+          "geographic North",
+          "geographic South",
+          "east",
+          "west"
+        ],
+        "a": "A",
+        "e": "Earth's geographic north behaves like magnetic south pole; magnet's N points geographic north."
+      },
+      {
+        "q": "The S-pole of a magnet placed on earth's surface points towards:",
+        "o": [
+          "geographic North",
+          "geographic South",
+          "east",
+          "west"
+        ],
+        "a": "B",
+        "e": "S-pole points geographic south."
+      },
+      {
+        "q": "Earth's geographic North pole behaves like a:",
+        "o": [
+          "magnetic north pole",
+          "magnetic south pole",
+          "magnetic monopole",
+          "non-magnetic region"
+        ],
+        "a": "B",
+        "e": "Geographic north acts as magnetic south pole."
+      },
+      {
+        "q": "A magnet of moment M is placed in field B at angle θ = 60° from B. Torque is:",
+        "o": [
+          "MB/2",
+          "MB√3/2",
+          "MB",
+          "zero"
+        ],
+        "a": "B",
+        "e": "τ = MB sin60° = MB√3/2."
+      },
+      {
+        "q": "A magnet of moment 2 A·m² is placed in field 5 T at 30°. Torque:",
+        "o": [
+          "5 N·m",
+          "10 N·m",
+          "2 N·m",
+          "20 N·m"
+        ],
+        "a": "A",
+        "e": "τ = MB sin30° = 2×5×0.5 = 5 N·m."
+      },
+      {
+        "q": "Two magnets of moments M and 2M are placed end-to-end along the same axis. Resultant moment:",
+        "o": [
+          "M",
+          "2M",
+          "3M",
+          "M/3"
+        ],
+        "a": "C",
+        "e": "End-to-end → moments add → 3M."
+      },
+      {
+        "q": "Two magnets of moments M and 2M placed antiparallel along same axis. Resultant moment:",
+        "o": [
+          "M",
+          "2M",
+          "3M",
+          "M/3"
+        ],
+        "a": "A",
+        "e": "Antiparallel → difference → M."
+      },
+      {
+        "q": "Magnetic moment of a uniformly magnetised cylinder is:",
+        "o": [
+          "magnetisation × volume",
+          "magnetisation/volume",
+          "magnetisation × area",
+          "magnetisation × length"
+        ],
+        "a": "A",
+        "e": "M = intensity × volume."
+      },
+      {
+        "q": "Intensity of magnetisation is defined as:",
+        "o": [
+          "magnetic moment per unit volume",
+          "magnetic moment per unit area",
+          "pole strength per unit length",
+          "field per unit charge"
+        ],
+        "a": "A",
+        "e": "M_intensity = M/V → A/m."
+      },
+      {
+        "q": "Unit of intensity of magnetisation is:",
+        "o": [
+          "A/m",
+          "A·m",
+          "A·m²",
+          "T"
+        ],
+        "a": "A",
+        "e": "Intensity of magnetisation → A/m."
+      },
+      {
+        "q": "Magnetic flux density B is related to H and M (intensity) by:",
+        "o": [
+          "B = μ₀(H + M)",
+          "B = μ₀H",
+          "B = μ₀M",
+          "B = H/μ₀"
+        ],
+        "a": "A",
+        "e": "B = μ₀(H + M)."
+      },
+      {
+        "q": "Relation between μ, μ₀ and χ is:",
+        "o": [
+          "μ = μ₀(1 + χ)",
+          "μ = μ₀(1 − χ)",
+          "μ = μ₀ + χ",
+          "μ = μ₀/χ"
+        ],
+        "a": "A",
+        "e": "μ = μ₀(1 + χ) = μr μ₀."
+      },
+      {
+        "q": "χ = −0.0001. Material is:",
+        "o": [
+          "paramagnetic",
+          "diamagnetic",
+          "ferromagnetic",
+          "non-magnetic"
+        ],
+        "a": "B",
+        "e": "Small negative χ → diamagnetic."
+      },
+      {
+        "q": "Magnetic moment M, pole strength m. Magnetic length 2l =",
+        "o": [
+          "M/m",
+          "m/M",
+          "Mm",
+          "M−m"
+        ],
+        "a": "A",
+        "e": "2l = M/m."
+      }
+    ]
   },
-  ch6: {
-    title: "Ch 6 – Electromagnetic Induction",
-    questions: [
-        { q: "Faraday's law of electromagnetic induction states that induced emf equals:", o: ["dΦ/dt","−dΦ/dt","−N dΦ/dt","NΦ/t"], a: "C", e: "e = −N dΦ/dt (for N-turn coil)." },
-        { q: "A straight conductor of length l moves with velocity v perpendicular to magnetic field B. Induced emf is:", o: ["Blv","Blv sinθ","Blv cosθ","Blv²"], a: "A", e: "e = Blv (when l, v, B mutually perpendicular)." },
-        { q: "A rod of length l rotates about one end with angular velocity ω in a perpendicular field B. EMF induced between ends is:", o: ["Blω","½Bl²ω","Bl²ω","¼Bl²ω"], a: "B", e: "e = ½Bl²ω." },
-        { q: "A rod of length l rotates about its centre in perpendicular field B. EMF between ends is:", o: ["Bl²ω","½Bl²ω","zero","2Bl²ω"], a: "C", e: "Both halves give equal & opposite emf → net zero between ends." },
-        { q: "A coil of N turns, area A rotates with angular velocity ω in uniform field B. Peak emf is:", o: ["NBAω","NBA","NBA/ω","N²BAω"], a: "A", e: "e_max = NBAω." },
-        { q: "EMF induced in a rotating coil (N, A, B, ω) is given by:", o: ["NBAω sinωt","NBAω cosωt","NBAω² sinωt","NBA/t"], a: "A", e: "e = NBAω sinωt (sinusoidal)." },
-        { q: "Direction of induced current in a generator is given by:", o: ["Fleming's right hand rule","Fleming's left hand rule","Lenz's law","Ohm's law"], a: "A", e: "Fleming's right hand rule for generators." },
-        { q: "Induced charge in a circuit due to change in flux ΔΦ is:", o: ["ΔΦ·R","ΔΦ/R","ΔΦ·R²","R/ΔΦ"], a: "B", e: "q = ΔΦ/R (depends only on flux change, not rate)." },
-        { q: "Induced charge in a coil depends on:", o: ["rate of change of flux","time taken","change in flux and resistance","only resistance"], a: "C", e: "q = ΔΦ/R; independent of time taken." },
-        { q: "A magnet is dropped through a vertical copper tube. Its acceleration is:", o: ["g","greater than g","less than g","zero"], a: "C", e: "Eddy currents oppose motion (Lenz's law) → acceleration < g." },
-        { q: "A coil with N turns, area A is placed in a field B changing at rate dB/dt. EMF induced is:", o: ["NA dB/dt","−NA dB/dt","−N dB/dt","−NA B/t"], a: "B", e: "e = −NA dB/dt (negative by Lenz's law)." },
-        { q: "If the flux through a coil is constant, the induced emf is:", o: ["infinite","zero","maximum","constant nonzero"], a: "B", e: "e = −dΦ/dt = 0 when Φ is constant." },
-        { q: "In a conductor moving through magnetic field, the free electrons experience:", o: ["gravitational force","Lorentz force","magnetic monopole force","no force"], a: "B", e: "Lorentz force causes charge separation → motional emf." },
-        { q: "A copper ring is dropped over a magnet with N-pole up. The ring:", o: ["is attracted","is repelled","is unaffected","rotates"], a: "B", e: "Lenz's law → induced current opposes approach → repels." },
-        { q: "Two coils close together have mutual inductance M. Changing current in one induces:", o: ["current only","emf only","both emf and current","nothing"], a: "C", e: "EMF in second coil drives current if circuit closed." },
-        { q: "SI unit of mutual inductance is:", o: ["ohm","henry","farad","weber"], a: "B", e: "Mutual inductance → henry (H)." },
-        { q: "Mutual inductance between two coils depends on:", o: ["geometry, orientation and medium","only resistance","only time","only EMF"], a: "A", e: "Depends on relative position, turns, area, medium." },
-        { q: "Two long coaxial solenoids of length l, area A, N₁ and N₂ turns. Mutual inductance is:", o: ["μ₀N₁N₂A/l","μ₀N₁N₂/(Al)","μ₀N₁N₂l/A","μ₀N₁N₂A l"], a: "A", e: "M = μ₀N₁N₂A/l." },
-        { q: "Self-inductance of a long solenoid (N turns, length l, area A) is:", o: ["μ₀N²A/l","μ₀NA/l","μ₀N²/(Al)","μ₀N²Al"], a: "A", e: "L = μ₀N²A/l = μ₀n²Al." },
-        { q: "If number of turns of a solenoid is doubled (length same), its self-inductance becomes:", o: ["same","2 times","4 times","half"], a: "C", e: "L ∝ N² → doubled → 4L." },
-        { q: "If length of a solenoid is doubled keeping N same, its self-inductance becomes:", o: ["same","half","double","four times"], a: "B", e: "L ∝ 1/l → halved." },
-        { q: "If a soft iron core (μr >> 1) is inserted in a solenoid, its inductance:", o: ["decreases","increases","remains same","becomes zero"], a: "B", e: "L ∝ μ → multiplied by μr." },
-        { q: "Energy stored in an inductor L carrying current I is:", o: ["LI","½LI²","LI²","2LI²"], a: "B", e: "U = ½LI²." },
-        { q: "Energy density of magnetic field B is:", o: ["B²/2μ₀","B/2μ₀","2μ₀/B²","μ₀B²/2"], a: "A", e: "u = B²/(2μ₀)." },
-        { q: "Energy stored in a 2 H inductor carrying 3 A current is:", o: ["3 J","6 J","9 J","18 J"], a: "C", e: "U = ½ × 2 × 3² = 9 J." },
-        { q: "Energy stored in a 1 H inductor carrying 1 A is:", o: ["0.5 J","1 J","2 J","0.25 J"], a: "A", e: "U = ½ × 1 × 1 = 0.5 J." },
-        { q: "If current in an inductor is doubled, energy stored becomes:", o: ["2 times","4 times","same","half"], a: "B", e: "U ∝ I² → 4U." },
-        { q: "Self-induced emf in an inductor L when current changes at rate dI/dt is:", o: ["L dI/dt","−L dI/dt","L/(dI/dt)","L² dI/dt"], a: "B", e: "e = −L dI/dt." },
-        { q: "An inductor of 2 H has current changing at 3 A/s. Induced emf:", o: ["6 V","1.5 V","0.67 V","12 V"], a: "A", e: "|e| = L dI/dt = 6 V." },
-        { q: "In a steady DC circuit, an inductor behaves as:", o: ["open circuit","short (wire)","resistor","capacitor"], a: "B", e: "For constant current, dI/dt = 0 → e = 0 → behaves as wire." },
-        { q: "If current in an inductive circuit is abruptly stopped, we get:", o: ["no effect","a large induced emf (spark)","zero emf","only heat"], a: "B", e: "Large dI/dt → large e = −L dI/dt → spark." },
-        { q: "Time constant of an L-R circuit is:", o: ["L/R","R/L","LR","L·R²"], a: "A", e: "τ = L/R." },
-        { q: "Growth of current in an L-R circuit is given by:", o: ["I = (E/R)(1 − e^(−Rt/L))","I = (E/R)e^(−Rt/L)","I = Ee^(−Rt/L)","I = ER(1 − e^(−t/L))"], a: "A", e: "I = (E/R)(1 − e^(−Rt/L))." },
-        { q: "Decay of current in an L-R circuit is given by:", o: ["I₀(1 − e^(−Rt/L))","I₀e^(−Rt/L)","I₀E/R","I₀e^(−t/L)"], a: "B", e: "I = I₀ e^(−Rt/L)." },
-        { q: "Time constant of a 2 H, 4 Ω circuit is:", o: ["0.5 s","2 s","8 s","0.25 s"], a: "A", e: "τ = L/R = 2/4 = 0.5 s." },
-        { q: "In an L-R circuit with L = 2 H, R = 4 Ω, E = 10 V, steady-state current:", o: ["5 A","2.5 A","20 A","1 A"], a: "B", e: "I = E/R = 10/4 = 2.5 A." },
-        { q: "Inductance in electrical circuits is analogous to:", o: ["mass/inertia in mechanics","velocity","force","displacement"], a: "A", e: "L opposes change in current like mass opposes change in velocity." },
-        { q: "Capacitance relates to voltage as inductance relates to:", o: ["voltage","current","charge","power"], a: "B", e: "C stores charge/voltage; L stores flux/current." },
-        { q: "Mutual inductance is maximum when coils are:", o: ["far apart and perpendicular","coaxial and close together","parallel and far","perpendicular only"], a: "B", e: "Coaxial and adjacent → max coupling." },
-        { q: "Coupling coefficient k is related to M by:", o: ["M = k√(L₁L₂)","M = kL₁L₂","M = k/(√(L₁L₂))","M = k²√(L₁L₂)"], a: "A", e: "M = k√(L₁L₂)." },
-        { q: "For perfectly coupled coils (no flux leakage), k =", o: ["0","0.5","1","∞"], a: "C", e: "Perfect coupling → k = 1." },
-        { q: "Two coils with L₁ = 2 H, L₂ = 8 H and k = 0.5. Mutual inductance M is:", o: ["2 H","4 H","8 H","1 H"], a: "A", e: "M = 0.5 × √(2×8) = 0.5 × 4 = 2 H." },
-        { q: "Energy stored in two coupled coils carrying currents I₁, I₂:", o: ["½L₁I₁² + ½L₂I₂²","½L₁I₁² + ½L₂I₂² + MI₁I₂","MI₁I₂","L₁I₁ + L₂I₂"], a: "B", e: "U = ½L₁I₁² + ½L₂I₂² + MI₁I₂." },
-        { q: "Eddy currents are induced in:", o: ["thin wires only","bulk conductors when flux changes","insulators","vacuum"], a: "B", e: "Eddy currents in bulk conductors exposed to changing flux." },
-        { q: "Which of the following uses eddy currents?", o: ["Transformer core","Induction furnace","Radio","Battery"], a: "B", e: "Induction furnace uses eddy currents for heating." },
-        { q: "Eddy currents in transformer core are reduced by:", o: ["using thick solid core","laminating the core","using copper","using rubber"], a: "B", e: "Laminated core increases resistance path → reduces eddy currents." },
-        { q: "The main cause of energy loss in a transformer core (other than copper) is:", o: ["eddy currents and hysteresis","resistance of load","frequency change","phase shift"], a: "A", e: "Eddy + hysteresis losses in core." },
-        { q: "Transformer works on the principle of:", o: ["self-induction","mutual induction","Ohm's law","Lenz's law"], a: "B", e: "Transformer → mutual induction between primary & secondary." },
-        { q: "In a step-down transformer:", o: ["N_s > N_p, V_s > V_p","N_s < N_p, V_s < V_p","N_s = N_p, V_s = V_p","N_s < N_p, V_s > V_p"], a: "B", e: "Step-down → fewer secondary turns → lower secondary voltage." },
-        { q: "In a step-up transformer:", o: ["N_s < N_p","N_s > N_p","N_s = N_p","N_s = 0"], a: "B", e: "Step-up → more secondary turns." },
-        { q: "Transformer ratio V_s/V_p equals:", o: ["N_s/N_p","N_p/N_s","I_s/I_p","I_p·I_s"], a: "A", e: "V_s/V_p = N_s/N_p." },
-        { q: "For an ideal transformer:", o: ["V_sI_s = V_pI_p","V_s/I_s = V_p/I_p","V_sI_s > V_pI_p","V_s = V_p always"], a: "A", e: "Power is conserved in ideal transformer." },
-        { q: "Copper loss in transformer is due to:", o: ["eddy currents in core","resistance of windings (I²R)","hysteresis","leakage flux"], a: "B", e: "Copper loss = I²R in winding wires." },
-        { q: "Hysteresis loss in transformer is reduced by:", o: ["using copper wire","using silicon steel core","thick lamination","oil cooling"], a: "B", e: "Silicon steel has narrow hysteresis loop." },
-        { q: "Transformer works on:", o: ["DC only","AC only","both AC and DC","neither"], a: "B", e: "Needs changing flux → only AC." },
-        { q: "If a transformer is connected to DC, it may:", o: ["work normally","burn out due to overheating","give DC output","act as rectifier"], a: "B", e: "No back emf on steady DC → excessive current → burn." },
-        { q: "In a transformer, the frequency of output:", o: ["increases","decreases","remains same as input","becomes zero"], a: "C", e: "Transformer does not change frequency." },
-        { q: "An AC generator converts:", o: ["electrical to mechanical","mechanical to electrical","chemical to electrical","heat to electrical"], a: "B", e: "Generator: mechanical → electrical." },
-        { q: "Essential parts of an AC generator are:", o: ["armature and magnetic field","capacitor and resistor","battery and switch","diode and transformer"], a: "A", e: "Armature (coil) + magnetic field are essential." },
-        { q: "Frequency of AC from a generator with N poles rotating at n rev/s is:", o: ["Nn","nN/2","2Nn","N/n"], a: "B", e: "f = nN/2." },
-        { q: "EMF generated by an AC generator is:", o: ["constant DC","pulsating DC","sinusoidal AC","triangular"], a: "C", e: "Rotating coil in uniform B → sinusoidal emf." },
-        { q: "Standard AC frequency in India:", o: ["60 Hz","50 Hz","100 Hz","25 Hz"], a: "B", e: "50 Hz." },
-        { q: "Back emf in an electric motor is due to:", o: ["self-induction only","motional emf opposing applied voltage","mutual induction","eddy currents"], a: "B", e: "Back emf = motional emf opposing applied voltage." },
-        { q: "Choke coil in a tube light has:", o: ["high inductance, low resistance","low inductance, high resistance","zero inductance","infinite resistance"], a: "A", e: "Choke: high L, low R → limits current without power loss." },
-        { q: "In an AC circuit, a pure inductor dissipates:", o: ["maximum power","zero average power","half power","infinite power"], a: "B", e: "Pure L → current lags by 90° → zero average power." },
-        { q: "In an AC circuit, an inductor's current:", o: ["leads voltage by 90°","lags voltage by 90°","in phase with voltage","opposite to voltage"], a: "B", e: "Inductive current lags voltage by 90°." },
-        { q: "A square loop of side a is pulled out of a uniform field B at velocity v. Induced emf is:", o: ["Bav","Ba²v","Bv/a","Bav²"], a: "A", e: "e = Bav (only one side cutting flux)." },
-        { q: "A wire is pulled out of a field with constant velocity. If it stops moving, induced emf:", o: ["increases","decreases","becomes zero","remains same"], a: "C", e: "No motion → no flux change → e = 0." },
-        { q: "Faraday's law in terms of flux linkage NΦ is:", o: ["e = −d(NΦ)/dt","e = −NΦ/t","e = NΦ","e = d(NΦ)/dt"], a: "A", e: "e = −d(flux linkage)/dt." },
-        { q: "If flux linkage through a coil is constant:", o: ["induced emf is zero","induced emf is max","induced current is max","emf oscillates"], a: "A", e: "d(NΦ)/dt = 0 → e = 0." },
-        { q: "Lenz's law is consistent with conservation of:", o: ["charge","momentum","energy","mass"], a: "C", e: "Lenz's law follows energy conservation (PYQ says same)." },
-        { q: "Two inductors L₁ and L₂ in series (no mutual inductance). Equivalent L:", o: ["L₁ + L₂","L₁L₂/(L₁+L₂)","L₁ − L₂","√(L₁L₂)"], a: "A", e: "Series → L₁ + L₂." },
-        { q: "Two inductors L₁ and L₂ in parallel (no mutual). Equivalent L:", o: ["L₁ + L₂","L₁L₂/(L₁+L₂)","L₁ − L₂","√(L₁L₂)"], a: "B", e: "Parallel → L₁L₂/(L₁+L₂)." },
-        { q: "Two 4 H inductors in parallel (no mutual). Equivalent:", o: ["8 H","4 H","2 H","1 H"], a: "C", e: "4||4 = 2 H." },
-        { q: "Two 3 H inductors in series. Equivalent:", o: ["1.5 H","3 H","6 H","9 H"], a: "C", e: "3 + 3 = 6 H." },
-        { q: "A coil is wound on a soft iron core. Inductance compared to air core:", o: ["lower","same","much higher","zero"], a: "C", e: "μ_iron >> μ₀ → L much higher." },
-        { q: "Induced emf in a coil is independent of:", o: ["number of turns","resistance of coil","rate of flux change","area of coil"], a: "B", e: "e = −N dΦ/dt → independent of resistance." },
-        { q: "Induced current in a closed coil depends on:", o: ["flux change only","rate of change of flux and resistance","turns only","area only"], a: "B", e: "I = e/R = (N dΦ/dt)/R." },
-        { q: "An inductor of 1 H carrying current 2 A stores energy:", o: ["1 J","2 J","4 J","0.5 J"], a: "B", e: "U = ½ × 1 × 4 = 2 J." },
-        { q: "A wire of resistance R forms a circle of area A in changing field B. If radius is doubled (R changes), induced emf:", o: ["doubles","4 times","halved","same"], a: "B", e: "e ∝ A ∝ r² → doubled r → 4e." },
-        { q: "If a magnet is moved quickly into a coil, emf induced is:", o: ["smaller","larger","zero","same as slowly"], a: "B", e: "Faster → larger dΦ/dt → larger emf." },
-        { q: "Which of the following is a unit of magnetic flux linkage?", o: ["N·m/A","weber-turn","T·m","J/C"], a: "B", e: "Flux linkage → weber-turn (Wb-turn)." },
-        { q: "The SI unit of inductance in terms of other units:", o: ["Wb/A","Wb·A","A/Wb","T/A"], a: "A", e: "L = Φ/I → Wb/A = henry." },
-        { q: "In a transformer, if V_p = 220 V, N_p = 1000, N_s = 500. V_s =", o: ["110 V","220 V","440 V","500 V"], a: "A", e: "V_s = 220 × (500/1000) = 110 V." },
-        { q: "If V_p = 220 V and V_s = 440 V, N_p = 1000. Then N_s =", o: ["500","1000","2000","4000"], a: "C", e: "N_s = 1000 × (440/220) = 2000." },
-        { q: "A transformer has power 100 W at V_p = 200 V. Primary current:", o: ["0.5 A","2 A","20 A","0.2 A"], a: "A", e: "I_p = P/V_p = 100/200 = 0.5 A." },
-        { q: "Efficiency of a transformer can be:", o: ["greater than 100%","up to 100%","greater than 200%","always 100%"], a: "B", e: "Cannot exceed 100%; typical 95–99%." },
-        { q: "Eddy currents in a moving coil galvanometer provide:", o: ["torque","damping","resistance","emf"], a: "B", e: "Eddy currents damp the coil oscillations." },
-        { q: "A disc of radius R rotates with angular velocity ω in field B perpendicular to disc. EMF between centre and edge:", o: ["BωR²","½BωR²","¼BωR²","Bω/R²"], a: "B", e: "e = ½BωR² (Faraday disc)." },
-        { q: "If a wire loop's area is reduced while in a fixed B, flux:", o: ["increases","decreases","remains same","becomes zero"], a: "B", e: "Φ = BA → smaller A → smaller flux." },
-        { q: "When N-pole of magnet approaches a closed coil, near face becomes:", o: ["S-pole","N-pole","neutral","depends on wire"], a: "B", e: "Lenz's law: coil repels by becoming N-pole." },
-        { q: "When N-pole of magnet recedes from a closed coil, near face becomes:", o: ["N-pole","S-pole","neutral","zero field"], a: "B", e: "Coil attracts → S-pole faces receding N." },
-        { q: "A copper disc rotates between poles of a magnet. Work done against friction appears as:", o: ["magnetic energy","heat (eddy currents)","light","sound only"], a: "B", e: "Eddy currents → heating → energy loss." },
-        { q: "An inductor acts like a resistor R for AC when:", o: ["ω = 0","ωL = R","ω = R/L²","ωL >> R"], a: "B", e: "Inductive reactance equals R when ωL = R." },
-        { q: "The phenomenon of production of induced emf by changing current in the same coil is:", o: ["mutual induction","self-induction","eddy current","motional emf"], a: "B", e: "Self-induction." },
-        { q: "If an iron core is inserted between two coils, mutual inductance:", o: ["decreases","increases significantly","remains same","zero"], a: "B", e: "μ_iron >> μ₀ → M increases significantly." },
-        { q: "Induced emf in a moving rod (l, v, B) makes the rod act as:", o: ["capacitor","battery (emf source)","resistor","inductor"], a: "B", e: "Motional emf → rod acts as a battery." },
-        { q: "A rod of length 1 m moves at 10 m/s in 0.5 T perpendicular field. EMF:", o: ["0.5 V","5 V","10 V","0.05 V"], a: "B", e: "e = Blv = 0.5 × 1 × 10 = 5 V." },
-        { q: "If the speed of a rotating coil in a generator is doubled, peak emf:", o: ["same","halved","doubled","quadrupled"], a: "C", e: "e_max = NBAω → ω doubled → emf doubled." },
-        { q: "If the number of turns in a generator is doubled, peak emf:", o: ["same","doubled","quadrupled","halved"], a: "B", e: "e_max ∝ N → doubled." },
-        { q: "The induced emf in a coil can be increased by:", o: ["increasing resistance","increasing rate of change of flux","decreasing turns","decreasing area"], a: "B", e: "e ∝ N dΦ/dt." },
-        { q: "A coil has L = 5 H. If current increases at 2 A/s, magnitude of induced emf:", o: ["2.5 V","5 V","10 V","20 V"], a: "C", e: "e = L dI/dt = 5 × 2 = 10 V." }
-      ]
+  "ch6": {
+    "title": "Ch 6 – Electromagnetic Induction",
+    "questions": [
+      {
+        "q": "Faraday's law of electromagnetic induction states that induced emf equals:",
+        "o": [
+          "dΦ/dt",
+          "−dΦ/dt",
+          "−N dΦ/dt",
+          "NΦ/t"
+        ],
+        "a": "C",
+        "e": "e = −N dΦ/dt (for N-turn coil)."
+      },
+      {
+        "q": "A straight conductor of length l moves with velocity v perpendicular to magnetic field B. Induced emf is:",
+        "o": [
+          "Blv",
+          "Blv sinθ",
+          "Blv cosθ",
+          "Blv²"
+        ],
+        "a": "A",
+        "e": "e = Blv (when l, v, B mutually perpendicular)."
+      },
+      {
+        "q": "A rod of length l rotates about one end with angular velocity ω in a perpendicular field B. EMF induced between ends is:",
+        "o": [
+          "Blω",
+          "½Bl²ω",
+          "Bl²ω",
+          "¼Bl²ω"
+        ],
+        "a": "B",
+        "e": "e = ½Bl²ω."
+      },
+      {
+        "q": "A rod of length l rotates about its centre in perpendicular field B. EMF between ends is:",
+        "o": [
+          "Bl²ω",
+          "½Bl²ω",
+          "zero",
+          "2Bl²ω"
+        ],
+        "a": "C",
+        "e": "Both halves give equal & opposite emf → net zero between ends."
+      },
+      {
+        "q": "A coil of N turns, area A rotates with angular velocity ω in uniform field B. Peak emf is:",
+        "o": [
+          "NBAω",
+          "NBA",
+          "NBA/ω",
+          "N²BAω"
+        ],
+        "a": "A",
+        "e": "e_max = NBAω."
+      },
+      {
+        "q": "EMF induced in a rotating coil (N, A, B, ω) is given by:",
+        "o": [
+          "NBAω sinωt",
+          "NBAω cosωt",
+          "NBAω² sinωt",
+          "NBA/t"
+        ],
+        "a": "A",
+        "e": "e = NBAω sinωt (sinusoidal)."
+      },
+      {
+        "q": "Direction of induced current in a generator is given by:",
+        "o": [
+          "Fleming's right hand rule",
+          "Fleming's left hand rule",
+          "Lenz's law",
+          "Ohm's law"
+        ],
+        "a": "A",
+        "e": "Fleming's right hand rule for generators."
+      },
+      {
+        "q": "Induced charge in a circuit due to change in flux ΔΦ is:",
+        "o": [
+          "ΔΦ·R",
+          "ΔΦ/R",
+          "ΔΦ·R²",
+          "R/ΔΦ"
+        ],
+        "a": "B",
+        "e": "q = ΔΦ/R (depends only on flux change, not rate)."
+      },
+      {
+        "q": "Induced charge in a coil depends on:",
+        "o": [
+          "rate of change of flux",
+          "time taken",
+          "change in flux and resistance",
+          "only resistance"
+        ],
+        "a": "C",
+        "e": "q = ΔΦ/R; independent of time taken."
+      },
+      {
+        "q": "A magnet is dropped through a vertical copper tube. Its acceleration is:",
+        "o": [
+          "g",
+          "greater than g",
+          "less than g",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Eddy currents oppose motion (Lenz's law) → acceleration < g."
+      },
+      {
+        "q": "A coil with N turns, area A is placed in a field B changing at rate dB/dt. EMF induced is:",
+        "o": [
+          "NA dB/dt",
+          "−NA dB/dt",
+          "−N dB/dt",
+          "−NA B/t"
+        ],
+        "a": "B",
+        "e": "e = −NA dB/dt (negative by Lenz's law)."
+      },
+      {
+        "q": "If the flux through a coil is constant, the induced emf is:",
+        "o": [
+          "infinite",
+          "zero",
+          "maximum",
+          "constant nonzero"
+        ],
+        "a": "B",
+        "e": "e = −dΦ/dt = 0 when Φ is constant."
+      },
+      {
+        "q": "In a conductor moving through magnetic field, the free electrons experience:",
+        "o": [
+          "gravitational force",
+          "Lorentz force",
+          "magnetic monopole force",
+          "no force"
+        ],
+        "a": "B",
+        "e": "Lorentz force causes charge separation → motional emf."
+      },
+      {
+        "q": "A copper ring is dropped over a magnet with N-pole up. The ring:",
+        "o": [
+          "is attracted",
+          "is repelled",
+          "is unaffected",
+          "rotates"
+        ],
+        "a": "B",
+        "e": "Lenz's law → induced current opposes approach → repels."
+      },
+      {
+        "q": "Two coils close together have mutual inductance M. Changing current in one induces:",
+        "o": [
+          "current only",
+          "emf only",
+          "both emf and current",
+          "nothing"
+        ],
+        "a": "C",
+        "e": "EMF in second coil drives current if circuit closed."
+      },
+      {
+        "q": "SI unit of mutual inductance is:",
+        "o": [
+          "ohm",
+          "henry",
+          "farad",
+          "weber"
+        ],
+        "a": "B",
+        "e": "Mutual inductance → henry (H)."
+      },
+      {
+        "q": "Mutual inductance between two coils depends on:",
+        "o": [
+          "geometry, orientation and medium",
+          "only resistance",
+          "only time",
+          "only EMF"
+        ],
+        "a": "A",
+        "e": "Depends on relative position, turns, area, medium."
+      },
+      {
+        "q": "Two long coaxial solenoids of length l, area A, N₁ and N₂ turns. Mutual inductance is:",
+        "o": [
+          "μ₀N₁N₂A/l",
+          "μ₀N₁N₂/(Al)",
+          "μ₀N₁N₂l/A",
+          "μ₀N₁N₂A l"
+        ],
+        "a": "A",
+        "e": "M = μ₀N₁N₂A/l."
+      },
+      {
+        "q": "Self-inductance of a long solenoid (N turns, length l, area A) is:",
+        "o": [
+          "μ₀N²A/l",
+          "μ₀NA/l",
+          "μ₀N²/(Al)",
+          "μ₀N²Al"
+        ],
+        "a": "A",
+        "e": "L = μ₀N²A/l = μ₀n²Al."
+      },
+      {
+        "q": "If number of turns of a solenoid is doubled (length same), its self-inductance becomes:",
+        "o": [
+          "same",
+          "2 times",
+          "4 times",
+          "half"
+        ],
+        "a": "C",
+        "e": "L ∝ N² → doubled → 4L."
+      },
+      {
+        "q": "If length of a solenoid is doubled keeping N same, its self-inductance becomes:",
+        "o": [
+          "same",
+          "half",
+          "double",
+          "four times"
+        ],
+        "a": "B",
+        "e": "L ∝ 1/l → halved."
+      },
+      {
+        "q": "If a soft iron core (μr >> 1) is inserted in a solenoid, its inductance:",
+        "o": [
+          "decreases",
+          "increases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "L ∝ μ → multiplied by μr."
+      },
+      {
+        "q": "Energy stored in an inductor L carrying current I is:",
+        "o": [
+          "LI",
+          "½LI²",
+          "LI²",
+          "2LI²"
+        ],
+        "a": "B",
+        "e": "U = ½LI²."
+      },
+      {
+        "q": "Energy density of magnetic field B is:",
+        "o": [
+          "B²/2μ₀",
+          "B/2μ₀",
+          "2μ₀/B²",
+          "μ₀B²/2"
+        ],
+        "a": "A",
+        "e": "u = B²/(2μ₀)."
+      },
+      {
+        "q": "Energy stored in a 2 H inductor carrying 3 A current is:",
+        "o": [
+          "3 J",
+          "6 J",
+          "9 J",
+          "18 J"
+        ],
+        "a": "C",
+        "e": "U = ½ × 2 × 3² = 9 J."
+      },
+      {
+        "q": "Energy stored in a 1 H inductor carrying 1 A is:",
+        "o": [
+          "0.5 J",
+          "1 J",
+          "2 J",
+          "0.25 J"
+        ],
+        "a": "A",
+        "e": "U = ½ × 1 × 1 = 0.5 J."
+      },
+      {
+        "q": "If current in an inductor is doubled, energy stored becomes:",
+        "o": [
+          "2 times",
+          "4 times",
+          "same",
+          "half"
+        ],
+        "a": "B",
+        "e": "U ∝ I² → 4U."
+      },
+      {
+        "q": "Self-induced emf in an inductor L when current changes at rate dI/dt is:",
+        "o": [
+          "L dI/dt",
+          "−L dI/dt",
+          "L/(dI/dt)",
+          "L² dI/dt"
+        ],
+        "a": "B",
+        "e": "e = −L dI/dt."
+      },
+      {
+        "q": "An inductor of 2 H has current changing at 3 A/s. Induced emf:",
+        "o": [
+          "6 V",
+          "1.5 V",
+          "0.67 V",
+          "12 V"
+        ],
+        "a": "A",
+        "e": "|e| = L dI/dt = 6 V."
+      },
+      {
+        "q": "In a steady DC circuit, an inductor behaves as:",
+        "o": [
+          "open circuit",
+          "short (wire)",
+          "resistor",
+          "capacitor"
+        ],
+        "a": "B",
+        "e": "For constant current, dI/dt = 0 → e = 0 → behaves as wire."
+      },
+      {
+        "q": "If current in an inductive circuit is abruptly stopped, we get:",
+        "o": [
+          "no effect",
+          "a large induced emf (spark)",
+          "zero emf",
+          "only heat"
+        ],
+        "a": "B",
+        "e": "Large dI/dt → large e = −L dI/dt → spark."
+      },
+      {
+        "q": "Time constant of an L-R circuit is:",
+        "o": [
+          "L/R",
+          "R/L",
+          "LR",
+          "L·R²"
+        ],
+        "a": "A",
+        "e": "τ = L/R."
+      },
+      {
+        "q": "Growth of current in an L-R circuit is given by:",
+        "o": [
+          "I = (E/R)(1 − e^(−Rt/L))",
+          "I = (E/R)e^(−Rt/L)",
+          "I = Ee^(−Rt/L)",
+          "I = ER(1 − e^(−t/L))"
+        ],
+        "a": "A",
+        "e": "I = (E/R)(1 − e^(−Rt/L))."
+      },
+      {
+        "q": "Decay of current in an L-R circuit is given by:",
+        "o": [
+          "I₀(1 − e^(−Rt/L))",
+          "I₀e^(−Rt/L)",
+          "I₀E/R",
+          "I₀e^(−t/L)"
+        ],
+        "a": "B",
+        "e": "I = I₀ e^(−Rt/L)."
+      },
+      {
+        "q": "Time constant of a 2 H, 4 Ω circuit is:",
+        "o": [
+          "0.5 s",
+          "2 s",
+          "8 s",
+          "0.25 s"
+        ],
+        "a": "A",
+        "e": "τ = L/R = 2/4 = 0.5 s."
+      },
+      {
+        "q": "In an L-R circuit with L = 2 H, R = 4 Ω, E = 10 V, steady-state current:",
+        "o": [
+          "5 A",
+          "2.5 A",
+          "20 A",
+          "1 A"
+        ],
+        "a": "B",
+        "e": "I = E/R = 10/4 = 2.5 A."
+      },
+      {
+        "q": "Inductance in electrical circuits is analogous to:",
+        "o": [
+          "mass/inertia in mechanics",
+          "velocity",
+          "force",
+          "displacement"
+        ],
+        "a": "A",
+        "e": "L opposes change in current like mass opposes change in velocity."
+      },
+      {
+        "q": "Capacitance relates to voltage as inductance relates to:",
+        "o": [
+          "voltage",
+          "current",
+          "charge",
+          "power"
+        ],
+        "a": "B",
+        "e": "C stores charge/voltage; L stores flux/current."
+      },
+      {
+        "q": "Mutual inductance is maximum when coils are:",
+        "o": [
+          "far apart and perpendicular",
+          "coaxial and close together",
+          "parallel and far",
+          "perpendicular only"
+        ],
+        "a": "B",
+        "e": "Coaxial and adjacent → max coupling."
+      },
+      {
+        "q": "Coupling coefficient k is related to M by:",
+        "o": [
+          "M = k√(L₁L₂)",
+          "M = kL₁L₂",
+          "M = k/(√(L₁L₂))",
+          "M = k²√(L₁L₂)"
+        ],
+        "a": "A",
+        "e": "M = k√(L₁L₂)."
+      },
+      {
+        "q": "For perfectly coupled coils (no flux leakage), k =",
+        "o": [
+          "0",
+          "0.5",
+          "1",
+          "∞"
+        ],
+        "a": "C",
+        "e": "Perfect coupling → k = 1."
+      },
+      {
+        "q": "Two coils with L₁ = 2 H, L₂ = 8 H and k = 0.5. Mutual inductance M is:",
+        "o": [
+          "2 H",
+          "4 H",
+          "8 H",
+          "1 H"
+        ],
+        "a": "A",
+        "e": "M = 0.5 × √(2×8) = 0.5 × 4 = 2 H."
+      },
+      {
+        "q": "Energy stored in two coupled coils carrying currents I₁, I₂:",
+        "o": [
+          "½L₁I₁² + ½L₂I₂²",
+          "½L₁I₁² + ½L₂I₂² + MI₁I₂",
+          "MI₁I₂",
+          "L₁I₁ + L₂I₂"
+        ],
+        "a": "B",
+        "e": "U = ½L₁I₁² + ½L₂I₂² + MI₁I₂."
+      },
+      {
+        "q": "Eddy currents are induced in:",
+        "o": [
+          "thin wires only",
+          "bulk conductors when flux changes",
+          "insulators",
+          "vacuum"
+        ],
+        "a": "B",
+        "e": "Eddy currents in bulk conductors exposed to changing flux."
+      },
+      {
+        "q": "Which of the following uses eddy currents?",
+        "o": [
+          "Transformer core",
+          "Induction furnace",
+          "Radio",
+          "Battery"
+        ],
+        "a": "B",
+        "e": "Induction furnace uses eddy currents for heating."
+      },
+      {
+        "q": "Eddy currents in transformer core are reduced by:",
+        "o": [
+          "using thick solid core",
+          "laminating the core",
+          "using copper",
+          "using rubber"
+        ],
+        "a": "B",
+        "e": "Laminated core increases resistance path → reduces eddy currents."
+      },
+      {
+        "q": "The main cause of energy loss in a transformer core (other than copper) is:",
+        "o": [
+          "eddy currents and hysteresis",
+          "resistance of load",
+          "frequency change",
+          "phase shift"
+        ],
+        "a": "A",
+        "e": "Eddy + hysteresis losses in core."
+      },
+      {
+        "q": "Transformer works on the principle of:",
+        "o": [
+          "self-induction",
+          "mutual induction",
+          "Ohm's law",
+          "Lenz's law"
+        ],
+        "a": "B",
+        "e": "Transformer → mutual induction between primary & secondary."
+      },
+      {
+        "q": "In a step-down transformer:",
+        "o": [
+          "N_s > N_p, V_s > V_p",
+          "N_s < N_p, V_s < V_p",
+          "N_s = N_p, V_s = V_p",
+          "N_s < N_p, V_s > V_p"
+        ],
+        "a": "B",
+        "e": "Step-down → fewer secondary turns → lower secondary voltage."
+      },
+      {
+        "q": "In a step-up transformer:",
+        "o": [
+          "N_s < N_p",
+          "N_s > N_p",
+          "N_s = N_p",
+          "N_s = 0"
+        ],
+        "a": "B",
+        "e": "Step-up → more secondary turns."
+      },
+      {
+        "q": "Transformer ratio V_s/V_p equals:",
+        "o": [
+          "N_s/N_p",
+          "N_p/N_s",
+          "I_s/I_p",
+          "I_p·I_s"
+        ],
+        "a": "A",
+        "e": "V_s/V_p = N_s/N_p."
+      },
+      {
+        "q": "For an ideal transformer:",
+        "o": [
+          "V_sI_s = V_pI_p",
+          "V_s/I_s = V_p/I_p",
+          "V_sI_s > V_pI_p",
+          "V_s = V_p always"
+        ],
+        "a": "A",
+        "e": "Power is conserved in ideal transformer."
+      },
+      {
+        "q": "Copper loss in transformer is due to:",
+        "o": [
+          "eddy currents in core",
+          "resistance of windings (I²R)",
+          "hysteresis",
+          "leakage flux"
+        ],
+        "a": "B",
+        "e": "Copper loss = I²R in winding wires."
+      },
+      {
+        "q": "Hysteresis loss in transformer is reduced by:",
+        "o": [
+          "using copper wire",
+          "using silicon steel core",
+          "thick lamination",
+          "oil cooling"
+        ],
+        "a": "B",
+        "e": "Silicon steel has narrow hysteresis loop."
+      },
+      {
+        "q": "Transformer works on:",
+        "o": [
+          "DC only",
+          "AC only",
+          "both AC and DC",
+          "neither"
+        ],
+        "a": "B",
+        "e": "Needs changing flux → only AC."
+      },
+      {
+        "q": "If a transformer is connected to DC, it may:",
+        "o": [
+          "work normally",
+          "burn out due to overheating",
+          "give DC output",
+          "act as rectifier"
+        ],
+        "a": "B",
+        "e": "No back emf on steady DC → excessive current → burn."
+      },
+      {
+        "q": "In a transformer, the frequency of output:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same as input",
+          "becomes zero"
+        ],
+        "a": "C",
+        "e": "Transformer does not change frequency."
+      },
+      {
+        "q": "An AC generator converts:",
+        "o": [
+          "electrical to mechanical",
+          "mechanical to electrical",
+          "chemical to electrical",
+          "heat to electrical"
+        ],
+        "a": "B",
+        "e": "Generator: mechanical → electrical."
+      },
+      {
+        "q": "Essential parts of an AC generator are:",
+        "o": [
+          "armature and magnetic field",
+          "capacitor and resistor",
+          "battery and switch",
+          "diode and transformer"
+        ],
+        "a": "A",
+        "e": "Armature (coil) + magnetic field are essential."
+      },
+      {
+        "q": "Frequency of AC from a generator with N poles rotating at n rev/s is:",
+        "o": [
+          "Nn",
+          "nN/2",
+          "2Nn",
+          "N/n"
+        ],
+        "a": "B",
+        "e": "f = nN/2."
+      },
+      {
+        "q": "EMF generated by an AC generator is:",
+        "o": [
+          "constant DC",
+          "pulsating DC",
+          "sinusoidal AC",
+          "triangular"
+        ],
+        "a": "C",
+        "e": "Rotating coil in uniform B → sinusoidal emf."
+      },
+      {
+        "q": "Standard AC frequency in India:",
+        "o": [
+          "60 Hz",
+          "50 Hz",
+          "100 Hz",
+          "25 Hz"
+        ],
+        "a": "B",
+        "e": "50 Hz."
+      },
+      {
+        "q": "Back emf in an electric motor is due to:",
+        "o": [
+          "self-induction only",
+          "motional emf opposing applied voltage",
+          "mutual induction",
+          "eddy currents"
+        ],
+        "a": "B",
+        "e": "Back emf = motional emf opposing applied voltage."
+      },
+      {
+        "q": "Choke coil in a tube light has:",
+        "o": [
+          "high inductance, low resistance",
+          "low inductance, high resistance",
+          "zero inductance",
+          "infinite resistance"
+        ],
+        "a": "A",
+        "e": "Choke: high L, low R → limits current without power loss."
+      },
+      {
+        "q": "In an AC circuit, a pure inductor dissipates:",
+        "o": [
+          "maximum power",
+          "zero average power",
+          "half power",
+          "infinite power"
+        ],
+        "a": "B",
+        "e": "Pure L → current lags by 90° → zero average power."
+      },
+      {
+        "q": "In an AC circuit, an inductor's current:",
+        "o": [
+          "leads voltage by 90°",
+          "lags voltage by 90°",
+          "in phase with voltage",
+          "opposite to voltage"
+        ],
+        "a": "B",
+        "e": "Inductive current lags voltage by 90°."
+      },
+      {
+        "q": "A square loop of side a is pulled out of a uniform field B at velocity v. Induced emf is:",
+        "o": [
+          "Bav",
+          "Ba²v",
+          "Bv/a",
+          "Bav²"
+        ],
+        "a": "A",
+        "e": "e = Bav (only one side cutting flux)."
+      },
+      {
+        "q": "A wire is pulled out of a field with constant velocity. If it stops moving, induced emf:",
+        "o": [
+          "increases",
+          "decreases",
+          "becomes zero",
+          "remains same"
+        ],
+        "a": "C",
+        "e": "No motion → no flux change → e = 0."
+      },
+      {
+        "q": "Faraday's law in terms of flux linkage NΦ is:",
+        "o": [
+          "e = −d(NΦ)/dt",
+          "e = −NΦ/t",
+          "e = NΦ",
+          "e = d(NΦ)/dt"
+        ],
+        "a": "A",
+        "e": "e = −d(flux linkage)/dt."
+      },
+      {
+        "q": "If flux linkage through a coil is constant:",
+        "o": [
+          "induced emf is zero",
+          "induced emf is max",
+          "induced current is max",
+          "emf oscillates"
+        ],
+        "a": "A",
+        "e": "d(NΦ)/dt = 0 → e = 0."
+      },
+      {
+        "q": "Lenz's law is consistent with conservation of:",
+        "o": [
+          "charge",
+          "momentum",
+          "energy",
+          "mass"
+        ],
+        "a": "C",
+        "e": "Lenz's law follows energy conservation (PYQ says same)."
+      },
+      {
+        "q": "Two inductors L₁ and L₂ in series (no mutual inductance). Equivalent L:",
+        "o": [
+          "L₁ + L₂",
+          "L₁L₂/(L₁+L₂)",
+          "L₁ − L₂",
+          "√(L₁L₂)"
+        ],
+        "a": "A",
+        "e": "Series → L₁ + L₂."
+      },
+      {
+        "q": "Two inductors L₁ and L₂ in parallel (no mutual). Equivalent L:",
+        "o": [
+          "L₁ + L₂",
+          "L₁L₂/(L₁+L₂)",
+          "L₁ − L₂",
+          "√(L₁L₂)"
+        ],
+        "a": "B",
+        "e": "Parallel → L₁L₂/(L₁+L₂)."
+      },
+      {
+        "q": "Two 4 H inductors in parallel (no mutual). Equivalent:",
+        "o": [
+          "8 H",
+          "4 H",
+          "2 H",
+          "1 H"
+        ],
+        "a": "C",
+        "e": "4||4 = 2 H."
+      },
+      {
+        "q": "Two 3 H inductors in series. Equivalent:",
+        "o": [
+          "1.5 H",
+          "3 H",
+          "6 H",
+          "9 H"
+        ],
+        "a": "C",
+        "e": "3 + 3 = 6 H."
+      },
+      {
+        "q": "A coil is wound on a soft iron core. Inductance compared to air core:",
+        "o": [
+          "lower",
+          "same",
+          "much higher",
+          "zero"
+        ],
+        "a": "C",
+        "e": "μ_iron >> μ₀ → L much higher."
+      },
+      {
+        "q": "Induced emf in a coil is independent of:",
+        "o": [
+          "number of turns",
+          "resistance of coil",
+          "rate of flux change",
+          "area of coil"
+        ],
+        "a": "B",
+        "e": "e = −N dΦ/dt → independent of resistance."
+      },
+      {
+        "q": "Induced current in a closed coil depends on:",
+        "o": [
+          "flux change only",
+          "rate of change of flux and resistance",
+          "turns only",
+          "area only"
+        ],
+        "a": "B",
+        "e": "I = e/R = (N dΦ/dt)/R."
+      },
+      {
+        "q": "An inductor of 1 H carrying current 2 A stores energy:",
+        "o": [
+          "1 J",
+          "2 J",
+          "4 J",
+          "0.5 J"
+        ],
+        "a": "B",
+        "e": "U = ½ × 1 × 4 = 2 J."
+      },
+      {
+        "q": "A wire of resistance R forms a circle of area A in changing field B. If radius is doubled (R changes), induced emf:",
+        "o": [
+          "doubles",
+          "4 times",
+          "halved",
+          "same"
+        ],
+        "a": "B",
+        "e": "e ∝ A ∝ r² → doubled r → 4e."
+      },
+      {
+        "q": "If a magnet is moved quickly into a coil, emf induced is:",
+        "o": [
+          "smaller",
+          "larger",
+          "zero",
+          "same as slowly"
+        ],
+        "a": "B",
+        "e": "Faster → larger dΦ/dt → larger emf."
+      },
+      {
+        "q": "Which of the following is a unit of magnetic flux linkage?",
+        "o": [
+          "N·m/A",
+          "weber-turn",
+          "T·m",
+          "J/C"
+        ],
+        "a": "B",
+        "e": "Flux linkage → weber-turn (Wb-turn)."
+      },
+      {
+        "q": "The SI unit of inductance in terms of other units:",
+        "o": [
+          "Wb/A",
+          "Wb·A",
+          "A/Wb",
+          "T/A"
+        ],
+        "a": "A",
+        "e": "L = Φ/I → Wb/A = henry."
+      },
+      {
+        "q": "In a transformer, if V_p = 220 V, N_p = 1000, N_s = 500. V_s =",
+        "o": [
+          "110 V",
+          "220 V",
+          "440 V",
+          "500 V"
+        ],
+        "a": "A",
+        "e": "V_s = 220 × (500/1000) = 110 V."
+      },
+      {
+        "q": "If V_p = 220 V and V_s = 440 V, N_p = 1000. Then N_s =",
+        "o": [
+          "500",
+          "1000",
+          "2000",
+          "4000"
+        ],
+        "a": "C",
+        "e": "N_s = 1000 × (440/220) = 2000."
+      },
+      {
+        "q": "A transformer has power 100 W at V_p = 200 V. Primary current:",
+        "o": [
+          "0.5 A",
+          "2 A",
+          "20 A",
+          "0.2 A"
+        ],
+        "a": "A",
+        "e": "I_p = P/V_p = 100/200 = 0.5 A."
+      },
+      {
+        "q": "Efficiency of a transformer can be:",
+        "o": [
+          "greater than 100%",
+          "up to 100%",
+          "greater than 200%",
+          "always 100%"
+        ],
+        "a": "B",
+        "e": "Cannot exceed 100%; typical 95–99%."
+      },
+      {
+        "q": "Eddy currents in a moving coil galvanometer provide:",
+        "o": [
+          "torque",
+          "damping",
+          "resistance",
+          "emf"
+        ],
+        "a": "B",
+        "e": "Eddy currents damp the coil oscillations."
+      },
+      {
+        "q": "A disc of radius R rotates with angular velocity ω in field B perpendicular to disc. EMF between centre and edge:",
+        "o": [
+          "BωR²",
+          "½BωR²",
+          "¼BωR²",
+          "Bω/R²"
+        ],
+        "a": "B",
+        "e": "e = ½BωR² (Faraday disc)."
+      },
+      {
+        "q": "If a wire loop's area is reduced while in a fixed B, flux:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "Φ = BA → smaller A → smaller flux."
+      },
+      {
+        "q": "When N-pole of magnet approaches a closed coil, near face becomes:",
+        "o": [
+          "S-pole",
+          "N-pole",
+          "neutral",
+          "depends on wire"
+        ],
+        "a": "B",
+        "e": "Lenz's law: coil repels by becoming N-pole."
+      },
+      {
+        "q": "When N-pole of magnet recedes from a closed coil, near face becomes:",
+        "o": [
+          "N-pole",
+          "S-pole",
+          "neutral",
+          "zero field"
+        ],
+        "a": "B",
+        "e": "Coil attracts → S-pole faces receding N."
+      },
+      {
+        "q": "A copper disc rotates between poles of a magnet. Work done against friction appears as:",
+        "o": [
+          "magnetic energy",
+          "heat (eddy currents)",
+          "light",
+          "sound only"
+        ],
+        "a": "B",
+        "e": "Eddy currents → heating → energy loss."
+      },
+      {
+        "q": "An inductor acts like a resistor R for AC when:",
+        "o": [
+          "ω = 0",
+          "ωL = R",
+          "ω = R/L²",
+          "ωL >> R"
+        ],
+        "a": "B",
+        "e": "Inductive reactance equals R when ωL = R."
+      },
+      {
+        "q": "The phenomenon of production of induced emf by changing current in the same coil is:",
+        "o": [
+          "mutual induction",
+          "self-induction",
+          "eddy current",
+          "motional emf"
+        ],
+        "a": "B",
+        "e": "Self-induction."
+      },
+      {
+        "q": "If an iron core is inserted between two coils, mutual inductance:",
+        "o": [
+          "decreases",
+          "increases significantly",
+          "remains same",
+          "zero"
+        ],
+        "a": "B",
+        "e": "μ_iron >> μ₀ → M increases significantly."
+      },
+      {
+        "q": "Induced emf in a moving rod (l, v, B) makes the rod act as:",
+        "o": [
+          "capacitor",
+          "battery (emf source)",
+          "resistor",
+          "inductor"
+        ],
+        "a": "B",
+        "e": "Motional emf → rod acts as a battery."
+      },
+      {
+        "q": "A rod of length 1 m moves at 10 m/s in 0.5 T perpendicular field. EMF:",
+        "o": [
+          "0.5 V",
+          "5 V",
+          "10 V",
+          "0.05 V"
+        ],
+        "a": "B",
+        "e": "e = Blv = 0.5 × 1 × 10 = 5 V."
+      },
+      {
+        "q": "If the speed of a rotating coil in a generator is doubled, peak emf:",
+        "o": [
+          "same",
+          "halved",
+          "doubled",
+          "quadrupled"
+        ],
+        "a": "C",
+        "e": "e_max = NBAω → ω doubled → emf doubled."
+      },
+      {
+        "q": "If the number of turns in a generator is doubled, peak emf:",
+        "o": [
+          "same",
+          "doubled",
+          "quadrupled",
+          "halved"
+        ],
+        "a": "B",
+        "e": "e_max ∝ N → doubled."
+      }
+    ]
   },
-  ch7: {
-    title: "Ch 7 – Alternating Current",
-    questions: [
-        { q: "Form factor of a sinusoidal alternating current is:", o: ["1","1.11","1.414","0.637"], a: "B", e: "Form factor = rms/avg = 1.11 for sine." },
-        { q: "Peak factor (crest factor) of a sinusoidal AC is:", o: ["1","1.11","1.414","0.707"], a: "C", e: "Peak factor = I₀/I_rms = √2 ≈ 1.414." },
-        { q: "Average value of I = I₀ sin ωt over half cycle is:", o: ["I₀","2I₀/π","I₀/√2","zero"], a: "B", e: "Avg over half cycle = 2I₀/π ≈ 0.637 I₀." },
-        { q: "Average value of sinusoidal AC over a complete cycle is:", o: ["I₀","2I₀/π","I₀/√2","zero"], a: "D", e: "Positive and negative halves cancel → zero." },
-        { q: "Peak value of AC from rms value is obtained by multiplying with:", o: ["0.707","1.11","√2","2"], a: "C", e: "I₀ = √2 × I_rms." },
-        { q: "In a purely resistive AC circuit, phase between V and I is:", o: ["0°","45°","90°","180°"], a: "A", e: "In phase (φ = 0) for pure resistor." },
-        { q: "In a pure inductor, current:", o: ["leads voltage by 90°","lags voltage by 90°","in phase with voltage","opposite to voltage"], a: "B", e: "Inductive current lags voltage by 90°." },
-        { q: "In a pure capacitor, current:", o: ["lags voltage by 90°","leads voltage by 90°","in phase with voltage","is opposite to voltage"], a: "B", e: "Capacitive current leads voltage by 90°." },
-        { q: "Power factor of a pure resistive circuit is:", o: ["0","1","0.5","∞"], a: "B", e: "cosφ = 1 for R only." },
-        { q: "Power factor of pure inductor is:", o: ["1","0","0.5","∞"], a: "B", e: "φ = 90° → cosφ = 0." },
-        { q: "Power factor of pure capacitor is:", o: ["1","0.5","0","∞"], a: "C", e: "φ = 90° → cosφ = 0." },
-        { q: "Frequency of domestic AC in India is:", o: ["25 Hz","50 Hz","60 Hz","100 Hz"], a: "B", e: "Standard AC in India → 50 Hz." },
-        { q: "Standard AC supply is rated at:", o: ["220 V, 50 Hz","110 V, 60 Hz","220 V, 60 Hz","500 V, 50 Hz"], a: "A", e: "India domestic: 220 V, 50 Hz (rms values)." },
-        { q: "Q-factor of a series LCR circuit is:", o: ["(1/R)√(L/C)","R√(L/C)","√(LC)/R","R/(ωL)"], a: "A", e: "Q = (1/R)√(L/C) = ωL/R." },
-        { q: "At resonance in a series LCR circuit:", o: ["Z is maximum","Z is minimum = R","Z = ∞","Z = 0"], a: "B", e: "At resonance X_L = X_C → Z = R (minimum)." },
-        { q: "At resonance in series LCR, current is:", o: ["zero","minimum","maximum","infinite"], a: "C", e: "I = V/R at resonance → max." },
-        { q: "At resonance, power factor of an AC circuit is:", o: ["0","0.5","1","∞"], a: "C", e: "φ = 0 → cosφ = 1." },
-        { q: "Bandwidth of a series resonant circuit is:", o: ["R/L","L/R","R·L","√LC"], a: "A", e: "Bandwidth Δω = R/L (rad/s)." },
-        { q: "At resonance, the LC series circuit impedance equals:", o: ["R","ωL","ωC","zero"], a: "A", e: "Z = R when X_L = X_C." },
-        { q: "Power consumed at resonance in a series LCR circuit is:", o: ["zero","V_rms²/R","V_rms·R","infinite"], a: "B", e: "P = V_rms²/R (maximum power)." },
-        { q: "A choke coil is used to:", o: ["increase current","reduce AC current without power loss","reduce voltage to zero","change frequency"], a: "B", e: "Choke reduces AC by inductance without energy loss." },
-        { q: "Transformer works on the principle of:", o: ["self induction","mutual induction","Ohm's law","Faraday's motor effect"], a: "B", e: "Transformer → mutual induction." },
-        { q: "A transformer can work with:", o: ["DC only","AC only","both AC and DC","neither"], a: "B", e: "Needs changing flux → AC only." },
-        { q: "In an ideal transformer, V_p/V_s equals:", o: ["N_p/N_s","N_s/N_p","I_s/I_p","I_p/I_s"], a: "A", e: "V_p/V_s = N_p/N_s." },
-        { q: "In an ideal transformer, power output equals:", o: ["power input","zero","twice input","half input"], a: "A", e: "Ideal transformer → 100% efficient, P_s = P_p." },
-        { q: "Energy losses in a transformer include:", o: ["copper loss only","eddy current only","hysteresis only","all of these"], a: "D", e: "Copper, eddy current, hysteresis, leakage." },
-        { q: "Eddy current losses in transformer are minimized by:", o: ["using thick solid core","laminating the core","using silver wires","using oil"], a: "B", e: "Laminated core → increases resistance → reduces eddy currents." },
-        { q: "Hysteresis loss in a transformer is reduced by:", o: ["silicon steel core","copper windings","thick laminations","oil cooling"], a: "A", e: "Silicon steel has narrow hysteresis loop." },
-        { q: "Copper loss in a transformer is due to:", o: ["resistance of windings","eddy currents","hysteresis","leakage flux"], a: "A", e: "Copper loss = I²R in windings." },
-        { q: "An AC generator converts:", o: ["electrical → mechanical","mechanical → electrical","chemical → electrical","thermal → electrical"], a: "B", e: "AC generator: mechanical → electrical." },
-        { q: "Working principle of AC generator is:", o: ["electromagnetic induction","self induction","heating effect","magnetic effect"], a: "A", e: "AC generator → electromagnetic induction." },
-        { q: "Frequency of AC generator with P poles rotating at N rpm:", o: ["PN/120","PN/60","N/P","PN"], a: "A", e: "f = PN/120 (N in rpm)." },
-        { q: "In an AC generator, slip rings are used to:", o: ["rectify output","collect current from rotating coil","increase voltage","change frequency"], a: "B", e: "Slip rings take current out of the rotating coil." },
-        { q: "In a DC generator, the split-ring arrangement is called:", o: ["slip rings","commutator","rectifier","transformer"], a: "B", e: "Commutator gives unidirectional DC output." },
-        { q: "Peak emf of an AC generator with N turns, area A, field B, angular velocity ω:", o: ["NBAω","NBA/ω","NBA","N²BAω"], a: "A", e: "e₀ = NBAω." },
-        { q: "RMS emf of an AC generator (peak e₀):", o: ["e₀","e₀/√2","√2 e₀","e₀/2"], a: "B", e: "e_rms = e₀/√2." },
-        { q: "An electric motor converts:", o: ["mechanical → electrical","electrical → mechanical","chemical → electrical","light → electrical"], a: "B", e: "Electric motor: electrical → mechanical." },
-        { q: "Back emf in an electric motor:", o: ["assists applied voltage","opposes applied voltage","is always zero","changes frequency"], a: "B", e: "Back emf (motional emf) opposes applied voltage." },
-        { q: "As frequency of AC increases, inductive reactance:", o: ["decreases","increases","remains same","becomes zero"], a: "B", e: "X_L = ωL ∝ f → increases with frequency." },
-        { q: "As frequency of AC increases, capacitive reactance:", o: ["increases","decreases","remains same","zero"], a: "B", e: "X_C = 1/(ωC) → decreases with frequency." },
-        { q: "L and C in series at resonance act as:", o: ["open circuit","short circuit","pure resistor","pure inductor"], a: "B", e: "At resonance X_L = X_C → cancel → LC branch acts as short." },
-        { q: "In a parallel resonant circuit, total current is:", o: ["maximum","minimum","zero","infinite"], a: "B", e: "Parallel resonance → impedance max → current min." },
-        { q: "Quality factor of a resonant circuit represents:", o: ["lossiness","sharpness of resonance","impedance","power"], a: "B", e: "Q-factor = sharpness of resonance." },
-        { q: "Average power in a pure inductor AC circuit is:", o: ["zero","V_rms I_rms","V_rms I_rms cos 90°","negative"], a: "A", e: "Pure L → φ = 90° → P_avg = 0." },
-        { q: "Average power in a pure capacitor AC circuit is:", o: ["zero","V_rms I_rms","V_rms²/C","infinite"], a: "A", e: "Pure C → φ = 90° → P_avg = 0." },
-        { q: "A 100 W bulb rated at 220 V draws rms current:", o: ["0.45 A","2.2 A","0.22 A","4.5 A"], a: "A", e: "I_rms = P/V = 100/220 ≈ 0.45 A." },
-        { q: "Resistance of a 100 W, 220 V bulb:", o: ["484 Ω","220 Ω","100 Ω","44 Ω"], a: "A", e: "R = V²/P = 484 Ω." },
-        { q: "In an R-L series circuit, current:", o: ["leads voltage","lags voltage","in phase","opposite"], a: "B", e: "RL circuit → current lags voltage." },
-        { q: "In an R-C series circuit, current:", o: ["leads voltage","lags voltage","in phase","opposite"], a: "A", e: "RC circuit → current leads voltage." },
-        { q: "Impedance triangle in an R-C circuit has:", o: ["Z as hypotenuse","R as hypotenuse","X_C as hypotenuse","I as hypotenuse"], a: "A", e: "Z = √(R² + X_C²)." },
-        { q: "Admittance of an AC circuit is:", o: ["Z","1/Z","Z²","R"], a: "B", e: "Admittance Y = 1/Z; unit siemens." },
-        { q: "Phasor diagram in a pure resistive circuit shows V and I:", o: ["perpendicular","opposite","in same direction","at 45°"], a: "C", e: "For pure R, V and I are in phase." },
-        { q: "Frequency of oscillation in an L-C circuit is:", o: ["1/(2π√(LC))","2π√(LC)","1/(2π√(L/C))","√(LC)/(2π)"], a: "A", e: "f = 1/(2π√(LC))." },
-        { q: "In an L-C oscillation, energy alternates between:", o: ["electrical and magnetic","kinetic and potential","heat and light","none"], a: "A", e: "LC → energy oscillates between E and B fields." },
-        { q: "Wattless current is a current that:", o: ["consumes power","does not consume power","produces heat only","increases voltage"], a: "B", e: "Wattless component (I sinφ) consumes no net power." },
-        { q: "Average value of cos ωt over a full cycle is:", o: ["1","0","2","−1"], a: "B", e: "Average of cosine over full cycle = 0." },
-        { q: "AC through a capacitor appears to flow because:", o: ["charge actually flows through dielectric","charge on plates keeps changing","wire is hollow","current is DC"], a: "B", e: "Charging/discharging gives continuous current." },
-        { q: "AC through inductor is opposed by:", o: ["resistance","self-induced emf","capacitance","gravity"], a: "B", e: "Self-induced emf in L opposes changing current." },
-        { q: "For DC, inductive reactance is:", o: ["infinite","zero","ωL","1/ωL"], a: "B", e: "At DC, ω = 0 → X_L = 0." },
-        { q: "For DC, capacitive reactance is:", o: ["zero","infinite","ωC","1/ωC"], a: "B", e: "At DC, X_C → ∞ → blocks DC." },
-        { q: "Transmission of electrical energy is done at high voltage because:", o: ["safer","reduces I²R loss in lines","cheaper","transformers need it"], a: "B", e: "High V → low I → low I²R loss." },
-        { q: "Transformer ratio (turns ratio) is defined as:", o: ["N_s/N_p","N_p/N_s","V_p·V_s","I_p·I_s"], a: "A", e: "Turns ratio = N_s/N_p." },
-        { q: "High efficiency of transformers is because:", o: ["no moving parts","no iron core","large windings","AC supply"], a: "A", e: "No moving parts → no mechanical loss." },
-        { q: "In a series resonant circuit, at resonance, the voltages across L and C are:", o: ["equal and in phase","equal and out of phase","zero","infinite"], a: "B", e: "V_L and V_C equal in magnitude, opposite in phase." },
-        { q: "Voltage magnification at resonance in a series LCR circuit is given by:", o: ["Q","1/Q","R/Z","Z/R"], a: "A", e: "Voltage across L or C = Q × applied." },
-        { q: "Q-factor in terms of bandwidth is:", o: ["ω₀/Δω","Δω/ω₀","ω₀ × Δω","1/(ω₀Δω)"], a: "A", e: "Q = ω₀/bandwidth." },
-        { q: "The rms value of an AC voltage is 220 V. Its peak value is:", o: ["110 V","220 V","311 V","440 V"], a: "C", e: "V₀ = √2 × 220 ≈ 311 V." },
-        { q: "If V = 200 sin(100πt + π/6), angular frequency is:", o: ["100 rad/s","100π rad/s","50 rad/s","π/6 rad/s"], a: "B", e: "ω = 100π rad/s." },
-        { q: "If V = 200 sin(100πt + π/6), frequency is:", o: ["100 Hz","50 Hz","25 Hz","π Hz"], a: "B", e: "f = ω/(2π) = 50 Hz." },
-        { q: "If V = 200 sin(100πt + π/6), peak value is:", o: ["100 V","200 V","200√2 V","141 V"], a: "B", e: "V₀ = 200 V." },
-        { q: "If V = 200 sin(100πt + π/6), initial phase is:", o: ["0","π/6","π/2","π"], a: "B", e: "Initial phase = π/6." },
-        { q: "If V = 200 sin 100πt, then rms value is:", o: ["100 V","200 V","200/√2 V","141.4 V"], a: "C", e: "V_rms = 200/√2 ≈ 141.4 V." },
-        { q: "Instantaneous power in AC is:", o: ["constant","varies with time","zero","negative only"], a: "B", e: "p(t) varies with time." },
-        { q: "Active power in AC circuit is expressed as:", o: ["V_rms I_rms cos φ","V_rms I_rms sin φ","V_rms I_rms","V I"], a: "A", e: "P = V_rms I_rms cosφ." },
-        { q: "Reactive power in AC circuit is:", o: ["V_rms I_rms cos φ","V_rms I_rms sin φ","V_rms I_rms","zero"], a: "B", e: "Q = V_rms I_rms sinφ." },
-        { q: "Apparent power in AC is:", o: ["V_rms I_rms cos φ","V_rms I_rms sin φ","V_rms I_rms","zero"], a: "C", e: "S = V_rms I_rms." },
-        { q: "Power factor is defined as the ratio of:", o: ["reactive to active power","active to apparent power","apparent to active power","apparent to reactive power"], a: "B", e: "PF = P/S = cosφ." },
-        { q: "In an AC circuit, if φ = 60°, the power factor is:", o: ["0","0.5","0.707","1"], a: "B", e: "cos60° = 0.5." },
-        { q: "In a series LCR circuit, if R = 10 Ω, X_L = 20 Ω, X_C = 20 Ω, Z is:", o: ["50 Ω","30 Ω","10 Ω","zero"], a: "C", e: "Z = √(R² + (X_L−X_C)²) = 10 Ω." },
-        { q: "In a series LCR circuit, if R = 10 Ω, X_L = 30 Ω, X_C = 20 Ω, Z is:", o: ["10 Ω","14.14 Ω","50 Ω","30 Ω"], a: "B", e: "Z = √(10² + 10²) ≈ 14.14 Ω." },
-        { q: "In a series LCR circuit, phase angle tanφ is:", o: ["R/(X_L−X_C)","(X_L−X_C)/R","R/(X_L+X_C)","X_L+X_C"], a: "B", e: "tanφ = (X_L−X_C)/R." },
-        { q: "In an R-C circuit with R = 3 Ω, X_C = 4 Ω, impedance is:", o: ["7 Ω","1 Ω","5 Ω","12 Ω"], a: "C", e: "Z = √(3² + 4²) = 5 Ω." },
-        { q: "In an R-L circuit with R = 3 Ω, X_L = 4 Ω, current lags voltage by:", o: ["0°","37°","53°","90°"], a: "C", e: "tanφ = 4/3 → φ ≈ 53°." },
-        { q: "In an AC circuit with R = 8 Ω, X_L = X_C = 6 Ω, impedance is:", o: ["20 Ω","14 Ω","10 Ω","8 Ω"], a: "D", e: "X_L = X_C → Z = R = 8 Ω." },
-        { q: "If frequency of AC is doubled, the reactance of an inductor:", o: ["halves","same","doubles","four times"], a: "C", e: "X_L ∝ f → doubled." },
-        { q: "If frequency of AC is doubled, reactance of a capacitor:", o: ["halves","same","doubles","four times"], a: "A", e: "X_C ∝ 1/f → halved." },
-        { q: "In an AC circuit, rms current is 5 A, rms V is 200 V, power factor 0.8. Power consumed:", o: ["800 W","1000 W","400 W","200 W"], a: "A", e: "P = 200×5×0.8 = 800 W." },
-        { q: "An AC source of 100 V (rms) and frequency 50 Hz supplies a pure 10 Ω resistor. Current is:", o: ["5 A","10 A","20 A","0.1 A"], a: "B", e: "I = V/R = 10 A." },
-        { q: "In an AC circuit, a capacitor C is connected across V. Charge Q on capacitor is:", o: ["CV","C/V","V/C","C²V"], a: "A", e: "Q = CV." },
-        { q: "Peak charge Q₀ on a capacitor with peak voltage V₀:", o: ["C V₀","C/V₀","V₀/C","C²V₀"], a: "A", e: "Q₀ = CV₀." },
-        { q: "Power factor of an LCR circuit at resonance is:", o: ["0","1","0.5","∞"], a: "B", e: "φ = 0 → cosφ = 1." },
-        { q: "The resonance frequency in terms of angular frequency is:", o: ["ω₀ = 1/√(LC)","ω₀ = √(LC)","ω₀ = 1/(LC)","ω₀ = LC"], a: "A", e: "ω₀ = 1/√(LC)." },
-        { q: "In an inductive circuit, instantaneous current:", o: ["is in phase with voltage","lags by π/2","leads by π/2","is zero"], a: "B", e: "Pure L: I lags V by π/2." },
-        { q: "In a capacitive circuit, instantaneous current:", o: ["leads by π/2","lags by π/2","in phase","opposite"], a: "A", e: "Pure C: I leads V by π/2." },
-        { q: "Which of the following is a unit of reactive power?", o: ["Watt","VAR","VA","Joule"], a: "B", e: "Reactive power unit → VAR." },
-        { q: "The reciprocal of impedance is:", o: ["reactance","admittance","susceptance","conductance"], a: "B", e: "Admittance Y = 1/Z." }
-      ]
-  },
-  ch7: {
-    title: "Ch 7 – Alternating Current",
-    questions: [
-        { q: "Form factor of a sinusoidal alternating current is:", o: ["1","1.11","1.414","0.637"], a: "B", e: "Form factor = rms/avg = 1.11 for sine." },
-        { q: "Peak factor of a sinusoidal AC is:", o: ["1","1.11","1.414","0.707"], a: "C", e: "Peak factor = I₀/I_rms = √2." },
-        { q: "Average value of I = I₀ sin ωt over half cycle is:", o: ["I₀","2I₀/π","I₀/√2","zero"], a: "B", e: "2I₀/π ≈ 0.637 I₀." },
-        { q: "Average value of sinusoidal AC over a complete cycle is:", o: ["I₀","2I₀/π","I₀/√2","zero"], a: "D", e: "Positive and negative halves cancel → zero." },
-        { q: "In a purely resistive AC circuit, phase between V and I is:", o: ["0°","45°","90°","180°"], a: "A", e: "In phase for pure resistor." },
-        { q: "In a pure inductor, current:", o: ["leads voltage by 90°","lags voltage by 90°","in phase","opposite"], a: "B", e: "Inductive current lags by 90°." },
-        { q: "In a pure capacitor, current:", o: ["lags by 90°","leads by 90°","in phase","opposite"], a: "B", e: "Capacitive current leads by 90°." },
-        { q: "Power factor of a pure resistive circuit is:", o: ["0","1","0.5","∞"], a: "B", e: "cosφ = 1." },
-        { q: "Power factor of pure inductor is:", o: ["1","0","0.5","∞"], a: "B", e: "cos90° = 0." },
-        { q: "Power factor of pure capacitor is:", o: ["1","0.5","0","∞"], a: "C", e: "cos90° = 0." },
-        { q: "Frequency of domestic AC in India is:", o: ["25 Hz","50 Hz","60 Hz","100 Hz"], a: "B", e: "50 Hz." },
-        { q: "Standard domestic AC supply:", o: ["220 V, 50 Hz","110 V, 60 Hz","220 V, 60 Hz","500 V, 50 Hz"], a: "A", e: "220 V, 50 Hz (rms)." },
-        { q: "Q-factor of a series LCR circuit is:", o: ["(1/R)√(L/C)","R√(L/C)","√(LC)/R","R/(ωL)"], a: "A", e: "Q = (1/R)√(L/C)." },
-        { q: "At resonance in a series LCR circuit:", o: ["Z is maximum","Z is minimum = R","Z = ∞","Z = 0"], a: "B", e: "At resonance X_L = X_C → Z = R." },
-        { q: "At resonance in series LCR, current is:", o: ["zero","minimum","maximum","infinite"], a: "C", e: "I = V/R → max." },
-        { q: "At resonance, power factor is:", o: ["0","0.5","1","∞"], a: "C", e: "φ = 0 → cosφ = 1." },
-        { q: "Bandwidth of a series resonant circuit is:", o: ["R/L","L/R","R·L","√LC"], a: "A", e: "Δω = R/L." },
-        { q: "At resonance, the LC series circuit impedance equals:", o: ["R","ωL","ωC","zero"], a: "A", e: "Z = R." },
-        { q: "Power consumed at resonance in series LCR:", o: ["zero","V_rms²/R","V_rms·R","infinite"], a: "B", e: "P = V_rms²/R." },
-        { q: "A choke coil is used to:", o: ["increase current","reduce AC current without power loss","reduce voltage to zero","change frequency"], a: "B", e: "Choke reduces AC without energy loss." },
-        { q: "Transformer works on the principle of:", o: ["self induction","mutual induction","Ohm's law","motor effect"], a: "B", e: "Mutual induction." },
-        { q: "A transformer can work with:", o: ["DC only","AC only","both AC and DC","neither"], a: "B", e: "AC only (needs changing flux)." },
-        { q: "In ideal transformer, V_p/V_s equals:", o: ["N_p/N_s","N_s/N_p","I_s/I_p","I_p/I_s"], a: "A", e: "V_p/V_s = N_p/N_s." },
-        { q: "In ideal transformer, power output equals:", o: ["power input","zero","twice input","half input"], a: "A", e: "P_s = P_p (100% efficient)." },
-        { q: "Energy losses in transformer include:", o: ["copper loss only","eddy current only","hysteresis only","all of these"], a: "D", e: "Copper + eddy + hysteresis + leakage." },
-        { q: "Eddy current losses are minimized by:", o: ["thick solid core","laminating the core","silver wires","oil"], a: "B", e: "Lamination → reduced eddy currents." },
-        { q: "Hysteresis loss is reduced by:", o: ["silicon steel core","copper windings","thick laminations","oil cooling"], a: "A", e: "Silicon steel → narrow hysteresis loop." },
-        { q: "Copper loss in transformer is due to:", o: ["resistance of windings","eddy currents","hysteresis","leakage"], a: "A", e: "I²R in windings." },
-        { q: "An AC generator converts:", o: ["electrical → mechanical","mechanical → electrical","chemical → electrical","thermal → electrical"], a: "B", e: "Mechanical → electrical." },
-        { q: "Working principle of AC generator is:", o: ["electromagnetic induction","self induction","heating effect","magnetic effect"], a: "A", e: "EMI." },
-        { q: "Frequency of AC generator with P poles at N rpm:", o: ["PN/120","PN/60","N/P","PN"], a: "A", e: "f = PN/120." },
-        { q: "In AC generator, slip rings are used to:", o: ["rectify output","collect current from rotating coil","increase voltage","change frequency"], a: "B", e: "Slip rings take current out of rotating coil." },
-        { q: "In DC generator, split-ring arrangement is called:", o: ["slip rings","commutator","rectifier","transformer"], a: "B", e: "Commutator → DC output." },
-        { q: "Peak emf of AC generator (N, A, B, ω):", o: ["NBAω","NBA/ω","NBA","N²BAω"], a: "A", e: "e₀ = NBAω." },
-        { q: "RMS emf of AC generator (peak e₀):", o: ["e₀","e₀/√2","√2 e₀","e₀/2"], a: "B", e: "e_rms = e₀/√2." },
-        { q: "An electric motor converts:", o: ["mechanical → electrical","electrical → mechanical","chemical → electrical","light → electrical"], a: "B", e: "Electrical → mechanical." },
-        { q: "Back emf in an electric motor:", o: ["assists applied voltage","opposes applied voltage","is always zero","changes frequency"], a: "B", e: "Back emf opposes applied voltage." },
-        { q: "As frequency of AC increases, inductive reactance:", o: ["decreases","increases","remains same","becomes zero"], a: "B", e: "X_L ∝ f." },
-        { q: "As frequency of AC increases, capacitive reactance:", o: ["increases","decreases","remains same","zero"], a: "B", e: "X_C ∝ 1/f." },
-        { q: "L and C in series at resonance act as:", o: ["open circuit","short circuit","pure resistor","pure inductor"], a: "B", e: "X_L = X_C → cancel → short." },
-        { q: "In a parallel resonant circuit, total current is:", o: ["maximum","minimum","zero","infinite"], a: "B", e: "Parallel resonance → Z max → I min." },
-        { q: "Quality factor represents:", o: ["lossiness","sharpness of resonance","impedance","power"], a: "B", e: "Q-factor = sharpness." },
-        { q: "Average power in a pure inductor AC circuit is:", o: ["zero","V_rms I_rms","V_rms I_rms cos90°","negative"], a: "A", e: "P_avg = 0 (φ = 90°)." },
-        { q: "Average power in a pure capacitor AC circuit is:", o: ["zero","V_rms I_rms","V_rms²/C","infinite"], a: "A", e: "P_avg = 0." },
-        { q: "A 100 W bulb at 220 V draws rms current:", o: ["0.45 A","2.2 A","0.22 A","4.5 A"], a: "A", e: "I_rms = 100/220 ≈ 0.45 A." },
-        { q: "Resistance of a 100 W, 220 V bulb:", o: ["484 Ω","220 Ω","100 Ω","44 Ω"], a: "A", e: "R = V²/P = 484 Ω." },
-        { q: "In an R-L series circuit, current:", o: ["leads voltage","lags voltage","in phase","opposite"], a: "B", e: "Current lags voltage." },
-        { q: "In an R-C series circuit, current:", o: ["leads voltage","lags voltage","in phase","opposite"], a: "A", e: "Current leads voltage." },
-        { q: "Impedance triangle in R-C circuit has:", o: ["Z as hypotenuse","R as hypotenuse","X_C as hypotenuse","I as hypotenuse"], a: "A", e: "Z = √(R² + X_C²)." },
-        { q: "Admittance of an AC circuit is:", o: ["Z","1/Z","Z²","R"], a: "B", e: "Y = 1/Z." },
-        { q: "Phasor diagram in pure resistive circuit shows V and I:", o: ["perpendicular","opposite","in same direction","at 45°"], a: "C", e: "In phase." },
-        { q: "Frequency of oscillation in an L-C circuit is:", o: ["1/(2π√(LC))","2π√(LC)","1/(2π√(L/C))","√(LC)/(2π)"], a: "A", e: "f = 1/(2π√(LC))." },
-        { q: "In L-C oscillation, energy alternates between:", o: ["electrical and magnetic","kinetic and potential","heat and light","none"], a: "A", e: "E ↔ B energy." },
-        { q: "Wattless current is a current that:", o: ["consumes power","does not consume power","produces heat only","increases voltage"], a: "B", e: "Wattless component → no net power." },
-        { q: "Average value of cos ωt over full cycle is:", o: ["1","0","2","−1"], a: "B", e: "Zero." },
-        { q: "AC through a capacitor appears to flow because:", o: ["charge flows through dielectric","charge on plates keeps changing","wire is hollow","current is DC"], a: "B", e: "Charging/discharging gives current." },
-        { q: "AC through inductor is opposed by:", o: ["resistance","self-induced emf","capacitance","gravity"], a: "B", e: "Self-induced emf." },
-        { q: "For DC, inductive reactance is:", o: ["infinite","zero","ωL","1/ωL"], a: "B", e: "ω=0 → X_L=0." },
-        { q: "For DC, capacitive reactance is:", o: ["zero","infinite","ωC","1/ωC"], a: "B", e: "X_C → ∞." },
-        { q: "Transmission of electrical energy at high voltage because:", o: ["safer","reduces I²R loss","cheaper","transformers need it"], a: "B", e: "High V → low I → low I²R loss." },
-        { q: "Turns ratio =", o: ["N_s/N_p","N_p/N_s","V_p·V_s","I_p·I_s"], a: "A", e: "N_s/N_p." },
-        { q: "High efficiency of transformers because:", o: ["no moving parts","no iron core","large windings","AC supply"], a: "A", e: "No mechanical loss." },
-        { q: "In a series resonant circuit at resonance, voltages across L and C are:", o: ["equal and in phase","equal and out of phase","zero","infinite"], a: "B", e: "Equal magnitude, opposite phase." },
-        { q: "Voltage magnification at resonance is given by:", o: ["Q","1/Q","R/Z","Z/R"], a: "A", e: "Q-factor." },
-        { q: "Q-factor in terms of bandwidth is:", o: ["ω₀/Δω","Δω/ω₀","ω₀ × Δω","1/(ω₀Δω)"], a: "A", e: "Q = ω₀/Δω." },
-        { q: "RMS value of AC voltage 220 V, its peak value is:", o: ["110 V","220 V","311 V","440 V"], a: "C", e: "√2 × 220 ≈ 311 V." },
-        { q: "If V = 200 sin(100πt + π/6), angular frequency is:", o: ["100 rad/s","100π rad/s","50 rad/s","π/6 rad/s"], a: "B", e: "ω = 100π." },
-        { q: "If V = 200 sin(100πt + π/6), frequency is:", o: ["100 Hz","50 Hz","25 Hz","π Hz"], a: "B", e: "f = 50 Hz." },
-        { q: "If V = 200 sin(100πt + π/6), peak value is:", o: ["100 V","200 V","200√2 V","141 V"], a: "B", e: "V₀ = 200 V." },
-        { q: "If V = 200 sin(100πt + π/6), initial phase is:", o: ["0","π/6","π/2","π"], a: "B", e: "π/6." },
-        { q: "Instantaneous power in AC is:", o: ["constant","varies with time","zero","negative only"], a: "B", e: "p(t) varies." },
-        { q: "Active power in AC is:", o: ["V_rms I_rms cos φ","V_rms I_rms sin φ","V_rms I_rms","V I"], a: "A", e: "P = VI cosφ." },
-        { q: "Reactive power in AC is:", o: ["V_rms I_rms cos φ","V_rms I_rms sin φ","V_rms I_rms","zero"], a: "B", e: "Q = VI sinφ." },
-        { q: "Apparent power in AC is:", o: ["V_rms I_rms cos φ","V_rms I_rms sin φ","V_rms I_rms","zero"], a: "C", e: "S = VI." },
-        { q: "Power factor = ratio of:", o: ["reactive to active","active to apparent","apparent to active","apparent to reactive"], a: "B", e: "P/S = cosφ." },
-        { q: "If φ = 60°, power factor is:", o: ["0","0.5","0.707","1"], a: "B", e: "cos60° = 0.5." },
-        { q: "R = 10 Ω, X_L = 20 Ω, X_C = 20 Ω, Z is:", o: ["50 Ω","30 Ω","10 Ω","zero"], a: "C", e: "Z = R at resonance." },
-        { q: "R = 10 Ω, X_L = 30 Ω, X_C = 20 Ω, Z is:", o: ["10 Ω","14.14 Ω","50 Ω","30 Ω"], a: "B", e: "Z = √(10²+10²) ≈ 14.14 Ω." },
-        { q: "tanφ =", o: ["R/(X_L−X_C)","(X_L−X_C)/R","R/(X_L+X_C)","X_L+X_C"], a: "B", e: "tanφ = (X_L−X_C)/R." },
-        { q: "R = 3 Ω, X_C = 4 Ω, Z is:", o: ["7 Ω","1 Ω","5 Ω","12 Ω"], a: "C", e: "Z = 5 Ω." },
-        { q: "R = 3 Ω, X_L = 4 Ω, current lags by:", o: ["0°","37°","53°","90°"], a: "C", e: "tanφ = 4/3 → φ ≈ 53°." },
-        { q: "R = 8 Ω, X_L = X_C = 6 Ω, Z is:", o: ["20 Ω","14 Ω","10 Ω","8 Ω"], a: "D", e: "Z = R = 8 Ω." },
-        { q: "If frequency doubled, reactance of inductor:", o: ["halves","same","doubles","four times"], a: "C", e: "X_L ∝ f." },
-        { q: "If frequency doubled, reactance of capacitor:", o: ["halves","same","doubles","four times"], a: "A", e: "X_C ∝ 1/f." },
-        { q: "I_rms = 5 A, V_rms = 200 V, PF = 0.8. Power:", o: ["800 W","1000 W","400 W","200 W"], a: "A", e: "P = 800 W." },
-        { q: "100 V rms, 50 Hz across 10 Ω. Current:", o: ["5 A","10 A","20 A","0.1 A"], a: "B", e: "I = 10 A." },
-        { q: "Charge Q on capacitor (C across V):", o: ["CV","C/V","V/C","C²V"], a: "A", e: "Q = CV." },
-        { q: "Peak charge Q₀ with peak voltage V₀:", o: ["C V₀","C/V₀","V₀/C","C²V₀"], a: "A", e: "Q₀ = CV₀." },
-        { q: "Power factor of LCR at resonance is:", o: ["0","1","0.5","∞"], a: "B", e: "cosφ = 1." },
-        { q: "Resonance angular frequency is:", o: ["ω₀ = 1/√(LC)","ω₀ = √(LC)","ω₀ = 1/(LC)","ω₀ = LC"], a: "A", e: "ω₀ = 1/√(LC)." },
-        { q: "In inductive circuit, instantaneous current:", o: ["in phase","lags by π/2","leads by π/2","zero"], a: "B", e: "I lags V by 90°." },
-        { q: "In capacitive circuit, instantaneous current:", o: ["leads by π/2","lags by π/2","in phase","opposite"], a: "A", e: "I leads V by 90°." },
-        { q: "Unit of reactive power:", o: ["Watt","VAR","VA","Joule"], a: "B", e: "VAR." },
-        { q: "Reciprocal of impedance is:", o: ["reactance","admittance","susceptance","conductance"], a: "B", e: "Y = 1/Z." }
-      ]
+  "ch7": {
+    "title": "Ch 7 – Alternating Current",
+    "questions": [
+      {
+        "q": "Form factor of a sinusoidal alternating current is:",
+        "o": [
+          "1",
+          "1.11",
+          "1.414",
+          "0.637"
+        ],
+        "a": "B",
+        "e": "Form factor = rms/avg = 1.11 for sine."
+      },
+      {
+        "q": "Peak factor of a sinusoidal AC is:",
+        "o": [
+          "1",
+          "1.11",
+          "1.414",
+          "0.707"
+        ],
+        "a": "C",
+        "e": "Peak factor = I₀/I_rms = √2."
+      },
+      {
+        "q": "Average value of I = I₀ sin ωt over half cycle is:",
+        "o": [
+          "I₀",
+          "2I₀/π",
+          "I₀/√2",
+          "zero"
+        ],
+        "a": "B",
+        "e": "2I₀/π ≈ 0.637 I₀."
+      },
+      {
+        "q": "Average value of sinusoidal AC over a complete cycle is:",
+        "o": [
+          "I₀",
+          "2I₀/π",
+          "I₀/√2",
+          "zero"
+        ],
+        "a": "D",
+        "e": "Positive and negative halves cancel → zero."
+      },
+      {
+        "q": "In a purely resistive AC circuit, phase between V and I is:",
+        "o": [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        "a": "A",
+        "e": "In phase for pure resistor."
+      },
+      {
+        "q": "In a pure inductor, current:",
+        "o": [
+          "leads voltage by 90°",
+          "lags voltage by 90°",
+          "in phase",
+          "opposite"
+        ],
+        "a": "B",
+        "e": "Inductive current lags by 90°."
+      },
+      {
+        "q": "In a pure capacitor, current:",
+        "o": [
+          "lags by 90°",
+          "leads by 90°",
+          "in phase",
+          "opposite"
+        ],
+        "a": "B",
+        "e": "Capacitive current leads by 90°."
+      },
+      {
+        "q": "Power factor of a pure resistive circuit is:",
+        "o": [
+          "0",
+          "1",
+          "0.5",
+          "∞"
+        ],
+        "a": "B",
+        "e": "cosφ = 1."
+      },
+      {
+        "q": "Power factor of pure inductor is:",
+        "o": [
+          "1",
+          "0",
+          "0.5",
+          "∞"
+        ],
+        "a": "B",
+        "e": "cos90° = 0."
+      },
+      {
+        "q": "Power factor of pure capacitor is:",
+        "o": [
+          "1",
+          "0.5",
+          "0",
+          "∞"
+        ],
+        "a": "C",
+        "e": "cos90° = 0."
+      },
+      {
+        "q": "Frequency of domestic AC in India is:",
+        "o": [
+          "25 Hz",
+          "50 Hz",
+          "60 Hz",
+          "100 Hz"
+        ],
+        "a": "B",
+        "e": "50 Hz."
+      },
+      {
+        "q": "Standard domestic AC supply:",
+        "o": [
+          "220 V, 50 Hz",
+          "110 V, 60 Hz",
+          "220 V, 60 Hz",
+          "500 V, 50 Hz"
+        ],
+        "a": "A",
+        "e": "220 V, 50 Hz (rms)."
+      },
+      {
+        "q": "Q-factor of a series LCR circuit is:",
+        "o": [
+          "(1/R)√(L/C)",
+          "R√(L/C)",
+          "√(LC)/R",
+          "R/(ωL)"
+        ],
+        "a": "A",
+        "e": "Q = (1/R)√(L/C)."
+      },
+      {
+        "q": "At resonance in a series LCR circuit:",
+        "o": [
+          "Z is maximum",
+          "Z is minimum = R",
+          "Z = ∞",
+          "Z = 0"
+        ],
+        "a": "B",
+        "e": "At resonance X_L = X_C → Z = R."
+      },
+      {
+        "q": "At resonance in series LCR, current is:",
+        "o": [
+          "zero",
+          "minimum",
+          "maximum",
+          "infinite"
+        ],
+        "a": "C",
+        "e": "I = V/R → max."
+      },
+      {
+        "q": "At resonance, power factor is:",
+        "o": [
+          "0",
+          "0.5",
+          "1",
+          "∞"
+        ],
+        "a": "C",
+        "e": "φ = 0 → cosφ = 1."
+      },
+      {
+        "q": "Bandwidth of a series resonant circuit is:",
+        "o": [
+          "R/L",
+          "L/R",
+          "R·L",
+          "√LC"
+        ],
+        "a": "A",
+        "e": "Δω = R/L."
+      },
+      {
+        "q": "At resonance, the LC series circuit impedance equals:",
+        "o": [
+          "R",
+          "ωL",
+          "ωC",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Z = R."
+      },
+      {
+        "q": "Power consumed at resonance in series LCR:",
+        "o": [
+          "zero",
+          "V_rms²/R",
+          "V_rms·R",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "P = V_rms²/R."
+      },
+      {
+        "q": "A choke coil is used to:",
+        "o": [
+          "increase current",
+          "reduce AC current without power loss",
+          "reduce voltage to zero",
+          "change frequency"
+        ],
+        "a": "B",
+        "e": "Choke reduces AC without energy loss."
+      },
+      {
+        "q": "Transformer works on the principle of:",
+        "o": [
+          "self induction",
+          "mutual induction",
+          "Ohm's law",
+          "motor effect"
+        ],
+        "a": "B",
+        "e": "Mutual induction."
+      },
+      {
+        "q": "A transformer can work with:",
+        "o": [
+          "DC only",
+          "AC only",
+          "both AC and DC",
+          "neither"
+        ],
+        "a": "B",
+        "e": "AC only (needs changing flux)."
+      },
+      {
+        "q": "In ideal transformer, V_p/V_s equals:",
+        "o": [
+          "N_p/N_s",
+          "N_s/N_p",
+          "I_s/I_p",
+          "I_p/I_s"
+        ],
+        "a": "A",
+        "e": "V_p/V_s = N_p/N_s."
+      },
+      {
+        "q": "In ideal transformer, power output equals:",
+        "o": [
+          "power input",
+          "zero",
+          "twice input",
+          "half input"
+        ],
+        "a": "A",
+        "e": "P_s = P_p (100% efficient)."
+      },
+      {
+        "q": "Energy losses in transformer include:",
+        "o": [
+          "copper loss only",
+          "eddy current only",
+          "hysteresis only",
+          "all of these"
+        ],
+        "a": "D",
+        "e": "Copper + eddy + hysteresis + leakage."
+      },
+      {
+        "q": "Eddy current losses are minimized by:",
+        "o": [
+          "thick solid core",
+          "laminating the core",
+          "silver wires",
+          "oil"
+        ],
+        "a": "B",
+        "e": "Lamination → reduced eddy currents."
+      },
+      {
+        "q": "Hysteresis loss is reduced by:",
+        "o": [
+          "silicon steel core",
+          "copper windings",
+          "thick laminations",
+          "oil cooling"
+        ],
+        "a": "A",
+        "e": "Silicon steel → narrow hysteresis loop."
+      },
+      {
+        "q": "Copper loss in transformer is due to:",
+        "o": [
+          "resistance of windings",
+          "eddy currents",
+          "hysteresis",
+          "leakage"
+        ],
+        "a": "A",
+        "e": "I²R in windings."
+      },
+      {
+        "q": "An AC generator converts:",
+        "o": [
+          "electrical → mechanical",
+          "mechanical → electrical",
+          "chemical → electrical",
+          "thermal → electrical"
+        ],
+        "a": "B",
+        "e": "Mechanical → electrical."
+      },
+      {
+        "q": "Working principle of AC generator is:",
+        "o": [
+          "electromagnetic induction",
+          "self induction",
+          "heating effect",
+          "magnetic effect"
+        ],
+        "a": "A",
+        "e": "EMI."
+      },
+      {
+        "q": "Frequency of AC generator with P poles at N rpm:",
+        "o": [
+          "PN/120",
+          "PN/60",
+          "N/P",
+          "PN"
+        ],
+        "a": "A",
+        "e": "f = PN/120."
+      },
+      {
+        "q": "In AC generator, slip rings are used to:",
+        "o": [
+          "rectify output",
+          "collect current from rotating coil",
+          "increase voltage",
+          "change frequency"
+        ],
+        "a": "B",
+        "e": "Slip rings take current out of rotating coil."
+      },
+      {
+        "q": "In DC generator, split-ring arrangement is called:",
+        "o": [
+          "slip rings",
+          "commutator",
+          "rectifier",
+          "transformer"
+        ],
+        "a": "B",
+        "e": "Commutator → DC output."
+      },
+      {
+        "q": "Peak emf of AC generator (N, A, B, ω):",
+        "o": [
+          "NBAω",
+          "NBA/ω",
+          "NBA",
+          "N²BAω"
+        ],
+        "a": "A",
+        "e": "e₀ = NBAω."
+      },
+      {
+        "q": "RMS emf of AC generator (peak e₀):",
+        "o": [
+          "e₀",
+          "e₀/√2",
+          "√2 e₀",
+          "e₀/2"
+        ],
+        "a": "B",
+        "e": "e_rms = e₀/√2."
+      },
+      {
+        "q": "An electric motor converts:",
+        "o": [
+          "mechanical → electrical",
+          "electrical → mechanical",
+          "chemical → electrical",
+          "light → electrical"
+        ],
+        "a": "B",
+        "e": "Electrical → mechanical."
+      },
+      {
+        "q": "Back emf in an electric motor:",
+        "o": [
+          "assists applied voltage",
+          "opposes applied voltage",
+          "is always zero",
+          "changes frequency"
+        ],
+        "a": "B",
+        "e": "Back emf opposes applied voltage."
+      },
+      {
+        "q": "As frequency of AC increases, inductive reactance:",
+        "o": [
+          "decreases",
+          "increases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "X_L ∝ f."
+      },
+      {
+        "q": "As frequency of AC increases, capacitive reactance:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "zero"
+        ],
+        "a": "B",
+        "e": "X_C ∝ 1/f."
+      },
+      {
+        "q": "L and C in series at resonance act as:",
+        "o": [
+          "open circuit",
+          "short circuit",
+          "pure resistor",
+          "pure inductor"
+        ],
+        "a": "B",
+        "e": "X_L = X_C → cancel → short."
+      },
+      {
+        "q": "In a parallel resonant circuit, total current is:",
+        "o": [
+          "maximum",
+          "minimum",
+          "zero",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Parallel resonance → Z max → I min."
+      },
+      {
+        "q": "Quality factor represents:",
+        "o": [
+          "lossiness",
+          "sharpness of resonance",
+          "impedance",
+          "power"
+        ],
+        "a": "B",
+        "e": "Q-factor = sharpness."
+      },
+      {
+        "q": "Average power in a pure inductor AC circuit is:",
+        "o": [
+          "zero",
+          "V_rms I_rms",
+          "V_rms I_rms cos90°",
+          "negative"
+        ],
+        "a": "A",
+        "e": "P_avg = 0 (φ = 90°)."
+      },
+      {
+        "q": "Average power in a pure capacitor AC circuit is:",
+        "o": [
+          "zero",
+          "V_rms I_rms",
+          "V_rms²/C",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "P_avg = 0."
+      },
+      {
+        "q": "A 100 W bulb at 220 V draws rms current:",
+        "o": [
+          "0.45 A",
+          "2.2 A",
+          "0.22 A",
+          "4.5 A"
+        ],
+        "a": "A",
+        "e": "I_rms = 100/220 ≈ 0.45 A."
+      },
+      {
+        "q": "Resistance of a 100 W, 220 V bulb:",
+        "o": [
+          "484 Ω",
+          "220 Ω",
+          "100 Ω",
+          "44 Ω"
+        ],
+        "a": "A",
+        "e": "R = V²/P = 484 Ω."
+      },
+      {
+        "q": "In an R-L series circuit, current:",
+        "o": [
+          "leads voltage",
+          "lags voltage",
+          "in phase",
+          "opposite"
+        ],
+        "a": "B",
+        "e": "Current lags voltage."
+      },
+      {
+        "q": "In an R-C series circuit, current:",
+        "o": [
+          "leads voltage",
+          "lags voltage",
+          "in phase",
+          "opposite"
+        ],
+        "a": "A",
+        "e": "Current leads voltage."
+      },
+      {
+        "q": "Impedance triangle in R-C circuit has:",
+        "o": [
+          "Z as hypotenuse",
+          "R as hypotenuse",
+          "X_C as hypotenuse",
+          "I as hypotenuse"
+        ],
+        "a": "A",
+        "e": "Z = √(R² + X_C²)."
+      },
+      {
+        "q": "Admittance of an AC circuit is:",
+        "o": [
+          "Z",
+          "1/Z",
+          "Z²",
+          "R"
+        ],
+        "a": "B",
+        "e": "Y = 1/Z."
+      },
+      {
+        "q": "Phasor diagram in pure resistive circuit shows V and I:",
+        "o": [
+          "perpendicular",
+          "opposite",
+          "in same direction",
+          "at 45°"
+        ],
+        "a": "C",
+        "e": "In phase."
+      },
+      {
+        "q": "Frequency of oscillation in an L-C circuit is:",
+        "o": [
+          "1/(2π√(LC))",
+          "2π√(LC)",
+          "1/(2π√(L/C))",
+          "√(LC)/(2π)"
+        ],
+        "a": "A",
+        "e": "f = 1/(2π√(LC))."
+      },
+      {
+        "q": "In L-C oscillation, energy alternates between:",
+        "o": [
+          "electrical and magnetic",
+          "kinetic and potential",
+          "heat and light",
+          "none"
+        ],
+        "a": "A",
+        "e": "E ↔ B energy."
+      },
+      {
+        "q": "Wattless current is a current that:",
+        "o": [
+          "consumes power",
+          "does not consume power",
+          "produces heat only",
+          "increases voltage"
+        ],
+        "a": "B",
+        "e": "Wattless component → no net power."
+      },
+      {
+        "q": "Average value of cos ωt over full cycle is:",
+        "o": [
+          "1",
+          "0",
+          "2",
+          "−1"
+        ],
+        "a": "B",
+        "e": "Zero."
+      },
+      {
+        "q": "AC through a capacitor appears to flow because:",
+        "o": [
+          "charge flows through dielectric",
+          "charge on plates keeps changing",
+          "wire is hollow",
+          "current is DC"
+        ],
+        "a": "B",
+        "e": "Charging/discharging gives current."
+      },
+      {
+        "q": "AC through inductor is opposed by:",
+        "o": [
+          "resistance",
+          "self-induced emf",
+          "capacitance",
+          "gravity"
+        ],
+        "a": "B",
+        "e": "Self-induced emf."
+      },
+      {
+        "q": "For DC, inductive reactance is:",
+        "o": [
+          "infinite",
+          "zero",
+          "ωL",
+          "1/ωL"
+        ],
+        "a": "B",
+        "e": "ω=0 → X_L=0."
+      },
+      {
+        "q": "For DC, capacitive reactance is:",
+        "o": [
+          "zero",
+          "infinite",
+          "ωC",
+          "1/ωC"
+        ],
+        "a": "B",
+        "e": "X_C → ∞."
+      },
+      {
+        "q": "Transmission of electrical energy at high voltage because:",
+        "o": [
+          "safer",
+          "reduces I²R loss",
+          "cheaper",
+          "transformers need it"
+        ],
+        "a": "B",
+        "e": "High V → low I → low I²R loss."
+      },
+      {
+        "q": "Turns ratio =",
+        "o": [
+          "N_s/N_p",
+          "N_p/N_s",
+          "V_p·V_s",
+          "I_p·I_s"
+        ],
+        "a": "A",
+        "e": "N_s/N_p."
+      },
+      {
+        "q": "High efficiency of transformers because:",
+        "o": [
+          "no moving parts",
+          "no iron core",
+          "large windings",
+          "AC supply"
+        ],
+        "a": "A",
+        "e": "No mechanical loss."
+      },
+      {
+        "q": "In a series resonant circuit at resonance, voltages across L and C are:",
+        "o": [
+          "equal and in phase",
+          "equal and out of phase",
+          "zero",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Equal magnitude, opposite phase."
+      },
+      {
+        "q": "Voltage magnification at resonance is given by:",
+        "o": [
+          "Q",
+          "1/Q",
+          "R/Z",
+          "Z/R"
+        ],
+        "a": "A",
+        "e": "Q-factor."
+      },
+      {
+        "q": "Q-factor in terms of bandwidth is:",
+        "o": [
+          "ω₀/Δω",
+          "Δω/ω₀",
+          "ω₀ × Δω",
+          "1/(ω₀Δω)"
+        ],
+        "a": "A",
+        "e": "Q = ω₀/Δω."
+      },
+      {
+        "q": "RMS value of AC voltage 220 V, its peak value is:",
+        "o": [
+          "110 V",
+          "220 V",
+          "311 V",
+          "440 V"
+        ],
+        "a": "C",
+        "e": "√2 × 220 ≈ 311 V."
+      },
+      {
+        "q": "If V = 200 sin(100πt + π/6), angular frequency is:",
+        "o": [
+          "100 rad/s",
+          "100π rad/s",
+          "50 rad/s",
+          "π/6 rad/s"
+        ],
+        "a": "B",
+        "e": "ω = 100π."
+      },
+      {
+        "q": "If V = 200 sin(100πt + π/6), frequency is:",
+        "o": [
+          "100 Hz",
+          "50 Hz",
+          "25 Hz",
+          "π Hz"
+        ],
+        "a": "B",
+        "e": "f = 50 Hz."
+      },
+      {
+        "q": "If V = 200 sin(100πt + π/6), peak value is:",
+        "o": [
+          "100 V",
+          "200 V",
+          "200√2 V",
+          "141 V"
+        ],
+        "a": "B",
+        "e": "V₀ = 200 V."
+      },
+      {
+        "q": "If V = 200 sin(100πt + π/6), initial phase is:",
+        "o": [
+          "0",
+          "π/6",
+          "π/2",
+          "π"
+        ],
+        "a": "B",
+        "e": "π/6."
+      },
+      {
+        "q": "Instantaneous power in AC is:",
+        "o": [
+          "constant",
+          "varies with time",
+          "zero",
+          "negative only"
+        ],
+        "a": "B",
+        "e": "p(t) varies."
+      },
+      {
+        "q": "Active power in AC is:",
+        "o": [
+          "V_rms I_rms cos φ",
+          "V_rms I_rms sin φ",
+          "V_rms I_rms",
+          "V I"
+        ],
+        "a": "A",
+        "e": "P = VI cosφ."
+      },
+      {
+        "q": "Reactive power in AC is:",
+        "o": [
+          "V_rms I_rms cos φ",
+          "V_rms I_rms sin φ",
+          "V_rms I_rms",
+          "zero"
+        ],
+        "a": "B",
+        "e": "Q = VI sinφ."
+      },
+      {
+        "q": "Apparent power in AC is:",
+        "o": [
+          "V_rms I_rms cos φ",
+          "V_rms I_rms sin φ",
+          "V_rms I_rms",
+          "zero"
+        ],
+        "a": "C",
+        "e": "S = VI."
+      },
+      {
+        "q": "Power factor = ratio of:",
+        "o": [
+          "reactive to active",
+          "active to apparent",
+          "apparent to active",
+          "apparent to reactive"
+        ],
+        "a": "B",
+        "e": "P/S = cosφ."
+      },
+      {
+        "q": "If φ = 60°, power factor is:",
+        "o": [
+          "0",
+          "0.5",
+          "0.707",
+          "1"
+        ],
+        "a": "B",
+        "e": "cos60° = 0.5."
+      },
+      {
+        "q": "R = 10 Ω, X_L = 20 Ω, X_C = 20 Ω, Z is:",
+        "o": [
+          "50 Ω",
+          "30 Ω",
+          "10 Ω",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Z = R at resonance."
+      },
+      {
+        "q": "R = 10 Ω, X_L = 30 Ω, X_C = 20 Ω, Z is:",
+        "o": [
+          "10 Ω",
+          "14.14 Ω",
+          "50 Ω",
+          "30 Ω"
+        ],
+        "a": "B",
+        "e": "Z = √(10²+10²) ≈ 14.14 Ω."
+      },
+      {
+        "q": "tanφ =",
+        "o": [
+          "R/(X_L−X_C)",
+          "(X_L−X_C)/R",
+          "R/(X_L+X_C)",
+          "X_L+X_C"
+        ],
+        "a": "B",
+        "e": "tanφ = (X_L−X_C)/R."
+      },
+      {
+        "q": "R = 3 Ω, X_C = 4 Ω, Z is:",
+        "o": [
+          "7 Ω",
+          "1 Ω",
+          "5 Ω",
+          "12 Ω"
+        ],
+        "a": "C",
+        "e": "Z = 5 Ω."
+      },
+      {
+        "q": "R = 3 Ω, X_L = 4 Ω, current lags by:",
+        "o": [
+          "0°",
+          "37°",
+          "53°",
+          "90°"
+        ],
+        "a": "C",
+        "e": "tanφ = 4/3 → φ ≈ 53°."
+      },
+      {
+        "q": "R = 8 Ω, X_L = X_C = 6 Ω, Z is:",
+        "o": [
+          "20 Ω",
+          "14 Ω",
+          "10 Ω",
+          "8 Ω"
+        ],
+        "a": "D",
+        "e": "Z = R = 8 Ω."
+      },
+      {
+        "q": "If frequency doubled, reactance of inductor:",
+        "o": [
+          "halves",
+          "same",
+          "doubles",
+          "four times"
+        ],
+        "a": "C",
+        "e": "X_L ∝ f."
+      },
+      {
+        "q": "If frequency doubled, reactance of capacitor:",
+        "o": [
+          "halves",
+          "same",
+          "doubles",
+          "four times"
+        ],
+        "a": "A",
+        "e": "X_C ∝ 1/f."
+      },
+      {
+        "q": "I_rms = 5 A, V_rms = 200 V, PF = 0.8. Power:",
+        "o": [
+          "800 W",
+          "1000 W",
+          "400 W",
+          "200 W"
+        ],
+        "a": "A",
+        "e": "P = 800 W."
+      },
+      {
+        "q": "100 V rms, 50 Hz across 10 Ω. Current:",
+        "o": [
+          "5 A",
+          "10 A",
+          "20 A",
+          "0.1 A"
+        ],
+        "a": "B",
+        "e": "I = 10 A."
+      },
+      {
+        "q": "Charge Q on capacitor (C across V):",
+        "o": [
+          "CV",
+          "C/V",
+          "V/C",
+          "C²V"
+        ],
+        "a": "A",
+        "e": "Q = CV."
+      },
+      {
+        "q": "Peak charge Q₀ with peak voltage V₀:",
+        "o": [
+          "C V₀",
+          "C/V₀",
+          "V₀/C",
+          "C²V₀"
+        ],
+        "a": "A",
+        "e": "Q₀ = CV₀."
+      },
+      {
+        "q": "Power factor of LCR at resonance is:",
+        "o": [
+          "0",
+          "1",
+          "0.5",
+          "∞"
+        ],
+        "a": "B",
+        "e": "cosφ = 1."
+      },
+      {
+        "q": "Resonance angular frequency is:",
+        "o": [
+          "ω₀ = 1/√(LC)",
+          "ω₀ = √(LC)",
+          "ω₀ = 1/(LC)",
+          "ω₀ = LC"
+        ],
+        "a": "A",
+        "e": "ω₀ = 1/√(LC)."
+      },
+      {
+        "q": "In inductive circuit, instantaneous current:",
+        "o": [
+          "in phase",
+          "lags by π/2",
+          "leads by π/2",
+          "zero"
+        ],
+        "a": "B",
+        "e": "I lags V by 90°."
+      },
+      {
+        "q": "In capacitive circuit, instantaneous current:",
+        "o": [
+          "leads by π/2",
+          "lags by π/2",
+          "in phase",
+          "opposite"
+        ],
+        "a": "A",
+        "e": "I leads V by 90°."
+      },
+      {
+        "q": "Unit of reactive power:",
+        "o": [
+          "Watt",
+          "VAR",
+          "VA",
+          "Joule"
+        ],
+        "a": "B",
+        "e": "VAR."
+      },
+      {
+        "q": "Reciprocal of impedance is:",
+        "o": [
+          "reactance",
+          "admittance",
+          "susceptance",
+          "conductance"
+        ],
+        "a": "B",
+        "e": "Y = 1/Z."
+      },
+      {
+        "q": "A coil of 0.5 H with current changing at 20 A/s. Induced emf:",
+        "o": [
+          "5 V",
+          "10 V",
+          "0.5 V",
+          "20 V"
+        ],
+        "a": "B",
+        "e": "e = L dI/dt = 0.5 × 20 = 10 V."
+      },
+      {
+        "q": "A 5 μF capacitor charged to 100 V. Energy stored:",
+        "o": [
+          "0.025 J",
+          "0.05 J",
+          "0.25 J",
+          "0.5 J"
+        ],
+        "a": "A",
+        "e": "U = ½ × 5×10⁻⁶ × 10⁴ = 0.025 J."
+      },
+      {
+        "q": "In a purely resistive AC circuit, impedance equals:",
+        "o": [
+          "R",
+          "0",
+          "∞",
+          "XL"
+        ],
+        "a": "A",
+        "e": "Z = R for pure resistor."
+      },
+      {
+        "q": "In a pure L-C circuit at resonance, impedance is:",
+        "o": [
+          "zero",
+          "∞",
+          "R",
+          "ωL"
+        ],
+        "a": "A",
+        "e": "X_L = X_C → cancel → impedance zero."
+      },
+      {
+        "q": "Capacitor across AC source: current is:",
+        "o": [
+          "90° ahead (leading)",
+          "90° behind (lagging)",
+          "in phase",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Capacitive current leads by 90°."
+      },
+      {
+        "q": "Resonant frequency of L = 1 H, C = 1 μF:",
+        "o": [
+          "~159 Hz",
+          "~50 Hz",
+          "~100 Hz",
+          "~318 Hz"
+        ],
+        "a": "A",
+        "e": "f = 1/(2π√(LC)) ≈ 159 Hz."
+      }
+    ]
   }
 };
