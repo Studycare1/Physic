@@ -59,14 +59,21 @@ function render() {
   else if (state.view === 'leaderboard') renderLeaderboard(app);
 }
 
+let _usersData = { users: {}, visits: {}, results: {} };
+let _usersTab = 'all';
+
 function renderUsers(app) {
   app.innerHTML = `
     <div class="max-w-6xl mx-auto">
       <h1 class="text-2xl font-bold mb-4">🔍 Studycare Physics — Admin</h1>
-      <div id="stats" class="grid grid-cols-3 gap-3 mb-4"></div>
-      <div class="bg-white rounded-lg shadow">
-        <div class="p-4 border-b font-bold">👥 Users</div>
-        <div id="user-list">Loading...</div>
+      <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4"></div>
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="flex border-b bg-slate-50">
+          <button id="tab-all" onclick="switchUsersTab('all')" class="flex-1 p-3 font-bold border-b-2 border-blue-600 text-blue-600">👥 All Visitors</button>
+          <button id="tab-test" onclick="switchUsersTab('test')" class="flex-1 p-3 font-bold text-slate-500">✍️ Test Takers</button>
+          <button id="tab-visits" onclick="switchUsersTab('visits')" class="flex-1 p-3 font-bold text-slate-500">📋 Visit Log</button>
+        </div>
+        <div id="user-list" class="min-h-[200px]">Loading...</div>
       </div>
     </div>`;
   Promise.all([
@@ -74,48 +81,117 @@ function renderUsers(app) {
     db.ref('studycare_physics/visits').once('value'),
     db.ref('studycare_physics/users').once('value')
   ]).then(([rs, vs, us]) => {
-    const results = rs.val() || {};
-    const visits = vs.val() || {};
-    const users = us.val() || {};
-    document.getElementById('stats').innerHTML = `
-      <div class="bg-blue-50 p-4 rounded-lg"><div class="text-3xl font-bold text-blue-700">${Object.keys(users).length}</div><div class="text-sm">Users</div></div>
-      <div class="bg-green-50 p-4 rounded-lg"><div class="text-3xl font-bold text-green-700">${Object.keys(results).length}</div><div class="text-sm">Tests Taken</div></div>
-      <div class="bg-purple-50 p-4 rounded-lg"><div class="text-3xl font-bold text-purple-700">${Object.keys(visits).length}</div><div class="text-sm">Total Visits</div></div>`;
-    const userAgg = {};
-    // First seed from users node (all users, even without tests)
-    Object.entries(users).forEach(([uid, u]) => {
-      userAgg[uid] = { name: u.name || 'Unknown', tests: 0, score: 0, total: 0, lastTs: u.lastVisit || 0, device: u.device || {}, visits: 0 };
-    });
-    // Then aggregate results (tests taken)
-    Object.values(results).forEach(r => {
-      if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name, tests: 0, score: 0, total: 0, lastTs: 0, device: r.device, visits: 0 };
-      userAgg[r.userId].tests++;
-      userAgg[r.userId].score += r.score || 0;
-      userAgg[r.userId].total += r.total || 0;
-      userAgg[r.userId].lastTs = Math.max(userAgg[r.userId].lastTs, r.ts || 0);
-      if (r.name) userAgg[r.userId].name = r.name;
-      if (r.device) userAgg[r.userId].device = r.device;
-    });
-    // Count visits per user
-    Object.values(visits).forEach(v => {
-      if (v.userId && userAgg[v.userId]) userAgg[v.userId].visits++;
-    });
-    const ids = Object.keys(userAgg).sort((a,b) => userAgg[b].lastTs - userAgg[a].lastTs);
-    const html = ids.map(uid => {
-      const u = userAgg[uid];
-      const pct = u.total > 0 ? Math.round((u.score/u.total)*100) : 0;
-      return `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectUser('${uid}')">
+    _usersData.results = rs.val() || {};
+    _usersData.visits = vs.val() || {};
+    _usersData.users = us.val() || {};
+    _usersTab = 'all';
+    renderUsersBody();
+  });
+}
+
+function switchUsersTab(tab) {
+  _usersTab = tab;
+  ['all','test','visits'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (!el) return;
+    if (t === tab) {
+      el.className = 'flex-1 p-3 font-bold border-b-2 border-blue-600 text-blue-600';
+    } else {
+      el.className = 'flex-1 p-3 font-bold text-slate-500';
+    }
+  });
+  renderUsersBody();
+}
+
+function renderUsersBody() {
+  const results = _usersData.results;
+  const visits = _usersData.visits;
+  const users = _usersData.users;
+  
+  const userAgg = {};
+  Object.entries(users).forEach(([uid, u]) => {
+    userAgg[uid] = {
+      name: u.name || 'Anonymous',
+      tests: 0, score: 0, total: 0,
+      lastTs: u.lastVisit || 0,
+      device: u.device || {},
+      visits: 0, firstTs: u.lastVisit || 0
+    };
+  });
+  Object.values(results).forEach(r => {
+    if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name || 'Anonymous', tests: 0, score: 0, total: 0, lastTs: 0, device: r.device || {}, visits: 0, firstTs: 0 };
+    userAgg[r.userId].tests++;
+    userAgg[r.userId].score += r.score || 0;
+    userAgg[r.userId].total += r.total || 0;
+    userAgg[r.userId].lastTs = Math.max(userAgg[r.userId].lastTs, r.ts || 0);
+    if (r.name) userAgg[r.userId].name = r.name;
+    if (r.device) userAgg[r.userId].device = r.device;
+  });
+  Object.values(visits).forEach(v => {
+    if (v.userId && userAgg[v.userId]) {
+      userAgg[v.userId].visits++;
+      if (!userAgg[v.userId].firstTs || v.ts < userAgg[v.userId].firstTs) userAgg[v.userId].firstTs = v.ts;
+    }
+  });
+  
+  const totalUsers = Object.keys(userAgg).length;
+  const testTakers = Object.values(userAgg).filter(u => u.tests > 0).length;
+  const totalTests = Object.values(results).length;
+  const totalVisits = Object.keys(visits).length;
+  
+  document.getElementById('stats').innerHTML = `
+    <div class="bg-blue-50 p-4 rounded-lg"><div class="text-3xl font-bold text-blue-700">${totalUsers}</div><div class="text-sm">Total Visitors</div></div>
+    <div class="bg-green-50 p-4 rounded-lg"><div class="text-3xl font-bold text-green-700">${testTakers}</div><div class="text-sm">Test Takers</div></div>
+    <div class="bg-purple-50 p-4 rounded-lg"><div class="text-3xl font-bold text-purple-700">${totalTests}</div><div class="text-sm">Tests Taken</div></div>
+    <div class="bg-orange-50 p-4 rounded-lg"><div class="text-3xl font-bold text-orange-700">${totalVisits}</div><div class="text-sm">Total Visits</div></div>
+  `;
+  
+  if (_usersTab === 'visits') {
+    const visitArr = Object.entries(visits).map(([id, v]) => ({ id, ...v })).sort((a,b) => (b.ts||0) - (a.ts||0)).slice(0, 100);
+    const html = visitArr.map(v => {
+      const isAnon = !v.name || v.name === 'Anonymous';
+      const displayName = isAnon ? 'Anonymous' : v.name;
+      return `<div class="p-3 border-b text-sm">
         <div class="flex justify-between items-center">
           <div class="flex-1 min-w-0">
-            <div class="font-semibold">${u.name}</div>
-            <div class="text-xs text-slate-600 mt-0.5">${formatDevice(u.device)}</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">${u.lastTs?new Date(u.lastTs).toLocaleString():''}</div>
+            <div class="font-semibold">${displayName}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${formatDevice(v.device)}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${v.dateStr || new Date(v.ts).toLocaleString()}</div>
           </div>
-          <div class="text-right ml-3"><div class="text-sm font-bold">${u.tests} tests · ${pct}%</div><div class="text-xs text-slate-500">${u.visits} visits</div></div>
-        </div></div>`;
+          <div class="text-[10px] text-slate-400 text-right">${v.userId ? 'ID: ' + v.userId.substring(0,12) + '…' : ''}</div>
+        </div>
+      </div>`;
     }).join('');
-    document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No users yet</div>';
-  });
+    document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No visits yet</div>';
+    return;
+  }
+  
+  let ids = Object.keys(userAgg);
+  if (_usersTab === 'test') {
+    ids = ids.filter(uid => userAgg[uid].tests > 0);
+  }
+  ids.sort((a,b) => userAgg[b].lastTs - userAgg[a].lastTs);
+  
+  const html = ids.map(uid => {
+    const u = userAgg[uid];
+    const pct = u.total > 0 ? Math.round((u.score/u.total)*100) : 0;
+    const isAnon = !u.name || u.name === 'Anonymous';
+    const displayName = isAnon ? 'Anonymous Visitor' : u.name;
+    return `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectUser('${uid}')">
+      <div class="flex justify-between items-center">
+        <div class="flex-1 min-w-0">
+          <div class="font-semibold">${displayName} ${isAnon ? '<span class="text-[10px] text-slate-400 font-normal">(no name given)</span>' : ''}</div>
+          <div class="text-xs text-slate-600 mt-0.5">${formatDevice(u.device)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Last visit: ${u.lastTs?new Date(u.lastTs).toLocaleString():'?'}</div>
+        </div>
+        <div class="text-right ml-3">
+          ${u.tests > 0 ? `<div class="text-sm font-bold">${u.tests} tests · ${pct}%</div>` : '<div class="text-xs text-slate-400 italic">No tests yet</div>'}
+          <div class="text-xs text-slate-500">${u.visits} visits</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No visitors yet</div>';
 }
 
 function selectUser(uid) { state.selectedUserId = uid; state.view = 'attempts'; render(); }
