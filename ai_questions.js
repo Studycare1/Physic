@@ -8806,6 +8806,1661 @@ const aiData = {
         ],
         "a": "A",
         "e": "Microwaves: ~10⁹–10¹² Hz."
+      },
+      {
+        "q": "The energy of an EM wave in vacuum is divided equally between:",
+        "o": [
+          "E and B fields",
+          "charge and current",
+          "mass and momentum",
+          "positive and negative"
+        ],
+        "a": "A",
+        "e": "Equal energy in E and B fields."
+      },
+      {
+        "q": "A plane EM wave has E along y-axis, B along z-axis. Direction of propagation is:",
+        "o": [
+          "+x",
+          "−x",
+          "+y",
+          "+z"
+        ],
+        "a": "A",
+        "e": "E × B → y × z = x → +x direction."
+      },
+      {
+        "q": "The frequency range of microwaves is about:",
+        "o": [
+          "10⁹ to 10¹² Hz",
+          "10¹⁴ to 10¹⁵ Hz",
+          "10⁴ to 10⁶ Hz",
+          "10¹⁶ to 10¹⁸ Hz"
+        ],
+        "a": "A",
+        "e": "Microwaves: ~10⁹–10¹² Hz."
+      }
+    ]
+  },
+  "ch9": {
+    "title": "Ch 9 – Ray Optics & Optical Instruments",
+    "questions": [
+      {
+        "q": "Snell's law of refraction is:",
+        "o": [
+          "n₁ sin i = n₂ sin r",
+          "n₁ cos i = n₂ cos r",
+          "n₁ tan i = n₂ tan r",
+          "n₁ sin r = n₂ sin i"
+        ],
+        "a": "A",
+        "e": "Snell's law: n₁ sin i = n₂ sin r."
+      },
+      {
+        "q": "Absolute refractive index of a medium is:",
+        "o": [
+          "c/v",
+          "v/c",
+          "cv",
+          "c²/v"
+        ],
+        "a": "A",
+        "e": "n = c/v."
+      },
+      {
+        "q": "Relative refractive index n₂₁ is:",
+        "o": [
+          "n₂/n₁",
+          "n₁/n₂",
+          "n₁n₂",
+          "√(n₁n₂)"
+        ],
+        "a": "A",
+        "e": "n₂₁ = n₂/n₁."
+      },
+      {
+        "q": "Critical angle C is related to refractive index by:",
+        "o": [
+          "sin C = 1/n",
+          "sin C = n",
+          "cos C = 1/n",
+          "tan C = 1/n"
+        ],
+        "a": "A",
+        "e": "sin C = 1/n."
+      },
+      {
+        "q": "Total internal reflection occurs when:",
+        "o": [
+          "light goes from denser to rarer and angle > critical angle",
+          "light goes rarer to denser",
+          "angle < critical angle",
+          "angle = 0"
+        ],
+        "a": "A",
+        "e": "TIR: denser→rarer, i > C."
+      },
+      {
+        "q": "Apparent depth of an object in water is:",
+        "o": [
+          "real depth × n",
+          "real depth / n",
+          "real depth + n",
+          "real depth × n²"
+        ],
+        "a": "B",
+        "e": "Apparent depth = real depth/n."
+      },
+      {
+        "q": "Normal shift due to a glass slab of thickness t is:",
+        "o": [
+          "t(1 − 1/n)",
+          "t(1 + 1/n)",
+          "t/n",
+          "tn"
+        ],
+        "a": "A",
+        "e": "Shift = t(1 − 1/n)."
+      },
+      {
+        "q": "Lateral displacement through a parallel glass slab depends on:",
+        "o": [
+          "t, i, r",
+          "only t",
+          "only i",
+          "only r"
+        ],
+        "a": "A",
+        "e": "d = t sin(i−r)/cos r."
+      },
+      {
+        "q": "Speed of light in a medium of refractive index n is:",
+        "o": [
+          "nc",
+          "c/n",
+          "c n²",
+          "c + n"
+        ],
+        "a": "B",
+        "e": "v = c/n."
+      },
+      {
+        "q": "Wavelength of light in medium of RI n is:",
+        "o": [
+          "λn",
+          "λ/n",
+          "λ n²",
+          "λ"
+        ],
+        "a": "B",
+        "e": "λ' = λ/n."
+      },
+      {
+        "q": "Frequency of light when entering a medium:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains unchanged",
+          "becomes zero"
+        ],
+        "a": "C",
+        "e": "Frequency constant across media."
+      },
+      {
+        "q": "Lens maker's formula is:",
+        "o": [
+          "1/f = (n−1)(1/R₁ − 1/R₂)",
+          "1/f = (n+1)(1/R₁ + 1/R₂)",
+          "f = (n−1)(R₁ − R₂)",
+          "1/f = n/(R₁R₂)"
+        ],
+        "a": "A",
+        "e": "1/f = (n−1)(1/R₁ − 1/R₂)."
+      },
+      {
+        "q": "Lens formula is:",
+        "o": [
+          "1/f = 1/v − 1/u",
+          "1/f = 1/v + 1/u",
+          "1/f = 1/u − 1/v",
+          "f = uv"
+        ],
+        "a": "A",
+        "e": "1/f = 1/v − 1/u."
+      },
+      {
+        "q": "Mirror formula is:",
+        "o": [
+          "1/f = 1/v + 1/u",
+          "1/f = 1/v − 1/u",
+          "1/f = 1/u − 1/v",
+          "f = uv"
+        ],
+        "a": "A",
+        "e": "1/f = 1/v + 1/u."
+      },
+      {
+        "q": "Magnification of a spherical mirror is:",
+        "o": [
+          "m = −v/u",
+          "m = v/u",
+          "m = −u/v",
+          "m = uv"
+        ],
+        "a": "A",
+        "e": "m = −v/u."
+      },
+      {
+        "q": "Magnification of a lens is:",
+        "o": [
+          "m = −v/u",
+          "m = v/u",
+          "m = −u/v",
+          "m = uv"
+        ],
+        "a": "B",
+        "e": "m = v/u."
+      },
+      {
+        "q": "Power of a lens is:",
+        "o": [
+          "P = f",
+          "P = 1/f (m)",
+          "P = f²",
+          "P = f/2"
+        ],
+        "a": "B",
+        "e": "P = 1/f."
+      },
+      {
+        "q": "1 dioptre is the power of a lens of focal length:",
+        "o": [
+          "1 m",
+          "1 cm",
+          "1 mm",
+          "100 m"
+        ],
+        "a": "A",
+        "e": "1 D = 1 m⁻¹."
+      },
+      {
+        "q": "Two thin lenses in contact have combined power:",
+        "o": [
+          "P₁ + P₂",
+          "P₁ − P₂",
+          "P₁P₂",
+          "P₁/P₂"
+        ],
+        "a": "A",
+        "e": "P = P₁ + P₂."
+      },
+      {
+        "q": "Two thin lenses separated by distance d: 1/F =",
+        "o": [
+          "1/f₁ + 1/f₂ − d/(f₁f₂)",
+          "1/f₁ + 1/f₂",
+          "f₁+f₂",
+          "f₁f₂"
+        ],
+        "a": "A",
+        "e": "1/F = 1/f₁ + 1/f₂ − d/(f₁f₂)."
+      },
+      {
+        "q": "Displacement method for focal length: f =",
+        "o": [
+          "(D² − d²)/(4D)",
+          "(D² + d²)/(4D)",
+          "(D − d)/2",
+          "D/2"
+        ],
+        "a": "A",
+        "e": "f = (D² − d²)/(4D)."
+      },
+      {
+        "q": "For a concave mirror, object at F produces image at:",
+        "o": [
+          "F",
+          "centre of curvature",
+          "infinity",
+          "pole"
+        ],
+        "a": "C",
+        "e": "Image at infinity."
+      },
+      {
+        "q": "Convex mirror always forms image that is:",
+        "o": [
+          "real, inverted",
+          "virtual, erect, diminished",
+          "real, erect",
+          "virtual, inverted"
+        ],
+        "a": "B",
+        "e": "Virtual, erect, diminished."
+      },
+      {
+        "q": "Plane mirror forms image that is:",
+        "o": [
+          "real, inverted",
+          "virtual, erect, same size",
+          "real, erect",
+          "virtual, inverted"
+        ],
+        "a": "B",
+        "e": "Virtual, erect, same size, laterally inverted."
+      },
+      {
+        "q": "Two plane mirrors inclined at angle θ. If 360/θ is even, number of images:",
+        "o": [
+          "360/θ",
+          "360/θ − 1",
+          "360/θ + 1",
+          "(360/θ)²"
+        ],
+        "a": "B",
+        "e": "n = 360/θ − 1 (when even)."
+      },
+      {
+        "q": "Focal length of a spherical mirror is:",
+        "o": [
+          "R",
+          "R/2",
+          "2R",
+          "R/4"
+        ],
+        "a": "B",
+        "e": "f = R/2."
+      },
+      {
+        "q": "New Cartesian sign convention: distances to the right of pole are:",
+        "o": [
+          "positive",
+          "negative",
+          "zero",
+          "undefined"
+        ],
+        "a": "A",
+        "e": "Right → positive."
+      },
+      {
+        "q": "A convex lens is:",
+        "o": [
+          "converging",
+          "diverging",
+          "neither",
+          "both"
+        ],
+        "a": "A",
+        "e": "Convex → converging."
+      },
+      {
+        "q": "A concave lens is:",
+        "o": [
+          "converging",
+          "diverging",
+          "neither",
+          "both"
+        ],
+        "a": "B",
+        "e": "Concave → diverging."
+      },
+      {
+        "q": "When n_lens = n_medium, the lens:",
+        "o": [
+          "behaves as convex",
+          "behaves as concave",
+          "behaves as if it doesn't exist",
+          "doubles in power"
+        ],
+        "a": "C",
+        "e": "No refraction → lens disappears."
+      },
+      {
+        "q": "When n_lens < n_medium, a convex lens behaves as:",
+        "o": [
+          "converging",
+          "diverging",
+          "plane glass",
+          "mirror"
+        ],
+        "a": "B",
+        "e": "Convex in denser medium → diverging."
+      },
+      {
+        "q": "When n_lens > n_medium, a convex lens:",
+        "o": [
+          "remains converging",
+          "becomes diverging",
+          "disappears",
+          "doubles power"
+        ],
+        "a": "A",
+        "e": "Remains converging."
+      },
+      {
+        "q": "Focal length of a lens in medium of RI n_m: f_m =",
+        "o": [
+          "f_air × n_rel",
+          "f_air / n_rel",
+          "f_air",
+          "f_air × n_m"
+        ],
+        "a": "A",
+        "e": "f_m = f_air × n_rel."
+      },
+      {
+        "q": "In a prism, relation between A, δ, i, e is:",
+        "o": [
+          "A + δ = i + e",
+          "A − δ = i + e",
+          "A + δ = i − e",
+          "A × δ = i × e"
+        ],
+        "a": "A",
+        "e": "A + δ = i + e."
+      },
+      {
+        "q": "At minimum deviation, angle of incidence equals:",
+        "o": [
+          "angle of refraction",
+          "angle of emergence",
+          "A",
+          "A/2"
+        ],
+        "a": "B",
+        "e": "i = e."
+      },
+      {
+        "q": "At minimum deviation, r₁ = r₂ =",
+        "o": [
+          "A",
+          "A/2",
+          "2A",
+          "δ"
+        ],
+        "a": "B",
+        "e": "r = A/2."
+      },
+      {
+        "q": "Prism formula at minimum deviation:",
+        "o": [
+          "n = sin((A+δm)/2)/sin(A/2)",
+          "n = sin(A/2)/sin((A+δm)/2)",
+          "n = sin(A)/sin(δm)",
+          "n = sin(δm)/sin(A)"
+        ],
+        "a": "A",
+        "e": "n = sin((A+δm)/2)/sin(A/2)."
+      },
+      {
+        "q": "Deviation by a thin prism is:",
+        "o": [
+          "δ = (n−1)A",
+          "δ = (n+1)A",
+          "δ = nA",
+          "δ = n/A"
+        ],
+        "a": "A",
+        "e": "δ = (n−1)A."
+      },
+      {
+        "q": "Angular dispersion is:",
+        "o": [
+          "(n_v − n_r)A",
+          "(n_v + n_r)A",
+          "(n_v − n_r)/A",
+          "n_v n_r A"
+        ],
+        "a": "A",
+        "e": "Angular dispersion = (n_v − n_r)A."
+      },
+      {
+        "q": "Dispersive power ω of a prism material is:",
+        "o": [
+          "(n_v − n_r)/(n_y − 1)",
+          "(n_v + n_r)/(n_y − 1)",
+          "(n_v − n_r)(n_y − 1)",
+          "(n_y − 1)/(n_v − n_r)"
+        ],
+        "a": "A",
+        "e": "ω = (n_v − n_r)/(n_y − 1)."
+      },
+      {
+        "q": "Cauchy's dispersion equation is:",
+        "o": [
+          "n = A + B/λ²",
+          "n = A/λ² + B",
+          "n = Aλ + B",
+          "n = A/λ + B"
+        ],
+        "a": "A",
+        "e": "n = A + B/λ²."
+      },
+      {
+        "q": "Chromatic aberration in a lens arises because:",
+        "o": [
+          "lens has different focal lengths for different colours",
+          "lens is too thick",
+          "lens is dirty",
+          "lens is curved"
+        ],
+        "a": "A",
+        "e": "Different colours → different focal lengths."
+      },
+      {
+        "q": "Condition for achromatic combination of two lenses in contact:",
+        "o": [
+          "ω₁/f₁ + ω₂/f₂ = 0",
+          "ω₁ + ω₂ = 0",
+          "f₁ + f₂ = 0",
+          "ω₁/f₁ − ω₂/f₂ = 0"
+        ],
+        "a": "A",
+        "e": "ω₁/f₁ + ω₂/f₂ = 0."
+      },
+      {
+        "q": "Spherical aberration is due to:",
+        "o": [
+          "marginal vs paraxial rays focus at different points",
+          "different colours focus differently",
+          "lens has scratches",
+          "lens is thin"
+        ],
+        "a": "A",
+        "e": "Marginal rays focus differently."
+      },
+      {
+        "q": "Hypermetropia means near point is:",
+        "o": [
+          "less than 25 cm",
+          "more than 25 cm",
+          "zero",
+          "infinite"
+        ],
+        "a": "B",
+        "e": "Near point > 25 cm."
+      },
+      {
+        "q": "Simple microscope magnification at near point:",
+        "o": [
+          "M = 1 + D/f",
+          "M = D/f",
+          "M = f/D",
+          "M = D − f"
+        ],
+        "a": "A",
+        "e": "M = 1 + D/f."
+      },
+      {
+        "q": "Simple microscope magnification when image at infinity:",
+        "o": [
+          "M = D/f",
+          "M = 1 + D/f",
+          "M = f/D",
+          "M = 1"
+        ],
+        "a": "A",
+        "e": "M = D/f."
+      },
+      {
+        "q": "Compound microscope magnification is:",
+        "o": [
+          "m = m_o × m_e",
+          "m = m_o + m_e",
+          "m = m_o − m_e",
+          "m = m_o/m_e"
+        ],
+        "a": "A",
+        "e": "m = m_o × m_e."
+      },
+      {
+        "q": "Tube length of compound microscope is:",
+        "o": [
+          "L = v_o + |u_e|",
+          "L = f_o + f_e",
+          "L = f_o − f_e",
+          "L = 2(f_o + f_e)"
+        ],
+        "a": "A",
+        "e": "L = v_o + |u_e|."
+      },
+      {
+        "q": "Magnifying power of astronomical telescope in normal adjustment:",
+        "o": [
+          "M = f_o/f_e",
+          "M = f_e/f_o",
+          "M = f_o f_e",
+          "M = f_o + f_e"
+        ],
+        "a": "A",
+        "e": "M = f_o/f_e."
+      },
+      {
+        "q": "Length of astronomical telescope in normal adjustment:",
+        "o": [
+          "L = f_o + f_e",
+          "L = f_o − f_e",
+          "L = f_o f_e",
+          "L = f_o/f_e"
+        ],
+        "a": "A",
+        "e": "L = f_o + f_e."
+      },
+      {
+        "q": "For astronomical telescope focused at near point, M =",
+        "o": [
+          "(f_o/f_e)(1 + f_e/D)",
+          "f_o/f_e",
+          "(f_o/f_e)(1 − f_e/D)",
+          "f_o/(f_e + D)"
+        ],
+        "a": "A",
+        "e": "M = (f_o/f_e)(1 + f_e/D)."
+      },
+      {
+        "q": "Resolving power of a telescope =",
+        "o": [
+          "D/1.22λ",
+          "1.22λ/D",
+          "Dλ",
+          "1/(1.22Dλ)"
+        ],
+        "a": "A",
+        "e": "RP = D/1.22λ."
+      },
+      {
+        "q": "Terrestrial telescope has an extra:",
+        "o": [
+          "erecting lens",
+          "concave mirror",
+          "prism",
+          "concave lens only"
+        ],
+        "a": "A",
+        "e": "Erecting lens for erect final image."
+      },
+      {
+        "q": "Galilean telescope uses as eyepiece:",
+        "o": [
+          "convex lens",
+          "concave lens",
+          "convex mirror",
+          "prism"
+        ],
+        "a": "B",
+        "e": "Concave eyepiece."
+      },
+      {
+        "q": "Resolving power of a microscope =",
+        "o": [
+          "2n sinθ/λ",
+          "λ/(2n sinθ)",
+          "n sinθ/λ",
+          "2λ/(n sinθ)"
+        ],
+        "a": "A",
+        "e": "RP = 2n sinθ/λ."
+      },
+      {
+        "q": "Focal length of human eye lens is about:",
+        "o": [
+          "2 cm",
+          "0.2 cm",
+          "20 cm",
+          "200 cm"
+        ],
+        "a": "A",
+        "e": "≈ 2 cm."
+      },
+      {
+        "q": "Least distance of distinct vision for normal eye:",
+        "o": [
+          "25 cm",
+          "2.5 cm",
+          "250 cm",
+          "infinity"
+        ],
+        "a": "A",
+        "e": "D = 25 cm."
+      },
+      {
+        "q": "Myopia is corrected by:",
+        "o": [
+          "convex lens",
+          "concave lens",
+          "cylindrical lens",
+          "bifocal lens"
+        ],
+        "a": "B",
+        "e": "Concave lens."
+      },
+      {
+        "q": "Hypermetropia is corrected by:",
+        "o": [
+          "convex lens",
+          "concave lens",
+          "cylindrical lens",
+          "plane glass"
+        ],
+        "a": "A",
+        "e": "Convex lens."
+      },
+      {
+        "q": "Presbyopia is corrected by:",
+        "o": [
+          "bifocal lens",
+          "concave lens",
+          "convex lens only",
+          "cylindrical lens"
+        ],
+        "a": "A",
+        "e": "Bifocal lens."
+      },
+      {
+        "q": "Astigmatism is corrected by:",
+        "o": [
+          "cylindrical lens",
+          "concave lens",
+          "convex lens",
+          "bifocal"
+        ],
+        "a": "A",
+        "e": "Cylindrical lens."
+      },
+      {
+        "q": "In myopia, the image forms:",
+        "o": [
+          "in front of retina",
+          "behind retina",
+          "on retina",
+          "at infinity"
+        ],
+        "a": "A",
+        "e": "Image before retina."
+      },
+      {
+        "q": "In hypermetropia, the image forms:",
+        "o": [
+          "in front of retina",
+          "behind retina",
+          "on retina",
+          "at infinity"
+        ],
+        "a": "B",
+        "e": "Image beyond retina."
+      },
+      {
+        "q": "Power of lens to correct myopia with far point distance d (m):",
+        "o": [
+          "P = −1/d",
+          "P = +1/d",
+          "P = −d",
+          "P = +d"
+        ],
+        "a": "A",
+        "e": "P = −1/d."
+      },
+      {
+        "q": "Refraction at a spherical surface: n₂/v − n₁/u =",
+        "o": [
+          "(n₂ − n₁)/R",
+          "(n₂ + n₁)/R",
+          "(n₁ − n₂)/R",
+          "(n₂ − n₁)R"
+        ],
+        "a": "A",
+        "e": "n₂/v − n₁/u = (n₂ − n₁)/R."
+      },
+      {
+        "q": "Lens maker's formula is derived from:",
+        "o": [
+          "refraction at two spherical surfaces",
+          "reflection at one surface",
+          "diffraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Two refractions."
+      },
+      {
+        "q": "A thin lens approximation assumes:",
+        "o": [
+          "thickness is negligible",
+          "lens has zero RI",
+          "lens is spherical mirror",
+          "lens is concave"
+        ],
+        "a": "A",
+        "e": "Negligible thickness."
+      },
+      {
+        "q": "In a convex lens ray diagram, a ray through optical centre:",
+        "o": [
+          "goes undeviated",
+          "reflects back",
+          "focuses at F",
+          "parallels principal axis"
+        ],
+        "a": "A",
+        "e": "Undeviated."
+      },
+      {
+        "q": "In a concave lens ray diagram, a parallel ray:",
+        "o": [
+          "appears to come from F",
+          "passes through F",
+          "reflects back",
+          "goes undeviated"
+        ],
+        "a": "A",
+        "e": "Appears from F."
+      },
+      {
+        "q": "In a concave mirror, a parallel ray to principal axis:",
+        "o": [
+          "passes through F",
+          "appears from F",
+          "goes undeviated",
+          "reflects at 90°"
+        ],
+        "a": "A",
+        "e": "Reflects through F."
+      },
+      {
+        "q": "In a concave mirror, a ray through F:",
+        "o": [
+          "reflects parallel to principal axis",
+          "reflects through F",
+          "goes undeviated",
+          "reflects through centre"
+        ],
+        "a": "A",
+        "e": "Reflects parallel."
+      },
+      {
+        "q": "Concave mirror is used in:",
+        "o": [
+          "headlights and shaving mirrors",
+          "rear-view mirrors",
+          "peepholes",
+          "myopia correction"
+        ],
+        "a": "A",
+        "e": "Headlights, shaving mirrors."
+      },
+      {
+        "q": "Convex mirror is used as:",
+        "o": [
+          "rear-view mirror in vehicles",
+          "headlights",
+          "solar cooker",
+          "magnifying glass"
+        ],
+        "a": "A",
+        "e": "Rear-view mirror."
+      },
+      {
+        "q": "Convex lens is used in:",
+        "o": [
+          "magnifying glass and camera",
+          "rear-view mirror",
+          "correcting myopia",
+          "peephole"
+        ],
+        "a": "A",
+        "e": "Magnifying glass, camera."
+      },
+      {
+        "q": "Concave lens is used in:",
+        "o": [
+          "correcting myopia",
+          "magnifying glass",
+          "camera",
+          "projector"
+        ],
+        "a": "A",
+        "e": "Myopia correction."
+      },
+      {
+        "q": "Optical fibre works on principle of:",
+        "o": [
+          "total internal reflection",
+          "refraction",
+          "diffraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "TIR."
+      },
+      {
+        "q": "In an optical fibre, the core has:",
+        "o": [
+          "higher RI than cladding",
+          "lower RI than cladding",
+          "same RI as cladding",
+          "zero RI"
+        ],
+        "a": "A",
+        "e": "Core RI > cladding RI."
+      },
+      {
+        "q": "Optical fibres are used in:",
+        "o": [
+          "communication and endoscopy",
+          "cooking",
+          "radar",
+          "night vision only"
+        ],
+        "a": "A",
+        "e": "Communication, endoscopy."
+      },
+      {
+        "q": "Mirage is due to:",
+        "o": [
+          "refraction and TIR in layered air",
+          "dispersion only",
+          "diffraction",
+          "scattering"
+        ],
+        "a": "A",
+        "e": "Refraction + TIR."
+      },
+      {
+        "q": "Rainbow is formed due to:",
+        "o": [
+          "refraction + dispersion + TIR",
+          "only refraction",
+          "only reflection",
+          "only scattering"
+        ],
+        "a": "A",
+        "e": "All three."
+      },
+      {
+        "q": "Primary rainbow involves:",
+        "o": [
+          "one internal reflection",
+          "two internal reflections",
+          "no internal reflection",
+          "three"
+        ],
+        "a": "A",
+        "e": "One TIR."
+      },
+      {
+        "q": "Secondary rainbow involves:",
+        "o": [
+          "two internal reflections",
+          "one internal reflection",
+          "no internal reflection",
+          "three"
+        ],
+        "a": "A",
+        "e": "Two TIRs."
+      },
+      {
+        "q": "Tyndall effect is:",
+        "o": [
+          "scattering of light by colloidal particles",
+          "diffraction by slit",
+          "interference in thin film",
+          "polarisation by reflection"
+        ],
+        "a": "A",
+        "e": "Colloidal scattering."
+      },
+      {
+        "q": "Blue colour of sky is due to:",
+        "o": [
+          "scattering of shorter wavelengths by air molecules",
+          "refraction",
+          "reflection",
+          "dispersion"
+        ],
+        "a": "A",
+        "e": "Blue scatters more."
+      },
+      {
+        "q": "Red colour of sun at sunrise/sunset is due to:",
+        "o": [
+          "longer path causes more scattering of blue",
+          "sun emits more red",
+          "TIR in atmosphere",
+          "dispersion by clouds"
+        ],
+        "a": "A",
+        "e": "Long path → blue scattered away."
+      },
+      {
+        "q": "Critical angle of water (n = 4/3) is about:",
+        "o": [
+          "48.6°",
+          "42°",
+          "24°",
+          "60°"
+        ],
+        "a": "A",
+        "e": "≈ 48.6°."
+      },
+      {
+        "q": "Sparkling of diamond is due to:",
+        "o": [
+          "total internal reflection due to high RI",
+          "high transparency",
+          "low RI",
+          "dispersion only"
+        ],
+        "a": "A",
+        "e": "High RI → TIR."
+      },
+      {
+        "q": "Refractive index of a medium with increasing wavelength:",
+        "o": [
+          "decreases",
+          "increases",
+          "remains constant",
+          "fluctuates"
+        ],
+        "a": "A",
+        "e": "n = A + B/λ² → decreases with λ."
+      },
+      {
+        "q": "Order of RI in visible spectrum (increasing):",
+        "o": [
+          "red < orange < yellow < green < blue < violet",
+          "violet < blue < green < yellow < orange < red",
+          "same for all",
+          "random"
+        ],
+        "a": "A",
+        "e": "Red to violet → RI increases."
+      },
+      {
+        "q": "Dispersion of light occurs because:",
+        "o": [
+          "RI depends on wavelength",
+          "light has different speeds in vacuum",
+          "prism is coloured",
+          "light has amplitude"
+        ],
+        "a": "A",
+        "e": "n depends on λ."
+      },
+      {
+        "q": "A spectrometer is used to measure:",
+        "o": [
+          "angles of prism and deviations",
+          "current in a circuit",
+          "temperature",
+          "wavelength of sound"
+        ],
+        "a": "A",
+        "e": "Prism angles, deviations."
+      },
+      {
+        "q": "Resolving power of a microscope depends on:",
+        "o": [
+          "RI of medium and semi-angle of cone",
+          "only focal length",
+          "only magnification",
+          "only colour"
+        ],
+        "a": "A",
+        "e": "RP = 2n sinθ/λ."
+      },
+      {
+        "q": "Numerical aperture of a microscope is:",
+        "o": [
+          "n sinθ",
+          "n cosθ",
+          "n tanθ",
+          "n/θ"
+        ],
+        "a": "A",
+        "e": "NA = n sinθ."
+      },
+      {
+        "q": "A camera lens is usually a:",
+        "o": [
+          "convex lens or combination",
+          "concave lens only",
+          "cylindrical lens",
+          "prism"
+        ],
+        "a": "A",
+        "e": "Convex lens."
+      },
+      {
+        "q": "A slide projector uses a:",
+        "o": [
+          "convex lens to form real magnified image",
+          "concave lens",
+          "cylindrical lens",
+          "plane mirror only"
+        ],
+        "a": "A",
+        "e": "Convex lens."
+      },
+      {
+        "q": "A concave mirror can produce magnification:",
+        "o": [
+          "greater than 1, less than 1, or equal to 1",
+          "only greater than 1",
+          "only less than 1",
+          "only equal to 1"
+        ],
+        "a": "A",
+        "e": "Variable magnification."
+      },
+      {
+        "q": "A convex mirror's magnification is always:",
+        "o": [
+          "less than 1",
+          "greater than 1",
+          "equal to 1",
+          "negative and > 1"
+        ],
+        "a": "A",
+        "e": "m < 1 always."
+      },
+      {
+        "q": "A convex lens forms real image of same size at 40 cm. Focal length:",
+        "o": [
+          "10 cm",
+          "20 cm",
+          "40 cm",
+          "80 cm"
+        ],
+        "a": "B",
+        "e": "At 2F → f = 20 cm."
+      },
+      {
+        "q": "Object at 30 cm from convex lens (f = 20 cm). Image distance:",
+        "o": [
+          "30 cm",
+          "40 cm",
+          "60 cm",
+          "20 cm"
+        ],
+        "a": "C",
+        "e": "v = 60 cm."
+      },
+      {
+        "q": "Object at 10 cm from convex lens (f = 20 cm). Image distance:",
+        "o": [
+          "−20 cm",
+          "+20 cm",
+          "−10 cm",
+          "+10 cm"
+        ],
+        "a": "A",
+        "e": "v = −20 cm (virtual)."
+      },
+      {
+        "q": "Magnification for object at 30 cm, image at 60 cm (convex lens):",
+        "o": [
+          "+2",
+          "−2",
+          "+0.5",
+          "−0.5"
+        ],
+        "a": "B",
+        "e": "m = v/u = 60/(−30) = −2."
+      },
+      {
+        "q": "Object at 2F of convex lens → image at:",
+        "o": [
+          "F",
+          "2F",
+          "3F",
+          "infinity"
+        ],
+        "a": "B",
+        "e": "Image at 2F, same size."
+      },
+      {
+        "q": "Object beyond 2F of convex lens → image:",
+        "o": [
+          "real, inverted, diminished between F and 2F",
+          "real, inverted, magnified beyond 2F",
+          "virtual, erect",
+          "image at infinity"
+        ],
+        "a": "A",
+        "e": "Between F and 2F, real, diminished."
+      },
+      {
+        "q": "Object between F and 2F of convex lens → image:",
+        "o": [
+          "real, inverted, magnified beyond 2F",
+          "real, inverted, diminished",
+          "virtual, erect",
+          "image at F"
+        ],
+        "a": "A",
+        "e": "Beyond 2F, real, magnified."
+      },
+      {
+        "q": "Object at F of convex lens → image at:",
+        "o": [
+          "F",
+          "2F",
+          "infinity",
+          "pole"
+        ],
+        "a": "C",
+        "e": "Image at infinity."
+      },
+      {
+        "q": "Object between F and optical centre of convex lens → image:",
+        "o": [
+          "real, inverted",
+          "virtual, erect, magnified",
+          "virtual, diminished",
+          "real, magnified"
+        ],
+        "a": "B",
+        "e": "Virtual, erect, magnified."
+      },
+      {
+        "q": "Concave lens always forms image that is:",
+        "o": [
+          "real, inverted",
+          "virtual, erect, diminished",
+          "real, erect",
+          "virtual, magnified"
+        ],
+        "a": "B",
+        "e": "Virtual, erect, diminished."
+      },
+      {
+        "q": "Concave mirror radius 30 cm. Focal length:",
+        "o": [
+          "30 cm",
+          "15 cm",
+          "60 cm",
+          "−15 cm"
+        ],
+        "a": "D",
+        "e": "f = R/2 = −15 cm."
+      },
+      {
+        "q": "Convex mirror radius 30 cm. Focal length:",
+        "o": [
+          "+15 cm",
+          "−15 cm",
+          "+30 cm",
+          "−30 cm"
+        ],
+        "a": "A",
+        "e": "f = +15 cm."
+      },
+      {
+        "q": "Object at 15 cm from concave mirror (f = 10 cm). Image distance:",
+        "o": [
+          "15 cm",
+          "30 cm",
+          "45 cm",
+          "60 cm"
+        ],
+        "a": "B",
+        "e": "v = −30 cm (real)."
+      },
+      {
+        "q": "Object at infinity for concave mirror → image at:",
+        "o": [
+          "F",
+          "2F",
+          "infinity",
+          "pole"
+        ],
+        "a": "A",
+        "e": "Image at F."
+      },
+      {
+        "q": "Magnification for object at F of concave mirror:",
+        "o": [
+          "1",
+          "0",
+          "infinite",
+          "−1"
+        ],
+        "a": "C",
+        "e": "Image at infinity."
+      },
+      {
+        "q": "Concave mirror f = 20 cm gives image same size as object when u =",
+        "o": [
+          "20 cm",
+          "40 cm",
+          "10 cm",
+          "infinity"
+        ],
+        "a": "B",
+        "e": "u = 2f = 40 cm."
+      },
+      {
+        "q": "A plane mirror is rotated by θ. Reflected ray rotates by:",
+        "o": [
+          "θ",
+          "2θ",
+          "θ/2",
+          "4θ"
+        ],
+        "a": "B",
+        "e": "2θ."
+      },
+      {
+        "q": "Deviation by plane mirror:",
+        "o": [
+          "180° − 2i",
+          "180° + 2i",
+          "2i",
+          "i"
+        ],
+        "a": "A",
+        "e": "δ = 180° − 2i."
+      },
+      {
+        "q": "At normal incidence on plane mirror, deviation is:",
+        "o": [
+          "0°",
+          "90°",
+          "180°",
+          "360°"
+        ],
+        "a": "C",
+        "e": "δ = 180°."
+      },
+      {
+        "q": "Two plane mirrors at 60°. Number of images:",
+        "o": [
+          "4",
+          "5",
+          "6",
+          "3"
+        ],
+        "a": "B",
+        "e": "n = 360/60 − 1 = 5."
+      },
+      {
+        "q": "Two plane mirrors at 90°. Number of images:",
+        "o": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "a": "B",
+        "e": "n = 4−1 = 3."
+      },
+      {
+        "q": "Glass slab thickness 3 cm, RI 1.5. Normal shift:",
+        "o": [
+          "1 cm",
+          "1.5 cm",
+          "2 cm",
+          "3 cm"
+        ],
+        "a": "A",
+        "e": "t(1−1/n) = 1 cm."
+      },
+      {
+        "q": "Object appears at 4 cm when real depth is 6 cm. RI =",
+        "o": [
+          "1.5",
+          "1.33",
+          "1.6",
+          "1.2"
+        ],
+        "a": "A",
+        "e": "n = 6/4 = 1.5."
+      },
+      {
+        "q": "A coin in a beaker of water appears raised due to:",
+        "o": [
+          "refraction",
+          "reflection",
+          "diffraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Apparent shift by refraction."
+      },
+      {
+        "q": "In a rectangular glass slab, emergent ray is:",
+        "o": [
+          "parallel to incident ray",
+          "at 90° to incident ray",
+          "opposite to incident ray",
+          "converging toward normal"
+        ],
+        "a": "A",
+        "e": "Parallel."
+      },
+      {
+        "q": "Powers +3D and −1D in contact → resultant power:",
+        "o": [
+          "+4D",
+          "+2D",
+          "−4D",
+          "−2D"
+        ],
+        "a": "B",
+        "e": "P = +2 D."
+      },
+      {
+        "q": "Resultant focal length of lenses +3D and −1D:",
+        "o": [
+          "0.5 m",
+          "2 m",
+          "1 m",
+          "0.33 m"
+        ],
+        "a": "A",
+        "e": "f = 1/2 = 0.5 m."
+      },
+      {
+        "q": "Convex lenses 10 cm and 15 cm in contact → combined f:",
+        "o": [
+          "6 cm",
+          "5 cm",
+          "25 cm",
+          "150 cm"
+        ],
+        "a": "A",
+        "e": "F = 6 cm."
+      },
+      {
+        "q": "Convex lens f=20 cm cut along principal axis → each half f =",
+        "o": [
+          "20 cm",
+          "10 cm",
+          "40 cm",
+          "80 cm"
+        ],
+        "a": "A",
+        "e": "f unchanged = 20 cm."
+      },
+      {
+        "q": "Biconvex lens R₁ = R₂ = R. 1/f =",
+        "o": [
+          "(n−1)(2/R)",
+          "(n−1)(1/R)",
+          "(n−1)R",
+          "(n−1)/R²"
+        ],
+        "a": "A",
+        "e": "1/f = (n−1)(2/R)."
+      },
+      {
+        "q": "Plano-convex lens R₁ = R, R₂ = ∞. 1/f =",
+        "o": [
+          "(n−1)/R",
+          "(n−1)(2/R)",
+          "(n−1)R",
+          "1/(nR)"
+        ],
+        "a": "A",
+        "e": "1/f = (n−1)/R."
+      },
+      {
+        "q": "Biconvex R = 20 cm, n = 1.5. Focal length:",
+        "o": [
+          "20 cm",
+          "10 cm",
+          "30 cm",
+          "40 cm"
+        ],
+        "a": "A",
+        "e": "f = 20 cm."
+      },
+      {
+        "q": "Lens f=50 cm in air immersed in water (n_w = 4/3, n_lens = 1.5). New f:",
+        "o": [
+          "200 cm",
+          "100 cm",
+          "50 cm",
+          "400 cm"
+        ],
+        "a": "A",
+        "e": "f_water = 200 cm."
+      },
+      {
+        "q": "Focal lengths f₁=20, f₂=−30 in contact. Resultant F =",
+        "o": [
+          "60 cm",
+          "−60 cm",
+          "10 cm",
+          "30 cm"
+        ],
+        "a": "A",
+        "e": "1/F = 1/20 − 1/30 = 1/60 → F = 60."
+      },
+      {
+        "q": "Achromatic doublet combines:",
+        "o": [
+          "crown glass convex + flint glass concave",
+          "two convex lenses",
+          "two concave lenses",
+          "glass + water"
+        ],
+        "a": "A",
+        "e": "Crown convex + flint concave."
+      },
+      {
+        "q": "Power of lens with f = 25 cm:",
+        "o": [
+          "+4 D",
+          "−4 D",
+          "+25 D",
+          "+2.5 D"
+        ],
+        "a": "A",
+        "e": "P = +4 D."
+      },
+      {
+        "q": "Power of lens with f = −50 cm:",
+        "o": [
+          "+2 D",
+          "−2 D",
+          "+50 D",
+          "−50 D"
+        ],
+        "a": "B",
+        "e": "P = −2 D."
+      },
+      {
+        "q": "Magnifying glass of 10 D has focal length:",
+        "o": [
+          "10 cm",
+          "1 cm",
+          "100 cm",
+          "20 cm"
+        ],
+        "a": "A",
+        "e": "f = 10 cm."
+      },
+      {
+        "q": "Lens with 4 D has focal length:",
+        "o": [
+          "25 cm",
+          "4 cm",
+          "40 cm",
+          "100 cm"
+        ],
+        "a": "A",
+        "e": "f = 25 cm."
+      },
+      {
+        "q": "Simple microscope (D=25, f=5). M at near point:",
+        "o": [
+          "6",
+          "5",
+          "1",
+          "25"
+        ],
+        "a": "A",
+        "e": "M = 1+D/f = 6."
+      },
+      {
+        "q": "Simple microscope (f=5, D=25). M at infinity:",
+        "o": [
+          "5",
+          "6",
+          "25",
+          "1"
+        ],
+        "a": "A",
+        "e": "M = D/f = 5."
+      },
+      {
+        "q": "m_o = 10, m_e = 5 → total m =",
+        "o": [
+          "15",
+          "50",
+          "5",
+          "2"
+        ],
+        "a": "B",
+        "e": "m = 50."
+      },
+      {
+        "q": "Compound microscope: objective has small f because:",
+        "o": [
+          "high magnification",
+          "erect image",
+          "reduce chromatic aberration",
+          "virtual image"
+        ],
+        "a": "A",
+        "e": "Small f_o → high magnification."
+      },
+      {
+        "q": "Telescope f_o = 100 cm, f_e = 5 cm. M =",
+        "o": [
+          "20",
+          "105",
+          "95",
+          "500"
+        ],
+        "a": "A",
+        "e": "M = 20."
+      },
+      {
+        "q": "Telescope f_o = 100, f_e = 5. Length =",
+        "o": [
+          "20 cm",
+          "95 cm",
+          "105 cm",
+          "500 cm"
+        ],
+        "a": "C",
+        "e": "L = 105 cm."
+      },
+      {
+        "q": "Resolving power of telescope with large aperture is:",
+        "o": [
+          "high",
+          "low",
+          "zero",
+          "infinite"
+        ],
+        "a": "A",
+        "e": "RP ∝ D."
+      },
+      {
+        "q": "Galilean telescope final image:",
+        "o": [
+          "real, inverted",
+          "virtual, erect",
+          "real, erect",
+          "virtual, inverted"
+        ],
+        "a": "B",
+        "e": "Virtual, erect."
+      },
+      {
+        "q": "Terrestrial telescope's extra lens used to:",
+        "o": [
+          "erect the image",
+          "magnify",
+          "reduce aberration",
+          "increase RP"
+        ],
+        "a": "A",
+        "e": "Erecting lens."
+      },
+      {
+        "q": "Focal length of eye lens changes due to:",
+        "o": [
+          "ciliary muscles",
+          "retina",
+          "cornea",
+          "iris"
+        ],
+        "a": "A",
+        "e": "Ciliary muscles."
       }
     ]
   }
