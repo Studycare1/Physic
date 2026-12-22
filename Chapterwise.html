@@ -996,6 +996,30 @@ tailwind.config = {
   .badge-correct { background: linear-gradient(180deg, #34d399, #059669) !important; }
   .badge-wrong   { background: linear-gradient(180deg, #f87171, #dc2626) !important; }
 
+
+  /* Selected option stays PINK even if correct */
+  .option-label.option-selected.option-correct {
+    background: linear-gradient(145deg, #fff1f5 0%, #ffe4ec 100%) !important;
+    border-color: #f472b6 !important;
+  }
+  .option-label.option-selected.option-correct .opt-dot {
+    background: linear-gradient(180deg, #f9a8d4, #ec4899) !important;
+    border-color: #db2777 !important;
+  }
+  .option-label.option-selected.option-correct .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #f472b6, #db2777) !important;
+    border-color: #be185d !important;
+  }
+  .option-label.option-selected.option-correct .opt-text {
+    color: #831843 !important; font-weight: 900 !important;
+  }
+  /* Badge stays green even on pink */
+  .option-label.option-selected.option-correct .badge-correct {
+    background: linear-gradient(180deg, #34d399, #059669) !important;
+    color: #fff !important;
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -1507,16 +1531,23 @@ function renderQuestions() {
       let labelClass = 'option-label';
       let badge = '';
       if (isSubmitted) {
-        if (letter === q.a) {
-          // Sahi answer → GREEN + ✓ Correct (chahe select kiya ho ya nahi)
+        if (isSelected) {
+          // Jo aapne select kiya → hamesha PINK/selected rahe
+          labelClass += ' option-selected';
+          if (letter === q.a) {
+            // Sahi select kiya → green tick bhi dikhe
+            labelClass += ' option-correct';
+            badge = '<span class="badge-correct">✓ Correct</span>';
+          } else {
+            // Galat select kiya → red/pink + ✗ badge
+            labelClass += ' option-wrong';
+            badge = '<span class="badge-wrong">✗ Your Answer</span>';
+          }
+        } else if (letter === q.a) {
+          // Sahi answer par aapne select nahi kiya → GREEN + ✓ Correct
           labelClass += ' option-correct';
           badge = '<span class="badge-correct">✓ Correct</span>';
-        } else if (isSelected) {
-          // Aapne galat select kiya → RED + ✗ Your Answer
-          labelClass += ' option-wrong';
-          badge = '<span class="badge-wrong">✗ Your Answer</span>';
         }
-        // Baaki unselected galat options → neutral
       } else if (isSelected) {
         // Pre-submit: pink
         labelClass += ' option-selected';
