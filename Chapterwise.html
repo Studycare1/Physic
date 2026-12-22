@@ -80,7 +80,7 @@ tailwind.config = {
   }
 
   .hero {
-    padding: 24px 16px 8px;
+    padding: 18px 12px 4px;
     text-align: center;
     position: relative;
     z-index: 1;
@@ -139,18 +139,18 @@ tailwind.config = {
   .hero-stats {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
     perspective: 800px;
   }
   .hero-stat {
-    padding: 8px 12px;
+    padding: 6px 10px;
     border-radius: 16px;
     background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(238,243,255,.70));
     backdrop-filter: blur(16px) saturate(150%);
     border: 1px solid rgba(255,255,255,.95);
     text-align: center;
-    min-width: 78px;
+    min-width: 68px;
     box-shadow:
       inset 0 1px 0 #fff,
       0 10px 24px -10px rgba(59,130,246,.35),
@@ -170,7 +170,7 @@ tailwind.config = {
       0 20px 40px -12px rgba(99,102,241,.5);
   }
   .hero-stat .val {
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     font-weight: 900;
     line-height: 1;
     background: linear-gradient(180deg, #3b82ff, #4f46e5);
@@ -179,7 +179,7 @@ tailwind.config = {
     -webkit-text-fill-color: transparent;
   }
   .hero-stat .lbl {
-    font-size: 0.55rem;
+    font-size: 0.5rem;
     color: var(--muted);
     font-weight: 800;
     text-transform: uppercase;
@@ -1868,9 +1868,9 @@ tailwind.config = {
 <!-- Hero -->
 <div class="hero">
   <div class="hero-badge">⚡ Studycare</div>
-  <h1 style="display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.05;">
-    <span>Physics Chapterwise</span>
-    <span style="font-size:0.62em;font-weight:800;letter-spacing:.5px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 8px rgba(168,85,247,.35));">PYQ till 2026</span>
+  <h1 style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;line-height:1.05;padding:14px 24px;border-radius:20px;background:linear-gradient(145deg,#ffffff 0%,#f4f7ff 100%);border:1.5px solid #d0dfff;box-shadow:inset 0 1px 0 #fff, 0 6px 0 #c3d4ff, 0 14px 28px -8px rgba(37,99,235,.35);">
+    <span style="font-size:2.4rem;font-weight:900;color:#0f172a;letter-spacing:-1px;">Physics Chapterwise</span>
+    <span style="font-size:1.1rem;font-weight:800;letter-spacing:.5px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">PYQ till 2026</span>
   </h1>
   <div class="hero-stats">
     <div class="hero-stat"><div class="val">15</div><div class="lbl">Chapters</div></div>
@@ -1884,7 +1884,7 @@ tailwind.config = {
 <!-- History & Offline Status (dynamically shown) -->
 <div class="max-w-3xl mx-auto px-4 mb-4" id="status-area"></div>
 
-<div class="max-w-3xl mx-auto px-4 mb-4" id="history-area" style="display:none;margin-top:8px !important;">
+<div class="max-w-3xl mx-auto px-4 mb-4" id="history-area" style="display:none;margin-top:6px !important;">
   <div class="glass rounded-2xl" style="padding:12px 14px;">
     <div class="flex justify-between items-center mb-3">
       <h3 class="font-black text-sm" style="color: var(--ink); margin:0;">📊 Your Recent Tests</h3>
@@ -1896,14 +1896,14 @@ tailwind.config = {
 
 
 <!-- Homepage Top Chat Bar -->
-<div class="max-w-3xl mx-auto px-4 mt-4" id="homepage-chat-bar">
+<div class="max-w-3xl mx-auto px-4" style="margin-top:10px;" id="homepage-chat-bar">
   <button onclick="openUserChat()" style="width:100%;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:900;font-size:14px;border:none;cursor:pointer;box-shadow:0 8px 20px -6px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;gap:10px;">
     <span style="font-size:20px;">💬</span> Chat with Admin
     <span id="home-chat-unread" style="background:#fff;color:#7c3aed;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:900;margin-left:6px;display:none">0</span>
   </button>
 </div>
 
-<div class="max-w-3xl mx-auto px-4 mt-4" id="ai-coach-area">
+<div class="max-w-3xl mx-auto px-4" style="margin-top:8px;" id="ai-coach-area">
   <button id="ai-coach-btn" onclick="openAICoach()" style="width:100%;padding:16px;border-radius:20px;background:linear-gradient(180deg,#c084fc 0%,#a855f7 45%,#7c3aed 100%);color:#fff;font-weight:900;font-size:15px;border:1.5px solid rgba(255,255,255,.85);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 1px 0 #6d28d9, 0 3px 0 #5b21b6, 0 5px 0 #4c1d95, 0 14px 28px -6px rgba(124,58,237,.55);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s ease, box-shadow .1s ease, filter .15s ease;">
     <span style="font-size:20px;">🤖</span> Studycare AI — Aaj kya padhna hai?
   </button>
