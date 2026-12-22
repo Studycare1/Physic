@@ -1790,6 +1790,24 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+// === Admin message toast (while app open) ===
+if (window._db && window._userId) {
+  let _lastSeenTs = Number(localStorage.getItem('studycare_chat_last_seen') || 0);
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('child_added', snap => {
+    const m = snap.val();
+    if (!m || m.from !== 'admin') return;
+    if (m.ts <= _lastSeenTs) return;
+    if (!document.getElementById('user-chat-modal').classList.contains('hidden')) return;
+    // Show toast
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:99998;background:linear-gradient(135deg,#4f9dff,#2563eb);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(37,99,235,.45);max-width:90%;cursor:pointer;animation:slideDown .3s ease;';
+    toast.innerHTML = '💬 <b>Admin:</b> ' + esc(m.text.substring(0, 60)) + (m.text.length > 60 ? '...' : '');
+    toast.onclick = () => { toast.remove(); openUserChat(); };
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 6000);
+  });
+}
 </script>
 </body>
 </html>
