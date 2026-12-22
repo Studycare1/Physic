@@ -5785,6 +5785,125 @@ window.startDailyQuiz = function() {
     throw e;
   }
 };
+
+// ══════════════════════════════════════════════════════════
+// AUTO BUG FIX — self-healing daily quiz
+// ══════════════════════════════════════════════════════════
+(function() {
+  function showError(msg) {
+    let d = document.getElementById('auto-fix-error');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'auto-fix-error';
+      d.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:#fee2e2;color:#991b1b;padding:12px;border-radius:12px;font-family:monospace;font-size:12px;z-index:999999;white-space:pre-wrap;max-height:50vh;overflow:auto;border:2px solid #dc2626;';
+      document.body.appendChild(d);
+    }
+    d.textContent += msg + '\n';
+  }
+
+  function fixDailyQuiz() {
+    // 1. Ensure startDailyQuiz exists and works
+    if (typeof window.startDailyQuiz !== 'function') {
+      showError('❌ startDailyQuiz not defined — defining fallback');
+      window.startDailyQuiz = function() {
+        try {
+          if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+            window.autoInitDailyQuiz();
+          }
+          if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+            showError('❌ Daily quiz data empty after init');
+            alert('Daily Quiz load nahi ho raha');
+            return;
+          }
+          if (typeof startCustomQuiz === 'function') {
+            startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
+          } else {
+            showError('❌ startCustomQuiz missing');
+          }
+        } catch(e) {
+          showError('❌ startDailyQuiz error: ' + e.message);
+        }
+      };
+    }
+
+    // 2. Ensure autoInitDailyQuiz exists
+    if (typeof window.autoInitDailyQuiz !== 'function') {
+      showError('❌ autoInitDailyQuiz not defined — defining fallback');
+      window.autoInitDailyQuiz = function() {
+        try {
+          const today = new Date().toDateString();
+          let cached = null;
+          try { cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null'); } catch(_) {}
+          if (cached && cached.date === today && cached.questions && cached.questions.length > 0) {
+            window._dailyData = cached;
+            return;
+          }
+          const allPyq = [];
+          if (typeof pyqData !== 'undefined' && pyqData) {
+            for (const chKey in pyqData) {
+              const ch = pyqData[chKey];
+              if (!ch) continue;
+              ['sectionA','sectionB','sectionC'].forEach(sec => {
+                if (ch[sec] && ch[sec].questions) {
+                  ch[sec].questions.forEach((q) => {
+                    if (q && q.q && q.o && q.o.length) {
+                      allPyq.push({ q: q.q, o: q.o, a: q.a, e: q.e || '', _chTitle: ch.title || chKey, _sec: sec });
+                    }
+                  });
+                }
+              });
+            }
+          }
+          if (allPyq.length === 0) {
+            showError('❌ pyqData empty — questions.js load nahi hua');
+            return;
+          }
+          for (let i = allPyq.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
+          }
+          const dailyQs = allPyq.slice(0, 20);
+          const cache = { date: today, questions: dailyQs, ts: Date.now() };
+          localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+          window._dailyData = cache;
+        } catch(e) {
+          showError('❌ autoInit error: ' + e.message);
+        }
+      };
+    }
+
+    // 3. Try init now
+    try {
+      window.autoInitDailyQuiz();
+      if (window._dailyData && window._dailyData.questions && window._dailyData.questions.length > 0) {
+        console.log('✅ Daily Quiz auto-fixed:', window._dailyData.questions.length, 'questions');
+      } else {
+        showError('⚠️ Init ran but no data — pyqData: ' + (typeof pyqData));
+      }
+    } catch(e) {
+      showError('❌ Init error: ' + e.message);
+    }
+
+    // 4. Re-bind button onclick to ensure it works
+    const btn = document.getElementById('daily-btn');
+    if (btn) {
+      btn.onclick = function() { window.startDailyQuiz(); };
+      console.log('✅ Daily button re-bound');
+    }
+  }
+
+  // Run after everything loads
+  if (document.readyState === 'complete') {
+    setTimeout(fixDailyQuiz, 500);
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(fixDailyQuiz, 500);
+    });
+  }
+
+  // Also try 2 seconds later (in case scripts load async)
+  setTimeout(fixDailyQuiz, 2000);
+})();
 </script>
 
 <!-- Studycare AI Explanation Modal -->
