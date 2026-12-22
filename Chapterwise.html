@@ -3163,19 +3163,63 @@ function aiQuickAction(type) {
         ${fList.map(f => `<div class="ai-advice-item"><b>${f.name}:</b> ${f.formula}</div>`).join('')}
       </div>
     `;
-  } else if (type === 'mistakes') {
-    const mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+    } else if (type === 'mistakes') {
+    const LETTERS = ['A','B','C','D'];
+    let mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+    const seen = new Set();
+    mistakes = mistakes.slice().reverse().filter(m => {
+      const key = (m.q || '').trim();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).reverse();
     if (mistakes.length === 0) {
       box.innerHTML = `<div class="ai-card"><div class="ai-title">⚠️ Top Mistakes</div><div class="ai-tip">Abhi tak koi mistake record nahi hui. Ek test submit karo!</div></div>`;
-    } else {
-      const top = mistakes.slice(-5).reverse();
-      box.innerHTML = `
-        <div class="ai-card">
-          <div class="ai-title">⚠️ Recent Mistakes (Revise These)</div>
-          ${top.map(m => `<div class="ai-advice-item">${m.q.substring(0,80)}... → Correct: <b>${m.corr}</b></div>`).join('')}
-        </div>
-      `;
+      return;
     }
+    const top = mistakes.slice(-5).reverse();
+    const cards = top.map(m => {
+      const opts = Array.isArray(m.o) ? m.o : [];
+      const corrIdx = LETTERS.indexOf(m.corr);
+      const selIdx = LETTERS.indexOf(m.sel);
+      const corrText = opts[corrIdx] || '';
+      const selText = opts[selIdx] || '';
+
+      const optsHtml = opts.map((opt, i) => {
+        const L = LETTERS[i];
+        let bg = 'background:#f8fafc;border:1px solid #e2e8f0;';
+        let badge = '';
+        if (L === m.corr) {
+          bg = 'background:#e9fbf3;border:1.5px solid #10b981;';
+          badge = '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#059669;">✓ Correct</span>';
+        } else if (L === m.sel) {
+          bg = 'background:#fff1f2;border:1.5px solid #e0344d;';
+          badge = '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#b91c1c;">✗ Your Answer</span>';
+        }
+        return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;${bg}margin-bottom:5px;">
+          <span style="font-weight:900;font-size:12px;color:#1e40af;min-width:16px;">${L}.</span>
+          <span style="font-size:12.5px;color:#0f172a;font-weight:600;line-height:1.4;">${esc(opt)}</span>
+          ${badge}
+        </div>`;
+      }).join('');
+
+      const aiExplain = m.e ? `
+        <div style="margin-top:8px;padding:9px 12px;border-radius:10px;background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-left:4px solid #7c3aed;">
+          <div style="font-size:11px;font-weight:900;color:#5b21b6;margin-bottom:3px;">🤖 Studycare AI Explanation</div>
+          <div style="font-size:12.5px;color:#4c1d95;font-weight:600;line-height:1.5;">${esc(m.e)}</div>
+        </div>` : '';
+
+      return `<div style="background:linear-gradient(145deg,#ffffff,#f4f8ff);border:1.5px solid #c7d8ff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 14px -8px rgba(37,99,235,.25);">
+        <div style="font-size:11px;font-weight:800;color:#6366f1;margin-bottom:6px;">${esc(m.chTitle || '')}</div>
+        <div style="font-weight:800;font-size:13.5px;color:#0f172a;line-height:1.5;margin-bottom:10px;">📝 ${esc(m.q)}</div>
+        ${optsHtml}
+        <div style="margin-top:8px;font-size:12px;font-weight:800;color:#475569;">
+          Aapka jawab: <span style="color:#e0344d;">${esc(m.sel || '—')}${selText ? ' — ' + esc(selText) : ''}</span> &nbsp;·&nbsp; Sahi jawab: <span style="color:#059669;">${esc(m.corr)}${corrText ? ' — ' + esc(corrText) : ''}</span>
+        </div>
+        ${aiExplain}
+      </div>`;
+    }).join('');
+    box.innerHTML = `<div class="ai-card"><div class="ai-title">⚠️ Recent Mistakes — Full Review</div>${cards}</div>`;
   }
 }
 
@@ -3240,6 +3284,18 @@ function aiQuickAction(type) {
     if (clean.length !== mk.length) {
       localStorage.setItem('studycare_mistakes', JSON.stringify(clean));
       console.log('🧹 Removed ' + (mk.length - clean.length) + ' old incomplete mistakes');
+    }
+  } catch(e){}
+})();
+
+// One-time cleanup: remove old mistakes without full options+explanation
+(function(){
+  try {
+    const mk = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+    const clean = mk.filter(m => Array.isArray(m.o) && m.o.length === 4 && typeof m.e === 'string' && m.e.trim().length > 0);
+    if (clean.length !== mk.length) {
+      localStorage.setItem('studycare_mistakes', JSON.stringify(clean));
+      console.log('🧹 Removed ' + (mk.length - clean.length) + ' incomplete old mistakes');
     }
   } catch(e){}
 })();
