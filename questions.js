@@ -614,4 +614,22 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch12: {
+    title: "Ch 12 – Atoms",
+    sectionA: {
+      title: "Section A – Atoms (9 Qs)",
+      questions: [
+        { q: "Bohr's frequency condition is—", o: ["E₁ − E₂ = ½hν","E₁ − E₂ = hν","E₁ − E₂ = 3hν","E₁ − E₂ = (3/2)hν"], a: "B", e: "Bohr's frequency condition: E₁ − E₂ = hν." },
+        { q: "The energy of an electromagnetic radiation is 13.2 keV. This radiation is related to which region of spectrum?", o: ["Visible","X-rays","Ultra violet","Infrared"], a: "B", e: "13.2 keV lies in the X-ray region." },
+        { q: "The minimum orbital angular momentum of an electron in a hydrogen atom is—", o: ["h","h/2","h/2π","h/λ"], a: "C", e: "L = nh/2π; for n = 1 minimum → h/2π." },
+        { q: "Which series of hydrogen spectrum does not lie in infrared region?", o: ["Humphreys series","Pfund series","Bracket series","Lyman series"], a: "D", e: "Lyman series lies in ultraviolet region; others are IR." },
+        { q: "The energy of electron in first Bohr orbit of hydrogen atom is −13.6 eV. What is the energy of electron in its 2nd Bohr orbit?", o: ["−3.4 eV","−6.8 eV","−27.2 eV","+3.4 eV"], a: "A", e: "E_n = −13.6/n² eV; n = 2 → −13.6/4 = −3.4 eV." },
+        { q: "Which series comes in visible region of hydrogen spectrum?", o: ["Lyman series","Balmer series","Paschen series","Brackett series"], a: "B", e: "Balmer series lies in visible region." },
+        { q: "Statement–I: Balmer series lies in infrared region. Statement–II: Lyman series lies in ultraviolet region.", o: ["Both the statements are true and Statement II is the correct explanation of Statement I","Both the statements are true, but Statement II is not the correct explanation of Statement I","Statement I is true, but Statement II is false","Statement I is false, but Statement II is true"], a: "D", e: "Balmer is visible (I false); Lyman is UV (II true)." },
+        { q: "The radius of the lowest Bohr's orbit in hydrogen atom is r₀. The radius of Bohr's second orbit is:", o: ["r₀","2r₀","4r₀","r₀/2"], a: "C", e: "r_n ∝ n² → r₂ = 4r₀." },
+        { q: "The kinetic energy (K) of an electron in a Bohr orbit is related to its potential energy (U) by:", o: ["K = U","K = −U","K = −U/2","K = −2U"], a: "C", e: "K = −U/2 (since U = 2E and K = −E)." }
+      ]
+    }
+  }
 };
