@@ -1,17 +1,18 @@
-const CACHE_NAME = 'studycare-physics-auto';
+const CACHE_VERSION = 'v2';
+const CACHE_NAME = 'studycare-physics-' + CACHE_VERSION;
 const STATIC_ASSETS = ['./manifest.json', './logo.svg'];
 const NETWORK_FIRST = ['./Chapterwise.html', './questions.js', './ai_questions.js', './firebase-config.js', './studycare_admin.html'];
 
-// Install — pre-cache static assets
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      return Promise.all(STATIC_ASSETS.map(u => cache.add(u).catch(() => {})));
+      return Promise.all(STATIC_ASSETS.map(u =>
+        cache.add(u).catch(err => console.warn('SW pre-cache failed:', u, err))
+      ));
     }).then(() => self.skipWaiting())
   );
 });
 
-// Activate — clean old caches
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => {
@@ -22,13 +23,11 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch — network-first for app files, cache-first for static
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = event.request.url;
 
-  // Don't cache: Firebase APIs, Google Fonts, CDN scripts
   if (
     url.includes('firebaseio.com') ||
     url.includes('firebasedatabase.app') ||
@@ -37,10 +36,9 @@ self.addEventListener('fetch', event => {
     url.includes('cdn.tailwindcss.com') ||
     url.includes('google.com')
   ) {
-    return; // Let browser handle directly
+    return;
   }
 
-  // Network-first for HTML/JS — always fresh when online
   const isAppFile = NETWORK_FIRST.some(f => url.includes(f));
   if (isAppFile) {
     event.respondWith(
@@ -52,17 +50,13 @@ self.addEventListener('fetch', event => {
           }
           return resp;
         })
-        .catch(() => {
-          // Offline fallback to cache
-          return caches.match(event.request);
-        })
+        .catch(() => caches.match(event.request, { ignoreSearch: true }))
     );
     return;
   }
 
-  // Cache-first for everything else
   event.respondWith(
-    caches.match(event.request).then(cached => {
+    caches.match(event.request, { ignoreSearch: true }).then(cached => {
       if (cached) return cached;
       return fetch(event.request).then(resp => {
         if (resp && resp.ok) {
@@ -75,7 +69,6 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// Handle SKIP_WAITING message (for update notification)
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
