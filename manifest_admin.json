@@ -1,0 +1,15 @@
+{
+  "name": "Studycare Physics Admin",
+  "short_name": "Admin",
+  "description": "Admin panel for Studycare Physics",
+  "start_url": "./studycare_admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#6366f1",
+  "theme_color": "#6366f1",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
