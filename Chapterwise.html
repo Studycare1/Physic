@@ -1553,6 +1553,47 @@ function showAdminPopup(msg) {
   setTimeout(() => { if (div.parentElement) div.remove(); }, 15000);
 }
 
+
+// ===== Personal Message Listener =====
+if (window._db && window._userId) {
+  window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage').on('value', snap => {
+    const data = snap.val();
+    if (!data || !data.text || data.seen) return;
+    showPersonalMessage(data.text, () => {
+      window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage/seen').set(true);
+    });
+  });
+}
+
+function showPersonalMessage(msg, onSeen) {
+  const old = document.getElementById('personal-msg-overlay');
+  if (old) old.remove();
+  const overlay = document.createElement('div');
+  overlay.id = 'personal-msg-overlay';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;';
+  overlay.innerHTML = `
+    <div style="background:linear-gradient(145deg,#ffffff,#f5f7ff);border-radius:24px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(99,102,241,.45);border:1px solid rgba(255,255,255,.9);">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-size:44px;margin-bottom:8px;">💬</div>
+        <h3 style="font-weight:900;font-size:18px;color:#3730a3;margin:0;">Admin Message</h3>
+      </div>
+      <div style="background:linear-gradient(145deg,#eef3ff,#e0e7ff);border-radius:16px;padding:16px;color:#1e293b;font-weight:600;font-size:15px;line-height:1.6;margin-bottom:20px;">${esc(msg)}</div>
+      <button id="personal-msg-ok" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(180deg,#4f9dff,#2563eb 55%,#1d4ed8);color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 2px 0 #1e40af,0 8px 20px rgba(37,99,235,.35);">✓ Samajh gaya</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.getElementById('personal-msg-ok').onclick = () => {
+    overlay.remove();
+    if (onSeen) onSeen();
+  };
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 </script>
 
 <!-- Formula Modal -->

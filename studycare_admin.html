@@ -573,6 +573,7 @@ function renderUsersBody() {
       <div class="text-right">
         ${u.tests > 0 ? `<div class="score-badge ${sCls}">${u.tests} tests · ${pct}%</div>` : '<div class="text-xs italic" style="color: #94a3b8;">No tests</div>'}
         <div class="text-xs mt-1" style="color: var(--text-muted);">${u.visits} visits</div>
+        <button onclick="event.stopPropagation(); sendPersonalMessage('${esc(uid)}')" style="margin-top:6px;padding:4px 10px;border-radius:8px;background:linear-gradient(180deg,#a855f7,#7c3aed);color:#fff;font-weight:700;font-size:11px;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(124,58,237,.35)">✉️ Msg</button>
       </div>
     </div>`;
   }).join('');
