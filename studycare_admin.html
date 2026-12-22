@@ -496,11 +496,11 @@ function renderUsers(app) {
     db.ref('studycare_physics/results').once('value'),
     db.ref('studycare_physics/visits').once('value'),
     db.ref('studycare_physics/users').once('value')
-  ]).then(([rs, vs, us]) => {
+  ]).then(([rs, vs, us]) => { try {
     _usersData.results = rs.val() || {};
     _usersData.visits = vs.val() || {};
     _usersData.users = us.val() || {};
-    renderUsersBody();
+    renderUsersBody(); } catch(e){ if(window.__sendErr) window.__sendErr('renderUsersBody crashed', e&&e.stack||''); }
   });
 }
 
@@ -835,7 +835,7 @@ function refreshLeaderboard() {
 }
 
 // === Start ===
-render();
+try { render(); } catch(e) { if(window.__sendErr) window.__sendErr('render() crashed', e&&e.stack||''); }
 
 function exportCSV() {
   const results = _usersData.results || {};
