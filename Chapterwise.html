@@ -1141,6 +1141,33 @@ tailwind.config = {
     background: rgba(15,23,42,.82);
   }
 
+
+  /* ===== Quiz = full-screen, hides homepage completely ===== */
+  body.quiz-active {
+    overflow: hidden;
+  }
+  body.quiz-active > *:not(#quiz-screen):not(script):not(style):not(#theme-toggle):not(#ptr-indicator) {
+    display: none !important;
+  }
+  #quiz-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow-y: auto;
+    background:
+      radial-gradient(1100px 500px at 12% -8%, var(--bg-g1) 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, var(--bg-g2) 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 40%, var(--bg-3) 100%);
+    padding-bottom: 30px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dark #quiz-screen {
+    background:
+      radial-gradient(1100px 500px at 12% -8%, var(--bg-g1) 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, var(--bg-g2) 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 40%, var(--bg-3) 100%);
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -1598,18 +1625,10 @@ function startChapter(ch) {
   sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
-  // Hide homepage-only sections (chat bar, AI coach, recent tests, hero)
-  ['homepage-chat-bar','ai-coach-area','history-area','status-area'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = 'none';
-  });
-  document.querySelectorAll('.hero').forEach(h => h.style.display = 'none');
-  // Force scroll to very top so quiz header is visible
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  document.documentElement.scrollTop = 0;
-  document.body.scrollTop = 0;
-  // Lock body scroll at top
-  document.body.style.paddingTop = '0';
+  document.body.classList.add('quiz-active');
+  const qs = document.getElementById('quiz-screen');
+  if (qs) qs.scrollTop = 0;
+  window.scrollTo(0, 0);
   document.getElementById('current-chapter-title').innerText = chData.title;
   const quizNameEl = document.getElementById('quiz-username-display');
   if (quizNameEl && userName) quizNameEl.innerText = 'Physics Champion 2026 — ' + userName;
@@ -1886,15 +1905,10 @@ function submitCurrentSection() {
 
 function exitQuiz() {
   clearInterval(timerInterval);
+  document.body.classList.remove('quiz-active');
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('start-screen').classList.remove('hidden');
-  // Restore homepage sections
-  ['homepage-chat-bar','ai-coach-area','history-area','status-area'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = '';
-  });
-  document.querySelectorAll('.hero').forEach(h => h.style.display = '');
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo(0, 0);
 }
 
 function changeName() {
