@@ -161,6 +161,9 @@ tailwind.config = { theme: { extend: {
       <button class="tab-btn" id="tab-sectionB" onclick="switchTab('sectionB')">
         📗 Section B <span class="cnt" id="cnt-sectionB">0</span>
       </button>
+      <button class="tab-btn" id="tab-sectionC" onclick="switchTab('sectionC')">
+        📗 Section C <span class="cnt" id="cnt-sectionC">0</span>
+      </button>
     </div>
   </div>
 
@@ -191,9 +194,10 @@ tailwind.config = { theme: { extend: {
         <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
         <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
       </div>
-      <div class="mt-5 grid grid-cols-2 gap-3 text-sm font-bold">
+      <div class="mt-5 grid grid-cols-3 gap-3 text-sm font-bold">
         <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-800" id="score-sectionA">📗 Sec A: 0/0</div>
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800" id="score-sectionB">📗 Sec B: 0/0</div>
+        <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-800" id="score-sectionC">📗 Sec C: 0/0</div>
       </div>
     </div>
   </div>
@@ -204,9 +208,9 @@ tailwind.config = { theme: { extend: {
 const LETTERS = ['A','B','C','D'];
 const SECONDS_PER_QUESTION = 30;
 let userName = "", currentChapter = null, currentTab = 'sectionA';
-let userAnswers = { sectionA: [], sectionB: [] };
-let timeLeft = { sectionA: 0, sectionB: 0 };
-let tabDone = { sectionA: false, sectionB: false };
+let userAnswers = { sectionA: [], sectionB: [], sectionC: [] };
+let timeLeft = { sectionA: 0, sectionB: 0, sectionC: 0 };
+let tabDone = { sectionA: false, sectionB: false, sectionC: false };
 let timerInterval = null, submitted = false;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -258,9 +262,10 @@ function startChapter(ch) {
     const chData = pyqData[ch];
     const aQ = chData.sectionA ? chData.sectionA.questions : [];
     const bQ = chData.sectionB ? chData.sectionB.questions : [];
-    userAnswers = { sectionA: new Array(aQ.length).fill(null), sectionB: new Array(bQ.length).fill(null) };
-    timeLeft = { sectionA: aQ.length * SECONDS_PER_QUESTION, sectionB: bQ.length * SECONDS_PER_QUESTION };
-    tabDone = { sectionA: false, sectionB: false };
+    const cQ = chData.sectionC ? chData.sectionC.questions : [];
+    userAnswers = { sectionA: new Array(aQ.length).fill(null), sectionB: new Array(bQ.length).fill(null), sectionC: new Array(cQ.length).fill(null) };
+    timeLeft = { sectionA: aQ.length * SECONDS_PER_QUESTION, sectionB: bQ.length * SECONDS_PER_QUESTION, sectionC: cQ.length * SECONDS_PER_QUESTION };
+    tabDone = { sectionA: false, sectionB: false, sectionC: false };
 
     document.getElementById('start-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.remove('hidden');
@@ -271,8 +276,10 @@ function startChapter(ch) {
     document.getElementById('current-chapter-title').innerText = chData.title;
     document.getElementById('cnt-sectionA').innerText = aQ.length;
     document.getElementById('cnt-sectionB').innerText = bQ.length;
+    document.getElementById('cnt-sectionC').innerText = cQ.length;
     document.getElementById('tab-sectionA').classList.remove('done');
     document.getElementById('tab-sectionB').classList.remove('done');
+    document.getElementById('tab-sectionC').classList.remove('done');
 
     renderQuestions();
     startTabTimer();
@@ -282,6 +289,7 @@ function renderQuestions() {
     const chData = pyqData[currentChapter];
     document.getElementById('tab-sectionA').classList.toggle('active', currentTab === 'sectionA');
     document.getElementById('tab-sectionB').classList.toggle('active', currentTab === 'sectionB');
+    document.getElementById('tab-sectionC').classList.toggle('active', currentTab === 'sectionC');
 
     const container = document.getElementById('all-questions-container');
     const qs = chData[currentTab] ? chData[currentTab].questions : [];
@@ -358,10 +366,12 @@ function updateProgress() {
     const chData = pyqData[currentChapter];
     const aQ = chData.sectionA ? chData.sectionA.questions : [];
     const bQ = chData.sectionB ? chData.sectionB.questions : [];
-    const total = aQ.length + bQ.length;
+    const cQTotal = (chData.sectionC && chData.sectionC.questions) ? chData.sectionC.questions.length : 0;
+    const total = aQ.length + bQ.length + cQTotal;
     let done = 0;
     (userAnswers.sectionA || []).forEach(a => { if (a !== null) done++; });
     (userAnswers.sectionB || []).forEach(a => { if (a !== null) done++; });
+    (userAnswers.sectionC || []).forEach(a => { if (a !== null) done++; });
     const el = document.getElementById('progress');
     if (el) el.innerText = `(${done}/${total})`;
     const bar = document.getElementById('progress-bar');
@@ -376,6 +386,7 @@ function promptSubmit() {
     let left = 0;
     (userAnswers.sectionA || []).forEach(a => { if (a === null) left++; });
     (userAnswers.sectionB || []).forEach(a => { if (a === null) left++; });
+    (userAnswers.sectionC || []).forEach(a => { if (a === null) left++; });
     let msg = "Are you sure you want to submit your test?";
     if (left > 0) msg = `You left ${left} questions unattempted. Submit?`;
     if (confirm(msg)) submitQuiz();
@@ -390,7 +401,8 @@ function submitQuiz() {
     const aQ = chData.sectionA ? chData.sectionA.questions : [];
     const bQ = chData.sectionB ? chData.sectionB.questions : [];
     let score = 0, correct = 0, wrong = 0, skipped = 0;
-    const total = aQ.length + bQ.length;
+    const cQTotal = (chData.sectionC && chData.sectionC.questions) ? chData.sectionC.questions.length : 0;
+    const total = aQ.length + bQ.length + cQTotal;
 
     let aCorrect = 0, bCorrect = 0;
     aQ.forEach((q, i) => {
@@ -405,6 +417,14 @@ function submitQuiz() {
         else if (ua === q.a) { score++; correct++; bCorrect++; }
         else wrong++;
     });
+    const cQ = chData.sectionC ? chData.sectionC.questions : [];
+    let cCorrect = 0;
+    cQ.forEach((q, i) => {
+        const ua = userAnswers.sectionC[i];
+        if (ua == null) skipped++;
+        else if (ua === q.a) { score++; correct++; cCorrect++; }
+        else wrong++;
+    });
 
     const percentage = Math.round((score/total)*100);
     const scoreDisp = document.getElementById('inline-score-display');
@@ -417,6 +437,7 @@ function submitQuiz() {
     document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
     document.getElementById('score-sectionA').innerText = `📗 Sec A: ${aCorrect}/${aQ.length}`;
     document.getElementById('score-sectionB').innerText = `📗 Sec B: ${bCorrect}/${bQ.length}`;
+    document.getElementById('score-sectionC').innerText = `📗 Sec C: ${cCorrect}/${cQ.length}`;
 
     markTabAnswers(currentTab);
     const btn = document.getElementById('submit-btn');
