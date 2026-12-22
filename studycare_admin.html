@@ -22,6 +22,7 @@
     } catch(e){}
   }
   window.addEventListener('error', function(e){
+    if ((e.message||'') === 'Script error.' || !e.filename) return;
     send(e.message || 'unknown error', (e.filename||'') + ':' + (e.lineno||'') + ':' + (e.colno||'') + '\n' + (e.error && e.error.stack || ''));
   }, true);
   window.addEventListener('unhandledrejection', function(e){
