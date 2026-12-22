@@ -13712,5 +13712,1099 @@ const aiData = {
         "e": "Single-electron ions → hydrogen-like."
       }
     ]
+  },
+  "ch13": {
+    "title": "Ch 13 – Nuclei",
+    "questions": [
+      {
+        "q": "Radius of nucleus is given by:",
+        "o": [
+          "R = R₀ A^(1/3)",
+          "R = R₀ A^(1/2)",
+          "R = R₀ A",
+          "R = R₀/A"
+        ],
+        "a": "A",
+        "e": "R = R₀ A^(1/3), R₀ ≈ 1.2 fm."
+      },
+      {
+        "q": "Value of R₀ in nuclear radius formula:",
+        "o": [
+          "1.2 fm",
+          "1.2 Å",
+          "1.2 pm",
+          "1.2 nm"
+        ],
+        "a": "A",
+        "e": "R₀ ≈ 1.2 fm."
+      },
+      {
+        "q": "Nuclear radius of ²⁷Al (A = 27):",
+        "o": [
+          "~3.6 fm",
+          "~1.2 fm",
+          "~27 fm",
+          "~10 fm"
+        ],
+        "a": "A",
+        "e": "R = 1.2 × 27^(1/3) = 1.2 × 3 = 3.6 fm."
+      },
+      {
+        "q": "Nuclear volume is proportional to:",
+        "o": [
+          "A",
+          "A²",
+          "A^(1/3)",
+          "A^(2/3)"
+        ],
+        "a": "A",
+        "e": "V ∝ R³ ∝ A."
+      },
+      {
+        "q": "Nuclear density is:",
+        "o": [
+          "independent of mass number",
+          "proportional to A",
+          "inversely proportional to A",
+          "proportional to A²"
+        ],
+        "a": "A",
+        "e": "ρ = mass/volume ≈ constant."
+      },
+      {
+        "q": "Nuclear density is of order:",
+        "o": [
+          "2.3 × 10¹⁷ kg/m³",
+          "2.3 × 10³ kg/m³",
+          "2.3 × 10⁷ kg/m³",
+          "2.3 × 10²⁷ kg/m³"
+        ],
+        "a": "A",
+        "e": "≈ 2.3 × 10¹⁷ kg/m³."
+      },
+      {
+        "q": "Nuclear force is:",
+        "o": [
+          "short range",
+          "long range",
+          "infinite range",
+          "depends on charge"
+        ],
+        "a": "A",
+        "e": "Nuclear force acts only over ~few fm."
+      },
+      {
+        "q": "Range of nuclear force is about:",
+        "o": [
+          "10⁻¹⁵ m",
+          "10⁻¹⁰ m",
+          "10⁻⁶ m",
+          "10⁻²⁰ m"
+        ],
+        "a": "A",
+        "e": "~1 fm (10⁻¹⁵ m)."
+      },
+      {
+        "q": "Nuclear force is:",
+        "o": [
+          "charge independent",
+          "charge dependent",
+          "Coulomb type",
+          "gravitational type"
+        ],
+        "a": "A",
+        "e": "Same between p-p, n-n, p-n (charge-independent)."
+      },
+      {
+        "q": "Nuclear force is:",
+        "o": [
+          "strongest force in nature",
+          "weakest force",
+          "same as Coulomb force",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Strongest short-range force."
+      },
+      {
+        "q": "Nuclear force is:",
+        "o": [
+          "attractive at very short range, repulsive at extremely short range",
+          "always attractive",
+          "always repulsive",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Attractive at ~1 fm; repulsive core at <0.5 fm."
+      },
+      {
+        "q": "Nuclear force is:",
+        "o": [
+          "spin dependent",
+          "spin independent",
+          "depends on mass",
+          "depends on gravity"
+        ],
+        "a": "A",
+        "e": "Nuclear force depends on spin orientation."
+      },
+      {
+        "q": "Nuclear forces are mediated by:",
+        "o": [
+          "mesons (pions)",
+          "photons",
+          "gluons only",
+          "gravitons"
+        ],
+        "a": "A",
+        "e": "Yukawa's meson exchange theory."
+      },
+      {
+        "q": "Mass defect Δm is defined as:",
+        "o": [
+          "Δm = [Zm_p + (A−Z)m_n] − M_nucleus",
+          "Δm = M_nucleus − [Zm_p + (A−Z)m_n]",
+          "Δm = Zm_p + (A−Z)m_n",
+          "Δm = M_nucleus"
+        ],
+        "a": "A",
+        "e": "Difference between mass of nucleons and mass of nucleus."
+      },
+      {
+        "q": "Binding energy is related to mass defect by:",
+        "o": [
+          "BE = Δm·c²",
+          "BE = Δm/c²",
+          "BE = Δm·c",
+          "BE = Δm²c²"
+        ],
+        "a": "A",
+        "e": "BE = Δm × c²."
+      },
+      {
+        "q": "Binding energy per nucleon curve peaks at:",
+        "o": [
+          "A ≈ 56 (Fe)",
+          "A ≈ 4 (He)",
+          "A ≈ 235 (U)",
+          "A ≈ 1 (H)"
+        ],
+        "a": "A",
+        "e": "BE/A max ≈ 8.8 MeV at A ≈ 56."
+      },
+      {
+        "q": "Max binding energy per nucleon is about:",
+        "o": [
+          "8.8 MeV",
+          "2.2 MeV",
+          "13.6 MeV",
+          "20 MeV"
+        ],
+        "a": "A",
+        "e": "~8.8 MeV for Fe-56."
+      },
+      {
+        "q": "Binding energy per nucleon for ⁴He is about:",
+        "o": [
+          "7.1 MeV",
+          "8.8 MeV",
+          "2.2 MeV",
+          "28 MeV"
+        ],
+        "a": "A",
+        "e": "≈ 7.07 MeV."
+      },
+      {
+        "q": "Binding energy of ⁴He is about:",
+        "o": [
+          "28.3 MeV",
+          "7.1 MeV",
+          "8.8 MeV",
+          "13.6 MeV"
+        ],
+        "a": "A",
+        "e": "BE = 4 × 7.07 ≈ 28.3 MeV."
+      },
+      {
+        "q": "The sharp peak of He in BE/A curve indicates:",
+        "o": [
+          "α-particle is unusually stable",
+          "α-particle is unstable",
+          "He is radioactive",
+          "He has no binding"
+        ],
+        "a": "A",
+        "e": "α-particle's high stability."
+      },
+      {
+        "q": "Nuclear fission is the splitting of:",
+        "o": [
+          "heavy nucleus into lighter nuclei",
+          "light nuclei into heavy nucleus",
+          "electron into photon",
+          "atom into ions"
+        ],
+        "a": "A",
+        "e": "Heavy nucleus splits into medium nuclei."
+      },
+      {
+        "q": "Nuclear fusion is the combining of:",
+        "o": [
+          "light nuclei into heavier nucleus",
+          "heavy nucleus into lighter",
+          "electron with proton",
+          "atom with photon"
+        ],
+        "a": "A",
+        "e": "Light nuclei fuse into heavier."
+      },
+      {
+        "q": "Nuclear fission produces:",
+        "o": [
+          "energy and neutrons",
+          "only protons",
+          "only electrons",
+          "no energy"
+        ],
+        "a": "A",
+        "e": "Releases energy + neutrons."
+      },
+      {
+        "q": "Typical fission energy per U-235 nucleus:",
+        "o": [
+          "~200 MeV",
+          "~931 MeV",
+          "~8.8 MeV",
+          "~1 eV"
+        ],
+        "a": "A",
+        "e": "≈ 200 MeV per fission."
+      },
+      {
+        "q": "Nuclear fusion in the Sun produces:",
+        "o": [
+          "He from H",
+          "U from Th",
+          "H from He",
+          "C from U"
+        ],
+        "a": "A",
+        "e": "4H → He + energy."
+      },
+      {
+        "q": "The energy source of stars is:",
+        "o": [
+          "nuclear fusion",
+          "nuclear fission",
+          "chemical reaction",
+          "gravitational collapse only"
+        ],
+        "a": "A",
+        "e": "Fusion of hydrogen into helium."
+      },
+      {
+        "q": "For fusion, temperature required is of order:",
+        "o": [
+          "10⁷ K",
+          "10² K",
+          "10¹⁵ K",
+          "10⁴ K"
+        ],
+        "a": "A",
+        "e": "≈ 10⁷ K (needed to overcome Coulomb barrier)."
+      },
+      {
+        "q": "Thermonuclear fusion occurs at:",
+        "o": [
+          "high temperature",
+          "low temperature",
+          "room temperature",
+          "absolute zero"
+        ],
+        "a": "A",
+        "e": "High temperature → fusion."
+      },
+      {
+        "q": "Which is a controlled fusion device?",
+        "o": [
+          "Tokamak",
+          "Cyclotron",
+          "Cloud chamber",
+          "Geiger counter"
+        ],
+        "a": "A",
+        "e": "Tokamak → controlled fusion."
+      },
+      {
+        "q": "Nuclear reactor uses:",
+        "o": [
+          "controlled fission",
+          "controlled fusion",
+          "uncontrolled fission",
+          "radioactive decay"
+        ],
+        "a": "A",
+        "e": "Controlled fission chain reaction."
+      },
+      {
+        "q": "Moderator in nuclear reactor:",
+        "o": [
+          "slows down neutrons",
+          "speeds up neutrons",
+          "absorbs neutrons",
+          "emits neutrons"
+        ],
+        "a": "A",
+        "e": "Moderator slows fast neutrons to thermal."
+      },
+      {
+        "q": "Common moderators used in reactors:",
+        "o": [
+          "graphite, heavy water, light water",
+          "iron, copper, aluminium",
+          "lead, steel",
+          "plastic only"
+        ],
+        "a": "A",
+        "e": "Graphite, D₂O, H₂O."
+      },
+      {
+        "q": "Control rods in reactor are made of:",
+        "o": [
+          "cadmium or boron",
+          "uranium",
+          "graphite",
+          "lead"
+        ],
+        "a": "A",
+        "e": "Cd/B absorbs neutrons to control reaction."
+      },
+      {
+        "q": "Fuel in most nuclear reactors:",
+        "o": [
+          "²³⁵U",
+          "²³⁸U",
+          "²³²Th",
+          "⁴He"
+        ],
+        "a": "A",
+        "e": "U-235 is fissile fuel."
+      },
+      {
+        "q": "U-235 must be enriched to about:",
+        "o": [
+          "2–4%",
+          "0.7%",
+          "50%",
+          "90%"
+        ],
+        "a": "A",
+        "e": "Reactor grade: ~2–4% U-235."
+      },
+      {
+        "q": "Chain reaction is possible because fission produces:",
+        "o": [
+          "more neutrons",
+          "more protons",
+          "more electrons",
+          "more photons"
+        ],
+        "a": "A",
+        "e": "Released neutrons trigger further fissions."
+      },
+      {
+        "q": "Critical mass is:",
+        "o": [
+          "minimum mass of fissile material for chain reaction",
+          "maximum safe mass",
+          "mass of one nucleus",
+          "mass of moderator"
+        ],
+        "a": "A",
+        "e": "Minimum fissile mass to sustain chain reaction."
+      },
+      {
+        "q": "In a nuclear reactor, coolant is used to:",
+        "o": [
+          "remove heat from core",
+          "slow neutrons",
+          "absorb neutrons",
+          "enrich fuel"
+        ],
+        "a": "A",
+        "e": "Transfers heat for steam generation."
+      },
+      {
+        "q": "Radioactivity is the spontaneous emission of:",
+        "o": [
+          "α, β, γ radiations",
+          "only α",
+          "only β",
+          "only γ"
+        ],
+        "a": "A",
+        "e": "Spontaneous emission of α/β/γ."
+      },
+      {
+        "q": "Radioactivity is a:",
+        "o": [
+          "nuclear phenomenon",
+          "chemical phenomenon",
+          "electrical phenomenon",
+          "thermal phenomenon"
+        ],
+        "a": "A",
+        "e": "Depends on nucleus, not electron cloud."
+      },
+      {
+        "q": "Radioactivity is independent of:",
+        "o": [
+          "temperature and pressure",
+          "nature of nucleus",
+          "mass number",
+          "radioactive material"
+        ],
+        "a": "A",
+        "e": "Independent of T, P and chemical state."
+      },
+      {
+        "q": "α-particle is:",
+        "o": [
+          "⁴₂He nucleus",
+          "electron",
+          "proton",
+          "neutron"
+        ],
+        "a": "A",
+        "e": "α = He-4 nucleus."
+      },
+      {
+        "q": "Charge on α-particle is:",
+        "o": [
+          "+2e",
+          "+e",
+          "−e",
+          "0"
+        ],
+        "a": "A",
+        "e": "α → +2e charge."
+      },
+      {
+        "q": "Mass of α-particle is:",
+        "o": [
+          "4 u",
+          "1 u",
+          "2 u",
+          "0"
+        ],
+        "a": "A",
+        "e": "≈ 4 u."
+      },
+      {
+        "q": "β-particle is:",
+        "o": [
+          "fast electron",
+          "⁴He nucleus",
+          "proton",
+          "photon"
+        ],
+        "a": "A",
+        "e": "β⁻ = electron; β⁺ = positron."
+      },
+      {
+        "q": "β⁻ decay involves emission of:",
+        "o": [
+          "electron and antineutrino",
+          "positron and neutrino",
+          "proton",
+          "γ-ray"
+        ],
+        "a": "A",
+        "e": "β⁻ → e⁻ + ν̄."
+      },
+      {
+        "q": "In α-decay, mass number and atomic number change as:",
+        "o": [
+          "A→A−4, Z→Z−2",
+          "A→A−2, Z→Z−1",
+          "A→A−4, Z→Z+2",
+          "A→A, Z→Z−1"
+        ],
+        "a": "A",
+        "e": "α emission: A−4, Z−2."
+      },
+      {
+        "q": "In β⁻ decay:",
+        "o": [
+          "A→A, Z→Z+1",
+          "A→A−4, Z→Z−2",
+          "A→A, Z→Z−1",
+          "A→A+1, Z→Z+1"
+        ],
+        "a": "A",
+        "e": "β⁻ decay: n → p + e⁻ + ν̄; A same, Z increases by 1."
+      },
+      {
+        "q": "In γ-decay:",
+        "o": [
+          "A and Z unchanged",
+          "A−4, Z−2",
+          "A, Z+1",
+          "A, Z−1"
+        ],
+        "a": "A",
+        "e": "γ emission → only energy released; no change in A, Z."
+      },
+      {
+        "q": "γ-rays are:",
+        "o": [
+          "high-energy photons",
+          "electrons",
+          "protons",
+          "helium nuclei"
+        ],
+        "a": "A",
+        "e": "γ = high-energy EM photons."
+      },
+      {
+        "q": "Penetrating power order (highest to lowest):",
+        "o": [
+          "γ > β > α",
+          "α > β > γ",
+          "β > γ > α",
+          "γ > α > β"
+        ],
+        "a": "A",
+        "e": "γ most penetrating."
+      },
+      {
+        "q": "Ionising power order (highest to lowest):",
+        "o": [
+          "α > β > γ",
+          "γ > β > α",
+          "β > α > γ",
+          "γ > α > β"
+        ],
+        "a": "A",
+        "e": "α most ionising."
+      },
+      {
+        "q": "Which radiation is deflected least in a magnetic field?",
+        "o": [
+          "α",
+          "β",
+          "γ",
+          "same for all"
+        ],
+        "a": "C",
+        "e": "γ (neutral) → undeflected."
+      },
+      {
+        "q": "Which radiation has maximum velocity?",
+        "o": [
+          "γ",
+          "α",
+          "β",
+          "same"
+        ],
+        "a": "A",
+        "e": "γ travels at c."
+      },
+      {
+        "q": "α-particles emitted from a radioactive source have:",
+        "o": [
+          "discrete energies",
+          "continuous spectrum",
+          "no energy",
+          "zero velocity"
+        ],
+        "a": "A",
+        "e": "Discrete energies."
+      },
+      {
+        "q": "β-spectrum is:",
+        "o": [
+          "continuous",
+          "discrete",
+          "line spectrum",
+          "no spectrum"
+        ],
+        "a": "A",
+        "e": "Continuous (due to neutrino sharing energy)."
+      },
+      {
+        "q": "The existence of neutrino was proposed by:",
+        "o": [
+          "Pauli",
+          "Bohr",
+          "Rutherford",
+          "Einstein"
+        ],
+        "a": "A",
+        "e": "Pauli to explain continuous β-spectrum."
+      },
+      {
+        "q": "Decay law: N = N₀e^(−λt), where λ is:",
+        "o": [
+          "decay constant",
+          "half life",
+          "mean life",
+          "activity"
+        ],
+        "a": "A",
+        "e": "λ = decay constant."
+      },
+      {
+        "q": "Activity A =",
+        "o": [
+          "λN",
+          "N/λ",
+          "λ/N",
+          "λN²"
+        ],
+        "a": "A",
+        "e": "A = λN."
+      },
+      {
+        "q": "Unit of activity in SI:",
+        "o": [
+          "becquerel (Bq)",
+          "curie (Ci)",
+          "roentgen",
+          "rad"
+        ],
+        "a": "A",
+        "e": "1 Bq = 1 decay/second."
+      },
+      {
+        "q": "1 curie equals:",
+        "o": [
+          "3.7 × 10¹⁰ Bq",
+          "3.7 × 10⁶ Bq",
+          "3.7 × 10³ Bq",
+          "3.7 × 10¹⁴ Bq"
+        ],
+        "a": "A",
+        "e": "1 Ci = 3.7 × 10¹⁰ Bq."
+      },
+      {
+        "q": "Half-life T₁/₂ is related to λ by:",
+        "o": [
+          "T₁/₂ = ln2/λ = 0.693/λ",
+          "T₁/₂ = λ/0.693",
+          "T₁/₂ = 1/λ",
+          "T₁/₂ = λ²"
+        ],
+        "a": "A",
+        "e": "T₁/₂ = 0.693/λ."
+      },
+      {
+        "q": "Mean life τ is related to λ by:",
+        "o": [
+          "τ = 1/λ",
+          "τ = λ",
+          "τ = 1/λ²",
+          "τ = λ²"
+        ],
+        "a": "A",
+        "e": "τ = 1/λ."
+      },
+      {
+        "q": "Relation between mean life and half-life:",
+        "o": [
+          "τ = T₁/₂/0.693",
+          "τ = 0.693 T₁/₂",
+          "τ = T₁/₂",
+          "τ = 2T₁/₂"
+        ],
+        "a": "A",
+        "e": "τ ≈ T₁/₂/0.693 = 1.44 T₁/₂."
+      },
+      {
+        "q": "After 3 half-lives, fraction of nuclei remaining:",
+        "o": [
+          "1/8",
+          "1/3",
+          "1/2",
+          "1/6"
+        ],
+        "a": "A",
+        "e": "(1/2)³ = 1/8."
+      },
+      {
+        "q": "After 4 half-lives, fraction remaining:",
+        "o": [
+          "1/16",
+          "1/8",
+          "1/4",
+          "1/2"
+        ],
+        "a": "A",
+        "e": "(1/2)⁴ = 1/16."
+      },
+      {
+        "q": "Fraction decayed after 2 half-lives:",
+        "o": [
+          "3/4",
+          "1/4",
+          "1/2",
+          "1/8"
+        ],
+        "a": "A",
+        "e": "1 − 1/4 = 3/4."
+      },
+      {
+        "q": "A radioactive sample has half-life 10 days. After 40 days, fraction remaining:",
+        "o": [
+          "1/16",
+          "1/8",
+          "1/4",
+          "1/2"
+        ],
+        "a": "A",
+        "e": "4 half-lives → 1/16."
+      },
+      {
+        "q": "A sample has activity 1000 Bq. After 3 half-lives, activity:",
+        "o": [
+          "125 Bq",
+          "250 Bq",
+          "500 Bq",
+          "1000 Bq"
+        ],
+        "a": "A",
+        "e": "1000/8 = 125 Bq."
+      },
+      {
+        "q": "Number of nuclei decayed in one mean life:",
+        "o": [
+          "63.2%",
+          "50%",
+          "36.8%",
+          "100%"
+        ],
+        "a": "A",
+        "e": "N = N₀/e ≈ 36.8% remain → 63.2% decayed."
+      },
+      {
+        "q": "Number of nuclei remaining after one mean life:",
+        "o": [
+          "1/e of original",
+          "1/2 of original",
+          "1/4 of original",
+          "1/10 of original"
+        ],
+        "a": "A",
+        "e": "N = N₀/e."
+      },
+      {
+        "q": "Radioactive decay is a:",
+        "o": [
+          "random (statistical) process",
+          "deterministic process",
+          "reversible process",
+          "chemical process"
+        ],
+        "a": "A",
+        "e": "Decay is statistical for a given sample."
+      },
+      {
+        "q": "Half-life of a radioactive isotope is independent of:",
+        "o": [
+          "amount of sample",
+          "nature of isotope",
+          "temperature",
+          "pressure"
+        ],
+        "a": "A",
+        "e": "Independent of quantity, T, P."
+      },
+      {
+        "q": "A radioactive sample has half-life 5 min. How long to go from 8g to 1g?",
+        "o": [
+          "15 min",
+          "10 min",
+          "20 min",
+          "5 min"
+        ],
+        "a": "A",
+        "e": "3 half-lives: 8→4→2→1 = 15 min."
+      },
+      {
+        "q": "The isotope used for carbon dating is:",
+        "o": [
+          "¹⁴C",
+          "¹²C",
+          "²³⁵U",
+          "⁴He"
+        ],
+        "a": "A",
+        "e": "C-14 (half life ≈ 5730 yr)."
+      },
+      {
+        "q": "Half-life of C-14 is about:",
+        "o": [
+          "5730 years",
+          "1000 years",
+          "100 years",
+          "1 million years"
+        ],
+        "a": "A",
+        "e": "≈ 5730 years."
+      },
+      {
+        "q": "Age of a fossil with 25% C-14 remaining:",
+        "o": [
+          "~11460 years",
+          "~5730 years",
+          "~25000 years",
+          "~1000 years"
+        ],
+        "a": "A",
+        "e": "2 half-lives → 11460 yr."
+      },
+      {
+        "q": "Isotopes have:",
+        "o": [
+          "same Z, different A",
+          "same A, different Z",
+          "same Z and A",
+          "different Z and A"
+        ],
+        "a": "A",
+        "e": "Same Z, different A."
+      },
+      {
+        "q": "Isobars have:",
+        "o": [
+          "same A, different Z",
+          "same Z, different A",
+          "same Z and A",
+          "same neutrons"
+        ],
+        "a": "A",
+        "e": "Same A, different Z."
+      },
+      {
+        "q": "Isotones have:",
+        "o": [
+          "same number of neutrons",
+          "same number of protons",
+          "same A",
+          "same Z"
+        ],
+        "a": "A",
+        "e": "Same N = A−Z."
+      },
+      {
+        "q": "Which of the following are isotopes?",
+        "o": [
+          "¹H, ²H, ³H",
+          "¹⁴C, ¹⁴N",
+          "¹⁴C, ¹⁴O",
+          "⁴He, ⁷Li"
+        ],
+        "a": "A",
+        "e": "Hydrogen isotopes: H, D, T."
+      },
+      {
+        "q": "A nuclear reaction ²⁷₁₃Al + ⁴₂He → ³⁰₁₅P + X. X is:",
+        "o": [
+          "¹₀n",
+          "¹₁p",
+          "⁰₁e",
+          "⁴₂He"
+        ],
+        "a": "A",
+        "e": "Neutron: A=1, Z=0."
+      },
+      {
+        "q": "In nuclear reaction, which quantities are conserved?",
+        "o": [
+          "Mass-energy, charge, momentum",
+          "only mass",
+          "only charge",
+          "only momentum"
+        ],
+        "a": "A",
+        "e": "All three conserved."
+      },
+      {
+        "q": "Q-value of nuclear reaction is:",
+        "o": [
+          "energy released or absorbed",
+          "charge of nucleus",
+          "mass of nucleus",
+          "half life"
+        ],
+        "a": "A",
+        "e": "Q = Δm·c²."
+      },
+      {
+        "q": "If Q > 0, the reaction is:",
+        "o": [
+          "exothermic (energy released)",
+          "endothermic",
+          "neutral",
+          "chemical"
+        ],
+        "a": "A",
+        "e": "Q > 0 → energy released."
+      },
+      {
+        "q": "If Q < 0, the reaction is:",
+        "o": [
+          "endothermic (energy absorbed)",
+          "exothermic",
+          "neutral",
+          "chemical"
+        ],
+        "a": "A",
+        "e": "Q < 0 → energy absorbed."
+      },
+      {
+        "q": "Which of the following is a nuclear reaction?",
+        "o": [
+          "Artificial transmutation",
+          "Combustion of coal",
+          "Electrolysis of water",
+          "Rusting of iron"
+        ],
+        "a": "A",
+        "e": "Transmutation changes nucleus."
+      },
+      {
+        "q": "Artificial transmutation was first performed by:",
+        "o": [
+          "Rutherford",
+          "Bohr",
+          "Einstein",
+          "Curie"
+        ],
+        "a": "A",
+        "e": "Rutherford (1919)."
+      },
+      {
+        "q": "The reaction ¹⁴N + α → ¹⁷O + p was performed by:",
+        "o": [
+          "Rutherford",
+          "Chadwick",
+          "Curie",
+          "Fermi"
+        ],
+        "a": "A",
+        "e": "Rutherford's artificial transmutation."
+      },
+      {
+        "q": "Neutron was discovered by:",
+        "o": [
+          "Chadwick",
+          "Rutherford",
+          "Thomson",
+          "Goldstein"
+        ],
+        "a": "A",
+        "e": "Chadwick (1932)."
+      },
+      {
+        "q": "The reaction for neutron discovery: ⁹Be + α → ¹²C + ?",
+        "o": [
+          "n (neutron)",
+          "p (proton)",
+          "e (electron)",
+          "γ (gamma)"
+        ],
+        "a": "A",
+        "e": "⁹Be + ⁴He → ¹²C + ¹n."
+      },
+      {
+        "q": "Nuclear fission of U-235 is triggered by:",
+        "o": [
+          "slow neutron",
+          "fast neutron",
+          "proton",
+          "electron"
+        ],
+        "a": "A",
+        "e": "Thermal (slow) neutrons."
+      },
+      {
+        "q": "U-238 fissions readily with:",
+        "o": [
+          "fast neutrons",
+          "slow neutrons",
+          "thermal neutrons",
+          "protons"
+        ],
+        "a": "A",
+        "e": "U-238 requires fast neutrons."
+      },
+      {
+        "q": "In fission of U-235, average neutrons released per fission:",
+        "o": [
+          "2–3",
+          "1",
+          "5",
+          "10"
+        ],
+        "a": "A",
+        "e": "About 2.5 neutrons per fission."
+      },
+      {
+        "q": "Fission fragments are:",
+        "o": [
+          "radioactive",
+          "stable",
+          "always identical",
+          "protons"
+        ],
+        "a": "A",
+        "e": "Fission fragments are radioactive."
+      },
+      {
+        "q": "The energy released in fusion is due to:",
+        "o": [
+          "mass defect in fusion",
+          "ionization",
+          "excitation",
+          "electron transitions"
+        ],
+        "a": "A",
+        "e": "Mass defect converted to energy."
+      },
+      {
+        "q": "Energy released in the fusion 4¹H → ⁴He:",
+        "o": [
+          "~26.7 MeV",
+          "~931 MeV",
+          "~200 MeV",
+          "~13.6 eV"
+        ],
+        "a": "A",
+        "e": "≈ 26.7 MeV."
+      },
+      {
+        "q": "In the Sun, the proton-proton chain reaction produces:",
+        "o": [
+          "⁴He and energy",
+          "²³⁵U",
+          "¹⁴C",
+          "⁶⁰Co"
+        ],
+        "a": "A",
+        "e": "pp chain → He + energy."
+      },
+      {
+        "q": "Energy released per nucleon in fusion (H → He):",
+        "o": [
+          "~7 MeV",
+          "~931 MeV",
+          "~200 MeV",
+          "~1 eV"
+        ],
+        "a": "A",
+        "e": "≈ 26.7/4 ≈ 6.7 MeV per nucleon."
+      }
+    ]
   }
 };
