@@ -105,7 +105,7 @@ function renderAttempts(app) {
       .sort((a,b) => (b.ts||0) - (a.ts||0));
     const html = attempts.map(a => `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectAttempt('${a.id}')">
       <div class="flex justify-between">
-        <div><div class="font-semibold">${a.chapter}</div><div class="text-xs text-slate-500">${a.dateStr||''}</div></div>
+        <div><div class="font-semibold">${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''}</div><div class="text-xs text-slate-500">${a.dateStr||''}</div></div>
         <div class="text-right">
           <div class="font-bold">${a.score}/${a.total} (${a.percentage}%)</div>
           <div class="text-xs">✅ ${a.correct} ❌ ${a.wrong} ⚪ ${a.skipped}</div>

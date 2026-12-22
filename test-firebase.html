@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Firebase Test</title>
+<style>
+body { font-family: monospace; padding: 20px; background: #f0f0f0; }
+pre { background: white; padding: 15px; border-radius: 8px; overflow: auto; }
+.ok { color: green; }
+.err { color: red; }
+</style>
+</head>
+<body>
+<h1>🔥 Firebase Connection Test</h1>
+<div id="out">Testing... please wait</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const out = document.getElementById('out');
+let log = [];
+
+function addLog(msg, cls) {
+  log.push(`<div class="${cls||''}">${msg}</div>`);
+  out.innerHTML = log.join('');
+}
+
+try {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  addLog('✅ Firebase initialized', 'ok');
+  addLog('Project ID: ' + firebaseConfig.projectId);
+  addLog('Database URL: ' + firebaseConfig.databaseURL);
+  
+  const db = firebase.database();
+  addLog('Reading studycare_physics node...');
+  
+  db.ref('studycare_physics').once('value').then(snap => {
+    const data = snap.val();
+    addLog('✅ READ SUCCESS', 'ok');
+    if (data) {
+      addLog('Data found: ' + Object.keys(data).join(', '));
+      addLog('<pre>' + JSON.stringify(data, null, 2).substring(0, 2000) + '</pre>');
+    } else {
+      addLog('⚠️ Node empty — no data saved yet');
+    }
+    
+    // Now test write
+    addLog('Testing WRITE...');
+    const testRef = db.ref('studycare_physics/test-' + Date.now());
+    testRef.set({ message: 'hello', ts: Date.now() })
+      .then(() => {
+        addLog('✅ WRITE SUCCESS', 'ok');
+        addLog('Deleted test node...');
+        testRef.remove();
+      })
+      .catch(e => {
+        addLog('❌ WRITE FAILED: ' + e.message, 'err');
+      });
+  }).catch(e => {
+    addLog('❌ READ FAILED: ' + e.message, 'err');
+    addLog('Error code: ' + e.code, 'err');
+    addLog('💡 Fix: Firebase Console → Rules tab → publish open rules for studycare_physics', 'err');
+  });
+} catch(e) {
+  addLog('❌ Init Error: ' + e.message, 'err');
+}
+</script>
+</body>
+</html>
