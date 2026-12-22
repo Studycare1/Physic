@@ -792,6 +792,15 @@ tailwind.config = {
   </div>
 </div>
 
+
+<!-- Homepage Top Chat Bar -->
+<div class="max-w-3xl mx-auto px-4 mt-4" id="homepage-chat-bar">
+  <button onclick="openUserChat()" style="width:100%;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:900;font-size:14px;border:none;cursor:pointer;box-shadow:0 8px 20px -6px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;gap:10px;">
+    <span style="font-size:20px;">💬</span> Chat with Admin
+    <span id="home-chat-unread" style="background:#fff;color:#7c3aed;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:900;margin-left:6px;display:none">0</span>
+  </button>
+</div>
+
 <div class="max-w-3xl mx-auto px-4 mt-4" id="ai-coach-area">
   <button id="ai-coach-btn" onclick="openAICoach()" style="width:100%;padding:16px;border-radius:20px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#a855f7);color:#fff;font-weight:900;font-size:15px;border:none;cursor:pointer;box-shadow:0 12px 30px -8px rgba(99,102,241,.45);display:flex;align-items:center;justify-content:center;gap:10px;">
     <span style="font-size:20px;">🤖</span> Studycare AI — Aaj kya padhna hai?
@@ -2270,6 +2279,16 @@ if (window._db && window._userId) {
         fcBadge.innerText = unread;
       } else {
         fcBadge.classList.remove('show');
+      }
+    }
+    // Sync homepage chat badge
+    const homeBadge = document.getElementById('home-chat-unread');
+    if (homeBadge) {
+      if (unread > 0 && document.getElementById('user-chat-modal').classList.contains('hidden')) {
+        homeBadge.style.display = 'inline-block';
+        homeBadge.innerText = unread;
+      } else {
+        homeBadge.style.display = 'none';
       }
     }
   });
