@@ -443,7 +443,7 @@ tailwind.config = {
 
 <div class="max-w-3xl mx-auto px-4 mt-4" id="ai-coach-area">
   <button id="ai-coach-btn" onclick="openAICoach()" style="width:100%;padding:16px;border-radius:20px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#a855f7);color:#fff;font-weight:900;font-size:15px;border:none;cursor:pointer;box-shadow:0 12px 30px -8px rgba(99,102,241,.45);display:flex;align-items:center;justify-content:center;gap:10px;">
-    <span style="font-size:20px;">🤖</span> AI Study Coach — Aaj kya padhna hai?
+    <span style="font-size:20px;">🤖</span> Studycare AI — Aaj kya padhna hai?
   </button>
 </div>
 
@@ -452,7 +452,7 @@ tailwind.config = {
   <div class="card p-0 w-full max-w-lg" style="max-height:88vh;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
     <div style="background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <h3 style="font-weight:900;color:#fff;font-size:18px;margin:0;">🤖 AI Study Coach</h3>
+        <h3 style="font-weight:900;color:#fff;font-size:18px;margin:0;">🤖 Studycare AI</h3>
         <div style="font-size:11px;color:#e0f2fe;font-weight:700;">Personalized for you</div>
       </div>
       <button onclick="closeAICoach()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
@@ -878,7 +878,7 @@ function renderQuestions() {
       return '<label class="block relative"><input type="radio" name="q_' + currentTab + '_' + index + '" value="' + letter + '" class="option-radio"' + (isSelected ? ' checked' : '') + inputDisabled + ' onchange="selectOption(' + index + ', \'' + letter + '\')"><div class="' + labelClass + '"' + pointerStyle + '><span class="letter-box">' + letter + '</span><span class="text-[15px] leading-relaxed flex-1 min-w-0" style="color: var(--ink);">' + opt + '</span>' + badge + '</div></label>';
     }).join('');
     const expHtml = (isSubmitted && q.e) ? '<div class="explanation-box show"><b>💡 Solution:</b> ' + q.e + '</div>' : '<div class="explanation-box" id="exp_' + currentTab + '_' + index + '"></div>';
-    const aiBtn = (isSubmitted && userAns && userAns !== q.a) ? '<div style="margin-top:10px"><button onclick="openAIExp(' + index + ')" style="padding:8px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(99,102,241,.35);">🤖 AI se samjho</button></div>' : '';
+    const aiBtn = (isSubmitted && userAns && userAns !== q.a) ? '<div style="margin-top:10px"><button onclick="openAIExp(' + index + ')" style="padding:8px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(99,102,241,.35);">🤖 Studycare AI se samjho</button></div>' : '';
     html += '<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="' + index + '"><div class="flex items-start mb-4"><span class="qnum-badge">' + (index + 1) + '</span><div class="qtext flex-1 min-w-0">' + q.q + '</div><button data-bm-idx="' + index + '" onclick="toggleBookmark(' + index + ')" style="margin-left:8px;flex-shrink:0;background:none;border:none;font-size:22px;cursor:pointer;line-height:1;padding:0" title="Bookmark">' + (isBookmarked(currentTab, index) ? '⭐' : '☆') + '</button></div><div class="flex flex-col gap-2.5">' + optionsHTML + '</div>' + expHtml + aiBtn + '</div>';
   });
   if (qs.length > 0) {
@@ -2469,14 +2469,14 @@ function openAIExp(qIndex) {
   if (q.e) {
     html += `
       <div class="ai-card">
-        <div class="ai-title">💡 AI Explanation</div>
+        <div class="ai-title">💡 Studycare AI Explanation</div>
         <div class="ai-tip">${esc(q.e)}</div>
       </div>
     `;
   } else {
     html += `
       <div class="ai-card">
-        <div class="ai-title">💡 AI Tip</div>
+        <div class="ai-title">💡 Studycare AI Tip</div>
         <div class="ai-tip">Sahi answer <b>${q.a} (${esc(corrText.substring(0,80))})</b> hai. Is question ka detailed explanation abhi available nahi hai, lekin aap chapter ke notes dobara padh kar concept clear kar sakte ho.</div>
       </div>
     `;
@@ -2485,7 +2485,7 @@ function openAIExp(qIndex) {
   // AI pattern detection
   html += `
     <div class="ai-card" style="background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-color:#c4b5fd;">
-      <div class="ai-title" style="color:#5b21b6;">🤖 AI Insight</div>
+      <div class="ai-title" style="color:#5b21b6;">🤖 Studycare AI Insight</div>
       <div class="ai-tip" style="color:#4c1d95;">Aapne <b>${userAns || 'koi answer nahi'}</b> chuna. Sahi answer <b>${q.a}</b> hai. ${q.e ? 'Upar diya explanation dhyan se padho — exam mein aise questions aate hain.' : 'Chapter ka concept dobara revise karo.'}</div>
     </div>
   `;
@@ -2499,12 +2499,12 @@ function closeAIExp() {
 }
 </script>
 
-<!-- AI Explanation Modal -->
+<!-- Studycare AI Explanation Modal -->
 <div id="ai-exp-modal" class="hidden fixed inset-0 z-[150] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeAIExp()">
   <div class="card p-0 w-full max-w-md" style="max-height: 85vh; display:flex; flex-direction:column; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.4);">
     <div style="background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <h3 style="font-weight:900;color:#fff;font-size:16px;margin:0;">🤖 AI Explanation</h3>
+        <h3 style="font-weight:900;color:#fff;font-size:16px;margin:0;">🤖 Studycare AI Explanation</h3>
         <div style="font-size:10px;color:#e0f2fe;font-weight:700;" id="ai-exp-qnum">Question</div>
       </div>
       <button onclick="closeAIExp()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;">✕</button>
