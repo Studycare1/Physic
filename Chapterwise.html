@@ -555,28 +555,11 @@ tailwind.config = {
   
   .dark 
 
-  .tab-btn.active {
-    background: linear-gradient(180deg, #4f9dff 0%, #2563eb 100%);
-    color: #fff !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.45),
-      0 2px 0 #1d4ed8,
-      0 6px 14px rgba(37,99,235,.38);
-    transform: translateY(-1px);
-  }
+  
 
-  .tab-btn.done {
-    background: linear-gradient(180deg, #34d399, #059669);
-    color: #fff !important;
-  }
+  
 
-  .tab-btn .cnt {
-    background: rgba(255,255,255,.28);
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 900;
-  }
+  
   .tab-btn:not(.active):not(.done) .cnt {
     background: #dbeafe;
     color: #1d4ed8;
@@ -724,48 +707,136 @@ tailwind.config = {
   body.chat-open #floating-chat-btn { display: none; }
 
 
+  
+  .dark 
+
+  
+  
+  /* Mobile pe agar 4 tabs hain (sectionA/B/C/AI), to 2x2 grid */
+  @media (max-width: 420px) {
+    
+    
+  }
+
+
+  /* ===== 3D PREMIUM SECTION TABS ===== */
   .tab-bar {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 8px !important;
-    overflow-x: visible !important;
-    padding: 6px !important;
-    background: linear-gradient(145deg, #eef4ff, #e0e9ff);
-    border-radius: 18px;
-    border: 1px solid #d0dfff;
-    box-shadow: inset 0 2px 4px rgba(37,99,235,.08), 0 6px 16px -8px rgba(37,99,235,.2);
-    margin-bottom: 12px;
+    gap: 10px !important;
+    padding: 10px !important;
+    background: linear-gradient(145deg, #e6efff 0%, #f4f8ff 55%, #dbe7ff 100%);
+    border-radius: 22px;
+    border: 1.5px solid #c7d8ff;
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,.9),
+      inset 0 -2px 6px rgba(37,99,235,.12),
+      0 12px 28px -12px rgba(37,99,235,.35),
+      0 3px 0 -1px rgba(37,99,235,.10);
+    margin-bottom: 14px;
   }
-  .dark .tab-bar { background: linear-gradient(145deg, #182238, #111827); border-color: #263552; }
+  .dark .tab-bar {
+    background: linear-gradient(145deg, #182238 0%, #0f172a 100%);
+    border-color: #263552;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 12px 28px -12px rgba(0,0,0,.6);
+  }
 
   .tab-btn {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 9px 6px !important;
-    border-radius: 12px !important;
-    font-size: 12px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    white-space: nowrap !important;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 8px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255,255,255,.9);
+    background: linear-gradient(180deg, #ffffff 0%, #eef3ff 55%, #dbe6ff 100%);
+    color: #334155;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 0 #c3d4ff,
+      0 2px 0 #aec4ff,
+      0 3px 0 #97b3ff,
+      0 6px 12px -4px rgba(37,99,235,.22);
+    transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s ease, background .2s ease;
+    -webkit-tap-highlight-color: transparent;
   }
+  .dark .tab-btn {
+    background: linear-gradient(180deg, #22304d 0%, #1a2740 55%, #131e33 100%);
+    border-color: rgba(255,255,255,.08);
+    color: #cbd5e1;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 #0f172a, 0 6px 12px -4px rgba(0,0,0,.5);
+  }
+
+  .tab-btn:hover {
+    transform: translateY(-2px);
+    border-color: #a8c2ff;
+  }
+  .tab-btn:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(37,99,235,.25), 0 1px 0 #97b3ff;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, #6cb2ff 0%, #3b82f6 45%, #2563eb 100%);
+    color: #fff !important;
+    border-color: #1d4ed8;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      0 1px 0 #1d4ed8,
+      0 2px 0 #1e40af,
+      0 3px 0 #172554,
+      0 10px 20px -4px rgba(37,99,235,.55);
+    transform: translateY(-1px);
+  }
+  .tab-btn.active:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.25), 0 1px 0 #1e40af;
+  }
+
+  .tab-btn.done {
+    background: linear-gradient(180deg, #5ee3b0 0%, #10b981 55%, #059669 100%);
+    color: #fff !important;
+    border-color: #047857;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      0 1px 0 #047857,
+      0 2px 0 #065f46,
+      0 3px 0 #064e3b,
+      0 10px 20px -4px rgba(16,185,129,.5);
+  }
+
   .tab-btn .cnt {
-    padding: 1px 5px !important;
-    font-size: 10px !important;
-    margin-left: 2px;
+    background: rgba(37,99,235,.12);
+    color: #1d4ed8;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
   }
-  /* Mobile pe agar 4 tabs hain (sectionA/B/C/AI), to 2x2 grid */
+  .dark .tab-btn:not(.active):not(.done) .cnt {
+    background: rgba(96,165,250,.18);
+    color: #93c5fd;
+  }
+  .tab-btn.active .cnt,
+  .tab-btn.done .cnt {
+    background: rgba(255,255,255,.28);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
   @media (max-width: 420px) {
-    .tab-bar {
-      grid-template-columns: repeat(2, 1fr) !important;
-    }
-    .tab-btn {
-      font-size: 11.5px !important;
-      padding: 8px 4px !important;
-    }
+    .tab-bar { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; padding: 8px !important; }
+    .tab-btn { font-size: 11px; padding: 10px 5px; }
   }
 
 </style>
