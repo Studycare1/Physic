@@ -681,4 +681,51 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch14: {
+    title: "Ch 14 – Semiconductor Electronics",
+    sectionA: {
+      title: "Section A – Energy Bands / Semiconductor Device & Application (38 Qs)",
+      questions: [
+        { q: "Donor impurity atom has valency:", o: ["3","4","5","6"], a: "C", e: "Donor impurity is pentavalent (valency 5)." },
+        { q: "A p-type semiconductor is:", o: ["positively charged","negatively charged","uncharged","uncharged at absolute zero temperature but charged at higher temperatures"], a: "C", e: "p-type semiconductor is electrically neutral (uncharged)." },
+        { q: "Which of the following is correct?", o: ["(1100)₂ = (12)₁₀","(1001)₂ = (12)₁₀","(1111)₂ = (12)₁₀","(1011)₂ = (12)₁₀"], a: "A", e: "(1100)₂ = 8 + 4 = 12₁₀." },
+        { q: "The decimal number of binary number (1001)₂ is:", o: ["(12)₁₀","(18)₁₀","(9)₁₀","(25)₁₀"], a: "C", e: "(1001)₂ = 8 + 1 = 9₁₀." },
+        { q: "A semiconductor is cooled from T₁K to T₂K then its resistance will:", o: ["increase","decrease","remain constant","First decrease then increase"], a: "A", e: "On cooling semiconductor, resistance increases." },
+        { q: "If the current constant for a transistor are α and β then:", o: ["αβ = 1","β > 1, α < 1","α = β","β < 1, α > 1"], a: "B", e: "For transistor: β > 1 and α < 1." },
+        { q: "For n-type Germanium, impurity doped in Germanium is—", o: ["Trivalent","Tetravalent","Pentavalent","None of these"], a: "C", e: "n-type doping uses pentavalent impurity." },
+        { q: "Diode is used as:", o: ["An amplifier","An oscillator","A rectifier","None of these"], a: "D", e: "Per book answer key: (D) None of these." },
+        { q: "Boolean equation of NAND gate:", o: ["Y = (A·B)̄","Y = A + B","Y = A·B","Y = (A+B)̄"], a: "A", e: "NAND gate Boolean equation as per book key: (A)." },
+        { q: "The majority current carrier in p-type semiconductor is:", o: ["electron","hole","photon","proton"], a: "B", e: "p-type majority carriers are holes." },
+        { q: "Boolean expression for NOR gate is:", o: ["A + B = Y","A·B = Y","A·B̄ = Y","Y = (A+B)̄"], a: "D", e: "NOR gate Boolean expression as per book key: (D)." },
+        { q: "With the increase of temperature, the resistance of a semiconductor:", o: ["increases","decreases","sometimes increases and sometimes decreases","remains unchanged"], a: "B", e: "Semiconductor resistance decreases with rise in temperature." },
+        { q: "Write the decimal number 25 in binary:", o: ["(100)₂","(1001)₂","(11001)₂","(11011)₂"], a: "C", e: "25₁₀ = 11001₂." },
+        { q: "The logic gate shown in figure (AND gate) is:", o: ["OR","NOR","NAND","AND"], a: "D", e: "The shown gate is AND gate." },
+        { q: "In n-p-n transistor the relation between emitter current i_e, base current i_b and collector current i_c is:", o: ["i_e = i_b + i_c","i_b = i_e + i_c","i_c = i_e + i_b","i_b = i_e + i_c"], a: "A", e: "i_e = i_b + i_c." },
+        { q: "Main gate (Basic gate) is:", o: ["AND, OR","AND, OR, NOT","OR, NOT","AND, OR, NOT"], a: "D", e: "Per book key: (D) AND, OR, NOT." },
+        { q: "Binary number of decimal number (8)₁₀ is:", o: ["(1000)₂","(1001)₂","(111)₂","(110)₂"], a: "A", e: "8₁₀ = 1000₂." },
+        { q: "Symbol of NAND gate is:", o: ["AND symbol","OR symbol","NOT symbol","NAND symbol"], a: "D", e: "As per book key: (D) NAND symbol." },
+        { q: "The impurity element used for p-type semiconductor is:", o: ["Boron","Arsenic","Carbon","Phosphorus"], a: "A", e: "Boron is trivalent → p-type doping." },
+        { q: "The symbol (→|) shown in the figure is the symbol of:", o: ["p-type","n-type","diode","transistor"], a: "A", e: "As per book answer key: (A)." },
+        { q: "Unit of amplification factor of transistor is:", o: ["volt","ampere","ohm","no unit"], a: "D", e: "Amplification factor has no unit." },
+        { q: "Which one of the following logic gates is universal logic gate?", o: ["OR","AND","NOT","NAND"], a: "D", e: "NAND is a universal logic gate." },
+        { q: "The temperature coefficient of a semiconductor is:", o: ["Positive","Negative","Zero","Infinity"], a: "B", e: "Semiconductors have negative temperature coefficient of resistance." },
+        { q: "P-N junction diode is used as:", o: ["an amplifier","an oscillator","a modulator","a rectifier"], a: "D", e: "p-n junction diode is used as rectifier." },
+        { q: "Instrument used to increase input voltage/current is called:", o: ["oscillator","amplifier","diode","rectifier"], a: "B", e: "Amplifier increases voltage/current." },
+        { q: "If in a logic gate output (Y) is obtained by the product of its both inputs (A·B), then the gate is:", o: ["AND","OR","NOR","NOT"], a: "A", e: "Y = A·B → AND gate." },
+        { q: "The width of forbidden energy gap in the semiconductor is approximately:", o: ["1 eV","10 eV","100 eV","0.01 eV"], a: "A", e: "Semiconductor band gap ≈ 1 eV." },
+        { q: "The equivalent number of decimal number 27 into binary number system will be:", o: ["(10011)₂","(10111)₂","(11001)₂","(11011)₂"], a: "D", e: "27₁₀ = 11011₂." },
+        { q: "In full wave rectifier, if input frequency is 50 Hz, then output frequency will be:", o: ["25 Hz","50 Hz","100 Hz","200 Hz"], a: "C", e: "Full-wave rectifier doubles frequency → 100 Hz." },
+        { q: "When boron is mixed as impurity in silicon, then resultant matter is:", o: ["n-type semiconductor","p-type semiconductor","n-type conductor","p-type conductor"], a: "B", e: "Boron (trivalent) → p-type semiconductor." },
+        { q: "In n-type semiconductor the minority charge carrier is/are:", o: ["electrons","holes","electron and hole","none of these"], a: "B", e: "In n-type, minority carriers are holes." },
+        { q: "Which logic gate's output is true only if the inputs are different?", o: ["OR gate","AND gate","NOT gate","XOR gate"], a: "D", e: "XOR outputs true when inputs differ." },
+        { q: "Reverse biased diode is:", o: ["Zener diode","LED","Photodiode","Both (A) and (C)"], a: "D", e: "Zener diode and photodiode operate in reverse bias." },
+        { q: "In a transistor:", o: ["concentration of impurities in the collector is minimum","concentration of impurities in the emitter is minimum","concentration of impurities in the base is minimum","concentrations of impurities in all the three regions are same"], a: "C", e: "Base has minimum impurity concentration (lightly doped)." },
+        { q: "Semiconductor is damaged by the strong current due to:", o: ["lack of free electrons","excess of protons","excess of electrons","excess of neutrons"], a: "C", e: "Per book answer key: (C) excess of electrons." },
+        { q: "The valency of impurity element to convert a germanium crystal into a p-type semiconductor is:", o: ["2","3","4","5"], a: "B", e: "Trivalent (valency 3) impurity gives p-type." },
+        { q: "In a half-wave rectifier, if the input frequency is 50 Hz, then output frequency will be:", o: ["25 Hz","100 Hz","0 Hz","50 Hz"], a: "D", e: "Half-wave rectifier output frequency = 50 Hz." },
+        { q: "Which device is used as a voltage regulator?", o: ["Transistor","Transformer","Zener diode","Photodiode"], a: "C", e: "Zener diode is used as voltage regulator." }
+      ]
+    }
+  }
 };
