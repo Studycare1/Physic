@@ -362,6 +362,7 @@ tailwind.config = {
 <script src="questions.js?v=30"></script>
 <script src="ai_questions.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
@@ -457,9 +458,9 @@ if (typeof firebase !== 'undefined' && typeof firebaseConfig !== 'undefined') {
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 
   // === App Check (reCAPTCHA v3) ===
-  const RECAPTCHA_SITE_KEY = '6LdRdk4uAAAAAGPEEbvwoDHsBrrMY8DATN46nbwa';
+  const RECAPTCHA_SITE_KEY = '6LdVdU4uAAAAAFkfJuBSL9qZ6iR7LlbSwrD6LO5T';
 
-  if (firebase.appCheck && RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY !== '6LdRdk4uAAAAAGPEEbvwoDHsBrrMY8DATN46nbwa') {
+  if (firebase.appCheck && RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY !== '6LdVdU4uAAAAAFkfJuBSL9qZ6iR7LlbSwrD6LO5T') {
     try {
       firebase.appCheck().activate(RECAPTCHA_SITE_KEY, true);
     } catch (e) {
