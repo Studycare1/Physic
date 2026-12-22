@@ -251,4 +251,58 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch5: {
+    title: "Ch 5 – Magnetism & Matter",
+    sectionA: {
+      title: "Section A – Bar Magnet & Magnetic Dipole (20 Qs)",
+      questions: [
+        { q: "SI unit of magnetic pole strength is:", o: ["N","A·m","A/m","N/m"], a: "C", e: "Pole strength SI unit = A·m (Answer key: C)." },
+        { q: "The torque τ⃗ experienced by a current-loop of magnetic moment M⃗ placed in magnetic field B⃗ is:", o: ["τ = M × B","τ = B × M","τ = M/B","τ = M + B"], a: "A", e: "τ = M⃗ × B⃗." },
+        { q: "A bar magnet of magnetic moment M is cut into two parts of equal length. Magnetic moment of either part is:", o: ["M","M/2","2M","zero"], a: "B", e: "Each half has pole strength same but half length → M/2." },
+        { q: "Magnetic dipole moment is a vector quantity directed from:", o: ["South to North Pole","North to South Pole","East to West direction","West to East direction"], a: "A", e: "Dipole moment direction → S to N inside magnet." },
+        { q: "A wire of magnetic dipole moment M and length L is bent into shape of a semicircle of radius r. New dipole moment is:", o: ["M/2","2M/π","πM","2M"], a: "B", e: "M' = 2M/π (Answer key: B)." },
+        { q: "When the intensity of magnetic field is increased four times, the time-period of suspended magnetic needle becomes:", o: ["double","half","four times","one-fourth"], a: "B", e: "T ∝ 1/√B → B×4 → T/2." },
+        { q: "SI unit of magnetic moment is:", o: ["JT⁻²","Am²","JT","Am⁻¹"], a: "B", e: "Am²." },
+        { q: "Which of the following is correct for tangent law?", o: ["B = BH tanθ","B = BH tan²θ","B = √BH tanθ","B = BH² tanθ"], a: "A", e: "Tangent law: B = B_H tanθ." },
+        { q: "Work done in the deflection of a magnet in a uniform magnetic field is:", o: ["W = MB(1 − sinθ)","W = MB sinθ","W = MB(1 − cosθ)","W = MB cosθ"], a: "C", e: "W = MB(1 − cosθ)." },
+        { q: "Electromagnetic moment of current carrying coil is:", o: ["m = NA/I","m = A/NI","m = NIA","m = IA/N"], a: "C", e: "m = NIA." },
+        { q: "Which of the following is correct for short magnet?", o: ["B_axial = B_equatorial","B_axial = 2B_equatorial","B_axial = 3B_equatorial","B_axial = B_equatorial/2"], a: "B", e: "For short dipole: B_axial = 2B_equatorial." },
+        { q: "Expression for the time-period of a magnet oscillating in a uniform magnetic field is:", o: ["T = 2π√(I/MBH)","T = 2π√(MBH/I)","T = 2π√(I/M)","T = 2π√(MBH)"], a: "A", e: "T = 2π√(I/MB_H)." },
+        { q: "The radius of a circular current loop is made double and the current is made half. The magnetic moment of the loop will become:", o: ["Halved","Doubled","Four times large","None of these"], a: "B", e: "M = IA = Iπr²; I→I/2, r→2r → M = (I/2)(4πr²) = 2M (doubled)." },
+        { q: "Magnetic moment of the earth is:", o: ["8.0 JT⁻¹","11.5 JT⁻¹","π JT⁻¹","8.0 × 10²² JT⁻¹"], a: "B", e: "≈ 11.5 JT⁻¹ (Answer key: B)." },
+        { q: "On oscillating any metallic sphere in the magnetic field, its oscillatory motion is:", o: ["Accelerated","Damping","Uniform","None of these"], a: "B", e: "Eddy currents cause damping." },
+        { q: "On dividing any magnet of magnetic moment M parallel to its length into n equal pieces, the moment of each piece will be:", o: ["M/n","M/n²","M/(2n)","M×n"], a: "A", e: "M' = M/n." },
+        { q: "The value of magnetic potential at a distance r from a pole strength m is:", o: ["(μ₀/4π)(m/r)","(μ₀/4π)(m/r²)","(μ₀/4π)(m/r³)","zero"], a: "A", e: "V_m = (μ₀/4π)(m/r)." },
+        { q: "At neutral points:", o: ["B > BH","B < BH","B = BH","B = 0"], a: "C", e: "Neutral point: magnet field cancels earth's horizontal component → B = B_H." },
+        { q: "A circular loop radius R carries current I. Its magnetic dipole moment is:", o: ["IR²","IR","2πIR","πIR²"], a: "D", e: "M = I·A = I·πR²." },
+        { q: "If a bar magnet is cut into two equal pieces transverse to its length, then each piece will:", o: ["lose its magnetism","become a single pole","behave as a new magnet with a greater magnetic moment","behave as a new magnet with reduced magnetic moment"], a: "D", e: "Each piece becomes a dipole with reduced moment." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Earth's Magnetism & Magnetic Properties (20 Qs)",
+      questions: [
+        { q: "The value of angle of dip at magnetic pole of the earth is:", o: ["0°","90°","45°","180°"], a: "B", e: "At magnetic pole: δ = 90°." },
+        { q: "The value of magnetic susceptibility of vacuum is:", o: ["equal to 0.5","infinite","equal to one","zero"], a: "D", e: "χ_vacuum = 0." },
+        { q: "Which of the following relations is correct for permeability?", o: ["μ = H/B","μ = B/H","μ = B·H","μ = B + H"], a: "B", e: "μ = B/H." },
+        { q: "If B is earth's magnetic field in magnetic meridian, δ is angle of dip, BH is horizontal component and BV is vertical component, then:", o: ["BH = B cos δ","BV = B cos δ","BH = B sin δ","BV = BH sin δ"], a: "A", e: "B_H = B cosδ." },
+        { q: "On going from North pole to equator, the value of angle of dip:", o: ["remains constant","increases","decreases","first decreases and then increases"], a: "C", e: "δ: 90° → 0° (decreases)." },
+        { q: "The relation between geometrical length (Lg) of a magnet and its magnetic length (Lm) is:", o: ["Lm = (5/6)Lg","Lm = (6/5)Lg","Lm = Lg","Lm = 2Lg"], a: "A", e: "L_m = (5/6)L_g." },
+        { q: "Iron is:", o: ["paramagnetic","diamagnetic","ferromagnetic","non-magnetic"], a: "C", e: "Iron → ferromagnetic." },
+        { q: "If δ is the angle of dip at a place, then expression for tan δ is:", o: ["BV/BH","BH/BV","BV·BH","(BV/BH)²"], a: "A", e: "tanδ = B_V/B_H." },
+        { q: "The susceptibility of paramagnetic substance is:", o: ["Constant","Zero","Infinity","Depends on magnetic field"], a: "A", e: "Small positive constant." },
+        { q: "In earth's magnetic field BH, if frequency of oscillation of magnetic needle is n, then:", o: ["n ∝ BH","n² ∝ BH","n ∝ BH²","n² ∝ 1/BH"], a: "B", e: "n = (1/2π)√(MBH/I) → n² ∝ BH." },
+        { q: "Dimension of permeability is:", o: ["MLT⁻²I⁻²","MLT²I⁻²","MLT²I²","MLT⁻²I"], a: "A", e: "[MLT⁻²I⁻²]." },
+        { q: "The permeability (μ) of a ferromagnetic substance is:", o: ["μ > 1","μ = 1","μ < 1","μ = 0"], a: "A", e: "μ >> 1." },
+        { q: "Nickel is a:", o: ["paramagnetic","diamagnetic","ferromagnetic","none of these"], a: "C", e: "Nickel → ferromagnetic." },
+        { q: "Relative permeability is equal to:", o: ["μr = μ₀·μ","μr = μ/μ₀","μr = μ₀/μ","μr = √(μ·μ₀)"], a: "B", e: "μr = μ/μ₀." },
+        { q: "Which of the following relations is correct?", o: ["B² = BH² + BV²","B² = BH² − BV²","B² = BV² − BH²","B = BV/BH"], a: "A", e: "B² = BH² + BV²." },
+        { q: "The value of B⃗ on the surface of the earth is:", o: ["10⁻¹ tesla","10⁻² tesla","10⁻³ tesla","10⁻⁵ tesla"], a: "D", e: "Earth's field ≈ 10⁻⁵ T." },
+        { q: "Intensity of a magnetising field (H) is equal to:", o: ["B₀/μ₀","μ₀/B₀","B₀μ₀","√(B₀μ₀)"], a: "A", e: "H = B₀/μ₀." },
+        { q: "The angle between magnetic meridian and geographical meridian is called:", o: ["angle of dip","declination","horizontal component of magnetic field","apparent angle of dip"], a: "B", e: "Declination." },
+        { q: "Which of the following shows hysteresis?", o: ["Paramagnetic materials","Ferromagnetic materials","Diamagnetic materials","None of these"], a: "B", e: "Ferromagnetic → hysteresis." },
+        { q: "The relative permeability (μr) of ferromagnetic substance is:", o: ["μr < 1","μr = 1","μr > 1","μr >> 1"], a: "D", e: "μr >> 1." }
+      ]
+    }
+  }
 };
