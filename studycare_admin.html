@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function(){
+  function send(msg, extra){
+    try {
+      if (window.firebase && firebase.database) {
+        firebase.database().ref('studycare_physics/debug').push({
+          msg: String(msg),
+          extra: String(extra || ''),
+          url: location.href,
+          ts: Date.now()
+        });
+      }
+    } catch(e){}
+    try {
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#b91c1c;color:#fff;padding:12px;font:12px monospace;white-space:pre-wrap;word-break:break-all;';
+      d.textContent = 'ERROR: ' + msg + '\n' + (extra || '');
+      (document.body || document.documentElement).appendChild(d);
+    } catch(e){}
+  }
+  window.addEventListener('error', function(e){
+    send(e.message || 'unknown error', (e.filename||'') + ':' + (e.lineno||'') + ':' + (e.colno||'') + '\n' + (e.error && e.error.stack || ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){
+    send('unhandledrejection: ' + (e.reason && (e.reason.message || e.reason)), e.reason && e.reason.stack || '');
+  });
+  window.__sendErr = send;
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studycare Physics — Admin 3D</title>
@@ -369,7 +398,7 @@
 
 <script>
 // === Firebase Init ===
-if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+try { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); } catch(e){ window.__sendErr && window.__sendErr('firebase init failed', e && e.stack || e); }
 const db = firebase.database();
 
 // === State ===
