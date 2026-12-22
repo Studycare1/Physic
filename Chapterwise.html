@@ -49,7 +49,7 @@ tailwind.config = {
       radial-gradient(1100px 500px at 12% -8%, var(--bg-g1) 0%, transparent 60%),
       radial-gradient(900px 480px at 90% 0%, var(--bg-g2) 0%, transparent 55%),
       linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 40%, var(--bg-3) 100%);
-    color: var(--ink); font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--ink); font-family: 'Poppins', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Noto Sans', 'Cambria Math', 'STIX Two Math', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased; min-height: 100vh;
     transition: background 0.4s ease, color 0.3s ease;
   }
@@ -993,6 +993,18 @@ function startChapter(ch) {
   document.getElementById('cnt-sectionB').innerText = bQ.length;
   document.getElementById('cnt-sectionC').innerText = cQ.length;
   document.getElementById('cnt-ai').innerText = aiQ.length;
+  // Hide empty tabs
+  document.getElementById('tab-sectionA').style.display = aQ.length > 0 ? '' : 'none';
+  document.getElementById('tab-sectionB').style.display = bQ.length > 0 ? '' : 'none';
+  document.getElementById('tab-sectionC').style.display = cQ.length > 0 ? '' : 'none';
+  document.getElementById('tab-ai').style.display = aiQ.length > 0 ? '' : 'none';
+  // If active tab is empty, switch to first non-empty
+  if (getSectionQuestions(currentTab).length === 0) {
+    if (aQ.length > 0) currentTab = 'sectionA';
+    else if (bQ.length > 0) currentTab = 'sectionB';
+    else if (cQ.length > 0) currentTab = 'sectionC';
+    else if (aiQ.length > 0) currentTab = 'ai';
+  }
   renderQuestions();
   startTabTimer();
 }
