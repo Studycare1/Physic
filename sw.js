@@ -1,7 +1,7 @@
 const CACHE_VERSION = 'v2';
 const CACHE_NAME = 'studycare-physics-' + CACHE_VERSION;
 const STATIC_ASSETS = ['./manifest.json', './logo.svg'];
-const NETWORK_FIRST = ['./Chapterwise.html', './questions.js', './ai_questions.js', './firebase-config.js', './studycare_admin.html'];
+const NETWORK_FIRST = ['./Chapterwise.html', './questions.js', './ai_questions.js', './firebase-config.js'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
