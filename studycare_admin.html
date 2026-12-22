@@ -3,28 +3,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare Physics — Admin Tracking</title>
+<title>Studycare Physics — Admin 3D</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; }
-  .badge-ok { background: #dcfce7; color: #166534; }
-  .badge-wrong { background: #fee2e2; color: #991b1b; }
-  .badge-skip { background: #f1f5f9; color: #475569; }
-  .badge-confused { background: #fef3c7; color: #92400e; }
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    --text: #0f172a;
+    --text-muted: #64748b;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { overscroll-behavior-y: contain; }
+  body {
+    background:
+      radial-gradient(900px 400px at 10% -5%, #e0e7ff 0%, transparent 55%),
+      radial-gradient(800px 400px at 90% 0%, #ddd6fe 0%, transparent 50%),
+      radial-gradient(600px 300px at 50% 100%, #fce7f3 0%, transparent 60%),
+      linear-gradient(180deg, #f8faff 0%, #eef2ff 50%, #f5f3ff 100%);
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background-attachment: fixed;
+  }
+  .fade-in { animation: fadeIn 0.35s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* === 3D Card === */
+  .card-3d {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f7ff 100%);
+    border: 1px solid rgba(224, 231, 255, 0.8);
+    border-radius: 24px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 20px 40px -15px rgba(99, 102, 241, 0.18),
+      0 10px 20px -10px rgba(99, 102, 241, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  .card-3d:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 28px 48px -15px rgba(99, 102, 241, 0.25),
+      0 14px 28px -10px rgba(99, 102, 241, 0.18);
+  }
+
+  /* === 3D Stat tile === */
+  .stat-tile {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f7ff 100%);
+    border: 1px solid rgba(224, 231, 255, 0.8);
+    border-radius: 20px;
+    padding: 22px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 12px 24px -10px rgba(99, 102, 241, 0.15);
+    transition: all 0.3s ease;
+  }
+  .stat-tile::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #818cf8, #6366f1, #a855f7);
+  }
+  .stat-tile:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 20px 36px -10px rgba(99, 102, 241, 0.28);
+  }
+  .stat-tile .num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-tile .lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* === 3D Button === */
+  .btn-3d {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 700;
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 20px;
+    background: linear-gradient(180deg, #818cf8 0%, #6366f1 55%, #4f46e5 100%);
+    box-shadow:
+      0 1px 0 #4338ca,
+      0 2px 0 #3730a3,
+      0 3px 0 #312e81,
+      0 4px 0 #1e1b4b,
+      0 8px 20px rgba(99, 102, 241, 0.35);
+    transition: all 0.08s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .btn-3d:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .btn-3d:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #1e1b4b, inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  .btn-3d-gold {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b 55%, #d97706);
+    box-shadow:
+      0 1px 0 #b45309,
+      0 2px 0 #92400e,
+      0 3px 0 #78350f,
+      0 4px 0 #451a03,
+      0 8px 20px rgba(245, 158, 11, 0.4);
+  }
+  .btn-3d-secondary {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%);
+    color: #475569;
+    box-shadow:
+      0 1px 0 #cbd5e1,
+      0 2px 0 #94a3b8,
+      0 3px 0 #64748b,
+      0 4px 0 #475569,
+      0 8px 20px rgba(100, 116, 139, 0.25);
+    text-shadow: none;
+    border: 1px solid rgba(203, 213, 225, 0.5);
+  }
+  .btn-3d-secondary:active {
+    box-shadow: 0 1px 0 #475569, inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* === 3D Tab === */
+  .tab-3d {
+    flex: 1;
+    padding: 16px 12px;
+    font-weight: 800;
+    font-size: 13px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tab-3d.active {
+    color: var(--primary);
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.08), rgba(99, 102, 241, 0.02));
+    box-shadow: inset 0 -3px 0 var(--primary);
+  }
+  .tab-3d:hover:not(.active) {
+    color: var(--primary-dark);
+    background: rgba(99, 102, 241, 0.04);
+  }
+
+  /* === User row === */
+  .user-row {
+    padding: 16px;
+    border-bottom: 1px solid rgba(224, 231, 255, 0.6);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .user-row:hover {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.04), rgba(99, 102, 241, 0.08));
+    transform: translateX(4px);
+  }
+  .user-row:last-child { border-bottom: none; }
+  .user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    box-shadow:
+      0 4px 8px rgba(99, 102, 241, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .user-avatar.anon {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    box-shadow: 0 4px 8px rgba(100, 116, 139, 0.3);
+  }
+
+  /* === Score badge === */
+  .score-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+  .score-badge.ok { background: linear-gradient(180deg, #d1fae5, #a7f3d0); color: #065f46; }
+  .score-badge.mid { background: linear-gradient(180deg, #fef3c7, #fde68a); color: #78350f; }
+  .score-badge.low { background: linear-gradient(180deg, #fee2e2, #fecaca); color: #7f1d1d; }
+
+  /* === Question card === */
+  .q-card {
+    padding: 14px;
+    border-bottom: 1px solid rgba(224, 231, 255, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.2s ease;
+  }
+  .q-card:hover { background: rgba(99, 102, 241, 0.04); }
+  .q-card:last-child { border-bottom: none; }
+  .q-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .q-status.ok { background: linear-gradient(180deg, #34d399, #10b981); color: white; }
+  .q-status.wrong { background: linear-gradient(180deg, #f87171, #ef4444); color: white; }
+  .q-status.skip { background: linear-gradient(180deg, #cbd5e1, #94a3b8); color: white; }
+
+  /* === Badges === */
+  .confusion-badge {
+    display: inline-block;
+    background: linear-gradient(180deg, #fef3c7, #fde68a);
+    color: #92400e;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+  }
+  .offline-badge {
+    display: inline-block;
+    background: linear-gradient(180deg, #fef3c7, #fbbf24);
+    color: #78350f;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    box-shadow: 0 2px 4px rgba(251, 191, 36, 0.3);
+  }
+
+  /* === Leaderboard === */
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    background: linear-gradient(145deg, #ffffff 0%, #f5f7ff 100%);
+    border: 1px solid rgba(224, 231, 255, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 16px -8px rgba(99, 102, 241, 0.15);
+    transition: all 0.2s ease;
+  }
+  .lb-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgba(99, 102, 241, 0.25);
+  }
+  .lb-rank {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #f1f5f9, #e2e8f0);
+    color: #64748b;
+    box-shadow: 0 4px 8px rgba(100, 116, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .lb-rank.gold {
+    background: linear-gradient(135deg, #fcd34d, #f59e0b, #d97706);
+    color: white;
+    box-shadow: 0 6px 12px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .lb-rank.silver {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1, #94a3b8);
+    color: white;
+    box-shadow: 0 6px 12px rgba(100, 116, 139, 0.4), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .lb-rank.bronze {
+    background: linear-gradient(135deg, #fed7aa, #fb923c, #ea580c);
+    color: white;
+    box-shadow: 0 6px 12px rgba(234, 88, 12, 0.4), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
+  /* === Empty state === */
+  .empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .empty-state .icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* === Select inputs === */
+  select {
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  select:focus {
+    outline: none;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
 </style>
 </head>
-<body class="bg-slate-50 p-4">
+<body>
+
 <div id="app"></div>
+
 <script>
+// === Firebase Init ===
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };
 
+// === State ===
+let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };
+let _usersData = { users: {}, visits: {}, results: {} };
+let _usersTab = 'all';
+
+// === Helpers ===
 function formatDevice(d) {
-  if (!d) return '<span class="text-slate-400 italic">No device info</span>';
+  if (!d) return '<span class="italic" style="color:#94a3b8">No device info</span>';
   const typeIcon = d.deviceType === 'Mobile' ? '📱' : (d.deviceType === 'Tablet' ? '📲' : '💻');
   const parts = [];
   if (d.model) parts.push(d.model);
@@ -34,7 +385,7 @@ function formatDevice(d) {
 }
 
 function formatDeviceDetailed(d) {
-  if (!d) return '<div class="text-slate-400 text-sm py-2">No device info available</div>';
+  if (!d) return '<div class="text-sm py-2" style="color:#94a3b8">No device info available</div>';
   const typeIcon = d.deviceType === 'Mobile' ? '📱' : (d.deviceType === 'Tablet' ? '📲' : '💻');
   const rows = [
     ['Device Type', typeIcon + ' ' + (d.deviceType || 'Unknown')],
@@ -46,11 +397,24 @@ function formatDeviceDetailed(d) {
     ['Touch', d.touch ? '✅ Yes' : '❌ No'],
     ['CPU Cores', d.cores ? d.cores : '?']
   ];
-  return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">' + rows.map(function(r) {
-    return '<div class="flex justify-between border-b py-1.5"><span class="text-slate-500">' + r[0] + '</span><span class="font-semibold text-right">' + r[1] + '</span></div>';
-  }).join('') + '</div>';
+  return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">' + rows.map(r =>
+    '<div class="flex justify-between py-1.5" style="border-bottom:1px solid rgba(224,231,255,.5)"><span style="color:#64748b">' + r[0] + '</span><span class="font-semibold text-right">' + r[1] + '</span></div>'
+  ).join('') + '</div>';
 }
 
+function initials(name) {
+  if (!name || name === 'Anonymous') return '?';
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0][0] || '') + (parts[1] ? parts[1][0] : '')).toUpperCase() || '?';
+}
+
+function scoreClass(pct) {
+  if (pct >= 70) return 'ok';
+  if (pct >= 40) return 'mid';
+  return 'low';
+}
+
+// === Router ===
 function render() {
   const app = document.getElementById('app');
   if (state.view === 'users') renderUsers(app);
@@ -59,23 +423,40 @@ function render() {
   else if (state.view === 'leaderboard') renderLeaderboard(app);
 }
 
-let _usersData = { users: {}, visits: {}, results: {} };
-let _usersTab = 'all';
-
+// === Users view ===
 function renderUsers(app) {
   app.innerHTML = `
-    <div class="max-w-6xl mx-auto">
-      <h1 class="text-2xl font-bold mb-4">🔍 Studycare Physics — Admin</h1>
-      <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4"></div>
-      <div class="bg-white rounded-lg shadow overflow-hidden">
-        <div class="flex border-b bg-slate-50">
-          <button id="tab-all" onclick="switchUsersTab('all')" class="flex-1 p-3 font-bold border-b-2 border-blue-600 text-blue-600">👥 All Visitors</button>
-          <button id="tab-test" onclick="switchUsersTab('test')" class="flex-1 p-3 font-bold text-slate-500">✍️ Test Takers</button>
-          <button id="tab-visits" onclick="switchUsersTab('visits')" class="flex-1 p-3 font-bold text-slate-500">📋 Visit Log</button>
+    <div class="max-w-7xl mx-auto px-4 py-6 fade-in">
+      <div class="text-center mb-6">
+        <div class="inline-block px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-3" style="background: linear-gradient(135deg, #e0e7ff, #c7d2fe); color: #4338ca; box-shadow: 0 2px 4px rgba(99,102,241,.2);">
+          ⚡ Studycare
         </div>
-        <div id="user-list" class="min-h-[200px]">Loading...</div>
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight mb-2" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #3730a3 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 8px rgba(99,102,241,.3));">
+          Admin Panel
+        </h1>
+        <p class="text-sm md:text-base font-semibold" style="color: var(--text-muted);">Physics Champion 2026</p>
       </div>
-    </div>`;
+
+      <div class="flex justify-center gap-3 mb-6 flex-wrap">
+        <button onclick="loadAdminData()" class="btn-3d">🔄 Refresh</button>
+        <button onclick="showLeaderboard()" class="btn-3d btn-3d-gold">🏆 Leaderboard</button>
+      </div>
+
+      <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
+
+      <div class="card-3d overflow-hidden">
+        <div class="flex border-b" style="border-color: rgba(99,102,241,.15); background: linear-gradient(180deg, #fafbff, #f3f4ff);">
+          <button id="tab-all" onclick="switchUsersTab('all')" class="tab-3d active">👥 All Visitors</button>
+          <button id="tab-test" onclick="switchUsersTab('test')" class="tab-3d">✍️ Test Takers</button>
+          <button id="tab-visits" onclick="switchUsersTab('visits')" class="tab-3d">📋 Visit Log</button>
+        </div>
+        <div id="user-list" class="min-h-[200px]">
+          <div class="empty-state"><div class="icon">⏳</div><div>Loading data...</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+
   Promise.all([
     db.ref('studycare_physics/results').once('value'),
     db.ref('studycare_physics/visits').once('value'),
@@ -84,21 +465,20 @@ function renderUsers(app) {
     _usersData.results = rs.val() || {};
     _usersData.visits = vs.val() || {};
     _usersData.users = us.val() || {};
-    _usersTab = 'all';
     renderUsersBody();
   });
+}
+
+function loadAdminData() {
+  state.view = 'users';
+  render();
 }
 
 function switchUsersTab(tab) {
   _usersTab = tab;
   ['all','test','visits'].forEach(t => {
     const el = document.getElementById('tab-' + t);
-    if (!el) return;
-    if (t === tab) {
-      el.className = 'flex-1 p-3 font-bold border-b-2 border-blue-600 text-blue-600';
-    } else {
-      el.className = 'flex-1 p-3 font-bold text-slate-500';
-    }
+    if (el) el.className = 'tab-3d' + (t === tab ? ' active' : '');
   });
   renderUsersBody();
 }
@@ -107,7 +487,7 @@ function renderUsersBody() {
   const results = _usersData.results;
   const visits = _usersData.visits;
   const users = _usersData.users;
-  
+
   const userAgg = {};
   Object.entries(users).forEach(([uid, u]) => {
     userAgg[uid] = {
@@ -115,11 +495,11 @@ function renderUsersBody() {
       tests: 0, score: 0, total: 0,
       lastTs: u.lastVisit || 0,
       device: u.device || {},
-      visits: 0, firstTs: u.lastVisit || 0
+      visits: 0
     };
   });
   Object.values(results).forEach(r => {
-    if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name || 'Anonymous', tests: 0, score: 0, total: 0, lastTs: 0, device: r.device || {}, visits: 0, firstTs: 0 };
+    if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name || 'Anonymous', tests: 0, score: 0, total: 0, lastTs: 0, device: r.device || {}, visits: 0 };
     userAgg[r.userId].tests++;
     userAgg[r.userId].score += r.score || 0;
     userAgg[r.userId].total += r.total || 0;
@@ -128,192 +508,234 @@ function renderUsersBody() {
     if (r.device) userAgg[r.userId].device = r.device;
   });
   Object.values(visits).forEach(v => {
-    if (v.userId && userAgg[v.userId]) {
-      userAgg[v.userId].visits++;
-      if (!userAgg[v.userId].firstTs || v.ts < userAgg[v.userId].firstTs) userAgg[v.userId].firstTs = v.ts;
-    }
+    if (v.userId && userAgg[v.userId]) userAgg[v.userId].visits++;
   });
-  
+
   const totalUsers = Object.keys(userAgg).length;
   const testTakers = Object.values(userAgg).filter(u => u.tests > 0).length;
   const totalTests = Object.values(results).length;
   const totalVisits = Object.keys(visits).length;
-  
+
   document.getElementById('stats').innerHTML = `
-    <div class="bg-blue-50 p-4 rounded-lg"><div class="text-3xl font-bold text-blue-700">${totalUsers}</div><div class="text-sm">Total Visitors</div></div>
-    <div class="bg-green-50 p-4 rounded-lg"><div class="text-3xl font-bold text-green-700">${testTakers}</div><div class="text-sm">Test Takers</div></div>
-    <div class="bg-purple-50 p-4 rounded-lg"><div class="text-3xl font-bold text-purple-700">${totalTests}</div><div class="text-sm">Tests Taken</div></div>
-    <div class="bg-orange-50 p-4 rounded-lg"><div class="text-3xl font-bold text-orange-700">${totalVisits}</div><div class="text-sm">Total Visits</div></div>
+    <div class="stat-tile"><div class="num">${totalUsers}</div><div class="lbl">Total Visitors</div></div>
+    <div class="stat-tile"><div class="num">${testTakers}</div><div class="lbl">Test Takers</div></div>
+    <div class="stat-tile"><div class="num">${totalTests}</div><div class="lbl">Tests Taken</div></div>
+    <div class="stat-tile"><div class="num">${totalVisits}</div><div class="lbl">Total Visits</div></div>
   `;
-  
+
+  const listEl = document.getElementById('user-list');
+
   if (_usersTab === 'visits') {
     const visitArr = Object.entries(visits).map(([id, v]) => ({ id, ...v })).sort((a,b) => (b.ts||0) - (a.ts||0)).slice(0, 100);
-    const html = visitArr.map(v => {
+    if (visitArr.length === 0) {
+      listEl.innerHTML = '<div class="empty-state"><div class="icon">📭</div><div>No visits yet</div></div>';
+      return;
+    }
+    listEl.innerHTML = visitArr.map(v => {
       const isAnon = !v.name || v.name === 'Anonymous';
-      const displayName = isAnon ? 'Anonymous' : v.name;
-      return `<div class="p-3 border-b text-sm">
-        <div class="flex justify-between items-center">
-          <div class="flex-1 min-w-0">
-            <div class="font-semibold">${displayName}</div>
-            <div class="text-xs text-slate-600 mt-0.5">${formatDevice(v.device)}</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">${v.dateStr || new Date(v.ts).toLocaleString()}</div>
-          </div>
-          <div class="text-[10px] text-slate-400 text-right">${v.userId ? 'ID: ' + v.userId.substring(0,12) + '…' : ''}</div>
+      const displayName = isAnon ? 'Anonymous Visitor' : v.name;
+      return `<div class="user-row">
+        <div class="user-avatar ${isAnon ? 'anon' : ''}">${isAnon ? '?' : initials(v.name)}</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold">${displayName}</div>
+          <div class="text-xs mt-0.5" style="color: var(--text-muted);">${formatDevice(v.device)}</div>
+          <div class="text-[10px] mt-0.5" style="color: #94a3b8;">${v.dateStr || new Date(v.ts).toLocaleString()}</div>
         </div>
       </div>`;
     }).join('');
-    document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No visits yet</div>';
     return;
   }
-  
+
   let ids = Object.keys(userAgg);
-  if (_usersTab === 'test') {
-    ids = ids.filter(uid => userAgg[uid].tests > 0);
-  }
+  if (_usersTab === 'test') ids = ids.filter(uid => userAgg[uid].tests > 0);
   ids.sort((a,b) => userAgg[b].lastTs - userAgg[a].lastTs);
-  
-  const html = ids.map(uid => {
+
+  if (ids.length === 0) {
+    listEl.innerHTML = '<div class="empty-state"><div class="icon">👤</div><div>No users yet</div></div>';
+    return;
+  }
+
+  listEl.innerHTML = ids.map(uid => {
     const u = userAgg[uid];
     const pct = u.total > 0 ? Math.round((u.score/u.total)*100) : 0;
     const isAnon = !u.name || u.name === 'Anonymous';
     const displayName = isAnon ? 'Anonymous Visitor' : u.name;
-    return `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectUser('${uid}')">
-      <div class="flex justify-between items-center">
-        <div class="flex-1 min-w-0">
-          <div class="font-semibold">${displayName} ${isAnon ? '<span class="text-[10px] text-slate-400 font-normal">(no name given)</span>' : ''}</div>
-          <div class="text-xs text-slate-600 mt-0.5">${formatDevice(u.device)}</div>
-          <div class="text-[10px] text-slate-400 mt-0.5">Last visit: ${u.lastTs?new Date(u.lastTs).toLocaleString():'?'}</div>
-        </div>
-        <div class="text-right ml-3">
-          ${u.tests > 0 ? `<div class="text-sm font-bold">${u.tests} tests · ${pct}%</div>` : '<div class="text-xs text-slate-400 italic">No tests yet</div>'}
-          <div class="text-xs text-slate-500">${u.visits} visits</div>
-        </div>
+    const sCls = scoreClass(pct);
+    return `<div class="user-row" onclick="selectUser('${uid}')">
+      <div class="user-avatar ${isAnon ? 'anon' : ''}">${isAnon ? '?' : initials(u.name)}</div>
+      <div class="flex-1 min-w-0">
+        <div class="font-bold">${displayName} ${isAnon ? '<span class="text-[10px] font-normal" style="color: #94a3b8;">(no name given)</span>' : ''}</div>
+        <div class="text-xs mt-0.5" style="color: var(--text-muted);">${formatDevice(u.device)}</div>
+        <div class="text-[10px] mt-0.5" style="color: #94a3b8;">Last: ${u.lastTs ? new Date(u.lastTs).toLocaleString() : '?'}</div>
+      </div>
+      <div class="text-right">
+        ${u.tests > 0 ? `<div class="score-badge ${sCls}">${u.tests} tests · ${pct}%</div>` : '<div class="text-xs italic" style="color: #94a3b8;">No tests</div>'}
+        <div class="text-xs mt-1" style="color: var(--text-muted);">${u.visits} visits</div>
       </div>
     </div>`;
   }).join('');
-  document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No visitors yet</div>';
 }
 
+// === Attempts ===
 function selectUser(uid) { state.selectedUserId = uid; state.view = 'attempts'; render(); }
 function backToUsers() { state.view = 'users'; state.selectedUserId = null; render(); }
 
 function renderAttempts(app) {
-  app.innerHTML = `<div class="max-w-6xl mx-auto">
-    <button onclick="backToUsers()" class="mb-4 px-4 py-2 bg-slate-200 rounded">← Back to Users</button>
-    <h1 class="text-2xl font-bold mb-4">📋 Attempts</h1>
-    <div id="attempt-list" class="bg-white rounded-lg shadow">Loading...</div>
-  </div>`;
+  app.innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 py-6 fade-in">
+      <button onclick="backToUsers()" class="btn-3d btn-3d-secondary mb-4">← Back to Users</button>
+      <h1 class="text-3xl md:text-4xl font-black mb-4" style="background: linear-gradient(135deg, #6366f1, #4f46e5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">📋 Attempts</h1>
+      <div class="card-3d overflow-hidden" id="attempt-list">
+        <div class="empty-state"><div class="icon">⏳</div><div>Loading...</div></div>
+      </div>
+    </div>
+  `;
   db.ref('studycare_physics/results').once('value').then(snap => {
     const results = snap.val() || {};
     const attempts = Object.entries(results)
       .filter(([_, r]) => r.userId === state.selectedUserId)
       .map(([id, r]) => ({ id, ...r }))
       .sort((a,b) => (b.ts||0) - (a.ts||0));
-    const html = attempts.map(a => `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectAttempt('${a.id}')">
-      <div class="flex justify-between">
-        <div class="flex-1 min-w-0"><div class="font-semibold">${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''} ${a.wasOffline ? '<span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded ml-1">📴 offline</span>' : ''}</div><div class="text-xs text-slate-500">${a.dateStr||''}</div><div class="text-[10px] text-slate-400 mt-0.5">${formatDevice(a.device)}</div></div>
-        <div class="text-right ml-3">
-          <div class="font-bold">${a.score}/${a.total} (${a.percentage}%)</div>
-          <div class="text-xs">✅ ${a.correct} ❌ ${a.wrong} ⚪ ${a.skipped}</div>
+    if (attempts.length === 0) {
+      document.getElementById('attempt-list').innerHTML = '<div class="empty-state"><div class="icon">📭</div><div>No attempts yet</div></div>';
+      return;
+    }
+    document.getElementById('attempt-list').innerHTML = attempts.map(a => {
+      const sCls = scoreClass(a.percentage || 0);
+      const icon = (a.percentage || 0) >= 70 ? '🏆' : ((a.percentage || 0) >= 40 ? '📊' : '📉');
+      return `<div class="user-row" onclick="selectAttempt('${a.id}')">
+        <div class="user-avatar" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">${icon}</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold">${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''} ${a.wasOffline ? '<span class="offline-badge">📴 offline</span>' : ''}</div>
+          <div class="text-xs mt-0.5" style="color: var(--text-muted);">${a.dateStr || ''}</div>
+          <div class="text-[10px] mt-0.5" style="color: #94a3b8;">${formatDevice(a.device)}</div>
         </div>
-      </div></div>`).join('');
-    document.getElementById('attempt-list').innerHTML = html || '<div class="p-4 text-slate-500">No attempts</div>';
+        <div class="text-right">
+          <div class="score-badge ${sCls}">${a.score}/${a.total} · ${a.percentage}%</div>
+          <div class="text-xs mt-1" style="color: var(--text-muted);">✅ ${a.correct} ❌ ${a.wrong} ⚪ ${a.skipped}</div>
+        </div>
+      </div>`;
+    }).join('');
   });
 }
 
+// === Detail ===
 function selectAttempt(id) { state.selectedAttemptId = id; state.view = 'detail'; render(); }
 function backToAttempts() { state.view = 'attempts'; state.selectedAttemptId = null; render(); }
 
 function renderDetail(app) {
-  app.innerHTML = `<div class="max-w-6xl mx-auto">
-    <button onclick="backToAttempts()" class="mb-4 px-4 py-2 bg-slate-200 rounded">← Back to Attempts</button>
-    <div id="detail-content">Loading...</div></div>`;
+  app.innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 py-6 fade-in">
+      <button onclick="backToAttempts()" class="btn-3d btn-3d-secondary mb-4">← Back to Attempts</button>
+      <div id="detail-content">
+        <div class="card-3d"><div class="empty-state"><div class="icon">⏳</div><div>Loading...</div></div></div>
+      </div>
+    </div>
+  `;
   db.ref('studycare_physics/results/' + state.selectedAttemptId).once('value').then(snap => {
     const a = snap.val();
-    if (!a) { document.getElementById('detail-content').innerHTML = 'Not found'; return; }
+    if (!a) { document.getElementById('detail-content').innerHTML = '<div class="card-3d"><div class="empty-state">Not found</div></div>'; return; }
     const bySec = {};
     (a.details || []).forEach(d => { if (!bySec[d.sec]) bySec[d.sec] = []; bySec[d.sec].push(d); });
     const names = { sectionA: 'Section A', sectionB: 'Section B', sectionC: 'Section C', ai: '🤖 AI Questions' };
-    let html = `<div class="bg-white rounded-lg shadow p-4 mb-4">
-      <h2 class="text-xl font-bold">${a.name} — ${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''}</h2>
-      <div class="text-sm text-slate-600 mb-3">${a.dateStr}${a.wasOffline ? ' <span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded ml-1">📴 offline</span>' : ''}</div>
-      <div class="bg-slate-50 rounded-lg p-3 mb-3">
-        <div class="text-xs font-bold text-slate-600 uppercase mb-2">📱 Device Info</div>
+    const sCls = scoreClass(a.percentage || 0);
+
+    let html = `<div class="card-3d p-5 mb-4">
+      <div class="flex items-start justify-between gap-4 flex-wrap">
+        <div class="flex-1 min-w-0">
+          <h2 class="text-2xl font-black">${a.name} — ${a.chapter}${a.sectionTitle ? ' — ' + a.sectionTitle : ''}</h2>
+          <div class="text-sm mt-1" style="color: var(--text-muted);">${a.dateStr}${a.wasOffline ? ' <span class="offline-badge">📴 offline</span>' : ''}</div>
+        </div>
+        <div class="text-right">
+          <div class="score-badge ${sCls}" style="font-size: 18px; padding: 8px 16px;">${a.score}/${a.total} · ${a.percentage}%</div>
+          <div class="text-xs mt-2" style="color: var(--text-muted);">✅ ${a.correct} · ❌ ${a.wrong} · ⚪ ${a.skipped}</div>
+        </div>
+      </div>
+      <div class="mt-4 p-4 rounded-2xl" style="background: linear-gradient(145deg, #f8faff, #eef2ff); border: 1px solid rgba(224,231,255,.8);">
+        <div class="text-xs font-black uppercase mb-3" style="color: var(--primary);">📱 Device Info</div>
         ${formatDeviceDetailed(a.device)}
       </div>
-      <div class="flex gap-4 mt-3 text-sm">
-        <div><b>${a.score}/${a.total}</b> (${a.percentage}%)</div>
-        <div class="text-green-700">✅ ${a.correct}</div>
-        <div class="text-red-700">❌ ${a.wrong}</div>
-        <div class="text-slate-600">⚪ ${a.skipped}</div>
-      </div></div>`;
+    </div>`;
+
     Object.keys(bySec).forEach(sec => {
       const items = bySec[sec];
-      const ok = items.filter(i => i.st==='ok').length;
-      const wr = items.filter(i => i.st==='wrong').length;
-      const sk = items.filter(i => i.st==='skip').length;
+      const ok = items.filter(i => i.st === 'ok').length;
+      const wr = items.filter(i => i.st === 'wrong').length;
+      const sk = items.filter(i => i.st === 'skip').length;
       const cf = items.filter(i => i.confused).length;
-      html += `<div class="bg-white rounded-lg shadow mb-4">
-        <div class="p-3 border-b bg-slate-50 font-bold">${names[sec]||sec}
-          <span class="text-xs font-normal ml-2">✅${ok} ❌${wr} ⚪${sk} 🤔${cf}</span></div>
-        <div class="max-h-96 overflow-y-auto">`;
-      items.forEach(d => {
-        const cls = d.st==='ok'?'badge-ok':d.st==='wrong'?'badge-wrong':'badge-skip';
-        const lbl = d.st==='ok'?'✓':d.st==='wrong'?'✗':'—';
-        const cfTag = d.confused ? `<span class="badge-confused text-xs px-2 py-0.5 rounded ml-1">🤔 ${d.clicks} clicks</span>` : '';
-        html += `<div class="p-3 border-b text-sm">
-          <div class="flex justify-between">
-            <div class="flex-1"><b class="mr-2">Q${d.i+1}</b>${d.q} ${cfTag}</div>
-            <div class="ml-3"><span class="px-2 py-0.5 rounded ${cls}">${lbl}</span></div>
+      html += `<div class="card-3d mb-4 overflow-hidden">
+        <div class="p-4 flex items-center justify-between" style="background: linear-gradient(180deg, #fafbff, #f3f4ff); border-bottom: 1px solid rgba(224,231,255,.6);">
+          <div class="font-black text-lg">${names[sec] || sec}</div>
+          <div class="flex gap-2 text-xs font-bold flex-wrap">
+            <span class="score-badge ok">✅ ${ok}</span>
+            <span class="score-badge low">❌ ${wr}</span>
+            <span class="score-badge mid" style="background: linear-gradient(180deg, #f1f5f9, #e2e8f0); color: #475569;">⚪ ${sk}</span>
+            ${cf > 0 ? `<span class="confusion-badge">🤔 ${cf}</span>` : ''}
           </div>
-          <div class="text-xs text-slate-600 mt-1">Selected: <b>${d.sel||'—'}</b> · Correct: <b>${d.corr}</b></div>
+        </div>
+        <div>`;
+      items.forEach(d => {
+        const cls = d.st === 'ok' ? 'ok' : (d.st === 'wrong' ? 'wrong' : 'skip');
+        const icon = d.st === 'ok' ? '✓' : (d.st === 'wrong' ? '✗' : '—');
+        const cfTag = d.confused ? `<span class="confusion-badge">🤔 ${d.clicks} clicks</span>` : '';
+        html += `<div class="q-card">
+          <div class="flex items-start gap-3 flex-1 min-w-0">
+            <div class="q-status ${cls}">${icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold">Q${d.i+1} · ${d.q} ${cfTag}</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);">Selected: <b>${d.sel || '—'}</b> · Correct: <b>${d.corr}</b></div>
+            </div>
+          </div>
         </div>`;
       });
-      html += '</div></div>';
+      html += `</div></div>`;
     });
     document.getElementById('detail-content').innerHTML = html;
   });
 }
-render();
-
 
 // === Leaderboard ===
-function showLeaderboard() {
-  state.view = 'leaderboard';
-  state.selectedUserId = null;
-  state.selectedAttemptId = null;
-  render();
-}
+function showLeaderboard() { state.view = 'leaderboard'; state.selectedUserId = null; state.selectedAttemptId = null; render(); }
 
 function renderLeaderboard(app) {
-  app.innerHTML = '<div class="max-w-6xl mx-auto">' +
-    '<button onclick="backToUsers()" class="mb-4 px-4 py-2 bg-slate-200 rounded font-bold">← Back to Users</button>' +
-    '<h1 class="text-2xl font-bold mb-4">🏆 Leaderboard</h1>' +
-    '<div class="bg-white rounded-lg shadow p-4 mb-4">' +
-    '<div class="flex gap-2 mb-4 flex-wrap items-center">' +
-    '<select id="lb-chapter" class="px-3 py-2 border rounded text-sm"><option value="">All Chapters</option></select>' +
-    '<select id="lb-time" class="px-3 py-2 border rounded text-sm"><option value="all">All Time</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option></select>' +
-    '<button onclick="refreshLeaderboard()" class="px-4 py-2 bg-primary text-white rounded text-sm font-bold">Apply</button>' +
-    '</div>' +
-    '<div id="lb-list">Loading...</div>' +
-    '</div></div>';
+  app.innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 py-6 fade-in">
+      <button onclick="backToUsers()" class="btn-3d btn-3d-secondary mb-4">← Back to Users</button>
+      <div class="text-center mb-6">
+        <div class="text-5xl mb-2" style="animation: float 3s ease-in-out infinite;">🏆</div>
+        <h1 class="text-3xl md:text-4xl font-black" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 8px rgba(245,158,11,.3));">Leaderboard</h1>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">Top 20 scorers</p>
+      </div>
+      <div class="card-3d p-4 mb-4">
+        <div class="flex gap-2 flex-wrap items-center">
+          <select id="lb-chapter" class="px-4 py-2.5 border-2 rounded-xl text-sm font-semibold flex-1" style="border-color: rgba(99,102,241,.3); min-width: 180px;"><option value="">All Chapters</option></select>
+          <select id="lb-time" class="px-4 py-2.5 border-2 rounded-xl text-sm font-semibold" style="border-color: rgba(99,102,241,.3);">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+          <button onclick="refreshLeaderboard()" class="btn-3d">Apply</button>
+        </div>
+      </div>
+      <div id="lb-list">
+        <div class="card-3d"><div class="empty-state"><div class="icon">⏳</div><div>Loading...</div></div></div>
+      </div>
+    </div>
+  `;
   loadLeaderboardChapters();
   refreshLeaderboard();
 }
 
 function loadLeaderboardChapters() {
-  db.ref('studycare_physics/results').once('value').then(function(snap) {
+  db.ref('studycare_physics/results').once('value').then(snap => {
     const results = snap.val() || {};
     const chapters = {};
-    Object.values(results).forEach(function(r) {
-      if (r.chapterKey && r.chapter) chapters[r.chapterKey] = r.chapter;
-    });
+    Object.values(results).forEach(r => { if (r.chapterKey && r.chapter) chapters[r.chapterKey] = r.chapter; });
     const sel = document.getElementById('lb-chapter');
     if (sel) {
       let html = '<option value="">All Chapters</option>';
-      Object.keys(chapters).sort().forEach(function(k) {
-        html += '<option value="' + k + '">' + chapters[k] + '</option>';
-      });
+      Object.keys(chapters).sort().forEach(k => { html += '<option value="' + k + '">' + chapters[k] + '</option>'; });
       sel.innerHTML = html;
     }
   });
@@ -322,17 +744,17 @@ function loadLeaderboardChapters() {
 function refreshLeaderboard() {
   const chapterFilter = document.getElementById('lb-chapter') ? document.getElementById('lb-chapter').value : '';
   const timeFilter = document.getElementById('lb-time') ? document.getElementById('lb-time').value : 'all';
-  
-  db.ref('studycare_physics/results').once('value').then(function(snap) {
+
+  db.ref('studycare_physics/results').once('value').then(snap => {
     const results = snap.val() || {};
     const now = Date.now();
     let cutoff = 0;
     if (timeFilter === 'today') cutoff = now - 24 * 60 * 60 * 1000;
     else if (timeFilter === 'week') cutoff = now - 7 * 24 * 60 * 60 * 1000;
     else if (timeFilter === 'month') cutoff = now - 30 * 24 * 60 * 60 * 1000;
-    
+
     const userScores = {};
-    Object.values(results).forEach(function(r) {
+    Object.values(results).forEach(r => {
       if (chapterFilter && r.chapterKey !== chapterFilter) return;
       if (cutoff && (r.ts || 0) < cutoff) return;
       if (!userScores[r.userId]) userScores[r.userId] = { name: r.name, totalScore: 0, totalQuestions: 0, tests: 0, bestPct: 0 };
@@ -340,39 +762,44 @@ function refreshLeaderboard() {
       userScores[r.userId].totalQuestions += r.total || 0;
       userScores[r.userId].tests++;
       if (r.name) userScores[r.userId].name = r.name;
-      const pct = r.percentage || 0;
-      if (pct > userScores[r.userId].bestPct) userScores[r.userId].bestPct = pct;
+      if ((r.percentage || 0) > userScores[r.userId].bestPct) userScores[r.userId].bestPct = r.percentage || 0;
     });
-    
+
     const ranked = Object.values(userScores)
-      .filter(function(u) { return u.totalQuestions > 0; })
-      .map(function(u) { u.avgPct = Math.round((u.totalScore / u.totalQuestions) * 100); return u; })
-      .sort(function(a, b) { return b.avgPct - a.avgPct || b.totalScore - a.totalScore; })
+      .filter(u => u.totalQuestions > 0)
+      .map(u => { u.avgPct = Math.round((u.totalScore / u.totalQuestions) * 100); return u; })
+      .sort((a, b) => b.avgPct - a.avgPct || b.totalScore - a.totalScore)
       .slice(0, 20);
-    
+
     const list = document.getElementById('lb-list');
     if (!list) return;
     if (ranked.length === 0) {
-      list.innerHTML = '<div class="text-center py-8 text-slate-500">No results yet for this filter</div>';
+      list.innerHTML = '<div class="card-3d"><div class="empty-state"><div class="icon">🏆</div><div>No results yet for this filter</div></div></div>';
       return;
     }
-    const medals = ['🥇', '🥈', '🥉'];
-    let html = '<div class="space-y-2">';
-    ranked.forEach(function(u, i) {
-      const medal = i < 3 ? medals[i] : ('#' + (i + 1));
-      html += '<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-slate-100">' +
-        '<div class="flex items-center gap-3">' +
-        '<div class="text-2xl font-black" style="min-width:42px">' + medal + '</div>' +
-        '<div><div class="font-bold">' + u.name + '</div><div class="text-xs text-slate-500">' + u.tests + ' tests · ' + u.totalScore + '/' + u.totalQuestions + ' correct · best ' + u.bestPct + '%</div></div>' +
-        '</div>' +
-        '<div class="text-right"><div class="text-2xl font-black text-emerald-600">' + u.avgPct + '%</div><div class="text-xs text-slate-500">avg score</div></div>' +
-        '</div>';
-    });
-    html += '</div>';
-    list.innerHTML = html;
+    list.innerHTML = ranked.map((u, i) => {
+      let rankCls = '';
+      let rankDisplay = '#' + (i + 1);
+      if (i === 0) { rankCls = 'gold'; rankDisplay = '🥇'; }
+      else if (i === 1) { rankCls = 'silver'; rankDisplay = '🥈'; }
+      else if (i === 2) { rankCls = 'bronze'; rankDisplay = '🥉'; }
+      return `<div class="lb-row">
+        <div class="lb-rank ${rankCls}">${rankDisplay}</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold">${u.name}</div>
+          <div class="text-xs" style="color: var(--text-muted);">${u.tests} tests · ${u.totalScore}/${u.totalQuestions} correct · best ${u.bestPct}%</div>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-black" style="background: linear-gradient(180deg, #10b981 0%, #059669 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">${u.avgPct}%</div>
+          <div class="text-xs" style="color: var(--text-muted);">avg score</div>
+        </div>
+      </div>`;
+    }).join('');
   });
 }
 
+// === Start ===
+render();
 </script>
 </body>
 </html>
