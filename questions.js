@@ -728,4 +728,33 @@ const pyqData = {
       ]
     }
   }
+  ,
+  ch15: {
+    title: "Ch 15 – Communication Systems",
+    sectionA: {
+      title: "Section A – Element of Communication System (10 Qs)",
+      questions: [
+        { q: "Which of the following unit is correct to measure attenuation?", o: ["decibel","ohm","ampere","volt"], a: "A", e: "Attenuation is measured in decibel (dB)." },
+        { q: "Meaning of 'FAX' is:", o: ["Full Access Transmission","Facsimile Telegraphy","Factual Auto Access","Feed Auto Exchange"], a: "B", e: "FAX stands for Facsimile Telegraphy." },
+        { q: "The height of a T.V. transmission tower at any place on the surface of the earth is 245 m. The maximum distance up to which transmission of tower will reach is:", o: ["245 m","245 km","56 km","112 km"], a: "C", e: "d = √(2Rh) = √(2 × 6400 × 0.245) ≈ 56 km." },
+        { q: "Optical fiber communication is based on which of the following phenomena?", o: ["Total internal reflection","Scattering","Reflection","Interference"], a: "A", e: "Optical fibre works on the principle of total internal reflection." },
+        { q: "Which frequency range is used for T.V. transmission?", o: ["30 Hz – 300 Hz","30 KHz – 300 KHz","30 MHz – 300 MHz","30 GHz – 300 GHz"], a: "C", e: "TV transmission uses VHF/UHF range: 30 MHz – 300 MHz." },
+        { q: "Distance of communication satellite from the surface of the earth is:", o: ["36000 km","36000 mile","3600 km","36000 metre"], a: "A", e: "Geostationary satellite orbit ≈ 36000 km above Earth's surface." },
+        { q: "Attenuation is measured in:", o: ["ohm","decibel","mho","siemen"], a: "B", e: "Measured in decibel (dB)." },
+        { q: "What type of wave is used in fibre optic communication?", o: ["Sound waves","Electromagnetic waves","Seismic waves","Mechanical waves"], a: "B", e: "Fibre optics uses electromagnetic (light) waves." },
+        { q: "In a communication system, a repeater is:", o: ["a receiver","a transmitter","a combination of a receiver and transmitter","none of these"], a: "C", e: "Repeater receives, amplifies/regenerates, and retransmits the signal." },
+        { q: "The example of a broadcast mode of communication is:", o: ["radio","telephone","television","both (A) and (C)"], a: "D", e: "Both radio and television are broadcast modes." }
+      ]
+    },
+    sectionB: {
+      title: "Section B – Modulation (5 Qs)",
+      questions: [
+        { q: "The modulation index in amplitude modulation is:", o: ["Always zero","Between 0 and 1","Between 1 and ∞","none of these"], a: "B", e: "For practical AM, modulation index μ lies between 0 and 1." },
+        { q: "Waves of UHF frequency are generally transmitted as:", o: ["ground waves","sky waves","surface waves","space waves"], a: "D", e: "UHF waves propagate through space waves (line-of-sight)." },
+        { q: "LASER action needs:", o: ["High temperature","Semiconductor","High pressure","Number inversion"], a: "D", e: "LASER requires population inversion (printed as 'Number inversion' in book)." },
+        { q: "The device which works of both modulation and demodulation is called:", o: ["Laser","Radar","Modem","Fax"], a: "C", e: "Modem = Modulator + Demodulator." },
+        { q: "'World Wide Web' was invented by:", o: ["Tim Berner-Lee","John Logie Baird","Alexander Bain","G. Marconi"], a: "A", e: "Tim Berners-Lee invented the World Wide Web." }
+      ]
+    }
+  }
 };
