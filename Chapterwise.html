@@ -2041,8 +2041,8 @@ window.submitCurrentSection = function() {
       _lastWrong.push({ i, q: q.q, sel: ua, corr: q.a });
       try {
         const mk = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
-        mk.push({ q: q.q, sel: ua, corr: q.a, ch: currentChapter, ts: Date.now() });
-        if (mk.length > 30) mk.shift();
+        mk.push({ q: q.q, o: q.o, sel: ua, corr: q.a, ch: currentChapter, ts: Date.now() });
+        if (mk.length > 50) mk.shift();
         localStorage.setItem('studycare_mistakes', JSON.stringify(mk));
       } catch(e) {}
       try {
