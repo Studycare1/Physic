@@ -126,8 +126,9 @@ tailwind.config = { theme: { extend: {
         class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white shadow-inner"
         placeholder="Enter your name to begin">
     </div>
-    <div id="welcome-message" class="hidden mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 font-bold text-lg">
-      👋 Welcome, <span id="display-username"></span>!
+    <div id="welcome-message" class="hidden mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 font-bold text-lg flex justify-between items-center">
+      <span>👋 Welcome, <span id="display-username"></span>!</span>
+      <button onclick="changeName()" class="text-xs bg-white hover:bg-red-50 border border-red-200 text-red-600 px-3 py-1 rounded-lg font-bold">Change Name</button>
     </div>
     <div class="space-y-4" id="chapters-list"></div>
   </div>
@@ -140,7 +141,7 @@ tailwind.config = { theme: { extend: {
         <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">PH</div>
         <div class="min-w-0">
           <div class="text-xs text-slate-500 font-semibold" id="current-chapter-title">Chapter 1 <span id="progress" class="text-primary font-black"></span></div>
-          <div class="text-sm font-extrabold text-ink truncate">Physics Champion 2026</div>
+          <div class="text-sm font-extrabold text-ink truncate" id="quiz-username-display">Physics Champion 2026</div>
         </div>
       </div>
       <div id="timer-display" class="timer-pill">00:00</div>
@@ -180,7 +181,7 @@ tailwind.config = { theme: { extend: {
 
   <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
     <div class="card p-6 text-center">
-      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="pill-heading mb-3">📊 <span id="score-username">Your</span> Result</div>
       <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
         <div>
           <div class="text-5xl font-black text-primary" id="inline-score">0</div>
@@ -209,6 +210,66 @@ tailwind.config = { theme: { extend: {
 
 <script src="questions.js?v=30"></script>
 <script src="ai_questions.js?v=1"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+// ===== Studycare Physics — Tracking Setup =====
+window._db = null;
+if (typeof firebase !== 'undefined' && typeof firebaseConfig !== 'undefined') {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  window._db = firebase.database();
+}
+window._userId = localStorage.getItem('studycare_userId');
+if (!window._userId) {
+  window._userId = 'u_' + Date.now() + '_' + Math.random().toString(36).substr(2,9);
+  localStorage.setItem('studycare_userId', window._userId);
+}
+window._getDeviceInfo = function() {
+  const ua = navigator.userAgent;
+  let model = 'Unknown', browser = 'Unknown', os = 'Unknown';
+  if (/iPhone/.test(ua)) { model='iPhone'; os='iOS'; }
+  else if (/iPad/.test(ua)) { model='iPad'; os='iPadOS'; }
+  else if (/Android/.test(ua)) { const m=ua.match(/Android [\d.]+; ([^;)]+)/); model=m?m[1].trim():'Android'; os='Android'; }
+  else if (/Windows/.test(ua)) { model='Windows PC'; os='Windows'; }
+  else if (/Mac/.test(ua)) { model='Mac'; os='macOS'; }
+  else if (/Linux/.test(ua)) { model='Linux PC'; os='Linux'; }
+  if (/Chrome/.test(ua) && !/Edge/.test(ua)) browser='Chrome';
+  else if (/Firefox/.test(ua)) browser='Firefox';
+  else if (/Edg/.test(ua)) browser='Edge';
+  else if (/Safari/.test(ua)) browser='Safari';
+  return { model, browser, os, platform: navigator.platform, screen: screen.width+'x'+screen.height, lang: navigator.language };
+};
+window._clickTracker = {};
+document.addEventListener('change', function(e) {
+  if (e.target && e.target.classList && e.target.classList.contains('option-radio')) {
+    const key = e.target.name;
+    if (!window._clickTracker[key]) window._clickTracker[key] = [];
+    window._clickTracker[key].push({ v: e.target.value, t: Date.now() });
+  }
+}, true);
+window._logVisit = function(name) {
+  if (!window._db) return;
+  const device = window._getDeviceInfo();
+  window._db.ref('studycare_physics/visits').push({
+    userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString()
+  });
+  window._db.ref('studycare_physics/users/' + window._userId).update({
+    name: name || 'Anonymous', device, lastVisit: Date.now()
+  });
+};
+window._logResult = function(payload) {
+  if (!window._db) return;
+  window._db.ref('studycare_physics/results').push(payload);
+  window._db.ref('studycare_physics/users/' + window._userId).update({
+    name: payload.name, device: payload.device, lastVisit: Date.now()
+  });
+};
+window.addEventListener('load', function() {
+  const savedName = localStorage.getItem('studycare_username');
+  window._logVisit(savedName || 'Anonymous');
+});
+</script>
 <script>
 const LETTERS = ['A','B','C','D'];
 const SECONDS_PER_QUESTION = 30;
@@ -256,6 +317,11 @@ function startChapter(ch) {
     if (nameInput && nameInput.value.trim()) {
         userName = nameInput.value.trim();
         localStorage.setItem('studycare_username', userName);
+        if (window._db) {
+          window._db.ref('studycare_physics/users/' + window._userId).update({
+            name: userName, device: window._getDeviceInfo(), lastVisit: Date.now()
+          });
+        }
         document.getElementById('name-input-container').classList.add('hidden');
         document.getElementById('welcome-message').classList.remove('hidden');
         document.getElementById('display-username').innerText = userName;
@@ -280,6 +346,8 @@ function startChapter(ch) {
     document.getElementById('submit-btn').disabled = false;
     document.getElementById('submit-btn').innerHTML = '<span class="text-xl">✅</span> Submit Test';
     document.getElementById('current-chapter-title').innerText = chData.title;
+    const quizNameEl = document.getElementById('quiz-username-display');
+    if (quizNameEl && userName) quizNameEl.innerText = 'Physics Champion 2026 — ' + userName;
     document.getElementById('cnt-sectionA').innerText = aQ.length;
     document.getElementById('cnt-sectionB').innerText = bQ.length;
     document.getElementById('cnt-sectionC').innerText = cQ.length;
@@ -449,6 +517,8 @@ function submitQuiz() {
 
     const percentage = Math.round((score/total)*100);
     const scoreDisp = document.getElementById('inline-score-display');
+    const scoreUserEl = document.getElementById('score-username');
+    if (scoreUserEl && userName) scoreUserEl.innerText = userName + "'s";
     scoreDisp.classList.remove('hidden');
     document.getElementById('inline-score').innerText = score;
     document.getElementById('inline-total').innerText = `SCORE / ${total}`;
@@ -462,6 +532,46 @@ function submitQuiz() {
     document.getElementById('score-ai').innerText = `🤖 AI: ${aiCorrect}/${aiQ.length}`;
 
     markTabAnswers(currentTab);
+    
+    // ===== Log result to Firebase =====
+    try {
+      if (window._db) {
+        const details = [];
+        ['sectionA','sectionB','sectionC'].forEach(sec => {
+          const qs = (chData[sec] && chData[sec].questions) ? chData[sec].questions : [];
+          qs.forEach((q, i) => {
+            const sel = (userAnswers[sec] && userAnswers[sec][i] != null) ? userAnswers[sec][i] : null;
+            const clicks = (window._clickTracker && window._clickTracker['q_' + sec + '_' + i]) || [];
+            details.push({
+              sec, i, q: (q.q || '').substring(0,120), sel, corr: q.a,
+              st: sel === null ? 'skip' : (sel === q.a ? 'ok' : 'wrong'),
+              clicks: clicks.length, confused: clicks.length > 1
+            });
+          });
+        });
+        const aiQs = (typeof aiData !== 'undefined' && aiData[currentChapter] && aiData[currentChapter].questions) ? aiData[currentChapter].questions : [];
+        aiQs.forEach((q, i) => {
+          const sel = (userAnswers.ai && userAnswers.ai[i] != null) ? userAnswers.ai[i] : null;
+          const clicks = (window._clickTracker && window._clickTracker['q_ai_' + i]) || [];
+          details.push({
+            sec: 'ai', i, q: (q.q || '').substring(0,120), sel, corr: q.a,
+            st: sel === null ? 'skip' : (sel === q.a ? 'ok' : 'wrong'),
+            clicks: clicks.length, confused: clicks.length > 1
+          });
+        });
+        window._logResult({
+          userId: window._userId,
+          name: userName || 'Anonymous',
+          chapter: chData.title,
+          chapterKey: currentChapter,
+          score, total, correct, wrong, skipped, percentage,
+          ts: Date.now(), dateStr: new Date().toLocaleString(),
+          device: window._getDeviceInfo(),
+          details: details
+        });
+      }
+    } catch(e) { console.log('Firebase log error:', e); }
+    
     const btn = document.getElementById('submit-btn');
     btn.innerText = "✅ Test Submitted"; btn.disabled = true;
     setTimeout(() => scoreDisp.scrollIntoView({behavior:'smooth', block:'center'}), 100);
@@ -499,6 +609,15 @@ function markTabAnswers(tab) {
         });
         if (q.e) { expBox.innerHTML = `<b>💡 Solution:</b> ${q.e}`; expBox.classList.add('show'); }
     });
+}
+
+function changeName() {
+    const newName = prompt('Enter your new name:', userName || '');
+    if (newName && newName.trim()) {
+        userName = newName.trim();
+        localStorage.setItem('studycare_username', userName);
+        document.getElementById('display-username').innerText = userName;
+    }
 }
 
 function exitQuiz() {

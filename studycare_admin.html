@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare Physics — Admin Tracking</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-wrong { background: #fee2e2; color: #991b1b; }
+  .badge-skip { background: #f1f5f9; color: #475569; }
+  .badge-confused { background: #fef3c7; color: #92400e; }
+</style>
+</head>
+<body class="bg-slate-50 p-4">
+<div id="app"></div>
+<script>
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };
+
+function render() {
+  const app = document.getElementById('app');
+  if (state.view === 'users') renderUsers(app);
+  else if (state.view === 'attempts') renderAttempts(app);
+  else if (state.view === 'detail') renderDetail(app);
+}
+
+function renderUsers(app) {
+  app.innerHTML = `
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-2xl font-bold mb-4">🔍 Studycare Physics — Admin</h1>
+      <div id="stats" class="grid grid-cols-3 gap-3 mb-4"></div>
+      <div class="bg-white rounded-lg shadow">
+        <div class="p-4 border-b font-bold">👥 Users</div>
+        <div id="user-list">Loading...</div>
+      </div>
+    </div>`;
+  Promise.all([
+    db.ref('studycare_physics/results').once('value'),
+    db.ref('studycare_physics/visits').once('value'),
+    db.ref('studycare_physics/users').once('value')
+  ]).then(([rs, vs, us]) => {
+    const results = rs.val() || {};
+    const visits = vs.val() || {};
+    const users = us.val() || {};
+    document.getElementById('stats').innerHTML = `
+      <div class="bg-blue-50 p-4 rounded-lg"><div class="text-3xl font-bold text-blue-700">${Object.keys(users).length}</div><div class="text-sm">Users</div></div>
+      <div class="bg-green-50 p-4 rounded-lg"><div class="text-3xl font-bold text-green-700">${Object.keys(results).length}</div><div class="text-sm">Tests Taken</div></div>
+      <div class="bg-purple-50 p-4 rounded-lg"><div class="text-3xl font-bold text-purple-700">${Object.keys(visits).length}</div><div class="text-sm">Total Visits</div></div>`;
+    const userAgg = {};
+    Object.values(results).forEach(r => {
+      if (!userAgg[r.userId]) userAgg[r.userId] = { name: r.name, tests: 0, score: 0, total: 0, lastTs: 0, device: r.device };
+      userAgg[r.userId].tests++;
+      userAgg[r.userId].score += r.score || 0;
+      userAgg[r.userId].total += r.total || 0;
+      userAgg[r.userId].lastTs = Math.max(userAgg[r.userId].lastTs, r.ts || 0);
+      userAgg[r.userId].name = r.name;
+      if (r.device) userAgg[r.userId].device = r.device;
+    });
+    const ids = Object.keys(userAgg).sort((a,b) => userAgg[b].lastTs - userAgg[a].lastTs);
+    const html = ids.map(uid => {
+      const u = userAgg[uid];
+      const pct = u.total > 0 ? Math.round((u.score/u.total)*100) : 0;
+      return `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectUser('${uid}')">
+        <div class="flex justify-between items-center">
+          <div>
+            <div class="font-semibold">${u.name}</div>
+            <div class="text-xs text-slate-500">${u.device?.model||''} · ${u.device?.browser||''} · ${u.lastTs?new Date(u.lastTs).toLocaleString():''}</div>
+          </div>
+          <div class="text-right"><div class="text-sm font-bold">${u.tests} tests · ${pct}%</div></div>
+        </div></div>`;
+    }).join('');
+    document.getElementById('user-list').innerHTML = html || '<div class="p-4 text-slate-500">No users yet</div>';
+  });
+}
+
+function selectUser(uid) { state.selectedUserId = uid; state.view = 'attempts'; render(); }
+function backToUsers() { state.view = 'users'; state.selectedUserId = null; render(); }
+
+function renderAttempts(app) {
+  app.innerHTML = `<div class="max-w-6xl mx-auto">
+    <button onclick="backToUsers()" class="mb-4 px-4 py-2 bg-slate-200 rounded">← Back to Users</button>
+    <h1 class="text-2xl font-bold mb-4">📋 Attempts</h1>
+    <div id="attempt-list" class="bg-white rounded-lg shadow">Loading...</div>
+  </div>`;
+  db.ref('studycare_physics/results').once('value').then(snap => {
+    const results = snap.val() || {};
+    const attempts = Object.entries(results)
+      .filter(([_, r]) => r.userId === state.selectedUserId)
+      .map(([id, r]) => ({ id, ...r }))
+      .sort((a,b) => (b.ts||0) - (a.ts||0));
+    const html = attempts.map(a => `<div class="p-3 border-b hover:bg-slate-50 cursor-pointer" onclick="selectAttempt('${a.id}')">
+      <div class="flex justify-between">
+        <div><div class="font-semibold">${a.chapter}</div><div class="text-xs text-slate-500">${a.dateStr||''}</div></div>
+        <div class="text-right">
+          <div class="font-bold">${a.score}/${a.total} (${a.percentage}%)</div>
+          <div class="text-xs">✅ ${a.correct} ❌ ${a.wrong} ⚪ ${a.skipped}</div>
+        </div>
+      </div></div>`).join('');
+    document.getElementById('attempt-list').innerHTML = html || '<div class="p-4 text-slate-500">No attempts</div>';
+  });
+}
+
+function selectAttempt(id) { state.selectedAttemptId = id; state.view = 'detail'; render(); }
+function backToAttempts() { state.view = 'attempts'; state.selectedAttemptId = null; render(); }
+
+function renderDetail(app) {
+  app.innerHTML = `<div class="max-w-6xl mx-auto">
+    <button onclick="backToAttempts()" class="mb-4 px-4 py-2 bg-slate-200 rounded">← Back to Attempts</button>
+    <div id="detail-content">Loading...</div></div>`;
+  db.ref('studycare_physics/results/' + state.selectedAttemptId).once('value').then(snap => {
+    const a = snap.val();
+    if (!a) { document.getElementById('detail-content').innerHTML = 'Not found'; return; }
+    const bySec = {};
+    (a.details || []).forEach(d => { if (!bySec[d.sec]) bySec[d.sec] = []; bySec[d.sec].push(d); });
+    const names = { sectionA: 'Section A', sectionB: 'Section B', sectionC: 'Section C', ai: '🤖 AI Questions' };
+    let html = `<div class="bg-white rounded-lg shadow p-4 mb-4">
+      <h2 class="text-xl font-bold">${a.name} — ${a.chapter}</h2>
+      <div class="text-sm text-slate-600">${a.dateStr} · ${a.device?.model||''} · ${a.device?.browser||''} · ${a.device?.screen||''}</div>
+      <div class="flex gap-4 mt-3 text-sm">
+        <div><b>${a.score}/${a.total}</b> (${a.percentage}%)</div>
+        <div class="text-green-700">✅ ${a.correct}</div>
+        <div class="text-red-700">❌ ${a.wrong}</div>
+        <div class="text-slate-600">⚪ ${a.skipped}</div>
+      </div></div>`;
+    Object.keys(bySec).forEach(sec => {
+      const items = bySec[sec];
+      const ok = items.filter(i => i.st==='ok').length;
+      const wr = items.filter(i => i.st==='wrong').length;
+      const sk = items.filter(i => i.st==='skip').length;
+      const cf = items.filter(i => i.confused).length;
+      html += `<div class="bg-white rounded-lg shadow mb-4">
+        <div class="p-3 border-b bg-slate-50 font-bold">${names[sec]||sec}
+          <span class="text-xs font-normal ml-2">✅${ok} ❌${wr} ⚪${sk} 🤔${cf}</span></div>
+        <div class="max-h-96 overflow-y-auto">`;
+      items.forEach(d => {
+        const cls = d.st==='ok'?'badge-ok':d.st==='wrong'?'badge-wrong':'badge-skip';
+        const lbl = d.st==='ok'?'✓':d.st==='wrong'?'✗':'—';
+        const cfTag = d.confused ? `<span class="badge-confused text-xs px-2 py-0.5 rounded ml-1">🤔 ${d.clicks} clicks</span>` : '';
+        html += `<div class="p-3 border-b text-sm">
+          <div class="flex justify-between">
+            <div class="flex-1"><b class="mr-2">Q${d.i+1}</b>${d.q} ${cfTag}</div>
+            <div class="ml-3"><span class="px-2 py-0.5 rounded ${cls}">${lbl}</span></div>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">Selected: <b>${d.sel||'—'}</b> · Correct: <b>${d.corr}</b></div>
+        </div>`;
+      });
+      html += '</div></div>';
+    });
+    document.getElementById('detail-content').innerHTML = html;
+  });
+}
+render();
+</script>
+</body>
+</html>
