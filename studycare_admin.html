@@ -417,6 +417,7 @@
 // === Firebase Init ===
 try { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); } catch(e){ window.__sendErr && window.__sendErr('firebase init failed', e && e.stack || e); }
 const db = firebase.database();
+window._db = db;
 
 // === State ===
 let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };

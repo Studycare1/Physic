@@ -680,8 +680,8 @@ tailwind.config = {
   /* ===== Floating Chat Button (Homepage + Global) ===== */
   #floating-chat-btn {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 18px;
+    right: 18px;
     z-index: 45;
     width: 58px;
     height: 58px;
@@ -693,14 +693,25 @@ tailwind.config = {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.45),
-      0 4px 0 #5b21b6,
-      0 8px 0 -2px rgba(91,33,182,.35),
-      0 14px 28px -8px rgba(124,58,237,.55);
-    transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 0 #5b21b6, 0 14px 28px -8px rgba(124,58,237,.55);
+    transition: left .25s ease, top .25s ease, transform .15s ease, box-shadow .15s ease;
   }
+  #floating-chat-btn.dragging { transition: none !important; cursor: grabbing !important; }
+  #floating-chat-btn:hover { transform: translateY(-3px) scale(1.05); }
+  #floating-chat-btn:active { transform: translateY(2px) scale(.96); }
+  #floating-chat-btn .fc-badge {
+    position: absolute; top: -4px; right: -4px;
+    background: linear-gradient(180deg, #f0546a, #e0344d);
+    color: #fff; font-size: 11px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(224,52,77,.5);
+    border: 2px solid #fff; display: none;
+  }
+  #floating-chat-btn .fc-badge.show { display: inline-block; }
+  body.chat-open #floating-chat-btn { display: none; }
   #floating-chat-btn:hover {
     transform: translateY(-4px) scale(1.06);
     box-shadow:
@@ -747,7 +758,7 @@ tailwind.config = {
 <body class="pb-24">
 
 <!-- Pull to refresh indicator -->
-<div id="ptr-indicator" style="position:fixed;top:0;left:0;right:0;height:0;background:linear-gradient(180deg,var(--chip-bg),transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:height 0.3s cubic-bezier(0.4,0,0.2,1);z-index:60;pointer-events:none">
+<div id="ptr-indicator" style="position:fixed;top:0;left:0;right:0;height:0;background:linear-gradient(180deg,var(--chip-bg),transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:height 0.3s cubic-bezier(0.4,0,0.2,1);z-index:9999;pointer-events:none">
   <div id="ptr-content" style="display:flex;align-items:center;gap:8px;font-weight:700;color:var(--chip-text);font-size:13px;opacity:0;transition:opacity 0.2s">
     <span id="ptr-icon" style="display:inline-block;transition:transform 0.3s">↓</span>
     <span id="ptr-text">Pull down to refresh</span>
@@ -886,12 +897,11 @@ tailwind.config = {
       </div>
       <div id="timer-display" class="timer-pill flex-shrink-0" style="font-size:.9rem;padding:.35rem .7rem;min-width:88px;">00:00</div>
     </div>
-    </div>
     <div class="max-w-5xl mx-auto px-4 pb-2">
       <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2">
-      <button onclick="exitQuiz()" class="btn-back"><span class="text-lg">←</span> Back to Chapters</button>
+      <button onclick="exitQuiz()" class="btn-back" style="background:linear-gradient(180deg,#ffffff,#e8f0ff);color:#1e3a8a;border:1.5px solid #c7d6ff;border-radius:14px;padding:9px 16px;font-weight:900;font-size:13px;box-shadow:0 1px 0 #b8ccff, 0 2px 0 #9bb8ff, 0 3px 0 #7ea3ff, 0 6px 14px rgba(37,99,235,.25);display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">←</span> Back to Chapters</button>
       <button onclick="openUserChat()" class="btn-back" style="margin-left:auto;background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;box-shadow:0 3px 10px rgba(109,40,217,.35);">💬 Chat <span id="chat-unread" style="background:#e0344d;color:#fff;padding:1px 6px;border-radius:999px;font-size:10px;margin-left:4px;display:none">0</span></button>
       <button onclick="openBookmarkModal()" class="btn-back" style="margin-left:8px;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;">📌 <span id="bm-count" style="background:var(--chip-bg);color:var(--chip-text);padding:1px 6px;border-radius:999px;font-size:10px;margin-left:2px">0</span></button>
     </div>
@@ -1214,6 +1224,13 @@ function startChapter(ch) {
   document.getElementById('cnt-sectionB').innerText = bQ.length;
   document.getElementById('cnt-sectionC').innerText = cQ.length;
   document.getElementById('cnt-ai').innerText = aiQ.length;
+  const _tA = document.getElementById('tab-sectionA'), _tB = document.getElementById('tab-sectionB');
+  const _tC = document.getElementById('tab-sectionC'), _tAI = document.getElementById('tab-ai');
+  if (_tA) _tA.style.display = aQ.length > 0 ? '' : 'none';
+  if (_tB) _tB.style.display = bQ.length > 0 ? '' : 'none';
+  if (_tC) _tC.style.display = cQ.length > 0 ? '' : 'none';
+  if (_tAI) _tAI.style.display = aiQ.length > 0 ? '' : 'none';
+  currentTab = aQ.length > 0 ? 'sectionA' : (bQ.length > 0 ? 'sectionB' : (aiQ.length > 0 ? 'ai' : 'sectionC'));
   // Hide empty tabs
   document.getElementById('tab-sectionA').style.display = aQ.length > 0 ? '' : 'none';
   document.getElementById('tab-sectionB').style.display = bQ.length > 0 ? '' : 'none';
@@ -1938,6 +1955,12 @@ window.submitCurrentSection = function() {
     else {
       wrong++;
       _lastWrong.push({ i, q: q.q, sel: ua, corr: q.a });
+      try {
+        const mk = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+        mk.push({ q: q.q, sel: ua, corr: q.a, ch: currentChapter, ts: Date.now() });
+        if (mk.length > 30) mk.shift();
+        localStorage.setItem('studycare_mistakes', JSON.stringify(mk));
+      } catch(e) {}
       try {
         const mk = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
         mk.push({ q: q.q, sel: ua, corr: q.a, ch: currentChapter, ts: Date.now() });
@@ -2950,6 +2973,59 @@ function aiQuickAction(type) {
     }
   }
 }
+
+// ===== Floating Chat Button: Draggable =====
+(function() {
+  const btn = document.getElementById('floating-chat-btn');
+  if (!btn) return;
+  let isDragging = false, moved = false;
+  let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+  const saved = localStorage.getItem('studycare_fc_pos');
+  if (saved) {
+    try {
+      const p = JSON.parse(saved);
+      btn.style.left = p.left + 'px'; btn.style.top = p.top + 'px';
+      btn.style.right = 'auto'; btn.style.bottom = 'auto';
+    } catch(e) {}
+  }
+  function getPoint(e) {
+    if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    return { x: e.clientX, y: e.clientY };
+  }
+  function onDown(e) {
+    const p = getPoint(e); const rect = btn.getBoundingClientRect();
+    startX = p.x; startY = p.y; origLeft = rect.left; origTop = rect.top;
+    isDragging = true; moved = false; btn.classList.add('dragging');
+  }
+  function onMove(e) {
+    if (!isDragging) return;
+    const p = getPoint(e);
+    const dx = p.x - startX, dy = p.y - startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+    let nl = Math.max(8, Math.min(window.innerWidth - btn.offsetWidth - 8, origLeft + dx));
+    let nt = Math.max(8, Math.min(window.innerHeight - btn.offsetHeight - 8, origTop + dy));
+    btn.style.left = nl + 'px'; btn.style.top = nt + 'px';
+    btn.style.right = 'auto'; btn.style.bottom = 'auto';
+    if (e.cancelable) e.preventDefault();
+  }
+  function onUp() {
+    if (!isDragging) return;
+    isDragging = false; btn.classList.remove('dragging');
+    if (moved) {
+      const rect = btn.getBoundingClientRect();
+      localStorage.setItem('studycare_fc_pos', JSON.stringify({ left: rect.left, top: rect.top }));
+    }
+  }
+  btn.addEventListener('mousedown', onDown);
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onUp);
+  btn.addEventListener('touchstart', onDown, { passive: true });
+  document.addEventListener('touchmove', onMove, { passive: false });
+  document.addEventListener('touchend', onUp);
+  btn.addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+})();
 </script>
 
 <!-- Studycare AI Explanation Modal -->
