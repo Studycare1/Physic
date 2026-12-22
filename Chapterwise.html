@@ -2142,7 +2142,6 @@ tailwind.config = {
   <div class="feature-row">
     <button class="feature-btn daily" onclick="startDailyQuiz()" id="daily-btn">🎲 Aaj ka Daily Quiz</button>
     <button class="feature-btn mistakes" onclick="openMistakesReview()">⚠️ My Mistakes</button>
-    <button class="feature-btn notes" onclick="openNotesList()">✏️ My Notes</button>
   </div>
 </div>>
 
@@ -4991,22 +4990,6 @@ window.addEventListener('offline', updateOfflineBannerEnhanced);
 // ══════════════════════════════════════════════════════════
 // Hook Note button into renderQuestions
 // ══════════════════════════════════════════════════════════
-const _origRenderQuestions = renderQuestions;
-renderQuestions = function() {
-  _origRenderQuestions();
-  // Add note buttons after each question
-  document.querySelectorAll('.question-card').forEach((card, i) => {
-    if (card.querySelector('.note-btn')) return;
-    const noteBtn = document.createElement('button');
-    const has = hasNote(currentTab, i);
-    noteBtn.className = 'note-btn' + (has ? ' has-note' : '');
-    noteBtn.innerHTML = (has ? '📝 Note (saved)' : '📝 Add Note');
-    noteBtn.setAttribute('data-note-idx', i);
-    noteBtn.onclick = (e) => { e.stopPropagation(); openNoteEditor(i); };
-    card.appendChild(noteBtn);
-  });
-};
-
 // ══════════════════════════════════════════════════════════
 // Hook: Cleanup custom quiz on exit
 // ══════════════════════════════════════════════════════════
