@@ -4019,13 +4019,8 @@ function shareWithAdmin() {
 // AI STUDY COACH (rule-based smart system)
 // ══════════════════════════════════════════════════
 
-function openAICoach() {
-  document.getElementById('ai-coach-modal').classList.remove('hidden');
-  renderAICoach();
-}
-function closeAICoach() {
-  document.getElementById('ai-coach-modal').classList.add('hidden');
-}
+
+
 
 function getAIAnalytics() {
   const hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
@@ -5241,6 +5236,26 @@ function updateDailyButton() {
 }
 setTimeout(updateDailyButton, 600);
 setTimeout(updateDailyButton, 2000);
+
+function openAICoach() {
+  try {
+    const modal = document.getElementById('ai-coach-modal');
+    if (!modal) { alert('AI modal not found'); return; }
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    renderAICoach();
+  } catch(e) {
+    console.error('openAICoach error:', e);
+    alert('AI Coach error: ' + e.message);
+  }
+}
+function closeAICoach() {
+  const modal = document.getElementById('ai-coach-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.style.display = 'none';
+  }
+}
 </script>
 
 <!-- Studycare AI Explanation Modal -->
