@@ -357,6 +357,10 @@
     border-color: var(--primary) !important;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
   }
+
+  #chat-messages::-webkit-scrollbar { width: 6px; }
+  #chat-messages::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 999px; }
+
 </style>
 </head>
 <body>
@@ -844,6 +848,82 @@ function sendPopup() {
     .catch(err => alert('❌ Error: ' + err.message));
 }
 
+
+// ===== Chat System =====
+let _chatUserId = null;
+let _chatListener = null;
+
+function openChat(uid) {
+  _chatUserId = uid;
+  document.getElementById('chat-modal').classList.remove('hidden');
+  document.getElementById('chat-title').innerText = '💬 Chat with ' + uid;
+  loadChatMessages();
+}
+
+function closeChat() {
+  document.getElementById('chat-modal').classList.add('hidden');
+  if (_chatListener) { _chatListener.off(); _chatListener = null; }
+}
+
+function loadChatMessages() {
+  const box = document.getElementById('chat-messages');
+  box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading chat...</div>';
+  if (_chatListener) _chatListener.off();
+  _chatListener = db.ref('studycare_physics/chats/' + _chatUserId + '/messages');
+  _chatListener.on('value', snap => {
+    const msgs = snap.val() || {};
+    const arr = Object.values(msgs).sort((a,b) => a.ts - b.ts);
+    if (arr.length === 0) {
+      box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">No messages yet</div>';
+      return;
+    }
+    box.innerHTML = arr.map(m => {
+      const isAdmin = m.from === 'admin';
+      return `<div style="display:flex;justify-content:${isAdmin ? 'flex-end' : 'flex-start'};margin-bottom:8px;">
+        <div style="max-width:80%;padding:10px 14px;border-radius:14px;background:${isAdmin ? 'linear-gradient(180deg,#4f9dff,#2563eb)' : 'var(--chip-bg)'};color:${isAdmin ? '#fff' : 'var(--ink)'};font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);">
+          <div>${esc(m.text)}</div>
+          <div style="font-size:10px;opacity:.7;margin-top:4px;text-align:right;">${new Date(m.ts).toLocaleTimeString()}</div>
+        </div>
+      </div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+function sendAdminReply() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || !_chatUserId) return;
+  db.ref('studycare_physics/chats/' + _chatUserId + '/messages').push({
+    from: 'admin',
+    text: text,
+    ts: Date.now()
+  }).then(() => { input.value = ''; })
+    .catch(err => alert('Error: ' + err.message));
+}
+
+// Also allow Enter key
+setTimeout(() => {
+  const inp = document.getElementById('chat-input');
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') sendAdminReply(); });
+}, 1000);
+
 </script>
+
+<!-- Chat Modal -->
+<div id="chat-modal" class="hidden fixed inset-0 z-[200] bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this)closeChat()">
+  <div class="card p-5 w-full max-w-lg" style="max-height: 85vh; display:flex; flex-direction:column;">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-black text-lg" id="chat-title">💬 Chat</h3>
+      <button onclick="closeChat()" class="btn-back">✕ Close</button>
+    </div>
+    <div id="chat-messages" style="flex:1;overflow-y:auto;margin-bottom:12px;max-height:55vh;padding-right:4px;"></div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="chat-input" placeholder="Type a reply..." style="flex:1;padding:12px 14px;border-radius:12px;border:2px solid var(--card-border);font-size:14px;">
+      <button onclick="sendAdminReply()" class="btn-3d" style="padding:12px 20px;">Send</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
