@@ -10463,5 +10463,1077 @@ const aiData = {
         "e": "Ciliary muscles."
       }
     ]
+  },
+  "ch10": {
+    "title": "Ch 10 – Wave Optics",
+    "questions": [
+      {
+        "q": "Wavefront is defined as:",
+        "o": [
+          "surface of constant phase",
+          "surface of constant amplitude",
+          "surface of constant frequency",
+          "surface of constant intensity"
+        ],
+        "a": "A",
+        "e": "Wavefront = locus of points having same phase."
+      },
+      {
+        "q": "Wavefront from a point source at finite distance is:",
+        "o": [
+          "plane",
+          "spherical",
+          "cylindrical",
+          "elliptical"
+        ],
+        "a": "B",
+        "e": "Point source at finite distance → spherical wavefront."
+      },
+      {
+        "q": "Wavefront from a point source at infinity is:",
+        "o": [
+          "spherical",
+          "plane",
+          "cylindrical",
+          "elliptical"
+        ],
+        "a": "B",
+        "e": "Source at infinity → plane wavefront."
+      },
+      {
+        "q": "Wavefront from a line source is:",
+        "o": [
+          "spherical",
+          "plane",
+          "cylindrical",
+          "elliptical"
+        ],
+        "a": "C",
+        "e": "Line source → cylindrical wavefront."
+      },
+      {
+        "q": "A ray of light is always:",
+        "o": [
+          "parallel to wavefront",
+          "perpendicular to wavefront",
+          "at 45° to wavefront",
+          "curved on wavefront"
+        ],
+        "a": "B",
+        "e": "Ray ⊥ wavefront."
+      },
+      {
+        "q": "Huygens' principle states that:",
+        "o": [
+          "every point on wavefront acts as secondary source of wavelets",
+          "light is a particle",
+          "light is a wave only in vacuum",
+          "wavefront is always spherical"
+        ],
+        "a": "A",
+        "e": "Every point on wavefront → secondary wavelets."
+      },
+      {
+        "q": "The envelope of secondary wavelets gives:",
+        "o": [
+          "new position of wavefront",
+          "ray direction",
+          "frequency",
+          "wavelength"
+        ],
+        "a": "A",
+        "e": "Forward envelope = new wavefront."
+      },
+      {
+        "q": "Huygens' principle is used to explain:",
+        "o": [
+          "reflection and refraction",
+          "photoelectric effect",
+          "Compton effect",
+          "radioactive decay"
+        ],
+        "a": "A",
+        "e": "Explains reflection, refraction, diffraction."
+      },
+      {
+        "q": "During refraction, the frequency of light:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "C",
+        "e": "Frequency constant across media."
+      },
+      {
+        "q": "Speed of light in denser medium compared to vacuum is:",
+        "o": [
+          "greater",
+          "same",
+          "less",
+          "infinite"
+        ],
+        "a": "C",
+        "e": "v = c/n < c in denser medium."
+      },
+      {
+        "q": "Wavelength of light in denser medium compared to vacuum:",
+        "o": [
+          "greater",
+          "same",
+          "less",
+          "infinite"
+        ],
+        "a": "C",
+        "e": "λ' = λ/n < λ."
+      },
+      {
+        "q": "Two coherent sources must have:",
+        "o": [
+          "constant phase difference",
+          "same amplitude",
+          "same wavelength only",
+          "same intensity"
+        ],
+        "a": "A",
+        "e": "Coherent → constant phase difference."
+      },
+      {
+        "q": "Coherent sources are obtained by:",
+        "o": [
+          "two independent lamps",
+          "splitting a single source",
+          "one lamp and one laser",
+          "using lenses"
+        ],
+        "a": "B",
+        "e": "Splitting single source → coherent."
+      },
+      {
+        "q": "Interference of light confirms:",
+        "o": [
+          "particle nature",
+          "wave nature",
+          "dual nature",
+          "none"
+        ],
+        "a": "B",
+        "e": "Interference → wave nature of light."
+      },
+      {
+        "q": "Condition for constructive interference is path difference =",
+        "o": [
+          "nλ",
+          "(2n+1)λ/2",
+          "nλ/2",
+          "(2n+1)λ"
+        ],
+        "a": "A",
+        "e": "Constructive: Δ = nλ."
+      },
+      {
+        "q": "Condition for destructive interference is path difference =",
+        "o": [
+          "nλ",
+          "(2n+1)λ/2",
+          "nλ/2",
+          "(2n+1)λ"
+        ],
+        "a": "B",
+        "e": "Destructive: Δ = (2n+1)λ/2."
+      },
+      {
+        "q": "Phase difference δ and path difference Δ are related by:",
+        "o": [
+          "δ = (2π/λ)Δ",
+          "δ = (λ/2π)Δ",
+          "δ = 2πλΔ",
+          "δ = Δ/λ"
+        ],
+        "a": "A",
+        "e": "δ = (2π/λ)Δ."
+      },
+      {
+        "q": "In Young's double slit experiment, fringe width β =",
+        "o": [
+          "λD/d",
+          "λd/D",
+          "Dd/λ",
+          "λDd"
+        ],
+        "a": "A",
+        "e": "β = λD/d."
+      },
+      {
+        "q": "Fringe width is directly proportional to:",
+        "o": [
+          "wavelength",
+          "distance between slits",
+          "slit width",
+          "intensity"
+        ],
+        "a": "A",
+        "e": "β ∝ λ."
+      },
+      {
+        "q": "Fringe width is inversely proportional to:",
+        "o": [
+          "distance between screen and slits",
+          "slit separation",
+          "wavelength",
+          "intensity"
+        ],
+        "a": "B",
+        "e": "β ∝ 1/d."
+      },
+      {
+        "q": "If monochromatic red light is replaced by blue light in YDSE, fringe width:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes infinite"
+        ],
+        "a": "B",
+        "e": "β ∝ λ → blue has smaller λ → smaller β."
+      },
+      {
+        "q": "If the entire YDSE apparatus is immersed in water, fringe width:",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "β ∝ λ/n → smaller in water."
+      },
+      {
+        "q": "If white light is used in YDSE, the central fringe is:",
+        "o": [
+          "red",
+          "white",
+          "blue",
+          "dark"
+        ],
+        "a": "B",
+        "e": "All wavelengths → central white fringe."
+      },
+      {
+        "q": "If one slit in YDSE is covered with opaque plate, the fringes:",
+        "o": [
+          "disappear",
+          "remain bright",
+          "become sharper",
+          "change colour"
+        ],
+        "a": "A",
+        "e": "No interference → no fringes."
+      },
+      {
+        "q": "In YDSE, if path difference is λ, then fringe is:",
+        "o": [
+          "bright",
+          "dark",
+          "partially bright",
+          "partially dark"
+        ],
+        "a": "A",
+        "e": "Constructive → bright fringe."
+      },
+      {
+        "q": "In YDSE, the intensity at a point where path difference = λ/2:",
+        "o": [
+          "maximum",
+          "minimum (zero)",
+          "average",
+          "same as central"
+        ],
+        "a": "B",
+        "e": "Destructive → zero intensity."
+      },
+      {
+        "q": "Ratio of maximum to minimum intensity when amplitudes are 3:1:",
+        "o": [
+          "4:1",
+          "9:1",
+          "16:4",
+          "3:1"
+        ],
+        "a": "A",
+        "e": "I ∝ a² → (4/2)² = 4:1."
+      },
+      {
+        "q": "Width of central maximum in single slit diffraction is:",
+        "o": [
+          "2λD/a",
+          "λD/a",
+          "λD/2a",
+          "λD/a²"
+        ],
+        "a": "A",
+        "e": "Central max width = 2λD/a."
+      },
+      {
+        "q": "In single slit diffraction, condition for minima is:",
+        "o": [
+          "a sinθ = nλ",
+          "a sinθ = (2n+1)λ/2",
+          "a sinθ = λ/2",
+          "a cosθ = nλ"
+        ],
+        "a": "A",
+        "e": "Minima: a sinθ = nλ (n ≠ 0)."
+      },
+      {
+        "q": "Width of central maximum decreases when:",
+        "o": [
+          "wavelength increases",
+          "slit width increases",
+          "screen distance increases",
+          "intensity increases"
+        ],
+        "a": "B",
+        "e": "W_c ∝ 1/a → larger slit → smaller central max."
+      },
+      {
+        "q": "Diffraction is due to:",
+        "o": [
+          "bending of waves around obstacles",
+          "reflection",
+          "refraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Bending of waves around edges."
+      },
+      {
+        "q": "Diffraction confirms:",
+        "o": [
+          "particle nature",
+          "wave nature",
+          "dual nature",
+          "none"
+        ],
+        "a": "B",
+        "e": "Diffraction → wave nature."
+      },
+      {
+        "q": "Width of central maximum in diffraction is proportional to:",
+        "o": [
+          "λ",
+          "λ²",
+          "λ/2",
+          "1/λ"
+        ],
+        "a": "A",
+        "e": "W ∝ λ."
+      },
+      {
+        "q": "A diffraction grating is used to:",
+        "o": [
+          "disperse light into spectrum",
+          "focus light",
+          "polarise light",
+          "reflect light"
+        ],
+        "a": "A",
+        "e": "Grating disperses light into its spectrum."
+      },
+      {
+        "q": "Number of orders possible with grating: n_max =",
+        "o": [
+          "d/λ",
+          "λ/d",
+          "d·λ",
+          "d²/λ"
+        ],
+        "a": "A",
+        "e": "n_max = d/λ."
+      },
+      {
+        "q": "Resolving power of grating is:",
+        "o": [
+          "nN",
+          "1/nN",
+          "N/n",
+          "n/N"
+        ],
+        "a": "A",
+        "e": "RP = nN (order × number of slits)."
+      },
+      {
+        "q": "In YDSE, the distance between consecutive bright fringes is called:",
+        "o": [
+          "fringe width",
+          "coherence length",
+          "path difference",
+          "phase difference"
+        ],
+        "a": "A",
+        "e": "Fringe width = β."
+      },
+      {
+        "q": "In YDSE, d = 0.1 mm, D = 1 m, λ = 500 nm. Fringe width:",
+        "o": [
+          "5 mm",
+          "0.5 mm",
+          "0.05 mm",
+          "50 mm"
+        ],
+        "a": "A",
+        "e": "β = 500×10⁻⁹ × 1 / (0.1×10⁻³) = 5×10⁻³ m = 5 mm."
+      },
+      {
+        "q": "In YDSE, fringe width is 2 mm. If D is doubled, β becomes:",
+        "o": [
+          "1 mm",
+          "2 mm",
+          "4 mm",
+          "8 mm"
+        ],
+        "a": "C",
+        "e": "β ∝ D → doubled → 4 mm."
+      },
+      {
+        "q": "In YDSE, d = 1 mm, D = 1 m, β = 0.5 mm. λ =",
+        "o": [
+          "500 nm",
+          "5000 nm",
+          "50 nm",
+          "5 nm"
+        ],
+        "a": "A",
+        "e": "λ = βd/D = 0.5×10⁻³ × 10⁻³ / 1 = 5×10⁻⁷ = 500 nm."
+      },
+      {
+        "q": "A thin film appears coloured in reflected light due to:",
+        "o": [
+          "interference",
+          "diffraction",
+          "refraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Interference in thin film."
+      },
+      {
+        "q": "Condition for bright fringe in thin film (reflected light):",
+        "o": [
+          "2μt cos r = (2n+1)λ/2",
+          "2μt cos r = nλ",
+          "2μt cos r = 0",
+          "2μt cos r = λ/4"
+        ],
+        "a": "A",
+        "e": "Due to phase shift π on reflection → condition for max reflected."
+      },
+      {
+        "q": "Newton's rings are formed due to:",
+        "o": [
+          "interference in thin air film",
+          "diffraction",
+          "polarisation",
+          "refraction"
+        ],
+        "a": "A",
+        "e": "Interference in wedge-shaped air film."
+      },
+      {
+        "q": "Newton's rings in reflected light have:",
+        "o": [
+          "bright centre",
+          "dark centre",
+          "coloured centre",
+          "white centre"
+        ],
+        "a": "B",
+        "e": "Dark centre due to phase shift π."
+      },
+      {
+        "q": "In Newton's rings, the radius of n-th dark ring is proportional to:",
+        "o": [
+          "√n",
+          "n",
+          "n²",
+          "1/n"
+        ],
+        "a": "A",
+        "e": "r_n ∝ √(nλR)."
+      },
+      {
+        "q": "Newton's rings can be used to determine:",
+        "o": [
+          "wavelength of light",
+          "speed of light",
+          "RI of solid",
+          "amplitude"
+        ],
+        "a": "A",
+        "e": "λ = r_n²/(nR)."
+      },
+      {
+        "q": "Polarisation of light proves that:",
+        "o": [
+          "light is transverse wave",
+          "light is longitudinal wave",
+          "light is particle",
+          "light is both"
+        ],
+        "a": "A",
+        "e": "Polarisation → transverse nature."
+      },
+      {
+        "q": "Unpolarised light has electric field:",
+        "o": [
+          "in one direction",
+          "in all directions perpendicular to propagation",
+          "parallel to propagation",
+          "zero"
+        ],
+        "a": "B",
+        "e": "E oscillates in all planes perpendicular to direction."
+      },
+      {
+        "q": "A polaroid is used to:",
+        "o": [
+          "polarise light",
+          "disperse light",
+          "amplify light",
+          "diffract light"
+        ],
+        "a": "A",
+        "e": "Polaroid polarizes light."
+      },
+      {
+        "q": "Malus' law states that intensity of polarised light passing through analyzer is:",
+        "o": [
+          "I₀ cos²θ",
+          "I₀ sin²θ",
+          "I₀ cosθ",
+          "I₀ sinθ"
+        ],
+        "a": "A",
+        "e": "I = I₀ cos²θ."
+      },
+      {
+        "q": "When analyzer is perpendicular to polariser, intensity is:",
+        "o": [
+          "maximum",
+          "zero",
+          "half",
+          "I₀/4"
+        ],
+        "a": "B",
+        "e": "cos²90° = 0."
+      },
+      {
+        "q": "When analyzer is parallel to polariser, intensity is:",
+        "o": [
+          "zero",
+          "maximum",
+          "half",
+          "I₀/4"
+        ],
+        "a": "B",
+        "e": "cos²0° = 1 → max."
+      },
+      {
+        "q": "Brewster's law relates:",
+        "o": [
+          "polarizing angle and refractive index",
+          "intensity and amplitude",
+          "wavelength and frequency",
+          "phase and path"
+        ],
+        "a": "A",
+        "e": "tan i_p = n."
+      },
+      {
+        "q": "At polarizing angle, the reflected ray is:",
+        "o": [
+          "unpolarized",
+          "completely polarized",
+          "partially polarized",
+          "not present"
+        ],
+        "a": "B",
+        "e": "Reflected light completely polarized (⊥ plane of incidence)."
+      },
+      {
+        "q": "At polarizing angle, the angle between reflected and refracted rays is:",
+        "o": [
+          "0°",
+          "90°",
+          "45°",
+          "180°"
+        ],
+        "a": "B",
+        "e": "Reflected ⊥ refracted."
+      },
+      {
+        "q": "If polarizing angle is 60°, refractive index is:",
+        "o": [
+          "√3",
+          "1/√3",
+          "2",
+          "1"
+        ],
+        "a": "A",
+        "e": "n = tan60° = √3."
+      },
+      {
+        "q": "If refractive index is √3, polarizing angle is:",
+        "o": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "a": "C",
+        "e": "tan i_p = √3 → i_p = 60°."
+      },
+      {
+        "q": "Polarisation by scattering occurs in:",
+        "o": [
+          "sky light",
+          "tube light",
+          "laser",
+          "LED"
+        ],
+        "a": "A",
+        "e": "Scattered sky light is partially polarised."
+      },
+      {
+        "q": "At 90° from the sun, scattered skylight is:",
+        "o": [
+          "unpolarized",
+          "partially polarized",
+          "completely polarized",
+          "no polarization"
+        ],
+        "a": "B",
+        "e": "Partially polarized."
+      },
+      {
+        "q": "Polarisation of light can be produced by:",
+        "o": [
+          "reflection",
+          "refraction",
+          "double refraction",
+          "all of these"
+        ],
+        "a": "D",
+        "e": "All processes produce polarized light."
+      },
+      {
+        "q": "A Nicol prism works on the principle of:",
+        "o": [
+          "double refraction",
+          "diffraction",
+          "interference",
+          "reflection"
+        ],
+        "a": "A",
+        "e": "Nicol prism uses double refraction in calcite."
+      },
+      {
+        "q": "Double refraction produces:",
+        "o": [
+          "ordinary and extraordinary rays",
+          "only ordinary ray",
+          "only extraordinary ray",
+          "no polarization"
+        ],
+        "a": "A",
+        "e": "Two rays (o-ray and e-ray) → polarized."
+      },
+      {
+        "q": "In double refraction, o-ray and e-ray are:",
+        "o": [
+          "parallel",
+          "mutually perpendicular polarized",
+          "in phase",
+          "same amplitude"
+        ],
+        "a": "B",
+        "e": "o-ray and e-ray are polarized ⊥ to each other."
+      },
+      {
+        "q": "Huygens wave theory explains:",
+        "o": [
+          "polarization",
+          "photoelectric effect",
+          "Compton effect",
+          "blackbody radiation"
+        ],
+        "a": "A",
+        "e": "Huygens wave theory explains polarization."
+      },
+      {
+        "q": "Huygens wave theory fails to explain:",
+        "o": [
+          "polarization",
+          "interference",
+          "photoelectric effect",
+          "diffraction"
+        ],
+        "a": "C",
+        "e": "Photoelectric effect needs particle (quantum) theory."
+      },
+      {
+        "q": "Interference of light depends on:",
+        "o": [
+          "coherence",
+          "intensity",
+          "amplitude",
+          "frequency only"
+        ],
+        "a": "A",
+        "e": "Coherence is essential."
+      },
+      {
+        "q": "Two sources are coherent if they emit:",
+        "o": [
+          "same frequency, same phase",
+          "different frequencies",
+          "same amplitude",
+          "same intensity"
+        ],
+        "a": "A",
+        "e": "Same frequency with constant phase difference."
+      },
+      {
+        "q": "In YDSE, if white light is used, the fringes will be:",
+        "o": [
+          "white and dark only",
+          "coloured with white centre",
+          "all red",
+          "all blue"
+        ],
+        "a": "B",
+        "e": "Central white, other coloured."
+      },
+      {
+        "q": "In YDSE, the central fringe is:",
+        "o": [
+          "dark",
+          "bright white",
+          "coloured",
+          "absent"
+        ],
+        "a": "B",
+        "e": "Central bright (zero path difference)."
+      },
+      {
+        "q": "If the distance between slits in YDSE is halved, fringe width:",
+        "o": [
+          "halves",
+          "doubles",
+          "same",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": "β ∝ 1/d → halved d → doubled β."
+      },
+      {
+        "q": "If wavelength of light in YDSE is doubled, fringe width:",
+        "o": [
+          "halves",
+          "doubles",
+          "same",
+          "four times"
+        ],
+        "a": "B",
+        "e": "β ∝ λ → doubled."
+      },
+      {
+        "q": "In a diffraction pattern, central maximum is:",
+        "o": [
+          "narrowest",
+          "widest and brightest",
+          "same as other maxima",
+          "dark"
+        ],
+        "a": "B",
+        "e": "Central maximum is widest and brightest."
+      },
+      {
+        "q": "Width of secondary maxima in diffraction is:",
+        "o": [
+          "same as central",
+          "half of central",
+          "twice central",
+          "equal to zero"
+        ],
+        "a": "B",
+        "e": "Secondary maxima width = half of central."
+      },
+      {
+        "q": "Diffraction pattern is wider for:",
+        "o": [
+          "longer wavelength",
+          "shorter wavelength",
+          "higher intensity",
+          "lower intensity"
+        ],
+        "a": "A",
+        "e": "Wider pattern for longer λ."
+      },
+      {
+        "q": "Diffraction becomes more pronounced when:",
+        "o": [
+          "obstacle size is comparable to wavelength",
+          "obstacle size is much larger",
+          "wavelength is very small",
+          "obstacle size is much smaller"
+        ],
+        "a": "A",
+        "e": "Diffraction significant when obstacle ~ λ."
+      },
+      {
+        "q": "The size of central maximum in single slit diffraction depends on:",
+        "o": [
+          "λ, D, a",
+          "λ only",
+          "a only",
+          "intensity"
+        ],
+        "a": "A",
+        "e": "W = 2λD/a."
+      },
+      {
+        "q": "Fresnel and Fraunhofer diffraction differ by:",
+        "o": [
+          "distance of source/screen",
+          "wavelength used",
+          "polarization",
+          "intensity"
+        ],
+        "a": "A",
+        "e": "Fresnel → near-field; Fraunhofer → far-field."
+      },
+      {
+        "q": "Optical path length =",
+        "o": [
+          "μ × geometric path",
+          "geometric path / μ",
+          "μ / geometric path",
+          "μ² × path"
+        ],
+        "a": "A",
+        "e": "Optical path = μ × l."
+      },
+      {
+        "q": "Optical path difference in YDSE is:",
+        "o": [
+          "d sinθ",
+          "d cosθ",
+          "d tanθ",
+          "d/sinθ"
+        ],
+        "a": "A",
+        "e": "Δ = d sinθ."
+      },
+      {
+        "q": "In YDSE, angular fringe width =",
+        "o": [
+          "λ/d",
+          "λD/d",
+          "d/λ",
+          "λd"
+        ],
+        "a": "A",
+        "e": "θ = λ/d."
+      },
+      {
+        "q": "Michelson interferometer is used to measure:",
+        "o": [
+          "wavelength of light",
+          "mass of electron",
+          "magnetic field",
+          "charge"
+        ],
+        "a": "A",
+        "e": "Measures λ of light accurately."
+      },
+      {
+        "q": "Shifting of fringes in Michelson interferometer is caused by:",
+        "o": [
+          "change in path difference",
+          "change in frequency",
+          "change in amplitude",
+          "change in wavelength"
+        ],
+        "a": "A",
+        "e": "Motion of mirror changes path difference."
+      },
+      {
+        "q": "Optical path of a glass slab of thickness t and RI n compared to air is:",
+        "o": [
+          "nt",
+          "t/n",
+          "nt²",
+          "t"
+        ],
+        "a": "A",
+        "e": "Optical path = nt."
+      },
+      {
+        "q": "In interference, energy is:",
+        "o": [
+          "created",
+          "destroyed",
+          "redistributed",
+          "zero"
+        ],
+        "a": "C",
+        "e": "Energy redistributed (conserved)."
+      },
+      {
+        "q": "In interference, total energy is:",
+        "o": [
+          "conserved",
+          "increased",
+          "decreased",
+          "zero"
+        ],
+        "a": "A",
+        "e": "Energy conserved — just redistributed."
+      },
+      {
+        "q": "Antireflection coating on lenses is based on:",
+        "o": [
+          "destructive interference",
+          "constructive interference",
+          "diffraction",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Destructive interference reduces reflection."
+      },
+      {
+        "q": "Antireflection coating has thickness approximately:",
+        "o": [
+          "λ/2",
+          "λ/4",
+          "λ",
+          "2λ"
+        ],
+        "a": "B",
+        "e": "Thickness ≈ λ/4 in coating."
+      },
+      {
+        "q": "Colours seen in oil films on water are due to:",
+        "o": [
+          "interference",
+          "diffraction",
+          "reflection",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Interference in thin film."
+      },
+      {
+        "q": "Interference is not observed with two independent sources because:",
+        "o": [
+          "they are not coherent",
+          "they are too bright",
+          "they use too much energy",
+          "they are unpolarized"
+        ],
+        "a": "A",
+        "e": "Independent sources → random phase → not coherent."
+      },
+      {
+        "q": "A laser beam is coherent because:",
+        "o": [
+          "all atoms emit in phase",
+          "it has high intensity",
+          "it is monochromatic",
+          "it is narrow"
+        ],
+        "a": "A",
+        "e": "Stimulated emission → all photons in phase."
+      },
+      {
+        "q": "Spatial coherence refers to:",
+        "o": [
+          "constant phase across the beam cross-section",
+          "constant frequency",
+          "constant amplitude",
+          "constant wavelength"
+        ],
+        "a": "A",
+        "e": "Spatial coherence = phase constant across wavefront."
+      },
+      {
+        "q": "Temporal coherence refers to:",
+        "o": [
+          "constant phase over time",
+          "constant amplitude",
+          "constant frequency",
+          "constant wavelength"
+        ],
+        "a": "A",
+        "e": "Temporal coherence = phase constant over time."
+      },
+      {
+        "q": "Coherence length is related to:",
+        "o": [
+          "spectral width",
+          "intensity",
+          "amplitude",
+          "polarisation"
+        ],
+        "a": "A",
+        "e": "Coherence length ∝ 1/Δλ."
+      },
+      {
+        "q": "In Young's double slit, if one slit is closed:",
+        "o": [
+          "fringes disappear",
+          "fringes become sharper",
+          "fringes become wider",
+          "central bright becomes dark"
+        ],
+        "a": "A",
+        "e": "Interference → no fringes with single slit."
+      },
+      {
+        "q": "Fresnel biprism is used to:",
+        "o": [
+          "obtain two coherent sources",
+          "polarize light",
+          "diffract light",
+          "reflect light"
+        ],
+        "a": "A",
+        "e": "Biprism produces two virtual coherent sources."
+      },
+      {
+        "q": "Lloyd's mirror produces:",
+        "o": [
+          "interference of direct and reflected light",
+          "diffraction",
+          "polarisation",
+          "refraction"
+        ],
+        "a": "A",
+        "e": "Direct + reflected light interfere."
+      },
+      {
+        "q": "In Lloyd's mirror, the central fringe is:",
+        "o": [
+          "bright",
+          "dark",
+          "white",
+          "coloured"
+        ],
+        "a": "B",
+        "e": "Dark due to phase shift π on reflection."
+      }
+    ]
   }
 };
