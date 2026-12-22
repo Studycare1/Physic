@@ -839,6 +839,110 @@ tailwind.config = {
     .tab-btn { font-size: 11px; padding: 10px 5px; }
   }
 
+
+  /* ===== Selected Option — Halka Pink Highlight ===== */
+  .option-label.option-selected {
+    background: linear-gradient(145deg, #fff1f5 0%, #ffe4ec 100%) !important;
+    border-color: #f472b6 !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      0 6px 16px -6px rgba(236,72,153,.35),
+      0 2px 0 rgba(236,72,153,.15) !important;
+    transform: translateY(-1px);
+  }
+  .option-label.option-selected .opt-dot {
+    background: linear-gradient(180deg, #f9a8d4, #ec4899) !important;
+    border-color: #db2777 !important;
+    box-shadow: 0 0 0 4px rgba(236,72,153,.18), inset 0 1px 0 rgba(255,255,255,.55) !important;
+  }
+  .option-label.option-selected .opt-dot::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .option-label.option-selected .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #f472b6, #db2777) !important;
+    border-color: #be185d !important;
+  }
+  .option-label.option-selected .opt-text { font-weight: 800; }
+
+  .dark .option-label.option-selected {
+    background: linear-gradient(145deg, #3b1a2e 0%, #2a1222 100%) !important;
+    border-color: #ec4899 !important;
+  }
+
+  /* ===== Correct (Green) after submit ===== */
+  .option-label.option-correct {
+    background: linear-gradient(145deg, #e9fbf3 0%, #c9f5e1 100%) !important;
+    border-color: #10b981 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px -6px rgba(16,185,129,.4) !important;
+  }
+  .option-label.option-correct .opt-dot {
+    background: linear-gradient(180deg, #34d399, #059669) !important;
+    border-color: #047857 !important;
+  }
+  .option-label.option-correct .opt-dot::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
+  }
+  .option-label.option-correct .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #34d399, #059669) !important;
+    border-color: #047857 !important;
+  }
+
+  /* ===== Wrong (Red) after submit ===== */
+  .option-label.option-wrong {
+    background: linear-gradient(145deg, #fff1f2 0%, #ffe0e3 100%) !important;
+    border-color: #e0344d !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px -6px rgba(224,52,77,.4) !important;
+  }
+  .option-label.option-wrong .opt-dot {
+    background: linear-gradient(180deg, #f87171, #dc2626) !important;
+    border-color: #b91c1c !important;
+  }
+  .option-label.option-wrong .opt-dot::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff;
+  }
+  .option-label.option-wrong .letter-box {
+    color: #fff !important;
+    background: linear-gradient(180deg, #f87171, #dc2626) !important;
+    border-color: #b91c1c !important;
+  }
+
+  /* ===== 3D Submit Button (extra glossy) ===== */
+  #section-submit-btn {
+    border-radius: 18px !important;
+    padding: 14px 28px !important;
+    font-weight: 900 !important;
+    font-size: 16px !important;
+    letter-spacing: .3px;
+    background: linear-gradient(180deg, #34d399 0%, #10b981 45%, #059669 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      0 1px 0 #047857,
+      0 3px 0 #065f46,
+      0 5px 0 #064e3b,
+      0 12px 24px -4px rgba(16,185,129,.55) !important;
+    transition: transform .1s ease, box-shadow .1s ease, filter .15s ease !important;
+  }
+  #section-submit-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+  #section-submit-btn:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.3), 0 1px 0 #065f46 !important;
+  }
+  #section-submit-btn:disabled {
+    background: linear-gradient(180deg, #f0546a 0%, #e0344d 55%, #b71f3b 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 0 #991b1b, 0 8px 16px -4px rgba(224,52,77,.35) !important;
+    cursor: not-allowed !important;
+    opacity: .95;
+  }
+
 </style>
 </head>
 <body class="pb-24">
@@ -1352,6 +1456,8 @@ function renderQuestions() {
       if (isSubmitted) {
         if (letter === q.a) { labelClass += ' option-correct'; badge = '<span class="badge-correct">✓</span>'; }
         else if (isSelected && letter !== q.a) { labelClass += ' option-wrong'; badge = '<span class="badge-wrong">✗</span>'; }
+      } else if (isSelected) {
+        labelClass += ' option-selected';
       }
       const inputDisabled = isSubmitted ? ' disabled' : '';
       const pointerStyle = isSubmitted ? ' style="pointer-events:none"' : '';
@@ -1439,6 +1545,16 @@ function updateTimerDisplay() {
 function selectOption(index, letter) {
   if (sectionSubmitted[currentTab]) return;
   userAnswers[currentTab][index] = letter;
+  // Remove old pink highlight from this question's options
+  const card = document.querySelector('.question-card[data-qindex="' + index + '"]');
+  if (card) {
+    card.querySelectorAll('.option-label').forEach(el => el.classList.remove('option-selected'));
+    const input = card.querySelector('input.option-radio[value="' + letter + '"]');
+    if (input) {
+      const label = input.nextElementSibling;
+      if (label) label.classList.add('option-selected');
+    }
+  }
   updateProgress();
 }
 
