@@ -493,6 +493,9 @@ function renderUsers(app) {
         <button onclick="showLeaderboard()" class="btn-3d btn-3d-gold">🏆 Leaderboard</button>
         <button onclick="exportCSV()" class="btn-3d">📥 Export CSV</button>
         <button onclick="sendPopup()" class="btn-3d" style="background:linear-gradient(180deg,#a855f7,#7c3aed)">📢 Send Popup</button>
+        
+<button onclick="sendGlobalMockTest()" style="background:linear-gradient(180deg,#34d399,#059669);color:#fff;padding:10px 16px;border-radius:12px;font-weight:900;font-size:13px;border:none;cursor:pointer;box-shadow:0 2px 0 #047857,0 4px 10px rgba(16,185,129,.4);">📝 Send Mock Test to All</button>
+
       </div>
 
       <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
@@ -1260,6 +1263,28 @@ function renderAdminMsgContent(m) {
     </div>`;
   }
   return esc(m.text);
+}
+
+// ══════════════════════════════════════════════════════════
+// Send Global Mock Test Trigger to All Users
+// ══════════════════════════════════════════════════════════
+function sendGlobalMockTest() {
+  const msg = prompt('Mock Test message (sab users ko dikhega):', 'Admin ne Mock Test bheja hai! Ready ho?');
+  if (msg === null) return; // cancelled
+  
+  db.ref('studycare_physics/globalMockTest').set({
+    active: true,
+    message: msg.trim() || 'Admin ne Mock Test bheja hai!',
+    ts: Date.now(),
+    sentBy: 'admin'
+  }).then(() => {
+    alert('✅ Mock Test trigger sent to ALL users!\n\nUsers ke paas next visit pe popup aayega.');
+  }).catch(err => alert('❌ Error: ' + err.message));
+}
+
+function stopGlobalMockTest() {
+  db.ref('studycare_physics/globalMockTest/active').set(false)
+    .then(() => alert('⛔ Global mock test trigger stopped.'));
 }
 </script>
 
