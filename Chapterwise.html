@@ -844,6 +844,26 @@ function updateProgress() {
 
 function promptSubmitSection() {
   if (sectionSubmitted[currentTab]) return;
+  // Ensure name is set before submitting
+  if (!userName || userName === 'Anonymous' || userName.trim() === '') {
+    const nameInput = document.getElementById('username');
+    let entered = nameInput ? nameInput.value.trim() : '';
+    if (!entered) {
+      entered = prompt('Please enter your name to save your score:') || '';
+      entered = entered.trim();
+    }
+    if (entered) {
+      userName = entered;
+      localStorage.setItem('studycare_username', userName);
+      if (window._db) {
+        window._db.ref('studycare_physics/users/' + window._userId).update({
+          name: userName,
+          device: window._getDeviceInfo(),
+          lastVisit: Date.now()
+        }).catch(()=>{});
+      }
+    }
+  }
   const qs = getSectionQuestions(currentTab);
   const answers = userAnswers[currentTab] || [];
   const left = answers.filter(a => a === null).length;
