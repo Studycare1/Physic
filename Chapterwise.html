@@ -2140,12 +2140,11 @@ tailwind.config = {
 <!-- Feature Row (Daily / Mock / Mistakes / Notes) -->
 <div class="max-w-3xl mx-auto px-4" style="margin-top:8px;" id="feature-row">
   <div class="feature-row">
-    <button class="feature-btn daily" onclick="startDailyQuiz()">🎲 Daily Quiz</button>
-    <button class="feature-btn mock" onclick="startMockTest()">📝 Mock Test</button>
+    <button class="feature-btn daily" onclick="startDailyQuiz()" id="daily-btn">🎲 Aaj ka Daily Quiz</button>
     <button class="feature-btn mistakes" onclick="openMistakesReview()">⚠️ My Mistakes</button>
     <button class="feature-btn notes" onclick="openNotesList()">✏️ My Notes</button>
   </div>
-</div>
+</div>>
 
 <div class="max-w-3xl mx-auto px-4" style="margin-top:10px;" id="homepage-chat-bar">
   <button onclick="openUserChat()" style="width:100%;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:900;font-size:14px;border:none;cursor:pointer;box-shadow:0 8px 20px -6px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;gap:10px;">
@@ -4545,56 +4544,96 @@ function setUserReaction(msgId, emoji) {
 // ══════════════════════════════════════════════════════════
 // FEATURE 2: Daily Quiz / Random Challenge
 // ══════════════════════════════════════════════════════════
-function startDailyQuiz() {
-  console.log('🚀 startDailyQuiz called');
-  // Check if already done today
-  const lastDaily = localStorage.getItem('studycare_last_daily');
+
+// ══════════════════════════════════════════════════════════
+// DAILY QUIZ — Auto 20 PYQ questions (cached per day)
+// ══════════════════════════════════════════════════════════
+
+// Auto-init daily quiz on page load
+function autoInitDailyQuiz() {
   const today = new Date().toDateString();
-  if (lastDaily === today) {
-    if (!confirm('Aaj ka Daily Quiz already complete ho chuka hai. Phir try karna chahte ho?')) return;
+  const cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null');
+  
+  // If cached for today — use it
+  if (cached && cached.date === today && cached.questions && cached.questions.length === 20) {
+    window._dailyData = cached;
+    console.log('✅ Daily Quiz cached:', today, cached.questions.length, 'questions');
+    return;
   }
   
-  // Build random 10 questions from all chapters
-  const allQ = [];
-  for (const chKey in pyqData) {
-    const ch = pyqData[chKey];
-    ['sectionA','sectionB','sectionC'].forEach(sec => {
-      if (ch[sec] && ch[sec].questions) {
-        ch[sec].questions.forEach((q, idx) => {
-          allQ.push({ ...q, _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx });
-        });
-      }
-    });
+  // Generate fresh 20 PYQ questions
+  const allPyq = [];
+  if (typeof pyqData !== 'undefined') {
+    for (const chKey in pyqData) {
+      const ch = pyqData[chKey];
+      ['sectionA','sectionB','sectionC'].forEach(sec => {
+        if (ch[sec] && ch[sec].questions) {
+          ch[sec].questions.forEach((q, idx) => {
+            if (!q.q || !q.o) return;
+            allPyq.push({
+              q: q.q,
+              o: q.o,
+              a: q.a,
+              e: q.e || '',
+              _chKey: chKey,
+              _chTitle: ch.title,
+              _sec: sec,
+              _idx: idx
+            });
+          });
+        }
+      });
+    }
   }
   
-  // Shuffle
-  for (let i = allQ.length - 1; i > 0; i--) {
+  // Shuffle & take 20
+  for (let i = allPyq.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+    [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
   }
+  const dailyQs = allPyq.slice(0, 20);
   
-  const dailyQs = allQ.slice(0, 10);
-  
-  // Save as temporary chapter
-  window._dailyData = {
-    title: '🎲 Daily Challenge',
-    sectionA: { questions: dailyQs }
+  // Save cache
+  const cache = {
+    date: today,
+    questions: dailyQs,
+    ts: Date.now()
   };
-  
-  // Start custom quiz
-  startCustomQuiz('daily', dailyQs, '🎲 Daily Challenge');
-  
-  localStorage.setItem('studycare_last_daily', today);
-  saveDailyHistory(new Date().toDateString());
+  localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+  window._dailyData = cache;
+  console.log('✅ Daily Quiz generated:', dailyQs.length, 'questions for', today);
 }
 
-function saveDailyHistory(date) {
-  const hist = JSON.parse(localStorage.getItem('studycare_daily_history') || '[]');
-  if (!hist.includes(date)) {
-    hist.push(date);
-    if (hist.length > 60) hist.shift();
-    localStorage.setItem('studycare_daily_history', JSON.stringify(hist));
+// Start Daily Quiz (called by button click)
+function startDailyQuiz() {
+  console.log('🚀 startDailyQuiz called');
+  
+  // Ensure daily data is loaded
+  if (!window._dailyData) {
+    autoInitDailyQuiz();
   }
+  if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+    alert('Daily Quiz load nahi hua. Page reload karo.');
+    return;
+  }
+  
+  // Check if already completed today
+  const today = new Date().toDateString();
+  const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+  if (dailyHist[today]) {
+    if (!confirm('Aaj ka Daily Quiz complete ho chuka hai. Phir try karna chahte ho?')) return;
+  }
+  
+  // Start custom quiz
+  startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
+}
+
+// Save daily completion
+function markDailyComplete(score, total) {
+  const today = new Date().toDateString();
+  const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+  dailyHist[today] = { score, total, ts: Date.now() };
+  localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
 }
 
 // ══════════════════════════════════════════════════════════
@@ -5023,6 +5062,7 @@ window.submitCurrentSection = function() {
     clearInterval(timerInterval);
     
     // Save to history
+    if (window._customQuiz && window._customQuiz.type === 'daily') markDailyComplete(score, qs.length);
     saveHistory({
       chapter: window._customQuiz.title,
       chapterKey: currentChapter,
@@ -5190,6 +5230,29 @@ if (window._db && window._userId) {
     };
   });
 }
+
+// Auto-init daily quiz on page load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(autoInitDailyQuiz, 500));
+} else {
+  setTimeout(autoInitDailyQuiz, 500);
+}
+
+// Update Daily Quiz button — show status (done/pending)
+function updateDailyButton() {
+  const btn = document.getElementById('daily-btn');
+  if (!btn) return;
+  const today = new Date().toDateString();
+  const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+  if (dailyHist[today]) {
+    btn.innerHTML = '✅ Aaj ka Daily Done — ' + dailyHist[today].score + '/' + dailyHist[today].total + ' 🎲';
+    btn.style.background = 'linear-gradient(180deg,#34d399 0%,#10b981 50%,#059669 100%)';
+  } else {
+    btn.innerHTML = '🎲 Aaj ka Daily Quiz (20 Qs)';
+  }
+}
+setTimeout(updateDailyButton, 600);
+setTimeout(updateDailyButton, 2000);
 </script>
 
 <!-- Studycare AI Explanation Modal -->
