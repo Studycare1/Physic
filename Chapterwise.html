@@ -2192,7 +2192,9 @@ window.submitCurrentSection = function() {
   // Save history
   saveHistory({
     chapter: pyqData[currentChapter].title,
+    chapterKey: currentChapter,
     section: getTabLabel(tab),
+    tab: tab,
     pct: percentage,
     score: score,
     total: total,
@@ -3266,18 +3268,17 @@ function resumeHistory(idx) {
   const h = hist[idx];
   if (!h) return;
 
-  // Section label → tab key
+  // Prefer saved chapterKey + tab; fallback to title/section matching
   const sectionMap = {
     'Section A': 'sectionA',
     'Section B': 'sectionB',
     'Section C': 'sectionC',
     'AI Questions': 'ai'
   };
-  const tab = sectionMap[h.section] || 'sectionA';
+  let tab = h.tab || sectionMap[h.section] || 'sectionA';
+  let chKey = h.chapterKey || null;
 
-  // Chapter title → chapter key (search pyqData)
-  let chKey = null;
-  if (typeof pyqData !== 'undefined') {
+  if (!chKey && typeof pyqData !== 'undefined') {
     for (const k in pyqData) {
       if (pyqData[k].title === h.chapter) { chKey = k; break; }
     }
