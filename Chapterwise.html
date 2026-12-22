@@ -470,16 +470,87 @@ document.addEventListener('change', function(e) {
   }
 }, true);
 window._logVisit = function(name) {
-  if (!window._db) return;
+  if (!window._db || !navigator.onLine) {
+    window._queueOffline('studycare_physics/visits', { userId: window._userId, name: name || 'Anonymous', device: window._getDeviceInfo(), ts: Date.now(), dateStr: new Date().toLocaleString() });
+    return;
+  }
   const device = window._getDeviceInfo();
-  window._db.ref('studycare_physics/visits').push({ userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() });
-  window._db.ref('studycare_physics/users/' + window._userId).update({ name: name || 'Anonymous', device, lastVisit: Date.now() });
+  window._db.ref('studycare_physics/visits').push({ userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }).catch(() => window._queueOffline('studycare_physics/visits', { userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }));
+  window._db.ref('studycare_physics/users/' + window._userId).update({ name: name || 'Anonymous', device, lastVisit: Date.now() }).catch(() => {});
+};
+// === Offline Queue ===
+window._queueOffline = function(path, payload) {
+  const queue = JSON.parse(localStorage.getItem('studycare_pending') || '[]');
+  queue.push({ path, payload, queuedAt: Date.now() });
+  localStorage.setItem('studycare_pending', JSON.stringify(queue));
+  window._updateSyncBadge();
+};
+window._flushPendingSync = function() {
+  if (!window._db || !navigator.onLine) return;
+  const queue = JSON.parse(localStorage.getItem('studycare_pending') || '[]');
+  if (queue.length === 0) return;
+  let processed = 0;
+  let failed = [];
+  queue.forEach((item) => {
+    const payload = Object.assign({}, item.payload, { syncedAt: Date.now(), wasOffline: true });
+    window._db.ref(item.path).push(payload)
+      .then(() => {
+        processed++;
+        if (processed + failed.length === queue.length) {
+          localStorage.setItem('studycare_pending', JSON.stringify(failed));
+          window._updateSyncBadge();
+          if (processed > 0) window._showSyncToast('✅ ' + processed + ' offline test' + (processed > 1 ? 's' : '') + ' synced');
+        }
+      })
+      .catch(() => {
+        failed.push(item);
+        if (processed + failed.length === queue.length) {
+          localStorage.setItem('studycare_pending', JSON.stringify(failed));
+          window._updateSyncBadge();
+        }
+      });
+  });
+};
+window._updateSyncBadge = function() {
+  const queue = JSON.parse(localStorage.getItem('studycare_pending') || '[]');
+  let badge = document.getElementById('sync-badge');
+  if (queue.length === 0) {
+    if (badge) badge.remove();
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement('div');
+    badge.id = 'sync-badge';
+    badge.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:100;background:linear-gradient(180deg,#f59e0b,#d97706);color:white;padding:10px 16px;border-radius:999px;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;gap:6px';
+    document.body.appendChild(badge);
+    badge.onclick = () => window._flushPendingSync();
+  }
+  badge.innerHTML = '📴 ' + queue.length + ' pending sync <span style="font-size:10px;opacity:.85">(tap to sync)</span>';
+};
+window._showSyncToast = function(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:200;background:#0aa17a;color:white;padding:10px 20px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);animation:fadeInUp 0.3s ease';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.4s'; setTimeout(() => toast.remove(), 400); }, 3000);
 };
 window._logResult = function(payload) {
-  if (!window._db) return;
-  window._db.ref('studycare_physics/results').push(payload);
-  window._db.ref('studycare_physics/users/' + window._userId).update({ name: payload.name, device: payload.device, lastVisit: Date.now() });
+  if (!window._db || !navigator.onLine) {
+    window._queueOffline('studycare_physics/results', payload);
+    return;
+  }
+  window._db.ref('studycare_physics/results').push(payload)
+    .then(() => {
+      window._db.ref('studycare_physics/users/' + window._userId).update({ name: payload.name, device: payload.device, lastVisit: Date.now() }).catch(() => {});
+    })
+    .catch(() => {
+      window._queueOffline('studycare_physics/results', payload);
+    });
 };
+window.addEventListener('online', () => { window._flushPendingSync(); });
+window.addEventListener('offline', () => { window._updateSyncBadge(); });
+setTimeout(() => { window._updateSyncBadge(); if (navigator.onLine) window._flushPendingSync(); }, 1500);
+
 window.addEventListener('load', function() {
   const savedName = localStorage.getItem('studycare_username');
   window._logVisit(savedName || 'Anonymous');
