@@ -4604,13 +4604,7 @@ function autoInitDailyQuiz() {
 }
 
 // Start Daily Quiz (called by button click)
-function startDailyQuiz() {
-  console.log('🚀 startDailyQuiz called');
-  
-  // Ensure daily data is loaded
-  if (!window._dailyData) {
-    autoInitDailyQuiz();
-  }
+
   if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
     alert('Daily Quiz load nahi hua. Page reload karo.');
     return;
@@ -5255,6 +5249,194 @@ function closeAICoach() {
     modal.classList.add('hidden');
     modal.style.display = 'none';
   }
+}
+
+// ══════════════════════════════════════════════════════════
+// DAILY QUIZ — Ultra-robust version
+// ══════════════════════════════════════════════════════════
+
+function autoInitDailyQuiz() {
+  try {
+    const today = new Date().toDateString();
+    const cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null');
+    
+    if (cached && cached.date === today && cached.questions && cached.questions.length === 20) {
+      window._dailyData = cached;
+      return;
+    }
+    
+    const allPyq = [];
+    if (typeof pyqData !== 'undefined') {
+      for (const chKey in pyqData) {
+        const ch = pyqData[chKey];
+        ['sectionA','sectionB','sectionC'].forEach(sec => {
+          if (ch[sec] && ch[sec].questions) {
+            ch[sec].questions.forEach((q, idx) => {
+              if (!q || !q.q || !q.o) return;
+              allPyq.push({ q: q.q, o: q.o, a: q.a, e: q.e || '', _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx });
+            });
+          }
+        });
+      }
+    }
+    
+    for (let i = allPyq.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
+    }
+    const dailyQs = allPyq.slice(0, 20);
+    
+    const cache = { date: today, questions: dailyQs, ts: Date.now() };
+    localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+    window._dailyData = cache;
+    console.log('✅ Daily Quiz cached:', dailyQs.length, 'questions');
+  } catch(e) {
+    console.error('autoInitDailyQuiz error:', e);
+  }
+}
+
+
+    
+    if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+      alert('Daily Quiz load nahi hua. Page reload karo.');
+      return;
+    }
+    
+    // Check if already done
+    const today = new Date().toDateString();
+    const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+    if (dailyHist[today]) {
+      if (!confirm('Aaj ka Daily Quiz complete ho chuka hai. Phir try karna chahte ho?')) return;
+    }
+    
+    // Check name
+    if (!userName || userName === 'Anonymous') {
+      const saved = localStorage.getItem('studycare_username');
+      if (saved) {
+        userName = saved;
+      } else {
+        alert('Pehle apna naam enter karo!');
+        return;
+      }
+    }
+    
+    // Ensure startCustomQuiz exists
+    if (typeof startCustomQuiz !== 'function') {
+      alert('startCustomQuiz missing — page reload karo');
+      return;
+    }
+    
+    startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
+  } catch(e) {
+    console.error('startDailyQuiz error:', e);
+    alert('Daily Quiz error: ' + e.message);
+  }
+}
+
+function markDailyComplete(score, total) {
+  try {
+    const today = new Date().toDateString();
+    const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+    dailyHist[today] = { score, total, ts: Date.now() };
+    localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
+  } catch(e) {}
+}
+
+// ══════════════════════════════════════════════════════════
+// DAILY QUIZ — Ultra-robust version
+// ══════════════════════════════════════════════════════════
+
+function autoInitDailyQuiz() {
+  try {
+    const today = new Date().toDateString();
+    const cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null');
+    
+    if (cached && cached.date === today && cached.questions && cached.questions.length === 20) {
+      window._dailyData = cached;
+      return;
+    }
+    
+    const allPyq = [];
+    if (typeof pyqData !== 'undefined') {
+      for (const chKey in pyqData) {
+        const ch = pyqData[chKey];
+        ['sectionA','sectionB','sectionC'].forEach(sec => {
+          if (ch[sec] && ch[sec].questions) {
+            ch[sec].questions.forEach((q, idx) => {
+              if (!q || !q.q || !q.o) return;
+              allPyq.push({ q: q.q, o: q.o, a: q.a, e: q.e || '', _chKey: chKey, _chTitle: ch.title, _sec: sec, _idx: idx });
+            });
+          }
+        });
+      }
+    }
+    
+    for (let i = allPyq.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
+    }
+    const dailyQs = allPyq.slice(0, 20);
+    
+    const cache = { date: today, questions: dailyQs, ts: Date.now() };
+    localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+    window._dailyData = cache;
+    console.log('✅ Daily Quiz cached:', dailyQs.length, 'questions');
+  } catch(e) {
+    console.error('autoInitDailyQuiz error:', e);
+  }
+}
+
+function startDailyQuiz() {
+  console.log('🚀 startDailyQuiz called');
+  try {
+    // Ensure cache exists
+    if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+      autoInitDailyQuiz();
+    }
+    
+    if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+      alert('Daily Quiz load nahi hua. Page reload karo.');
+      return;
+    }
+    
+    // Check if already done
+    const today = new Date().toDateString();
+    const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+    if (dailyHist[today]) {
+      if (!confirm('Aaj ka Daily Quiz complete ho chuka hai. Phir try karna chahte ho?')) return;
+    }
+    
+    // Check name
+    if (!userName || userName === 'Anonymous') {
+      const saved = localStorage.getItem('studycare_username');
+      if (saved) {
+        userName = saved;
+      } else {
+        alert('Pehle apna naam enter karo!');
+        return;
+      }
+    }
+    
+    // Ensure startCustomQuiz exists
+    if (typeof startCustomQuiz !== 'function') {
+      alert('startCustomQuiz missing — page reload karo');
+      return;
+    }
+    
+    startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
+  } catch(e) {
+    console.error('startDailyQuiz error:', e);
+    alert('Daily Quiz error: ' + e.message);
+  }
+}
+
+function markDailyComplete(score, total) {
+  try {
+    const today = new Date().toDateString();
+    const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+    dailyHist[today] = { score, total, ts: Date.now() };
+    localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
+  } catch(e) {}
 }
 </script>
 
