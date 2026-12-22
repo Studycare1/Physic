@@ -2127,7 +2127,7 @@ tailwind.config = {
 </div>
 
 <!-- AI Coach Modal -->
-<div id="ai-coach-modal" class="hidden fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeAICoach()">
+<div id="ai-coach-modal" class="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)closeAICoach()" style="display:none;">
   <div class="card p-0 w-full max-w-lg" style="max-height:88vh;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
     <div style="background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;">
       <div>
@@ -5199,10 +5199,7 @@ function updateDailyButton() {
 setTimeout(updateDailyButton, 600);
 setTimeout(updateDailyButton, 2000);
 
-function openAICoach() {
-  try {
-    const modal = document.getElementById('ai-coach-modal');
-    if (!modal) { alert('AI modal not found'); return; }
+
     modal.classList.remove('hidden');
     modal.style.display = 'flex';
     renderAICoach();
@@ -5211,12 +5208,7 @@ function openAICoach() {
     alert('AI Coach error: ' + e.message);
   }
 }
-function closeAICoach() {
-  const modal = document.getElementById('ai-coach-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.style.display = 'none';
-  }
+
 }
 
 // ══════════════════════════════════════════════════════════
@@ -5410,10 +5402,7 @@ function markDailyComplete(score, total) {
 // ══════════════════════════════════════════════════
 // FIXED: Studycare AI Modal Open/Close
 // ══════════════════════════════════════════════════
-window.openAICoach = function() {
-  try {
-    const modal = document.getElementById('ai-coach-modal');
-    if (!modal) { alert('AI modal missing in HTML'); return; }
+
     modal.classList.remove('hidden');
     modal.style.display = 'flex';
     if (typeof renderAICoach === 'function') {
@@ -5427,12 +5416,7 @@ window.openAICoach = function() {
     alert('AI error: ' + e.message);
   }
 };
-window.closeAICoach = function() {
-  const modal = document.getElementById('ai-coach-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.style.display = 'none';
-  }
+
 };
 
 // ══════════════════════════════════════════════════
@@ -5767,18 +5751,9 @@ setTimeout(() => {
 // ══════════════════════════════════════════════════════════
 // FINAL ROBUST OVERRIDES — AI, Mistakes, Daily
 // ══════════════════════════════════════════════════════════
-window.openAICoach = function() {
-  try {
-    const modal = document.getElementById('ai-coach-modal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-    if (typeof renderAICoach === 'function') renderAICoach();
-  } catch(e) { console.error(e); }
+ catch(e) { console.error(e); }
 };
-window.closeAICoach = function() {
-  const modal = document.getElementById('ai-coach-modal');
-  if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
+
 };
 
 window.openMistakesReview = function() {
@@ -5908,6 +5883,47 @@ window.startDailyQuiz = function() {
 };
 
 setTimeout(() => { if (typeof autoInitDailyQuiz === 'function') autoInitDailyQuiz(); }, 600);
+
+// ══════════════════════════════════════════════════════════
+// BULLETPROOF AI COACH MODAL
+// ══════════════════════════════════════════════════════════
+window.openAICoach = function() {
+  console.log('🚀 openAICoach called');
+  try {
+    var modal = document.getElementById('ai-coach-modal');
+    if (!modal) { alert('AI modal element missing!'); return; }
+    // Force show — remove hidden, set inline display
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    modal.style.visibility = 'visible';
+    modal.style.opacity = '1';
+    console.log('✅ Modal shown. Classes:', modal.className);
+    // Render content
+    if (typeof window.renderAICoach === 'function') {
+      try {
+        window.renderAICoach();
+        console.log('✅ renderAICoach done');
+      } catch(re) {
+        console.error('❌ renderAICoach error:', re);
+        var box = document.getElementById('ai-coach-content');
+        if (box) box.innerHTML = '<div style="padding:20px;text-align:center;color:#b91c1c;font-weight:800;">⚠️ AI content load error: ' + re.message + '</div>';
+      }
+    } else {
+      console.warn('⚠️ renderAICoach not defined');
+    }
+  } catch(e) {
+    console.error('❌ openAICoach error:', e);
+    alert('AI Coach error: ' + e.message);
+  }
+};
+
+window.closeAICoach = function() {
+  var modal = document.getElementById('ai-coach-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.style.display = 'none';
+  }
+};
 </script>
 
 <!-- Studycare AI Explanation Modal -->
