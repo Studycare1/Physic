@@ -806,14 +806,7 @@ function refreshLeaderboard() {
 }
 
 // === Start ===
-try {
-  console.log('Starting render...');
-  render();
-  console.log('Render complete!');
-} catch(e) {
-  console.error('RENDER CRASH:', e);
-  document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#e0344d;color:#fff;padding:16px;font-size:13px;font-family:monospace">RENDER CRASH: ' + e.message + '<br><br>' + (e.stack || '').replace(/\n/g,'<br>') + '</div>');
-}
+render();
 
 function exportCSV() {
   const results = _usersData.results || {};
@@ -985,20 +978,5 @@ function esc(s) {
   </div>
 </div>
 
-
-<script>
-window.onerror = function(msg, src, line, col, err) {
-  var div = document.createElement('div');
-  div.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#e0344d;color:#fff;padding:16px;font-size:13px;font-family:monospace;word-break:break-all';
-  div.textContent = 'JS ERROR: ' + msg + ' @ ' + src + ':' + line + ':' + col + ' | ' + (err && err.stack || '');
-  document.body.appendChild(div);
-};
-window.addEventListener('unhandledrejection', function(e) {
-  var div = document.createElement('div');
-  div.style.cssText = 'position:fixed;top:80px;left:0;right:0;z-index:99999;background:#f59e0b;color:#fff;padding:16px;font-size:13px;font-family:monospace;word-break:break-all';
-  div.textContent = 'PROMISE ERROR: ' + (e.reason && e.reason.message || e.reason);
-  document.body.appendChild(div);
-});
-</script>
 </body>
 </html>
