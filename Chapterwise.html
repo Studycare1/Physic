@@ -4546,6 +4546,7 @@ function setUserReaction(msgId, emoji) {
 // FEATURE 2: Daily Quiz / Random Challenge
 // ══════════════════════════════════════════════════════════
 function startDailyQuiz() {
+  console.log('🚀 startDailyQuiz called');
   // Check if already done today
   const lastDaily = localStorage.getItem('studycare_last_daily');
   const today = new Date().toDateString();
@@ -4600,6 +4601,7 @@ function saveDailyHistory(date) {
 // FEATURE 17: Mock Test Full Paper (30 random Qs)
 // ══════════════════════════════════════════════════════════
 function startMockTest() {
+  console.log('🚀 startMockTest called');
   if (!confirm('📝 Mock Test — 70 questions (70% PYQ + 30% AI)\nTime: 35 minutes\nMax attempt: 35 questions\n\n36th pe click karte hi auto-submit ho jayega.\n\nStart?')) return;
   
   // Gather all PYQ questions from all chapters
@@ -4684,72 +4686,95 @@ function checkMockAttemptLimit() {
 
 
 function startCustomQuiz(type, questions, title) {
-  // Name check
-  const nameInput = document.getElementById('username');
-  if (!userName || userName === 'Anonymous') {
-    const saved = localStorage.getItem('studycare_username');
-    if (saved) {
-      userName = saved;
-    } else {
-      alert('Pehle apna naam enter karo!');
-      if (nameInput) nameInput.focus();
-      return;
+  console.log('🚀 startCustomQuiz called:', type, questions.length, title);
+  try {
+    // Name check — fallback to saved
+    if (!userName || userName === 'Anonymous') {
+      const saved = localStorage.getItem('studycare_username');
+      if (saved) {
+        userName = saved;
+      } else {
+        alert('Pehle apna naam enter karo!');
+        return;
+      }
     }
+    console.log('✅ Name OK:', userName);
+    
+    // Setup custom quiz
+    window._customQuiz = {
+      type: type,
+      title: title,
+      questions: questions,
+      answers: new Array(questions.length).fill(null),
+      submitted: false,
+      timeLeft: questions.length * 30
+    };
+    
+    // Save original getSectionQuestions ONLY if not already saved
+    if (!window._customQuizOrigGet) {
+      window._customQuizOrigGet = getSectionQuestions;
+    }
+    
+    // Safe override
+    getSectionQuestions = function(tab) {
+      if (window._customQuiz && tab === 'sectionA') return window._customQuiz.questions;
+      if (tab === 'sectionB' || tab === 'sectionC' || tab === 'ai') return [];
+      return window._customQuizOrigGet(tab);
+    };
+    console.log('✅ getSectionQuestions overridden');
+    
+    // Hide homepage, show quiz
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    document.body.classList.add('quiz-active');
+    console.log('✅ Screens toggled');
+    
+    // State
+    currentChapter = '_custom_' + type;
+    currentTab = 'sectionA';
+    userAnswers = { sectionA: new Array(questions.length).fill(null), sectionB: [], sectionC: [], ai: [] };
+    timeLeft = { sectionA: questions.length * 30, sectionB: 0, sectionC: 0, ai: 0 };
+    tabDone = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+    sectionSubmitted = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+    sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
+    console.log('✅ State set');
+    
+    // Tabs visibility
+    ['sectionB','sectionC','ai'].forEach(t => {
+      const el = document.getElementById('tab-' + t);
+      if (el) el.style.display = 'none';
+    });
+    const tabA = document.getElementById('tab-sectionA');
+    if (tabA) { tabA.style.display = ''; tabA.classList.add('active'); }
+    console.log('✅ Tabs updated');
+    
+    // Header
+    const titleEl = document.getElementById('current-chapter-title');
+    if (titleEl) titleEl.innerText = title;
+    const cntEl = document.getElementById('cnt-sectionA');
+    if (cntEl) cntEl.innerText = questions.length;
+    console.log('✅ Header set');
+    
+    // Render
+    console.log('🚀 Calling renderQuestions...');
+    renderQuestions();
+    console.log('✅ renderQuestions done');
+    
+    console.log('🚀 Calling startTabTimer...');
+    startTabTimer();
+    console.log('✅ startTabTimer done');
+    
+    // Scroll top
+    const qsEl = document.getElementById('quiz-screen');
+    if (qsEl) qsEl.scrollTop = 0;
+    console.log('✅ startCustomQuiz complete!');
+  } catch(e) {
+    console.error('❌ startCustomQuiz ERROR:', e);
+    alert('Error: ' + e.message + '\n\nStack: ' + (e.stack || '').substring(0, 300));
   }
-  
-  // Set up virtual chapter
-  window._customQuiz = {
-    type: type,
-    title: title,
-    questions: questions,
-    answers: new Array(questions.length).fill(null),
-    submitted: false,
-    timeLeft: questions.length * 30
-  };
-  
-  // Hide homepage, show quiz
-  document.getElementById('start-screen').classList.add('hidden');
-  document.getElementById('quiz-screen').classList.remove('hidden');
-  document.body.classList.add('quiz-active');
-  
-  // Override getSectionQuestions temporarily
-  const origGet = getSectionQuestions;
-  window._customQuizOrigGet = origGet;
-  getSectionQuestions = function(tab) {
-    if (tab === 'sectionA' && window._customQuiz) return window._customQuiz.questions;
-    return origGet(tab);
-  };
-  
-  // Set state
-  currentChapter = '_custom_' + type;
-  currentTab = 'sectionA';
-  userAnswers = { sectionA: window._customQuiz.answers, sectionB: [], sectionC: [], ai: [] };
-  timeLeft = { sectionA: window._customQuiz.timeLeft, sectionB: 0, sectionC: 0, ai: 0 };
-  tabDone = { sectionA: false, sectionB: true, sectionC: true, ai: true };
-  sectionSubmitted = { sectionA: false, sectionB: true, sectionC: true, ai: true };
-  sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
-  
-  // Hide section tabs except A
-  ['sectionB','sectionC','ai'].forEach(t => {
-    const el = document.getElementById('tab-' + t);
-    if (el) el.style.display = 'none';
-  });
-  
-  // Update header
-  document.getElementById('current-chapter-title').innerText = title;
-  document.getElementById('cnt-sectionA').innerText = questions.length;
-  
-  renderQuestions();
-  startTabTimer();
-  
-  // Scroll top
-  const qs = document.getElementById('quiz-screen');
-  if (qs) qs.scrollTop = 0;
 }
 
-// ══════════════════════════════════════════════════════════
-// FEATURE 8: Wrong Answers Review + Spaced Repetition
-// ══════════════════════════════════════════════════════════
+
 function openMistakesReview() {
   const mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
   if (mistakes.length === 0) {
