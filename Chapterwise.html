@@ -2113,6 +2113,8 @@ tailwind.config = {
     box-shadow: 0 2px 4px rgba(16,185,129,.35);
   }
 
+
+  .feature-row .feature-btn.mistakes { grid-column: 1 / -1; }
 </style>
 </head>
 <body class="pb-24">
@@ -2164,6 +2166,7 @@ tailwind.config = {
 <div class="max-w-3xl mx-auto px-4" style="margin-top:8px;" id="feature-row">
   <div class="feature-row">
     <button class="feature-btn daily" onclick="startDailyQuiz()" id="daily-btn">🎲 Aaj ka Daily Quiz</button>
+    <button class="feature-btn mock" onclick="startMockTest()" id="mock-btn">📝 Mock Test (70 Qs)</button>
     <button class="feature-btn mistakes" onclick="openMistakesReview()">⚠️ My Mistakes</button>
   </div>
 </div>
@@ -6613,6 +6616,83 @@ window.aiQuickAction = function(type) {
       return r;
     };
   }
+})();
+
+// ══════════════════════════════════════════════════════════
+// MOCK TEST BUTTON + MOCK HISTORY (always visible + save)
+// ══════════════════════════════════════════════════════════
+(function() {
+  window.renderMockHistory = function() {
+    var card = document.getElementById('mock-history-card');
+    var list = document.getElementById('mock-history-list');
+    if (!card || !list) return;
+
+    card.style.display = 'block';
+    var hist = [];
+    try { hist = JSON.parse(localStorage.getItem('studycare_mock_history') || '[]'); } catch(_) {}
+    if (!Array.isArray(hist)) hist = [];
+
+    if (hist.length === 0) {
+      list.innerHTML = '<div style="text-align:center;padding:14px 10px;background:linear-gradient(145deg,#f0f9ff,#e0f2fe);border:1.5px dashed #7dd3fc;border-radius:12px;">'
+        + '<div style="font-size:12px;font-weight:800;color:#0369a1;margin-bottom:8px;">Abhi tak koi Mock Test nahi diya</div>'
+        + '<button onclick="startMockTest()" style="padding:9px 16px;border-radius:12px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 2px 0 #047857;">📝 Start Mock Test (70 Qs)</button>'
+        + '</div>';
+      return;
+    }
+
+    list.innerHTML = hist.slice().reverse().map(function(e, revIdx) {
+      var realIdx = hist.length - 1 - revIdx;
+      var pct = e.total > 0 ? Math.round((e.score / e.total) * 100) : 0;
+      var dateShort = '';
+      try { dateShort = new Date(e.ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch(_) {}
+      var qCount = (e.questions && e.questions.length) ? e.questions.length : e.total;
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:linear-gradient(145deg,#e0f2fe,#bae6fd);border:1.5px solid #7dd3fc;border-radius:12px;margin-bottom:6px;">'
+        + '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:12px;color:#0369a1;">' + esc(dateShort) + '</div>'
+        + '<div style="font-size:11px;font-weight:700;color:#075985;">Score: ' + e.score + '/' + e.total + ' (' + pct + '%) · ' + qCount + ' Qs</div></div>'
+        + '<button onclick="reattemptMock(' + realIdx + ')" style="padding:6px 12px;border-radius:10px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:11px;cursor:pointer;white-space:nowrap;margin-left:8px;box-shadow:0 2px 0 #047857;">🔁 Reattempt</button></div>';
+    }).join('');
+  };
+
+  // Reliable save with dedupe
+  window.saveMockHistory = function(score, total, questions) {
+    try {
+      var hist = JSON.parse(localStorage.getItem('studycare_mock_history') || '[]');
+      if (!Array.isArray(hist)) hist = [];
+      var now = Date.now();
+      var last = hist[hist.length - 1];
+      if (last && last.score === score && last.total === total && (now - (last.ts || 0) < 3000)) return;
+      hist.push({ ts: now, score: score, total: total, questions: (questions || []).slice(0, 80) });
+      if (hist.length > 10) hist = hist.slice(-10);
+      localStorage.setItem('studycare_mock_history', JSON.stringify(hist));
+      window.renderMockHistory();
+    } catch(e) { console.error('saveMockHistory:', e); }
+  };
+
+  // Hook result renderer once
+  if (!window.__mockHistHooked && typeof window.renderDetailedCustomResult === 'function') {
+    window.__mockHistHooked = true;
+    var _origRDCR = window.renderDetailedCustomResult;
+    window.renderDetailedCustomResult = function(qs, details, score, correct, wrong, skipped, percentage, title) {
+      try {
+        if (window._customQuiz && (window._customQuiz.type === 'mock' || window._customQuiz.type === 'mock_reattempt')) {
+          window.saveMockHistory(score, qs.length, qs);
+        }
+      } catch(e) {}
+      return _origRDCR.apply(this, arguments);
+    };
+  }
+
+  function renderAllHist() {
+    try { if (typeof window.renderDailyHistory === 'function') window.renderDailyHistory(); } catch(e) {}
+    try { if (typeof window.renderMockHistory === 'function') window.renderMockHistory(); } catch(e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(renderAllHist, 1000); });
+  } else {
+    setTimeout(renderAllHist, 1000);
+  }
+  window.addEventListener('load', function(){ setTimeout(renderAllHist, 1600); });
+  setTimeout(renderAllHist, 2500);
 })();
 </script>
 
