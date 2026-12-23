@@ -2925,8 +2925,8 @@ tailwind.config = {
 <!-- Confetti canvas -->
 <canvas id="confetti-canvas"></canvas>
 
-<script src="questions.js?v=1798030470"></script>
-<script src="ai_questions.js?v=1798030470"></script>
+<script src="questions.js?v=1798031009"></script>
+<script src="ai_questions.js?v=1798031009"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -6511,24 +6511,24 @@ window.addEventListener('load', function() {
         'dailyData': window._dailyData && window._dailyData.questions ? window._dailyData.questions.length + ' Qs' : 'NONE',
         'pyqData': typeof pyqData !== 'undefined' ? Object.keys(pyqData).length + ' chapters' : 'MISSING',
         'aiData': typeof aiData !== 'undefined' ? 'loaded' : 'MISSING',
-      };
-      const box = document.createElement('div');
-      box.id = 'debug-info-box';
-      box.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:#0f172a;color:#fff;padding:14px;border-radius:12px;font-family:monospace;font-size:12px;z-index:999999;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.5);border:2px solid #10b981;';
-      let html = '<div style="font-weight:900;color:#10b981;margin-bottom:8px;">🔍 DEBUG INFO (tap to close)</div>';
-      for (const [k, v] of Object.entries(info)) {
-        const ok = v !== 'undefined' && v !== 'NONE' && v !== 'MISSING';
-        const color = ok ? '#10b981' : '#ef4444';
-        html += '<div style="color:' + color + ';">' + k + ': <b>' + v + '</b></div>';
-      }
-      box.innerHTML = html;
-      box.onclick = () => box.remove();
-      document.body.appendChild(box);
-    } catch(e) {
-      const box = document.createElement('div');
-      box.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:#fee2e2;color:#991b1b;padding:14px;border-radius:12px;font-family:monospace;font-size:12px;z-index:999999;';
-      box.innerHTML = '❌ DEBUG ERROR: ' + e.message;
-      document.body.appendChild(box);
+      };// MUTED: 
+// MUTED:       const box = document.createElement('div');
+// MUTED:       box.id = 'debug-info-box';
+// MUTED:       box.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:#0f172a;color:#fff;padding:14px;border-radius:12px;font-family:monospace;font-size:12px;z-index:999999;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.5);border:2px solid #10b981;';
+// MUTED:       let html = '<div style="font-weight:900;color:#10b981;margin-bottom:8px;">🔍 DEBUG INFO (tap to close)</div>';
+// MUTED:       for (const [k, v] of Object.entries(info)) {
+// MUTED:         const ok = v !== 'undefined' && v !== 'NONE' && v !== 'MISSING';
+// MUTED:         const color = ok ? '#10b981' : '#ef4444';
+// MUTED:         html += '<div style="color:' + color + ';">' + k + ': <b>' + v + '</b></div>';
+// MUTED:       }
+// MUTED:       box.innerHTML = html;
+// MUTED:       box.onclick = () => box.remove();
+// MUTED:       document.body.appendChild(box);
+    } catch(e) {// MUTED: 
+// MUTED:       const box = document.createElement('div');
+// MUTED:       box.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:#fee2e2;color:#991b1b;padding:14px;border-radius:12px;font-family:monospace;font-size:12px;z-index:999999;';
+// MUTED:       box.innerHTML = '❌ DEBUG ERROR: ' + e.message;
+// MUTED:       document.body.appendChild(box);
     }
   }, 2000);
 });
