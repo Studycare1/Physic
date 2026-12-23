@@ -6212,6 +6212,203 @@ window.aiQuickAction = function(type) {
     console.error('aiQuickAction error:', e);
   }
 };
+
+// ══════════════════════════════════════════════════════════
+// FIX: My Mistakes — 3D option cards (full text)
+// ══════════════════════════════════════════════════════════
+(function() {
+  var _qLookup = null;
+  function buildLookup() {
+    if (_qLookup) return _qLookup;
+    _qLookup = {};
+    try {
+      if (typeof pyqData !== 'undefined' && pyqData) {
+        for (var chKey in pyqData) {
+          var ch = pyqData[chKey];
+          if (!ch) continue;
+          ['sectionA','sectionB','sectionC'].forEach(function(sec){
+            if (ch[sec] && Array.isArray(ch[sec].questions)) {
+              ch[sec].questions.forEach(function(q){
+                if (q && q.q) {
+                  _qLookup[q.q.trim()] = { o: q.o, e: q.e || '', chTitle: ch.title || chKey };
+                }
+              });
+            }
+          });
+        }
+      }
+    } catch(e) { console.error('lookup error:', e); }
+    return _qLookup;
+  }
+
+  function lookupOptions(m) {
+    if (Array.isArray(m.o) && m.o.length === 4) return m;
+    var lookup = buildLookup();
+    var key = (m.q || '').trim();
+    if (lookup[key]) return Object.assign({}, m, lookup[key]);
+    return m;
+  }
+
+  var LETTERS = ['A','B','C','D'];
+
+  function renderOptions(m) {
+    var opts = Array.isArray(m.o) ? m.o : [];
+    if (opts.length === 0) {
+      return '<div style="padding:10px 12px;border-radius:12px;background:#fef3c7;color:#78350f;font-size:12px;font-weight:700;border:1px solid #fde68a;margin-bottom:8px;">⚠️ Options details available nahi hain — concept dobara revise karo.</div>';
+    }
+    var html = '';
+    opts.forEach(function(opt, i) {
+      var L = LETTERS[i];
+      var isCorrect = (L === m.corr);
+      var isUserWrong = (L === m.sel && L !== m.corr);
+      var bg = 'linear-gradient(145deg,#ffffff 0%,#f6f9ff 100%)';
+      var border = '#e5edff';
+      var dotBg = 'linear-gradient(180deg,#ffffff,#eaf1ff)';
+      var dotBorder = '#c7d6ff';
+      var letterBg = 'linear-gradient(180deg,#eaf1ff,#d7e4ff)';
+      var letterColor = '#1e40af';
+      var letterBorder = '#b9ccff';
+      var textColor = '#0f172a';
+      var badge = '';
+      var shadow = 'inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -8px rgba(59,130,246,.28), 0 2px 0 rgba(59,130,246,.08)';
+      var dotInner = '';
+      if (isCorrect) {
+        bg = 'linear-gradient(145deg,#e9fbf3 0%,#c9f5e1 100%)';
+        border = '#10b981';
+        dotBg = 'linear-gradient(180deg,#34d399,#059669)';
+        dotBorder = '#047857';
+        letterBg = 'linear-gradient(180deg,#34d399,#059669)';
+        letterColor = '#fff';
+        letterBorder = '#047857';
+        textColor = '#064e3b';
+        badge = '<span style="margin-left:auto;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:900;background:linear-gradient(180deg,#34d399,#059669);color:#fff;white-space:nowrap;">✓ Correct</span>';
+        shadow = 'inset 0 1px 0 #fff, 0 6px 16px -6px rgba(16,185,129,.45)';
+        dotInner = '<span style="position:absolute;inset:6px;border-radius:50%;background:#fff;"></span>';
+      } else if (isUserWrong) {
+        bg = 'linear-gradient(145deg,#fff1f2 0%,#ffe0e3 100%)';
+        border = '#e0344d';
+        dotBg = 'linear-gradient(180deg,#f87171,#dc2626)';
+        dotBorder = '#b91c1c';
+        letterBg = 'linear-gradient(180deg,#f87171,#dc2626)';
+        letterColor = '#fff';
+        letterBorder = '#b91c1c';
+        textColor = '#7f1d1d';
+        badge = '<span style="margin-left:auto;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:900;background:linear-gradient(180deg,#f87171,#dc2626);color:#fff;white-space:nowrap;">✗ Your Answer</span>';
+        shadow = 'inset 0 1px 0 #fff, 0 6px 16px -6px rgba(224,52,77,.45)';
+        dotInner = '<span style="position:absolute;inset:6px;border-radius:50%;background:#fff;"></span>';
+      }
+      html += '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:' + bg + ';border:1.5px solid ' + border + ';box-shadow:' + shadow + ';margin-bottom:8px;">'
+        + '<span style="flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:' + dotBg + ';border:2px solid ' + dotBorder + ';position:relative;box-sizing:border-box;">' + dotInner + '</span>'
+        + '<span style="flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:' + letterColor + ';background:' + letterBg + ';border:1px solid ' + letterBorder + ';box-sizing:border-box;">' + L + '</span>'
+        + '<span style="flex:1 1 auto;min-width:0;font-size:14px;line-height:1.45;color:' + textColor + ';font-weight:' + (isCorrect || isUserWrong ? '800' : '600') + ';">' + esc(opt) + '</span>'
+        + badge
+        + '</div>';
+    });
+    return html;
+  }
+
+  window.openMistakesReview = function() {
+    try {
+      var mistakes = JSON.parse(localStorage.getItem('studycare_mistakes') || '[]');
+      if (mistakes.length === 0) {
+        alert('Abhi tak koi mistake record nahi hui. Pehle ek test submit karo!');
+        return;
+      }
+      var modal = document.getElementById('notes-list-modal');
+      if (!modal) { alert('Mistakes modal missing'); return; }
+      var content = document.getElementById('notes-list-content');
+      var titleEl = modal.querySelector('h3');
+      if (titleEl) titleEl.innerText = '⚠️ My Mistakes — Full Review';
+
+      // Dedupe: prefer entry WITH options
+      var seen = {};
+      var unique = [];
+      mistakes.slice().reverse().forEach(function(m) {
+        var k = (m.q || '').trim();
+        if (!k) return;
+        var hasOpts = Array.isArray(m.o) && m.o.length === 4;
+        if (!seen[k]) {
+          seen[k] = m;
+          unique.push(m);
+        } else if (hasOpts) {
+          var existing = seen[k];
+          if (!(Array.isArray(existing.o) && existing.o.length === 4)) {
+            seen[k] = m;
+            var idx = unique.indexOf(existing);
+            if (idx >= 0) unique[idx] = m;
+          }
+        }
+      });
+
+      if (unique.length === 0) {
+        content.innerHTML = '<div style="text-align:center;padding:30px;color:#64748b;font-weight:700;">No mistakes found.</div>';
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+        return;
+      }
+
+      var html = '';
+      unique.forEach(function(m, idx) {
+        m = lookupOptions(m);
+        var opts = Array.isArray(m.o) ? m.o : [];
+        var corrIdx = LETTERS.indexOf(m.corr);
+        var selIdx = LETTERS.indexOf(m.sel);
+        var corrText = corrIdx >= 0 && opts[corrIdx] ? opts[corrIdx] : '';
+        var selText = selIdx >= 0 && opts[selIdx] ? opts[selIdx] : '';
+
+        var optsHtml = renderOptions(m);
+
+        var summary = '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;font-weight:800;">'
+          + '<span style="padding:6px 12px;border-radius:10px;background:#fff1f2;color:#b91c1c;border:1px solid #fecaca;">❌ Aapka: ' + esc(m.sel || '—') + (selText ? ' — ' + esc(selText) : '') + '</span>'
+          + '<span style="padding:6px 12px;border-radius:10px;background:#e9fbf3;color:#065f46;border:1px solid #a7f3d0;">✅ Sahi: ' + esc(m.corr || '—') + (corrText ? ' — ' + esc(corrText) : '') + '</span>'
+          + '</div>';
+
+        var exp = '';
+        if (m.e && String(m.e).trim().length) {
+          exp = '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(145deg,#ede9fe,#ddd6fe);border-left:4px solid #7c3aed;">'
+            + '<div style="font-size:11px;font-weight:900;color:#5b21b6;margin-bottom:3px;">🤖 Studycare AI Explanation</div>'
+            + '<div style="font-size:12.5px;color:#4c1d95;font-weight:600;line-height:1.5;">' + esc(m.e) + '</div>'
+            + '</div>';
+        }
+
+        var chTitle = m.chTitle || '';
+        if (!chTitle && m.ch && typeof pyqData !== 'undefined' && pyqData[m.ch]) {
+          chTitle = pyqData[m.ch].title;
+        }
+
+        html += '<div style="background:linear-gradient(145deg,#ffffff,#f4f8ff);border:1.5px solid #c7d8ff;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 8px 18px -10px rgba(37,99,235,.3);">'
+          + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">'
+          + '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:10px;font-size:11px;font-weight:900;background:linear-gradient(180deg,#4f9dff,#2563eb);color:#fff;box-shadow:0 2px 6px rgba(37,99,235,.35);">Q' + (idx + 1) + '</span>'
+          + (chTitle ? '<span style="font-size:11px;font-weight:800;color:#6366f1;">' + esc(chTitle) + '</span>' : '')
+          + '</div>'
+          + '<div style="font-weight:800;font-size:14px;color:#0f172a;line-height:1.5;margin-bottom:10px;">📝 ' + esc(m.q) + '</div>'
+          + optsHtml
+          + summary
+          + exp
+          + '</div>';
+      });
+
+      content.innerHTML = html;
+      window._mistakesUnique = unique;
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    } catch(e) {
+      console.error('openMistakesReview error:', e);
+      alert('Mistakes error: ' + e.message);
+    }
+  };
+
+  // aiQuickAction('mistakes') → open same 3D modal
+  var _origAQA = window.aiQuickAction;
+  window.aiQuickAction = function(type) {
+    if (type === 'mistakes') {
+      if (typeof window.closeAICoach === 'function') window.closeAICoach();
+      setTimeout(function() { window.openMistakesReview(); }, 100);
+      return;
+    }
+    if (_origAQA) return _origAQA.apply(this, arguments);
+  };
+})();
 </script>
 
 <!-- Studycare AI Explanation Modal -->
