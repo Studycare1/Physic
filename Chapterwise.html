@@ -2545,6 +2545,146 @@ tailwind.config = {
     box-shadow: inset 0 1px 0 #fff, 0 2px 0 #94a3b8;
   }
 
+
+  /* ══════════════════════════════════════════════════════════
+     WHATSAPP ULTRA UPGRADE: Wallpapers, Ticks, Audio, Groups
+     ══════════════════════════════════════════════════════════ */
+  .wa-wall-0 {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,.4), transparent 40%),
+      linear-gradient(180deg, #c9dcff 0%, #b6d0ff 55%, #c7dcff 100%) !important;
+  }
+  .wa-wall-1 {
+    background-color: #0b141a !important;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232a3942' stroke-width='1.2'%3E%3Cpath d='M10 10h8v8h-8zM30 25a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM45 45l6 6M12 45l6-6M40 12h10v6H40z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  }
+  .wa-wall-2 {
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 50%, #f6d5f7 100%) !important;
+  }
+  .wa-wall-3 {
+    background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 50%, #311042 100%) !important;
+  }
+  .wa-wall-4 {
+    background: linear-gradient(145deg, #fde68a 0%, #fca5a5 45%, #c084fc 100%) !important;
+  }
+  .wa-wall-5 {
+    background: linear-gradient(145deg, #d1fae5 0%, #6ee7b7 45%, #3b82f6 100%) !important;
+  }
+
+  /* Blue double tick */
+  .wa-tick { display:inline-block; font-size:12px; color:#64748b; font-weight:900; letter-spacing:-3px; padding-right:4px; margin-left:3px; vertical-align:middle; }
+  .wa-tick-read { color:#38bdf8 !important; text-shadow:0 0 6px rgba(56,189,248,.7); }
+
+  /* Chat Header Tabs */
+  .wa-top-tabs {
+    display: flex; gap: 6px; padding: 8px 14px 10px;
+    background: rgba(255,255,255,.18);
+  }
+  .wa-top-tab {
+    flex: 1; padding: 8px 10px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.55);
+    background: rgba(255,255,255,.35); color: #1e3a8a; font-weight: 900; font-size: 12px;
+    cursor: pointer; text-align: center; box-shadow: inset 0 1px 0 #fff;
+  }
+  .wa-top-tab.active {
+    background: linear-gradient(180deg, #4f9dff, #2563eb); color: #fff; border-color: #1d4ed8;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 3px 8px rgba(37,99,235,.4);
+  }
+
+  /* Glassmorphism messages */
+  .chat-bubble-user {
+    background: linear-gradient(145deg, rgba(255,208,227,.92), rgba(248,168,202,.88)) !important;
+    backdrop-filter: blur(10px);
+  }
+  .chat-bubble-admin {
+    background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(232,238,255,.85)) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Audio recorder bar */
+  #wa-audio-bar {
+    display: none; align-items: center; gap: 10px;
+    padding: 10px 14px; background: linear-gradient(180deg,#fff5f5,#fee2e2);
+    border-top: 2px solid #fca5a5;
+  }
+  .wa-rec-dot {
+    width: 14px; height: 14px; border-radius: 50%; background: #ef4444;
+    animation: waPulse 1s infinite;
+  }
+  @keyframes waPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.35);opacity:.5} }
+  .wa-audio-bubble {
+    display: flex; align-items: center; gap: 8px;
+    min-width: 190px; padding: 6px 10px; border-radius: 14px;
+    background: rgba(0,0,0,.08);
+  }
+  .wa-audio-play {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: linear-gradient(180deg,#8b5cf6,#6d28d9); color: #fff; font-weight: 900;
+    font-size: 14px; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(109,40,217,.4);
+  }
+  .wa-audio-wave {
+    flex: 1; height: 22px; display: flex; align-items: center; gap: 2px;
+  }
+  .wa-audio-wave span {
+    width: 3px; border-radius: 99px; background: currentColor; opacity: .55;
+  }
+  .wa-audio-time { font-size: 11px; font-weight: 800; opacity: .85; min-width: 30px; text-align: right; }
+
+  /* Group cards */
+  .wa-group-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border-radius: 18px; margin-bottom: 10px;
+    background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(235,243,255,.88));
+    border: 1.5px solid #c7d8ff; cursor: pointer;
+    box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(37,99,235,.15);
+  }
+  .wa-group-avatar {
+    width: 48px; height: 48px; border-radius: 16px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: #fff; font-weight: 900;
+    background: linear-gradient(145deg, #60a5fa, #3b82f6);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 3px 8px rgba(37,99,235,.35);
+  }
+  .wa-group-avatar.g1 { background: linear-gradient(145deg,#34d399,#059669); }
+  .wa-group-avatar.g2 { background: linear-gradient(145deg,#a855f7,#6d28d9); }
+  .wa-group-avatar.g3 { background: linear-gradient(145deg,#f59e0b,#d97706); }
+  .wa-group-avatar.g4 { background: linear-gradient(145deg,#ec4899,#be185d); }
+
+  /* Group modal */
+  #wa-group-create-modal, #wa-wallpaper-modal, #wa-join-prompt {
+    position: fixed; inset: 0; z-index: 999999;
+    background: rgba(10,16,35,.68); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .wa-modal-box {
+    width: 100%; max-width: 400px;
+    background: linear-gradient(145deg,#ffffff,#eef5ff);
+    border: 2px solid #c7d8ff; border-radius: 24px;
+    padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  }
+  .wa-input {
+    width: 100%; padding: 12px 14px; border-radius: 14px;
+    border: 2px solid #d0dfff; background: #fff; color: #0f172a;
+    font-weight: 700; font-size: 14px; outline: none; box-sizing: border-box;
+  }
+  .wa-btn-primary {
+    width: 100%; padding: 13px; border-radius: 14px; border: none;
+    background: linear-gradient(180deg,#34d399,#059669); color: #fff;
+    font-weight: 900; font-size: 14px; cursor: pointer;
+    box-shadow: 0 3px 0 #047857, 0 8px 18px rgba(16,185,129,.4);
+  }
+  .wa-btn-sec {
+    width: 100%; padding: 11px; border-radius: 14px; border: 1.5px solid #cbd5e1;
+    background: linear-gradient(180deg,#f8fafc,#e2e8f0); color: #475569;
+    font-weight: 900; font-size: 13px; cursor: pointer; margin-top: 8px;
+  }
+  .wa-wall-swatch {
+    height: 54px; border-radius: 14px; cursor: pointer;
+    border: 3px solid transparent; position: relative;
+  }
+  .wa-wall-swatch.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.3); }
+
 </style>
 </head>
 <body class="pb-24">
@@ -7795,6 +7935,632 @@ window.aiQuickAction = function(type) {
   } else {
     setTimeout(bindBubbleTap, 500);
   }
+})();
+
+// ══════════════════════════════════════════════════════════
+// WHATSAPP ULTRA UPGRADE: Ticks, Wallpapers, Audio, Groups
+// ══════════════════════════════════════════════════════════
+(function() {
+  window._waCurrentMode = 'admin'; // 'admin' | 'groups' | 'groupchat'
+  window._waCurrentGroupId = null;
+  window._waWallIndex = parseInt(localStorage.getItem('studycare_wallpaper') || '0', 10);
+  if (isNaN(window._waWallIndex) || window._waWallIndex < 0 || window._waWallIndex > 5) window._waWallIndex = 0;
+  window._waMsgCache = window._waMsgCache || {};
+  window._waDeletedForMe = window._waDeletedForMe || [];
+
+  // Apply wallpaper class
+  window.applyWaWallpaper = function() {
+    var box = document.getElementById('user-chat-messages');
+    if (!box) return;
+    for (var i = 0; i <= 5; i++) box.classList.remove('wa-wall-' + i);
+    box.classList.add('wa-wall-' + window._waWallIndex);
+  };
+
+  // Ensure chat modal has top tabs + audio bar + settings btn
+  function ensureChatUI() {
+    var modal = document.getElementById('user-chat-modal');
+    if (!modal || modal.__waUpgraded) return;
+    modal.__waUpgraded = true;
+
+    var card = modal.querySelector('.card') || modal.firstElementChild;
+    if (!card) return;
+    var header = card.firstElementChild;
+    if (!header) return;
+
+    // Add settings gear + invite in header
+    var rightBtns = header.querySelector('div:last-child') || header;
+    var oldClose = header.querySelector('button');
+    if (oldClose) {
+      oldClose.id = 'wa-close-chat-btn';
+      oldClose.innerHTML = '✕';
+    }
+
+    var gear = document.createElement('button');
+    gear.id = 'wa-settings-btn';
+    gear.innerHTML = '⚙️';
+    gear.style.cssText = 'background:rgba(255,255,255,.28);border:none;color:#fff;padding:8px 11px;border-radius:10px;font-weight:900;cursor:pointer;margin-right:6px;font-size:16px;';
+    gear.onclick = function(e) { e.stopPropagation(); openWallpaperModal(); };
+    if (oldClose && oldClose.parentNode) oldClose.parentNode.insertBefore(gear, oldClose);
+
+    // Add tabs row right after header
+    var tabs = document.createElement('div');
+    tabs.id = 'wa-top-tabs';
+    tabs.className = 'wa-top-tabs';
+    tabs.innerHTML = ''
+      + '<button class="wa-top-tab active" id="wa-tab-admin" onclick="window.switchWaTab(\'admin\')">💬 Admin</button>'
+      + '<button class="wa-top-tab" id="wa-tab-groups" onclick="window.switchWaTab(\'groups\')">👥 Groups</button>';
+    header.parentNode.insertBefore(tabs, header.nextSibling);
+
+    // Add audio recording bar before input bar
+    var audioBar = document.createElement('div');
+    audioBar.id = 'wa-audio-bar';
+    audioBar.innerHTML = ''
+      + '<span class="wa-rec-dot"></span>'
+      + '<span id="wa-rec-time" style="font-weight:900;color:#b91c1c;font-size:14px;">00:00</span>'
+      + '<span style="flex:1;font-size:12px;font-weight:800;color:#991b1b;">Recording audio...</span>'
+      + '<button id="wa-rec-cancel" style="padding:7px 12px;border-radius:10px;border:none;background:#cbd5e1;color:#334155;font-weight:900;font-size:12px;cursor:pointer;">Cancel</button>'
+      + '<button id="wa-rec-send" style="padding:7px 14px;border-radius:10px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:12px;cursor:pointer;">➤ Send</button>';
+    card.appendChild(audioBar);
+
+    // Add mic button to input row
+    var inputRow = card.lastElementChild;
+    if (inputRow && inputRow !== audioBar) {
+      var attachBtn = inputRow.querySelector('button');
+      var micBtn = document.createElement('button');
+      micBtn.id = 'wa-mic-btn';
+      micBtn.innerHTML = '🎙️';
+      micBtn.title = 'Record audio';
+      micBtn.style.cssText = 'flex:0 0 42px;width:42px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(180deg,#f87171,#dc2626);border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 8px rgba(220,38,38,.35);';
+      micBtn.onclick = function(e) { e.stopPropagation(); window.toggleAudioRecording(); };
+      if (attachBtn && attachBtn.nextSibling) {
+        inputRow.insertBefore(micBtn, attachBtn.nextSibling);
+      } else {
+        inputRow.appendChild(micBtn);
+      }
+    }
+
+    applyWaWallpaper();
+  }
+
+  // Switch between Admin / Groups tabs
+  window.switchWaTab = function(tab) {
+    window._waCurrentMode = tab;
+    var tA = document.getElementById('wa-tab-admin');
+    var tG = document.getElementById('wa-tab-groups');
+    if (tA) tA.classList.toggle('active', tab === 'admin');
+    if (tG) tG.classList.toggle('active', tab === 'groups');
+    var box = document.getElementById('user-chat-messages');
+    var inputRow = document.querySelector('#user-chat-modal .card > div:last-child');
+    if (tab === 'admin') {
+      if (inputRow) inputRow.style.display = 'flex';
+      if (typeof window.loadUserChat === 'function') window.loadUserChat();
+    } else {
+      if (inputRow) inputRow.style.display = 'none';
+      renderGroupsList();
+    }
+  };
+
+  // ══════════ WALLPAPER MODAL ══════════
+  window.openWallpaperModal = function() {
+    var old = document.getElementById('wa-wallpaper-modal');
+    if (old) old.remove();
+    var walls = [
+      { cls: 'wa-wall-0', name: 'Plush Blue' },
+      { cls: 'wa-wall-1', name: 'WhatsApp Dark' },
+      { cls: 'wa-wall-2', name: 'Pastel Glass' },
+      { cls: 'wa-wall-3', name: 'Midnight Velvet' },
+      { cls: 'wa-wall-4', name: 'Sunset Peach' },
+      { cls: 'wa-wall-5', name: 'Mint Glass' }
+    ];
+    var m = document.createElement('div');
+    m.id = 'wa-wallpaper-modal';
+    m.innerHTML = ''
+      + '<div class="wa-modal-box" onclick="event.stopPropagation()">'
+      +   '<h3 style="font-weight:900;font-size:18px;color:#0f172a;margin:0 0 12px 0;">🎨 Chat Wallpaper & Theme</h3>'
+      +   '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">'
+      +     walls.map(function(w, i) {
+              return '<div class="wa-wall-swatch ' + w.cls + (window._waWallIndex === i ? ' active' : '') + '" data-wi="' + i + '" style="display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;"><span style="font-size:9px;font-weight:900;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:6px;">' + w.name + '</span></div>';
+            }).join('')
+      +   '</div>'
+      +   '<button class="wa-btn-primary" onclick="document.getElementById(\'wa-wallpaper-modal\').remove()">✓ Done</button>'
+      + '</div>';
+    m.onclick = function(e) { if (e.target === m) m.remove(); };
+    document.body.appendChild(m);
+    m.querySelectorAll('.wa-wall-swatch').forEach(function(sw) {
+      sw.onclick = function() {
+        var i = parseInt(sw.dataset.wi, 10);
+        window._waWallIndex = i;
+        localStorage.setItem('studycare_wallpaper', String(i));
+        applyWaWallpaper();
+        m.querySelectorAll('.wa-wall-swatch').forEach(function(s){ s.classList.remove('active'); });
+        sw.classList.add('active');
+      };
+    });
+  };
+
+  // ══════════ GROUP CHAT SYSTEM ══════════
+  function getLocalGroups() {
+    try { return JSON.parse(localStorage.getItem('studycare_groups') || '{}'); } catch(_) { return {}; }
+  }
+  function saveLocalGroups(g) {
+    try { localStorage.setItem('studycare_groups', JSON.stringify(g)); } catch(_) {}
+  }
+  function getGroupMessages(gid) {
+    try { return JSON.parse(localStorage.getItem('studycare_group_msgs_' + gid) || '[]'); } catch(_) { return []; }
+  }
+  function saveGroupMessages(gid, arr) {
+    try { localStorage.setItem('studycare_group_msgs_' + gid, JSON.stringify(arr)); } catch(_) {}
+  }
+
+  window.renderGroupsList = function() {
+    var box = document.getElementById('user-chat-messages');
+    if (!box) return;
+    applyWaWallpaper();
+
+    var groups = getLocalGroups();
+    var keys = Object.keys(groups);
+
+    var html = '<div style="padding:4px 2px 12px;">'
+      + '<div style="display:flex;gap:8px;margin-bottom:12px;">'
+      +   '<button onclick="openCreateGroupModal()" style="flex:1;padding:11px;border-radius:14px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #047857;">➕ New Group</button>'
+      +   '<button onclick="openJoinGroupPrompt()" style="flex:1;padding:11px;border-radius:14px;border:none;background:linear-gradient(180deg,#60a5fa,#2563eb);color:#fff;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #1d4ed8;">🔗 Join Link</button>'
+      + '</div>';
+
+    if (keys.length === 0) {
+      html += '<div style="text-align:center;padding:24px 12px;background:rgba(255,255,255,.75);border-radius:18px;border:1.5px dashed #93c5fd;">'
+        + '<div style="font-size:40px;margin-bottom:8px;">👥</div>'
+        + '<div style="font-weight:900;color:#1e3a8a;font-size:14px;margin-bottom:4px;">No Groups Yet</div>'
+        + '<div style="font-size:12px;font-weight:700;color:#64748b;">Apna Studycare group banao aur dosto ko unique link se invite karo!</div>'
+        + '</div>';
+    } else {
+      keys.forEach(function(gid, idx) {
+        var g = groups[gid];
+        var avCls = 'g' + (idx % 5);
+        var msgs = getGroupMessages(gid);
+        var lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+        var preview = lastMsg ? ((lastMsg.fromName || 'User') + ': ' + (lastMsg.text || '[media]')) : (g.desc || 'Tap to open group chat');
+        html += '<div class="wa-group-card" onclick="openGroupChat(\'' + gid + '\')">'
+          + '<div class="wa-group-avatar ' + avCls + '">' + (g.icon || '👥') + '</div>'
+          + '<div style="flex:1;min-width:0;">'
+          +   '<div style="font-weight:900;font-size:14px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(g.name) + '</div>'
+          +   '<div style="font-size:11px;font-weight:700;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + esc(preview) + '</div>'
+          + '</div>'
+          + '<button onclick="event.stopPropagation(); deleteGroupConfirm(\'' + gid + '\')" style="padding:6px 9px;border-radius:10px;border:none;background:#fee2e2;color:#b91c1c;font-weight:900;font-size:12px;cursor:pointer;">🗑</button>'
+          + '</div>';
+      });
+    }
+    html += '</div>';
+    box.innerHTML = html;
+    box.scrollTop = 0;
+  };
+
+  window.openCreateGroupModal = function() {
+    var old = document.getElementById('wa-group-create-modal');
+    if (old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'wa-group-create-modal';
+    m.innerHTML = ''
+      + '<div class="wa-modal-box" onclick="event.stopPropagation()">'
+      +   '<h3 style="font-weight:900;font-size:18px;color:#0f172a;margin:0 0 6px 0;">👥 Create Studycare Group</h3>'
+      +   '<div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:12px;">Group banao aur unique link se members invite karo</div>'
+      +   '<input id="wa-new-group-name" class="wa-input" placeholder="Group Name (e.g. Class 12 Physics)" style="margin-bottom:10px;">'
+      +   '<input id="wa-new-group-desc" class="wa-input" placeholder="Description (optional)" style="margin-bottom:12px;">'
+      +   '<div style="display:flex;gap:6px;margin-bottom:14px;">'
+      +     ['👥','📚','⚡','🧪','🔥','🎯'].map(function(ic){ return '<button onclick="document.querySelectorAll(\'.wa-grp-ic\').forEach(b=>b.style.outline=\'none\');this.style.outline=\'3px solid #2563eb\';window._waPickedIcon=\'' + ic + '\';" class="wa-grp-ic" style="flex:1;padding:8px;border-radius:12px;border:1.5px solid #d0dfff;background:#fff;font-size:20px;cursor:pointer;">' + ic + '</button>'; }).join('')
+      +   '</div>'
+      +   '<button class="wa-btn-primary" onclick="createStudycareGroup()">➕ Create Group</button>'
+      +   '<button class="wa-btn-sec" onclick="document.getElementById(\'wa-group-create-modal\').remove()">Cancel</button>'
+      + '</div>';
+    m.onclick = function(e) { if (e.target === m) m.remove(); };
+    document.body.appendChild(m);
+    window._waPickedIcon = '👥';
+  };
+
+  window.createStudycareGroup = function() {
+    var nameEl = document.getElementById('wa-new-group-name');
+    var descEl = document.getElementById('wa-new-group-desc');
+    var name = (nameEl ? nameEl.value.trim() : '');
+    if (!name) { window.alert('Group ka naam enter karo!'); return; }
+    var gid = 'grp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+    var groups = getLocalGroups();
+    groups[gid] = {
+      id: gid,
+      name: name,
+      desc: descEl ? descEl.value.trim() : '',
+      icon: window._waPickedIcon || '👥',
+      creator: userName || 'Anonymous',
+      ts: Date.now()
+    };
+    saveLocalGroups(groups);
+    if (window._db && navigator.onLine) {
+      window._db.ref('studycare_physics/groups/' + gid).set(groups[gid]).catch(function(){});
+    }
+    var mod = document.getElementById('wa-group-create-modal');
+    if (mod) mod.remove();
+    renderGroupsList();
+    openGroupChat(gid);
+  };
+
+  window.deleteGroupConfirm = function(gid) {
+    var groups = getLocalGroups();
+    var g = groups[gid];
+    if (!g) return;
+    window.sc3dConfirm({
+      icon: '🗑', iconCls: 'err',
+      title: 'Delete Group?',
+      subtitle: g.name,
+      message: 'Kya aap group "' + g.name + '" delete karna chahte hain? Saare messages delete ho jayenge.',
+      okText: '🗑 Delete Group',
+      cancelText: '← Cancel',
+      onOk: function() {
+        delete groups[gid];
+        saveLocalGroups(groups);
+        localStorage.removeItem('studycare_group_msgs_' + gid);
+        if (window._db && navigator.onLine) {
+          window._db.ref('studycare_physics/groups/' + gid).remove().catch(function(){});
+        }
+        renderGroupsList();
+      }
+    });
+  };
+
+  window.openGroupChat = function(gid) {
+    var groups = getLocalGroups();
+    var g = groups[gid];
+    if (!g) { window.alert('Group not found'); return; }
+    window._waCurrentGroupId = gid;
+    window._waCurrentMode = 'groupchat';
+
+    var box = document.getElementById('user-chat-messages');
+    var inputRow = document.querySelector('#user-chat-modal .card > div:last-child');
+    if (inputRow) inputRow.style.display = 'flex';
+    applyWaWallpaper();
+
+    // Header title update
+    var titleEl = document.querySelector('#user-chat-modal h3');
+    var subEl = document.querySelector('#user-chat-modal h3 + div');
+    if (titleEl) titleEl.innerText = g.icon + ' ' + g.name;
+    if (subEl) subEl.innerText = 'Studycare Group · Tap 🔗 to invite';
+
+    // Add invite button in header if not exists
+    var header = document.querySelector('#user-chat-modal .card > div:first-child');
+    if (header && !document.getElementById('wa-group-invite-btn')) {
+      var inv = document.createElement('button');
+      inv.id = 'wa-group-invite-btn';
+      inv.innerHTML = '🔗';
+      inv.title = 'Share Invite Link';
+      inv.style.cssText = 'background:rgba(255,255,255,.28);border:none;color:#fff;padding:8px 11px;border-radius:10px;font-weight:900;cursor:pointer;margin-right:6px;font-size:15px;';
+      inv.onclick = function(e) { e.stopPropagation(); window.shareGroupInvite(gid); };
+      var closeBtn = document.getElementById('wa-close-chat-btn');
+      if (closeBtn && closeBtn.parentNode) closeBtn.parentNode.insertBefore(inv, closeBtn);
+    }
+
+    renderGroupMessages(gid);
+  };
+
+  window.shareGroupInvite = function(gid) {
+    var groups = getLocalGroups();
+    var g = groups[gid];
+    if (!g) return;
+    var base = window.location.href.split('?')[0].split('#')[0];
+    var link = base + '?group=' + encodeURIComponent(gid);
+    var text = 'Join my Studycare Group "' + g.name + '" 👥\n' + link;
+
+    var showModal = function() {
+      var old = document.getElementById('wa-invite-modal');
+      if (old) old.remove();
+      var m = document.createElement('div');
+      m.id = 'wa-invite-modal';
+      m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(10,16,35,.68);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+      m.innerHTML = ''
+        + '<div class="wa-modal-box" onclick="event.stopPropagation()">'
+        +   '<h3 style="font-weight:900;font-size:18px;color:#0f172a;margin:0 0 8px 0;">🔗 Invite to ' + esc(g.name) + '</h3>'
+        +   '<div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:10px;">Ye unique link share karo — click karte hi group join ho jayega:</div>'
+        +   '<div style="padding:10px;border-radius:12px;background:#e0f2fe;border:1.5px solid #7dd3fc;font-size:11px;font-weight:700;color:#0369a1;word-break:break-all;margin-bottom:12px;">' + esc(link) + '</div>'
+        +   '<button class="wa-btn-primary" onclick="window.copyGroupInvite(\'' + encodeURIComponent(link) + '\')">📋 Copy Invite Link</button>'
+        +   '<button class="wa-btn-sec" style="background:linear-gradient(180deg,#34d399,#059669);color:#fff;border:none;" onclick="window.shareGroupWhatsApp(\'' + encodeURIComponent(text) + '\')">🟢 Share on WhatsApp</button>'
+        +   '<button class="wa-btn-sec" onclick="document.getElementById(\'wa-invite-modal\').remove()">Close</button>'
+        + '</div>';
+      m.onclick = function(e) { if (e.target === m) m.remove(); };
+      document.body.appendChild(m);
+    };
+    showModal();
+  };
+
+  window.copyGroupInvite = function(encLink) {
+    var link = decodeURIComponent(encLink);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(link).then(function(){ window.alert('✅ Invite link copied!'); }).catch(function(){ prompt('Copy link:', link); });
+    } else {
+      prompt('Copy link:', link);
+    }
+  };
+
+  window.shareGroupWhatsApp = function(encText) {
+    var text = decodeURIComponent(encText);
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  };
+
+  window.openJoinGroupPrompt = function() {
+    var old = document.getElementById('wa-join-prompt');
+    if (old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'wa-join-prompt';
+    m.innerHTML = ''
+      + '<div class="wa-modal-box" onclick="event.stopPropagation()">'
+      +   '<h3 style="font-weight:900;font-size:18px;color:#0f172a;margin:0 0 10px 0;">🔗 Join Group via Link</h3>'
+      +   '<input id="wa-join-link-input" class="wa-input" placeholder="Paste invite link or Group ID..." style="margin-bottom:12px;">'
+      +   '<button class="wa-btn-primary" onclick="joinGroupFromInput()">➕ Join Group</button>'
+      +   '<button class="wa-btn-sec" onclick="document.getElementById(\'wa-join-prompt\').remove()">Cancel</button>'
+      + '</div>';
+    m.onclick = function(e) { if (e.target === m) m.remove(); };
+    document.body.appendChild(m);
+  };
+
+  window.joinGroupFromInput = function() {
+    var inp = document.getElementById('wa-join-link-input');
+    var val = (inp ? inp.value.trim() : '');
+    if (!val) return;
+    var gid = val;
+    var m = val.match(/[?&]group=([^&#]+)/);
+    if (m) gid = decodeURIComponent(m[1]);
+    if (!gid) { window.alert('Invalid link'); return; }
+    var groups = getLocalGroups();
+    if (!groups[gid]) {
+      groups[gid] = { id: gid, name: 'Studycare Group', desc: 'Joined via link', icon: '👥', ts: Date.now() };
+      saveLocalGroups(groups);
+    }
+    var mod = document.getElementById('wa-join-prompt');
+    if (mod) mod.remove();
+    renderGroupsList();
+    openGroupChat(gid);
+  };
+
+  function renderGroupMessages(gid) {
+    var box = document.getElementById('user-chat-messages');
+    if (!box) return;
+    var msgs = getGroupMessages(gid);
+    if (msgs.length === 0) {
+      box.innerHTML = '<div style="text-align:center;padding:30px 16px;background:rgba(255,255,255,.75);border-radius:18px;color:#475569;font-weight:700;font-size:13px;">👥 Group me abhi koi message nahi hai.<br>Pehla message bhejo!</div>';
+      return;
+    }
+    var html = '';
+    msgs.forEach(function(m) {
+      var isMe = (m.fromId === window._userId);
+      var timeStr = new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      var sender = m.fromName || 'User';
+      html += '<div style="display:flex;justify-content:' + (isMe ? 'flex-end' : 'flex-start') + ';margin-bottom:10px;">'
+        + '<div class="' + (isMe ? 'chat-bubble-user' : 'chat-bubble-admin') + '" style="padding:10px 14px 18px;position:relative;max-width:82%;">'
+        + (isMe ? '' : '<div style="font-size:11px;font-weight:900;color:#4f46e5;margin-bottom:3px;">' + esc(sender) + '</div>')
+        + '<div style="font-weight:700;font-size:14px;">' + esc(m.text || '') + '</div>'
+        + '<div class="chat-meta">' + timeStr + (isMe ? ' <span class="wa-tick wa-tick-read">✓✓</span>' : '') + '</div>'
+        + '</div></div>';
+    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  // Override sendUserReply to handle group chat too
+  var _origSend = window.sendUserReply;
+  window.sendUserReply = function() {
+    if (window._waCurrentMode === 'groupchat' && window._waCurrentGroupId) {
+      var inp = document.getElementById('user-chat-input');
+      var text = inp ? inp.value.trim() : '';
+      if (!text) return;
+      var gid = window._waCurrentGroupId;
+      var msg = {
+        id: 'gm_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+        fromId: window._userId,
+        fromName: userName || 'Anonymous',
+        text: text,
+        ts: Date.now()
+      };
+      var msgs = getGroupMessages(gid);
+      msgs.push(msg);
+      saveGroupMessages(gid, msgs);
+      if (window._db && navigator.onLine) {
+        window._db.ref('studycare_physics/groups/' + gid + '/messages/' + msg.id).set(msg).catch(function(){});
+      }
+      inp.value = '';
+      renderGroupMessages(gid);
+      return;
+    }
+    return _origSend.apply(this, arguments);
+  };
+  try { sendUserReply = window.sendUserReply; } catch(e){}
+
+  // Override closeUserChat to reset mode
+  var _origClose = window.closeUserChat;
+  window.closeUserChat = function() {
+    window._waCurrentMode = 'admin';
+    window._waCurrentGroupId = null;
+    var inv = document.getElementById('wa-group-invite-btn');
+    if (inv) inv.remove();
+    var titleEl = document.querySelector('#user-chat-modal h3');
+    var subEl = document.querySelector('#user-chat-modal h3 + div');
+    if (titleEl) titleEl.innerText = '💬 Chat with Admin';
+    if (subEl) subEl.innerText = 'Personal chat · Only you can see';
+    return _origClose.apply(this, arguments);
+  };
+
+  // ══════════ AUDIO RECORDING (WhatsApp style) ══════════
+  var _mediaRec = null;
+  var _mediaStream = null;
+  var _recChunks = [];
+  var _recStartTs = 0;
+  var _recTimer = null;
+  window._isRecording = false;
+
+  window.toggleAudioRecording = function() {
+    if (window._isRecording) { stopAudioRecording(false); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      window.alert('Audio recording is browser me supported nahi hai.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      _mediaStream = stream;
+      _recChunks = [];
+      _mediaRec = new MediaRecorder(stream);
+      _mediaRec.ondataavailable = function(e) { if (e.data && e.data.size > 0) _recChunks.push(e.data); };
+      _mediaRec.onstop = function() {
+        if (_mediaStream) { _mediaStream.getTracks().forEach(function(t){ t.stop(); }); _mediaStream = null; }
+        var duration = Math.max(1, Math.round((Date.now() - _recStartTs) / 1000));
+        if (_recChunks.length === 0) return;
+        var blob = new Blob(_recChunks, { type: 'audio/webm' });
+        var reader = new FileReader();
+        reader.onloadend = function() {
+          var dataUrl = reader.result;
+          sendAudioMessage(dataUrl, duration);
+        };
+        reader.readAsDataURL(blob);
+      };
+      _mediaRec.start();
+      window._isRecording = true;
+      _recStartTs = Date.now();
+      var bar = document.getElementById('wa-audio-bar');
+      if (bar) bar.style.display = 'flex';
+      var tEl = document.getElementById('wa-rec-time');
+      _recTimer = setInterval(function() {
+        var s = Math.round((Date.now() - _recStartTs) / 1000);
+        var mm = String(Math.floor(s/60)).padStart(2,'0');
+        var ss = String(s%60).padStart(2,'0');
+        if (tEl) tEl.innerText = mm + ':' + ss;
+      }, 500);
+    }).catch(function(err) {
+      console.error('Mic error:', err);
+      window.alert('🎙️ Microphone permission chahiye audio record karne ke liye.\n\nBrowser settings me mic allow karo.');
+    });
+  };
+
+  function stopAudioRecording(cancel) {
+    window._isRecording = false;
+    clearInterval(_recTimer);
+    var bar = document.getElementById('wa-audio-bar');
+    if (bar) bar.style.display = 'none';
+    if (_mediaRec && _mediaRec.state !== 'inactive') {
+      if (cancel) { _recChunks = []; if (_mediaStream) { _mediaStream.getTracks().forEach(function(t){ t.stop(); }); _mediaStream = null; } _mediaRec.stop(); }
+      else { _mediaRec.stop(); }
+    }
+  }
+
+  function sendAudioMessage(dataUrl, duration) {
+    var payload = { from: 'user', text: '[audio]', audio: dataUrl, audioDuration: duration, ts: Date.now(), seenByUser: true, seenByAdmin: false };
+    if (!window._db || !window._userId || !navigator.onLine) {
+      window.alert('Offline — audio send nahi ho saka. Online aake try karo.');
+      return;
+    }
+    window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push(payload).catch(function(err){
+      console.error('audio send err:', err);
+      window.alert('Audio send error: ' + err.message);
+    });
+  }
+
+  // Hook audio bar buttons
+  setTimeout(function() {
+    var rc = document.getElementById('wa-rec-cancel');
+    var rs = document.getElementById('wa-rec-send');
+    if (rc) rc.onclick = function(){ stopAudioRecording(true); };
+    if (rs) rs.onclick = function(){ stopAudioRecording(false); };
+  }, 1200);
+
+  // Override loadUserChat to render audio messages + blue ticks properly
+  var _prevLoadChat = window.loadUserChat;
+  window.loadUserChat = function() {
+    ensureChatUI();
+    applyWaWallpaper();
+    if (window._waCurrentMode === 'groups') { renderGroupsList(); return; }
+    if (window._waCurrentMode === 'groupchat' && window._waCurrentGroupId) { renderGroupMessages(window._waCurrentGroupId); return; }
+
+    var box = document.getElementById('user-chat-messages');
+    if (!box) return;
+    if (!window._db || !window._userId) return;
+    if (window._userChatListener) window._userChatListener.off();
+
+    window._userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+    window._userChatListener.on('value', function(snap) {
+      var msgs = snap.val() || {};
+      var arr = Object.entries(msgs).map(function(p){ return Object.assign({ id: p[0] }, p[1]); })
+        .sort(function(a,b){ return (a.ts||0) - (b.ts||0); });
+
+      arr.forEach(function(m) {
+        if (m.from === 'admin' && !m.seenByUser) {
+          window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
+        }
+      });
+
+      if (arr.length === 0) {
+        box.innerHTML = '<div style="text-align:center;padding:28px 14px;background:rgba(255,255,255,.72);border-radius:18px;color:#475569;font-weight:700;font-size:13px;">💬 No messages yet.<br>Admin ko message bhejo!</div>';
+        return;
+      }
+
+      var html = '';
+      arr.forEach(function(m) {
+        var isUser = (m.from === 'user');
+        var timeStr = new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        var tick = '';
+        if (isUser) {
+          tick = m.seenByAdmin
+            ? '<span class="wa-tick wa-tick-read" title="Read">✓✓</span>'
+            : '<span class="wa-tick" title="Sent">✓</span>';
+        }
+        var audioHtml = '';
+        if (m.audio) {
+          var bars = '';
+          for (var bi = 0; bi < 16; bi++) {
+            var h = 6 + ((bi * 7 + (m.audioDuration || 3) * 3) % 16);
+            bars += '<span style="height:' + h + 'px;"></span>';
+          }
+          audioHtml = '<div class="wa-audio-bubble">'
+            + '<button class="wa-audio-play" onclick="this.nextElementSibling.dataset.playing=\'1\';">▶</button>'
+            + '<div class="wa-audio-wave">' + bars + '</div>'
+            + '<span class="wa-audio-time">' + (m.audioDuration || 1) + 's</span>'
+            + '<audio src="' + m.audio + '" controls style="display:none"></audio>'
+            + '</div>';
+        }
+        var textHtml = (m.text && m.text !== '[audio]' && m.text !== '[image]') ? '<div>' + esc(m.text) + '</div>' : '';
+        html += '<div style="display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin-bottom:12px;">'
+          + '<div class="' + (isUser ? 'chat-bubble-user' : 'chat-bubble-admin') + '" data-msgid="' + m.id + '" style="padding:10px 14px 20px;position:relative;max-width:82%;">'
+          + audioHtml + textHtml
+          + '<div class="chat-meta">' + timeStr + ' ' + tick + '</div>'
+          + '</div></div>';
+      });
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+    });
+  };
+
+  // Hook openUserChat to ensure UI + wallpaper + URL join check
+  var _prevOpen = window.openUserChat;
+  window.openUserChat = function() {
+    var r = _prevOpen.apply(this, arguments);
+    ensureChatUI();
+    applyWaWallpaper();
+    // Check URL for invite
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var gid = params.get('group');
+      if (gid) {
+        setTimeout(function(){ joinGroupFromInput(); }, 400);
+      }
+    } catch(e) {}
+    return r;
+  };
+
+  // Also check URL group param on page load
+  setTimeout(function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var gid = params.get('group');
+      if (gid) {
+        var groups = getLocalGroups();
+        if (!groups[gid]) {
+          groups[gid] = { id: gid, name: 'Studycare Group', desc: 'Joined via invite link', icon: '👥', ts: Date.now() };
+          saveLocalGroups(groups);
+        }
+        window.alert('🎉 Group invite link detected! Chat → Groups tab me group join ho gaya hai.');
+      }
+    } catch(e) {}
+  }, 1800);
 })();
 </script>
 
