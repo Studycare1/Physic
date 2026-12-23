@@ -2431,6 +2431,8 @@ tailwind.config = {
   }
   .sc-confirm-btn-ok:active { transform: translateY(2px); box-shadow: none; }
 
+
+  .sc-confirm-warn { display: none !important; }
 </style>
 </head>
 <body class="pb-24">
@@ -7380,7 +7382,7 @@ window.aiQuickAction = function(type) {
         return '<div class="sc-confirm-tile"><div class="val">' + safeEsc(t.val) + '</div><div class="lbl">' + safeEsc(t.lbl) + '</div></div>';
       }).join('') + '</div>';
     }
-    var warnHtml = opts.warn ? '<div class="sc-confirm-warn"><span style="font-size:16px;">⚠️</span><span>' + safeEsc(opts.warn) + '</span></div>' : '';
+    var warnHtml = ''; // warning line removed
 
     var modal = document.createElement('div');
     modal.id = 'sc-3d-confirm-modal';
