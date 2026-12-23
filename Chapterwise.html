@@ -2816,7 +2816,9 @@ tailwind.config = {
     <div id="name-input-container">
       <label class="block text-sm font-bold mb-2" style="color: var(--ink);">Your Full Name</label>
       <input type="text" id="username" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg shadow-inner" placeholder="Enter your name to begin">
-    </div>
+      <button id="save-name-btn" type="button" onclick="saveUserName()" style="width:100%;margin-top:10px;padding:13px 18px;border-radius:16px;border:none;cursor:pointer;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(180deg,#34d399 0%,#10b981 45%,#059669 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 #047857, 0 3px 0 #065f46, 0 10px 20px rgba(16,185,129,.4);display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span style="font-size:18px;">💾</span> Save & Continue
+      </button></div>
 
     <div id="welcome-message" class="hidden mb-6 p-4 rounded-2xl font-black text-lg flex items-center justify-center"
          style="background:linear-gradient(145deg,#e9fbf3 0%,#c9f5e1 100%);border:1.5px solid #10b981;box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 2px 0 #10b981, 0 4px 0 #059669, 0 10px 20px -6px rgba(16,185,129,.4);">
@@ -2923,8 +2925,8 @@ tailwind.config = {
 <!-- Confetti canvas -->
 <canvas id="confetti-canvas"></canvas>
 
-<script src="questions.js?v=30"></script>
-<script src="ai_questions.js?v=1"></script>
+<script src="questions.js?v=1798030470"></script>
+<script src="ai_questions.js?v=1798030470"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -8657,6 +8659,57 @@ window.aiQuickAction = function(type) {
     <div id="notes-list-content"></div>
   </div>
 </div>
+
+
+<script>
+(function() {
+  window.saveUserName = function() {
+    try {
+      var inp = document.getElementById('username');
+      var val = inp ? inp.value.trim() : '';
+      if (!val) { alert('Please enter your name first!'); if (inp) inp.focus(); return; }
+      localStorage.setItem('studycare_physics_username', val);
+      try { if (typeof userName !== 'undefined') userName = val; } catch(e) {}
+      window.userName = val;
+      var nic = document.getElementById('name-input-container');
+      var wm = document.getElementById('welcome-message');
+      var disp = document.getElementById('display-username');
+      if (nic) nic.classList.add('hidden');
+      if (wm) wm.classList.remove('hidden');
+      if (disp) disp.innerText = val;
+      var qname = document.getElementById('quiz-username-display');
+      if (qname) qname.innerText = 'Physics PYQ MCQ — ' + val;
+      if (window._db && window._userId) {
+        try {
+          window._db.ref('studycare_physics/users/' + window._userId).update({
+            name: val,
+            device: window._getDeviceInfo ? window._getDeviceInfo() : {},
+            lastVisit: Date.now()
+          }).catch(function(){});
+        } catch(e) {}
+      }
+      var t = document.createElement('div');
+      t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:99999;background:linear-gradient(180deg,#34d399,#059669);color:#fff;padding:10px 20px;border-radius:12px;font-weight:800;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25);';
+      t.textContent = '✅ Welcome, ' + val + '!';
+      document.body.appendChild(t);
+      setTimeout(function(){ t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(function(){ t.remove(); }, 400); }, 2200);
+    } catch(e) { console.error('saveUserName error:', e); alert('Save error: ' + e.message); }
+  };
+  function bindEnter() {
+    var inp = document.getElementById('username');
+    if (!inp || inp.__enterBound) return;
+    inp.__enterBound = true;
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); window.saveUserName(); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindEnter);
+  else bindEnter();
+  setTimeout(bindEnter, 800);
+  setTimeout(bindEnter, 2000);
+  window.addEventListener('load', bindEnter);
+})();
+</script>
 
 </body>
 </html>
