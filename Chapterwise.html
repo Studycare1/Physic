@@ -5148,60 +5148,7 @@ setTimeout(updateDailyButton, 600);
 setTimeout(updateDailyButton, 2000);
 
 
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-    renderAICoach();
-  } catch(e) {
-    console.error('openAICoach error:', e);
-    alert('AI Coach error: ' + e.message);
-  }
-}
-
-}
-
-// ══════════════════════════════════════════════════════════
-// DAILY QUIZ — Ultra-robust version
-// ══════════════════════════════════════════════════════════
-
-
-
-
     
-    if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
-      alert('Daily Quiz load nahi hua. Page reload karo.');
-      return;
-    }
-    
-    // Check if already done
-    const today = new Date().toDateString();
-    const dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
-    if (dailyHist[today]) {
-      if (!confirm('Aaj ka Daily Quiz complete ho chuka hai. Phir try karna chahte ho?')) return;
-    }
-    
-    // Check name
-    if (!userName || userName === 'Anonymous') {
-      const saved = localStorage.getItem('studycare_username');
-      if (saved) {
-        userName = saved;
-      } else {
-        alert('Pehle apna naam enter karo!');
-        return;
-      }
-    }
-    
-    // Ensure startCustomQuiz exists
-    if (typeof startCustomQuiz !== 'function') {
-      alert('startCustomQuiz missing — page reload karo');
-      return;
-    }
-    
-    startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
-  } catch(e) {
-    console.error('startDailyQuiz error:', e);
-    alert('Daily Quiz error: ' + e.message);
-  }
-}
 
 function markDailyComplete(score, total) {
   try {
@@ -5211,14 +5158,6 @@ function markDailyComplete(score, total) {
     localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
   } catch(e) {}
 }
-
-// ══════════════════════════════════════════════════════════
-// DAILY QUIZ — Ultra-robust version
-// ══════════════════════════════════════════════════════════
-
-
-
-
 
 function markDailyComplete(score, total) {
   try {
@@ -5233,21 +5172,7 @@ function markDailyComplete(score, total) {
 // FIXED: Studycare AI Modal Open/Close
 // ══════════════════════════════════════════════════
 
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-    if (typeof renderAICoach === 'function') {
-      renderAICoach();
-    } else {
-      document.getElementById('ai-coach-content').innerHTML =
-        '<div class="ai-card"><div class="ai-title">🤖 Studycare AI</div><div class="ai-tip">Data load ho raha hai... Ek test submit karke wapas aao.</div></div>';
-    }
-  } catch(e) {
-    console.error('openAICoach error:', e);
-    alert('AI error: ' + e.message);
-  }
-};
-
-};
+    
 
 // ══════════════════════════════════════════════════
 // FIXED: My Mistakes Review
@@ -5529,10 +5454,6 @@ setTimeout(() => {
 // ══════════════════════════════════════════════════════════
 // FINAL ROBUST OVERRIDES — AI, Mistakes, Daily
 // ══════════════════════════════════════════════════════════
- catch(e) { console.error(e); }
-};
-
-};
 
 window.openMistakesReview = function() {
   try {
