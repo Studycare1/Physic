@@ -5917,35 +5917,186 @@ window.addEventListener('load', function() {
   }, 2000);
 });
 
+
 // ══════════════════════════════════════════════════════════
-// FIX: Sync window.* state → lexical vars after startCustomQuiz
+// FINAL FIX: Custom Quiz + Select + Submit + resumeHistory
 // ══════════════════════════════════════════════════════════
-(function() {
-  var _origSCQ = window.startCustomQuiz;
+(function(){
+  var _prevSubmit = window.submitCurrentSection || submitCurrentSection;
+
   window.startCustomQuiz = function(type, questions, title) {
-    console.log('▶ startCustomQuiz sync wrapper called');
     try {
-      _origSCQ.apply(this, arguments);
-      
-      // CRITICAL: window.* state → lexical let vars (only same scope can do this)
-      currentChapter = window.currentChapter || ('_custom_' + type);
-      currentTab = window.currentTab || 'sectionA';
-      userAnswers = window.userAnswers || { sectionA: new Array(questions.length).fill(null), sectionB: [], sectionC: [], ai: [] };
-      timeLeft = window.timeLeft || { sectionA: questions.length * 30, sectionB: 0, sectionC: 0, ai: 0 };
-      tabDone = window.tabDone || { sectionA: false, sectionB: true, sectionC: true, ai: true };
-      sectionSubmitted = window.sectionSubmitted || { sectionA: false, sectionB: true, sectionC: true, ai: true };
-      sectionScores = window.sectionScores || { sectionA: null, sectionB: null, sectionC: null, ai: null };
-      
-      // Re-render + restart timer with correct state
+      if (!userName || userName === 'Anonymous') {
+        var saved = localStorage.getItem('studycare_username');
+        if (saved) userName = saved;
+        else { alert('Pehle apna naam enter karo!'); return; }
+      }
+
+      window._customQuiz = {
+        type: type, title: title, questions: questions,
+        answers: new Array(questions.length).fill(null),
+        submitted: false, timeLeft: questions.length * 30
+      };
+
+      if (!window._customQuizOrigGet) window._customQuizOrigGet = getSectionQuestions;
+
+      window.getSectionQuestions = function(tab) {
+        if (window._customQuiz && tab === 'sectionA') return window._customQuiz.questions;
+        if (tab === 'sectionB' || tab === 'sectionC' || tab === 'ai') return [];
+        return window._customQuizOrigGet(tab);
+      };
+      getSectionQuestions = window.getSectionQuestions;
+
+      // lexical variables update (yahi main bug tha)
+      currentChapter = '_custom_' + type;
+      currentTab = 'sectionA';
+      userAnswers = { sectionA: new Array(questions.length).fill(null), sectionB: [], sectionC: [], ai: [] };
+      timeLeft = { sectionA: questions.length * 30, sectionB: 0, sectionC: 0, ai: 0 };
+      tabDone = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+      sectionSubmitted = { sectionA: false, sectionB: true, sectionC: true, ai: true };
+      sectionScores = { sectionA: null, sectionB: null, sectionC: null, ai: null };
+
+      window.currentChapter = currentChapter;
+      window.currentTab = currentTab;
+      window.userAnswers = userAnswers;
+      window.timeLeft = timeLeft;
+      window.tabDone = tabDone;
+      window.sectionSubmitted = sectionSubmitted;
+      window.sectionScores = sectionScores;
+
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      document.body.classList.add('quiz-active');
+
+      ['sectionB','sectionC','ai'].forEach(function(t){
+        var el = document.getElementById('tab-' + t);
+        if (el) el.style.display = 'none';
+      });
+      var tabA = document.getElementById('tab-sectionA');
+      if (tabA) { tabA.style.display = ''; tabA.classList.add('active'); }
+
+      var titleEl = document.getElementById('current-chapter-title');
+      if (titleEl) titleEl.innerText = title;
+      var cntEl = document.getElementById('cnt-sectionA');
+      if (cntEl) cntEl.innerText = questions.length;
+
       renderQuestions();
       startTabTimer();
-      
-      console.log('✅ STATE SYNCED — chapter=' + currentChapter + ' | tab=' + currentTab + ' | timeLeft=' + timeLeft[currentTab] + 's');
+
+      var qsEl = document.getElementById('quiz-screen');
+      if (qsEl) qsEl.scrollTop = 0;
     } catch(e) {
-      console.error('❌ sync wrapper error:', e);
-      if (window._showDebug) window._showDebug('❌ sync error: ' + e.message);
+      console.error(e);
+      alert('Quiz error: ' + e.message);
     }
   };
+  startCustomQuiz = window.startCustomQuiz;
+
+  window.selectOption = function(index, letter) {
+    if (sectionSubmitted[currentTab]) return;
+    userAnswers[currentTab][index] = letter;
+    if (window._customQuiz && window._customQuiz.answers) {
+      window._customQuiz.answers[index] = letter;
+    }
+    var card = document.querySelector('.question-card[data-qindex="' + index + '"]');
+    if (card) {
+      card.querySelectorAll('.option-label').forEach(function(el){
+        el.classList.remove('option-selected');
+      });
+      var input = card.querySelector('input.option-radio[value="' + letter + '"]');
+      if (input && input.nextElementSibling) {
+        input.checked = true;
+        input.nextElementSibling.classList.add('option-selected');
+      }
+    }
+    updateProgress();
+  };
+  selectOption = window.selectOption;
+
+  window.submitCurrentSection = function() {
+    if (window._customQuiz && currentChapter && currentChapter.indexOf('_custom_') === 0) {
+      clearInterval(timerInterval);
+      var qs = window._customQuiz.questions;
+      var answers = userAnswers[currentTab] || [];
+      var score = 0, correct = 0, wrong = 0, skipped = 0;
+      var details = [];
+
+      qs.forEach(function(q, i){
+        var ua = answers[i];
+        var corrIdx = ['A','B','C','D'].indexOf(q.a);
+        var corrText = q.o && q.o[corrIdx] ? q.o[corrIdx] : '';
+        var selText = ua && q.o ? (q.o[['A','B','C','D'].indexOf(ua)] || '') : '';
+        if (ua == null) {
+          skipped++;
+          details.push({ i:i, q:q.q, sel:null, corr:q.a, corrText:corrText, st:'skip', explanation:q.e||'', fromAI:q._fromAI });
+        } else if (ua === q.a) {
+          score++; correct++;
+          details.push({ i:i, q:q.q, sel:ua, corr:q.a, corrText:corrText, st:'ok', explanation:q.e||'', fromAI:q._fromAI });
+        } else {
+          wrong++;
+          details.push({ i:i, q:q.q, sel:ua, selText:selText, corr:q.a, corrText:corrText, st:'wrong', explanation:q.e||'', fromAI:q._fromAI });
+        }
+      });
+
+      var percentage = Math.round((score / qs.length) * 100);
+      sectionScores[currentTab] = { score:score, correct:correct, wrong:wrong, skipped:skipped, total:qs.length, percentage:percentage, details:details };
+      sectionSubmitted[currentTab] = true;
+
+      if (window._customQuiz.type === 'daily' && typeof markDailyComplete === 'function') {
+        markDailyComplete(score, qs.length);
+      }
+      if (typeof saveHistory === 'function') {
+        saveHistory({
+          chapter: window._customQuiz.title,
+          chapterKey: currentChapter,
+          section: 'Mock/Custom',
+          tab: 'sectionA',
+          pct: percentage,
+          score: score, total: qs.length,
+          date: new Date().toLocaleString()
+        });
+      }
+      if (typeof renderDetailedCustomResult === 'function') {
+        renderDetailedCustomResult(qs, details, score, correct, wrong, skipped, percentage, window._customQuiz.title);
+      } else {
+        renderQuestions();
+      }
+      return;
+    }
+    return _prevSubmit.apply(this, arguments);
+  };
+  submitCurrentSection = window.submitCurrentSection;
+
+  window.resumeHistory = function(idx) {
+    var hist = JSON.parse(localStorage.getItem('studycare_history') || '[]');
+    var h = hist[idx];
+    if (!h) return;
+    var map = { 'Section A':'sectionA', 'Section B':'sectionB', 'Section C':'sectionC', 'AI Questions':'ai' };
+    var tab = h.tab || map[h.section] || 'sectionA';
+    var chKey = h.chapterKey || null;
+    if (!chKey && typeof pyqData !== 'undefined') {
+      for (var k in pyqData) {
+        if (pyqData[k].title === h.chapter) { chKey = k; break; }
+      }
+    }
+    if (!chKey) { alert('Chapter not found'); return; }
+    if (!userName || userName === 'Anonymous') {
+      var saved = localStorage.getItem('studycare_username');
+      if (saved) userName = saved;
+    }
+    startChapter(chKey);
+    setTimeout(function(){
+      if (currentTab !== tab && typeof switchTab === 'function') {
+        if (getSectionQuestions(tab).length > 0) switchTab(tab);
+      }
+    }, 300);
+  };
+  resumeHistory = window.resumeHistory;
+
+  // text copy enable
+  var st = document.createElement('style');
+  st.textContent = '.qtext, .opt-text { -webkit-user-select: text !important; user-select: text !important; }';
+  document.head.appendChild(st);
 })();
 </script>
 
