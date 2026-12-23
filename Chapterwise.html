@@ -2685,6 +2685,13 @@ tailwind.config = {
   }
   .wa-wall-swatch.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.3); }
 
+
+  /* Audio section removed */
+  #wa-audio-bar, #wa-mic-btn, .wa-audio-bubble { display: none !important; }
+  /* Custom wallpaper clean (hide plush dot overlay) */
+  #user-chat-messages.wa-custom-wall::before { display: none !important; }
+  #user-chat-messages.wa-custom-wall { transition: background .25s ease !important; }
+
 </style>
 </head>
 <body class="pb-24">
@@ -7948,12 +7955,26 @@ window.aiQuickAction = function(type) {
   window._waMsgCache = window._waMsgCache || {};
   window._waDeletedForMe = window._waDeletedForMe || [];
 
-  // Apply wallpaper class
+  // Apply wallpaper class (robust — inline !important overrides CSS ID rules)
   window.applyWaWallpaper = function() {
     var box = document.getElementById('user-chat-messages');
     if (!box) return;
+    var idx = parseInt(window._waWallIndex, 10);
+    if (isNaN(idx) || idx < 0 || idx > 5) idx = 0;
+    window._waWallIndex = idx;
     for (var i = 0; i <= 5; i++) box.classList.remove('wa-wall-' + i);
-    box.classList.add('wa-wall-' + window._waWallIndex);
+    box.classList.add('wa-wall-' + idx);
+    box.classList.add('wa-custom-wall');
+    var wallStyles = [
+      'radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 40%), radial-gradient(circle at 80% 80%, rgba(255,255,255,.4), transparent 40%), linear-gradient(180deg, #c9dcff 0%, #b6d0ff 55%, #c7dcff 100%)',
+      `#0b141a url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232a3942' stroke-width='1.2'%3E%3Cpath d='M10 10h8v8h-8zM30 25a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM45 45l6 6M12 45l6-6M40 12h10v6H40z'/%3E%3C/g%3E%3C/svg%3E")`,
+      'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 50%, #f6d5f7 100%)',
+      'linear-gradient(145deg, #0f172a 0%, #1e1b4b 50%, #311042 100%)',
+      'linear-gradient(145deg, #fde68a 0%, #fca5a5 45%, #c084fc 100%)',
+      'linear-gradient(145deg, #d1fae5 0%, #6ee7b7 45%, #3b82f6 100%)'
+    ];
+    box.style.setProperty('background', wallStyles[idx], 'important');
+    if (idx === 1) box.style.setProperty('background-color', '#0b141a', 'important');
   };
 
   // Ensure chat modal has top tabs + audio bar + settings btn
@@ -7990,34 +8011,6 @@ window.aiQuickAction = function(type) {
       + '<button class="wa-top-tab active" id="wa-tab-admin" onclick="window.switchWaTab(\'admin\')">💬 Admin</button>'
       + '<button class="wa-top-tab" id="wa-tab-groups" onclick="window.switchWaTab(\'groups\')">👥 Groups</button>';
     header.parentNode.insertBefore(tabs, header.nextSibling);
-
-    // Add audio recording bar before input bar
-    var audioBar = document.createElement('div');
-    audioBar.id = 'wa-audio-bar';
-    audioBar.innerHTML = ''
-      + '<span class="wa-rec-dot"></span>'
-      + '<span id="wa-rec-time" style="font-weight:900;color:#b91c1c;font-size:14px;">00:00</span>'
-      + '<span style="flex:1;font-size:12px;font-weight:800;color:#991b1b;">Recording audio...</span>'
-      + '<button id="wa-rec-cancel" style="padding:7px 12px;border-radius:10px;border:none;background:#cbd5e1;color:#334155;font-weight:900;font-size:12px;cursor:pointer;">Cancel</button>'
-      + '<button id="wa-rec-send" style="padding:7px 14px;border-radius:10px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:12px;cursor:pointer;">➤ Send</button>';
-    card.appendChild(audioBar);
-
-    // Add mic button to input row
-    var inputRow = card.lastElementChild;
-    if (inputRow && inputRow !== audioBar) {
-      var attachBtn = inputRow.querySelector('button');
-      var micBtn = document.createElement('button');
-      micBtn.id = 'wa-mic-btn';
-      micBtn.innerHTML = '🎙️';
-      micBtn.title = 'Record audio';
-      micBtn.style.cssText = 'flex:0 0 42px;width:42px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(180deg,#f87171,#dc2626);border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 8px rgba(220,38,38,.35);';
-      micBtn.onclick = function(e) { e.stopPropagation(); window.toggleAudioRecording(); };
-      if (attachBtn && attachBtn.nextSibling) {
-        inputRow.insertBefore(micBtn, attachBtn.nextSibling);
-      } else {
-        inputRow.appendChild(micBtn);
-      }
-    }
 
     applyWaWallpaper();
   }
@@ -8383,85 +8376,7 @@ window.aiQuickAction = function(type) {
     return _origClose.apply(this, arguments);
   };
 
-  // ══════════ AUDIO RECORDING (WhatsApp style) ══════════
-  var _mediaRec = null;
-  var _mediaStream = null;
-  var _recChunks = [];
-  var _recStartTs = 0;
-  var _recTimer = null;
-  window._isRecording = false;
-
-  window.toggleAudioRecording = function() {
-    if (window._isRecording) { stopAudioRecording(false); return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      window.alert('Audio recording is browser me supported nahi hai.');
-      return;
-    }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
-      _mediaStream = stream;
-      _recChunks = [];
-      _mediaRec = new MediaRecorder(stream);
-      _mediaRec.ondataavailable = function(e) { if (e.data && e.data.size > 0) _recChunks.push(e.data); };
-      _mediaRec.onstop = function() {
-        if (_mediaStream) { _mediaStream.getTracks().forEach(function(t){ t.stop(); }); _mediaStream = null; }
-        var duration = Math.max(1, Math.round((Date.now() - _recStartTs) / 1000));
-        if (_recChunks.length === 0) return;
-        var blob = new Blob(_recChunks, { type: 'audio/webm' });
-        var reader = new FileReader();
-        reader.onloadend = function() {
-          var dataUrl = reader.result;
-          sendAudioMessage(dataUrl, duration);
-        };
-        reader.readAsDataURL(blob);
-      };
-      _mediaRec.start();
-      window._isRecording = true;
-      _recStartTs = Date.now();
-      var bar = document.getElementById('wa-audio-bar');
-      if (bar) bar.style.display = 'flex';
-      var tEl = document.getElementById('wa-rec-time');
-      _recTimer = setInterval(function() {
-        var s = Math.round((Date.now() - _recStartTs) / 1000);
-        var mm = String(Math.floor(s/60)).padStart(2,'0');
-        var ss = String(s%60).padStart(2,'0');
-        if (tEl) tEl.innerText = mm + ':' + ss;
-      }, 500);
-    }).catch(function(err) {
-      console.error('Mic error:', err);
-      window.alert('🎙️ Microphone permission chahiye audio record karne ke liye.\n\nBrowser settings me mic allow karo.');
-    });
-  };
-
-  function stopAudioRecording(cancel) {
-    window._isRecording = false;
-    clearInterval(_recTimer);
-    var bar = document.getElementById('wa-audio-bar');
-    if (bar) bar.style.display = 'none';
-    if (_mediaRec && _mediaRec.state !== 'inactive') {
-      if (cancel) { _recChunks = []; if (_mediaStream) { _mediaStream.getTracks().forEach(function(t){ t.stop(); }); _mediaStream = null; } _mediaRec.stop(); }
-      else { _mediaRec.stop(); }
-    }
-  }
-
-  function sendAudioMessage(dataUrl, duration) {
-    var payload = { from: 'user', text: '[audio]', audio: dataUrl, audioDuration: duration, ts: Date.now(), seenByUser: true, seenByAdmin: false };
-    if (!window._db || !window._userId || !navigator.onLine) {
-      window.alert('Offline — audio send nahi ho saka. Online aake try karo.');
-      return;
-    }
-    window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push(payload).catch(function(err){
-      console.error('audio send err:', err);
-      window.alert('Audio send error: ' + err.message);
-    });
-  }
-
-  // Hook audio bar buttons
-  setTimeout(function() {
-    var rc = document.getElementById('wa-rec-cancel');
-    var rs = document.getElementById('wa-rec-send');
-    if (rc) rc.onclick = function(){ stopAudioRecording(true); };
-    if (rs) rs.onclick = function(){ stopAudioRecording(false); };
-  }, 1200);
+  window.toggleAudioRecording = function(){ /* removed */ };
 
   // Override loadUserChat to render audio messages + blue ticks properly
   var _prevLoadChat = window.loadUserChat;
@@ -8480,6 +8395,7 @@ window.aiQuickAction = function(type) {
     window._userChatListener.on('value', function(snap) {
       var msgs = snap.val() || {};
       var arr = Object.entries(msgs).map(function(p){ return Object.assign({ id: p[0] }, p[1]); })
+        .filter(function(m){ return !(m.audio || m.text === '[audio]'); })
         .sort(function(a,b){ return (a.ts||0) - (b.ts||0); });
 
       arr.forEach(function(m) {
@@ -8504,19 +8420,6 @@ window.aiQuickAction = function(type) {
             : '<span class="wa-tick" title="Sent">✓</span>';
         }
         var audioHtml = '';
-        if (m.audio) {
-          var bars = '';
-          for (var bi = 0; bi < 16; bi++) {
-            var h = 6 + ((bi * 7 + (m.audioDuration || 3) * 3) % 16);
-            bars += '<span style="height:' + h + 'px;"></span>';
-          }
-          audioHtml = '<div class="wa-audio-bubble">'
-            + '<button class="wa-audio-play" onclick="this.nextElementSibling.dataset.playing=\'1\';">▶</button>'
-            + '<div class="wa-audio-wave">' + bars + '</div>'
-            + '<span class="wa-audio-time">' + (m.audioDuration || 1) + 's</span>'
-            + '<audio src="' + m.audio + '" controls style="display:none"></audio>'
-            + '</div>';
-        }
         var textHtml = (m.text && m.text !== '[audio]' && m.text !== '[image]') ? '<div>' + esc(m.text) + '</div>' : '';
         html += '<div style="display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin-bottom:12px;">'
           + '<div class="' + (isUser ? 'chat-bubble-user' : 'chat-bubble-admin') + '" data-msgid="' + m.id + '" style="padding:10px 14px 20px;position:relative;max-width:82%;">'
@@ -8561,6 +8464,46 @@ window.aiQuickAction = function(type) {
       }
     } catch(e) {}
   }, 1800);
+})();
+
+// ══════════════════════════════════════════════════════════
+// CLEANUP: remove audio UI + ensure wallpaper applies
+// ══════════════════════════════════════════════════════════
+(function() {
+  function cleanupAudio() {
+    ['wa-audio-bar', 'wa-mic-btn'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    document.querySelectorAll('.wa-audio-bubble').forEach(function(el){ el.remove(); });
+  }
+  function reapplyWall() {
+    if (typeof window.applyWaWallpaper === 'function') window.applyWaWallpaper();
+  }
+  cleanupAudio();
+  setTimeout(function(){ cleanupAudio(); reapplyWall(); }, 600);
+  setTimeout(function(){ cleanupAudio(); reapplyWall(); }, 1800);
+
+  var prevOpen = window.openUserChat;
+  if (typeof prevOpen === 'function') {
+    window.openUserChat = function() {
+      var r = prevOpen.apply(this, arguments);
+      cleanupAudio();
+      setTimeout(reapplyWall, 120);
+      return r;
+    };
+    try { openUserChat = window.openUserChat; } catch(e) {}
+  }
+  var prevLoad = window.loadUserChat;
+  if (typeof prevLoad === 'function') {
+    window.loadUserChat = function() {
+      var r = prevLoad.apply(this, arguments);
+      cleanupAudio();
+      setTimeout(reapplyWall, 120);
+      return r;
+    };
+    try { loadUserChat = window.loadUserChat; } catch(e) {}
+  }
 })();
 </script>
 
