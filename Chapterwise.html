@@ -2719,6 +2719,12 @@ tailwind.config = {
   }
 
 </style>
+
+<style id="physics-mute-css">
+#debug-info-box, #sc-debug-btn, #health-check-btn, #sc-debug-section,
+[id="debug-info-box"] { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+</style>
+
 </head>
 <body class="pb-24">
 
@@ -2925,8 +2931,8 @@ tailwind.config = {
 <!-- Confetti canvas -->
 <canvas id="confetti-canvas"></canvas>
 
-<script src="questions.js?v=1798031009"></script>
-<script src="ai_questions.js?v=1798031009"></script>
+<script src="questions.js?v=1798031271"></script>
+<script src="ai_questions.js?v=1798031271"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
