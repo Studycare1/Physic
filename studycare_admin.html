@@ -430,7 +430,12 @@ const db = firebase.database();
 window._db = db;
 
 // === State ===
-let state = { view: 'users', selectedUserId: null, selectedAttemptId: null };
+let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subject: 'physics' };
+const SUBJECTS = {
+  physics: { name: 'Physics', icon: '⚛️', node: 'studycare_physics' },
+  chemistry: { name: 'Chemistry', icon: '🧪', node: 'studycare_chemistry' }
+};
+function getNode() { return SUBJECTS[state.subject].node; }
 let _usersData = { users: {}, visits: {}, results: {} };
 let _usersTab = 'all';
 
@@ -482,6 +487,37 @@ function scoreClass(pct) {
   return 'low';
 }
 
+// === Subject Switcher ===
+function switchSubject(subj) {
+  state.subject = subj;
+  state.view = 'users';
+  state.selectedUserId = null;
+  state.selectedAttemptId = null;
+  _usersData = { users: {}, visits: {}, results: {} };
+  _usersTab = 'all';
+  // Update button styles
+  const physicsBtn = document.getElementById('subj-physics');
+  const chemBtn = document.getElementById('subj-chemistry');
+  if (physicsBtn && chemBtn) {
+    if (subj === 'physics') {
+      physicsBtn.className = 'btn-3d';
+      physicsBtn.style.padding = '10px 20px';
+      physicsBtn.style.fontSize = '13px';
+      chemBtn.className = 'btn-3d btn-3d-secondary';
+      chemBtn.style.padding = '10px 20px';
+      chemBtn.style.fontSize = '13px';
+    } else {
+      physicsBtn.className = 'btn-3d btn-3d-secondary';
+      physicsBtn.style.padding = '10px 20px';
+      physicsBtn.style.fontSize = '13px';
+      chemBtn.className = 'btn-3d';
+      chemBtn.style.padding = '10px 20px';
+      chemBtn.style.fontSize = '13px';
+    }
+  }
+  render();
+}
+
 // === Router ===
 function render() {
   const app = document.getElementById('app');
@@ -502,7 +538,11 @@ function renderUsers(app) {
         <h1 class="text-4xl md:text-5xl font-black tracking-tight mb-2" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #3730a3 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 8px rgba(99,102,241,.3));">
           Admin Panel
         </h1>
-        <p class="text-sm md:text-base font-semibold" style="color: var(--text-muted);">Physics Champion 2026</p>
+        <p class="text-sm md:text-base font-semibold" style="color: var(--text-muted);">Multi-Subject Dashboard</p>
+        <div class="flex justify-center gap-2 mt-4">
+          <button id="subj-physics" onclick="switchSubject('physics')" class="btn-3d" style="padding: 10px 20px; font-size: 13px;">⚛️ Physics</button>
+          <button id="subj-chemistry" onclick="switchSubject('chemistry')" class="btn-3d btn-3d-secondary" style="padding: 10px 20px; font-size: 13px;">🧪 Chemistry</button>
+        </div>
       </div>
 
       <div class="flex justify-center gap-3 mb-6 flex-wrap">
@@ -531,9 +571,9 @@ function renderUsers(app) {
   `;
 
   Promise.all([
-    db.ref('studycare_physics/results').once('value'),
-    db.ref('studycare_physics/visits').once('value'),
-    db.ref('studycare_physics/users').once('value')
+    db.ref(getNode() + '/results').once('value'),
+    db.ref(getNode() + '/visits').once('value'),
+    db.ref(getNode() + '/users').once('value')
   ]).then(([rs, vs, us]) => { try {
     _usersData.results = rs.val() || {};
     _usersData.visits = vs.val() || {};
@@ -664,7 +704,7 @@ function renderAttempts(app) {
       </div>
     </div>
   `;
-  db.ref('studycare_physics/results').once('value').then(snap => {
+  db.ref(getNode() + '/results').once('value').then(snap => {
     const results = snap.val() || {};
     const attempts = Object.entries(results)
       .filter(([_, r]) => r.userId === state.selectedUserId)
@@ -706,7 +746,7 @@ function renderDetail(app) {
       </div>
     </div>
   `;
-  db.ref('studycare_physics/results/' + state.selectedAttemptId).once('value').then(snap => {
+  db.ref(getNode() + '/results/' + state.selectedAttemptId).once('value').then(snap => {
     const a = snap.val();
     if (!a) { document.getElementById('detail-content').innerHTML = '<div class="card-3d"><div class="empty-state">Not found</div></div>'; return; }
     const bySec = {};
@@ -803,7 +843,7 @@ function renderLeaderboard(app) {
 }
 
 function loadLeaderboardChapters() {
-  db.ref('studycare_physics/results').once('value').then(snap => {
+  db.ref(getNode() + '/results').once('value').then(snap => {
     const results = snap.val() || {};
     const chapters = {};
     Object.values(results).forEach(r => { if (r.chapterKey && r.chapter) chapters[r.chapterKey] = r.chapter; });
@@ -820,7 +860,7 @@ function refreshLeaderboard() {
   const chapterFilter = document.getElementById('lb-chapter') ? document.getElementById('lb-chapter').value : '';
   const timeFilter = document.getElementById('lb-time') ? document.getElementById('lb-time').value : 'all';
 
-  db.ref('studycare_physics/results').once('value').then(snap => {
+  db.ref(getNode() + '/results').once('value').then(snap => {
     const results = snap.val() || {};
     const now = Date.now();
     let cutoff = 0;
@@ -908,7 +948,7 @@ function exportCSV() {
 function sendPopup() {
   const msg = prompt('Popup message (sab users ko dikhega):');
   if (!msg || !msg.trim()) return;
-  db.ref('studycare_physics/popup').set({
+  db.ref(getNode() + '/popup').set({
     message: msg.trim(),
     ts: Date.now(),
     active: true
@@ -926,7 +966,7 @@ let _adminReplyTo = null;
 
 function openChat(uid) {
   _chatUserId = uid;
-  db.ref('studycare_physics/users/' + uid + '/name').once('value').then(s => {
+  db.ref(getNode() + '/users/' + uid + '/name').once('value').then(s => {
     const name = s.val() || 'Anonymous';
     document.getElementById('chat-subtitle').innerText = 'Chat with ' + name;
   });
@@ -946,7 +986,7 @@ function loadChatMessages() {
   const box = document.getElementById('chat-messages');
   box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
   if (_chatListener) _chatListener.off();
-  _chatListener = db.ref('studycare_physics/chats/' + _chatUserId + '/messages');
+  _chatListener = db.ref(getNode() + '/chats/' + _chatUserId + '/messages');
   _chatListener.on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
@@ -956,7 +996,7 @@ function loadChatMessages() {
     }
     arr.forEach(m => {
       if (m.from === 'admin' && !m.seenByAdmin) {
-        db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + m.id + '/seenByAdmin').set(true).catch(()=>{});
+        db.ref(getNode() + '/chats/' + _chatUserId + '/messages/' + m.id + '/seenByAdmin').set(true).catch(()=>{});
       }
     });
     box.innerHTML = arr.map(m => {
@@ -994,7 +1034,7 @@ function sendAdminReply() {
   if (!text || !_chatUserId) return;
   const payload = { from: 'admin', text: text, ts: Date.now(), seenByAdmin: true, seenByUser: false };
   if (_adminReplyTo) payload.replyTo = _adminReplyTo;
-  db.ref('studycare_physics/chats/' + _chatUserId + '/messages').push(payload)
+  db.ref(getNode() + '/chats/' + _chatUserId + '/messages').push(payload)
     .then(() => { input.value = ''; cancelAdminReply(); })
     .catch(err => alert('Error: ' + err.message));
 }
@@ -1012,7 +1052,7 @@ function cancelAdminReply() {
 
 function deleteAdminMsg(id) {
   if (!confirm('Delete this message?')) return;
-  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + id).remove()
+  db.ref(getNode() + '/chats/' + _chatUserId + '/messages/' + id).remove()
     .catch(err => alert('Delete error: ' + err.message));
 }
 
@@ -1025,14 +1065,7 @@ function esc(s) {
 
 
 // Register PWA service worker
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
-      setInterval(() => { reg.update(); }, 60000);
-    }).catch(() => {});
-  });
-}
-
+// SW registration removed (admin panel does not need PWA)
 // === Phase 1 Extra Features (Admin) ===
 function sendQuickReply(text) {
   const input = document.getElementById('chat-input');
@@ -1049,10 +1082,10 @@ setTimeout(() => {
   if (inp) {
     inp.addEventListener('input', () => {
       if (!_chatUserId || !window._db) return;
-      window._db.ref('studycare_physics/chats/' + _chatUserId + '/adminTyping').set(true);
+      window._db.ref(getNode() + '/chats/' + _chatUserId + '/adminTyping').set(true);
       clearTimeout(_adminTypingTimer);
       _adminTypingTimer = setTimeout(() => {
-        window._db.ref('studycare_physics/chats/' + _chatUserId + '/adminTyping').set(false);
+        window._db.ref(getNode() + '/chats/' + _chatUserId + '/adminTyping').set(false);
       }, 2000);
     });
   }
@@ -1074,7 +1107,7 @@ function playBeep() {
 
 // Listen for new user messages (when modal closed)
 if (window._db) {
-  window._db.ref('studycare_physics/chats').on('child_added', snap => {
+  window._db.ref(getNode() + '/chats').on('child_added', snap => {
     const uid = snap.key;
     snap.child('messages').limitToLast(1).on('child_added', msgSnap => {
       const m = msgSnap.val();
@@ -1116,7 +1149,7 @@ function sendAdminImage(input) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-      db.ref('studycare_physics/chats/' + _chatUserId + '/messages').push({
+      db.ref(getNode() + '/chats/' + _chatUserId + '/messages').push({
         from: 'admin', text: '[image]', image: dataUrl, ts: Date.now(), seenByAdmin: true, seenByUser: false
       });
     };
@@ -1130,12 +1163,12 @@ function sendAdminImage(input) {
 function broadcastToAll() {
   const msg = prompt('Broadcast message (sab users ko jayega):');
   if (!msg || !msg.trim()) return;
-  db.ref('studycare_physics/users').once('value').then(snap => {
+  db.ref(getNode() + '/users').once('value').then(snap => {
     const users = snap.val() || {};
     const uids = Object.keys(users);
     if (uids.length === 0) { alert('Koi user nahi hai'); return; }
     const promises = uids.map(uid =>
-      db.ref('studycare_physics/chats/' + uid + '/messages').push({
+      db.ref(getNode() + '/chats/' + uid + '/messages').push({
         from: 'admin', text: '📢 ' + msg.trim(), ts: Date.now(), seenByAdmin: true, seenByUser: false
       })
     );
@@ -1147,19 +1180,19 @@ function broadcastToAll() {
 // Pin / unpin message
 function pinMessage(id, text) {
   if (!_chatUserId) return;
-  db.ref('studycare_physics/chats/' + _chatUserId + '/pinned').set({ id, text, ts: Date.now() })
+  db.ref(getNode() + '/chats/' + _chatUserId + '/pinned').set({ id, text, ts: Date.now() })
     .then(() => alert('📌 Pinned!'));
 }
 function unpinMessage() {
   if (!_chatUserId) return;
-  db.ref('studycare_physics/chats/' + _chatUserId + '/pinned').remove();
+  db.ref(getNode() + '/chats/' + _chatUserId + '/pinned').remove();
 }
 
 // Edit message
 function editAdminMsg(id, oldText) {
   const newText = prompt('Edit message:', oldText);
   if (!newText || !newText.trim() || newText === oldText) return;
-  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + id).update({
+  db.ref(getNode() + '/chats/' + _chatUserId + '/messages/' + id).update({
     text: newText.trim(), edited: true, editedTs: Date.now()
   });
 }
@@ -1172,7 +1205,7 @@ function deleteAdminMsgForMe(id) {
 }
 function deleteAdminMsgForAll(id) {
   if (!confirm('Delete for everyone?')) return;
-  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + id).remove();
+  db.ref(getNode() + '/chats/' + _chatUserId + '/messages/' + id).remove();
 }
 
 // Search filter
@@ -1186,12 +1219,12 @@ function filterAdminMessages(query) {
 
 // Reaction
 function addAdminReaction(msgId, emoji) {
-  db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + msgId + '/reactions/admin').set(emoji);
+  db.ref(getNode() + '/chats/' + _chatUserId + '/messages/' + msgId + '/reactions/admin').set(emoji);
 }
 
 // Mute user
 function muteUser(uid) {
-  db.ref('studycare_physics/users/' + uid + '/muted').set(true);
+  db.ref(getNode() + '/users/' + uid + '/muted').set(true);
   alert('🔇 User muted');
 }
 
@@ -1201,7 +1234,7 @@ loadChatMessages = function() {
   const box = document.getElementById('chat-messages');
   box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
   if (_chatListener) _chatListener.off();
-  _chatListener = db.ref('studycare_physics/chats/' + _chatUserId + '/messages');
+  _chatListener = db.ref(getNode() + '/chats/' + _chatUserId + '/messages');
   _chatListener.on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
@@ -1211,7 +1244,7 @@ loadChatMessages = function() {
     }
     arr.forEach(m => {
       if (m.from === 'admin' && !m.seenByAdmin) {
-        db.ref('studycare_physics/chats/' + _chatUserId + '/messages/' + m.id + '/seenByAdmin').set(true).catch(()=>{});
+        db.ref(getNode() + '/chats/' + _chatUserId + '/messages/' + m.id + '/seenByAdmin').set(true).catch(()=>{});
       }
     });
     let lastDate = '';
@@ -1254,7 +1287,7 @@ loadChatMessages = function() {
     box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
     // Pinned
-    db.ref('studycare_physics/chats/' + _chatUserId + '/pinned').once('value').then(p => {
+    db.ref(getNode() + '/chats/' + _chatUserId + '/pinned').once('value').then(p => {
       const pin = p.val();
       const bar = document.getElementById('admin-pinned-bar');
       if (pin && bar) {
@@ -1289,7 +1322,7 @@ function sendGlobalMockTest() {
   const msg = prompt('Mock Test message (sab users ko dikhega):', 'Admin ne Mock Test bheja hai! Ready ho?');
   if (msg === null) return; // cancelled
   
-  db.ref('studycare_physics/globalMockTest').set({
+  db.ref(getNode() + '/globalMockTest').set({
     active: true,
     message: msg.trim() || 'Admin ne Mock Test bheja hai!',
     ts: Date.now(),
@@ -1300,7 +1333,7 @@ function sendGlobalMockTest() {
 }
 
 function stopGlobalMockTest() {
-  db.ref('studycare_physics/globalMockTest/active').set(false)
+  db.ref(getNode() + '/globalMockTest/active').set(false)
     .then(() => alert('⛔ Global mock test trigger stopped.'));
 }
 
@@ -1432,8 +1465,8 @@ window._analyticsData = { activeNow: [], hourlyActivity: {}, chapterStats: {} };
 
 function loadAnalytics() {
   Promise.all([
-    db.ref('studycare_physics/visits').orderByChild('ts').limitToLast(500).once('value'),
-    db.ref('studycare_physics/results').orderByChild('ts').limitToLast(1000).once('value')
+    db.ref(getNode() + '/visits').orderByChild('ts').limitToLast(500).once('value'),
+    db.ref(getNode() + '/results').orderByChild('ts').limitToLast(1000).once('value')
   ]).then(([vs, rs]) => {
     const visits = vs.val() || {};
     const results = rs.val() || {};
@@ -1565,7 +1598,7 @@ function openMessageModal(userId, userName) {
   const msg = prompt('Message to ' + (userName || 'user') + ':', '');
   if (!msg || !msg.trim()) return;
   if (!userId) { alert('No user selected'); return; }
-  db.ref('studycare_physics/chats/' + userId + '/messages').push({
+  db.ref(getNode() + '/chats/' + userId + '/messages').push({
     from: 'admin', text: msg.trim(), ts: Date.now(), seenByUser: false
   }).then(() => {
     alert('✅ Message sent to ' + userName);
@@ -1576,7 +1609,7 @@ function openBroadcastModal() {
   const msg = prompt('Broadcast message to ALL users:', '');
   if (!msg || !msg.trim()) return;
   if (!confirm('Send this broadcast to ALL users?\n\n' + msg.trim())) return;
-  db.ref('studycare_physics/broadcast').set({
+  db.ref(getNode() + '/broadcast').set({
     text: msg.trim(), ts: Date.now(), active: true
   }).then(() => {
     alert('✅ Broadcast sent to all users');
@@ -1589,7 +1622,7 @@ function openPopupModal() {
   if (!title) return;
   const text = prompt('Popup message:', '');
   if (!text) return;
-  db.ref('studycare_physics/popup').set({
+  db.ref(getNode() + '/popup').set({
     title: title.trim(), text: text.trim(), ts: Date.now()
   }).then(() => {
     alert('✅ Popup sent');
@@ -1599,7 +1632,7 @@ function openPopupModal() {
 // === 4. Send Mock Test (Global Trigger) ===
 function triggerGlobalMock() {
   if (!confirm('Send Mock Test (70 Qs) to ALL users?\nThey will see it on next visit.')) return;
-  db.ref('studycare_physics/globalMockTest').set({
+  db.ref(getNode() + '/globalMockTest').set({
     active: true, ts: Date.now(), triggeredBy: 'admin'
   }).then(() => {
     alert('✅ Mock Test triggered for all users');
@@ -1632,13 +1665,13 @@ function userActions(userId, userName) {
 function sendUserPopup(userId, userName) {
   const text = prompt('Popup for ' + userName + ':', '');
   if (!text) return;
-  db.ref('studycare_physics/popup/' + userId).set({
+  db.ref(getNode() + '/popup/' + userId).set({
     text: text.trim(), ts: Date.now(), personal: true
   }).then(() => alert('✅ Popup sent to ' + userName)).catch(e => alert('❌ ' + e.message));
 }
 
 function viewUserDeviceDetails(userId) {
-  db.ref('studycare_physics/users/' + userId).once('value').then(snap => {
+  db.ref(getNode() + '/users/' + userId).once('value').then(snap => {
     const u = snap.val();
     if (!u) return alert('No data');
     const d = u.device || {};
@@ -1670,7 +1703,7 @@ function viewUserDeviceDetails(userId) {
 }
 
 function viewUserLocation(userId) {
-  db.ref('studycare_physics/users/' + userId).once('value').then(snap => {
+  db.ref(getNode() + '/users/' + userId).once('value').then(snap => {
     const u = snap.val();
     const d = u.device || {};
     alert('🌍 ' + (u.name || 'User') + '\n\nIP: ' + (d.ip || '?') + '\nCity: ' + (d.city || '?') + '\nRegion: ' + (d.region || '?') + '\nCountry: ' + (d.country || '?') + '\nISP: ' + (d.isp || '?'));
@@ -1679,8 +1712,8 @@ function viewUserLocation(userId) {
 
 function deleteUserData(userId, userName) {
   Promise.all([
-    db.ref('studycare_physics/users/' + userId).remove(),
-    db.ref('studycare_physics/chats/' + userId).remove()
+    db.ref(getNode() + '/users/' + userId).remove(),
+    db.ref(getNode() + '/chats/' + userId).remove()
   ]).then(() => {
     alert('✅ ' + userName + ' deleted');
     loadAdminData();
@@ -1688,11 +1721,11 @@ function deleteUserData(userId, userName) {
 }
 
 function resetUserProgress(userId) {
-  db.ref('studycare_physics/results').once('value').then(snap => {
+  db.ref(getNode() + '/results').once('value').then(snap => {
     const results = snap.val() || {};
     const promises = [];
     Object.entries(results).forEach(([id, r]) => {
-      if (r.userId === userId) promises.push(db.ref('studycare_physics/results/' + id).remove());
+      if (r.userId === userId) promises.push(db.ref(getNode() + '/results/' + id).remove());
     });
     Promise.all(promises).then(() => alert('✅ Progress reset'));
   });
@@ -1701,8 +1734,8 @@ function resetUserProgress(userId) {
 // === 6. AI Insights (Simple Analysis) ===
 function showAIInsights() {
   Promise.all([
-    db.ref('studycare_physics/users').once('value'),
-    db.ref('studycare_physics/results').once('value')
+    db.ref(getNode() + '/users').once('value'),
+    db.ref(getNode() + '/results').once('value')
   ]).then(([us, rs]) => {
     const users = us.val() || {};
     const results = rs.val() || {};
@@ -1761,9 +1794,9 @@ function showAIInsights() {
 // === 7. Export Data ===
 function exportData() {
   Promise.all([
-    db.ref('studycare_physics/users').once('value'),
-    db.ref('studycare_physics/results').once('value'),
-    db.ref('studycare_physics/visits').once('value')
+    db.ref(getNode() + '/users').once('value'),
+    db.ref(getNode() + '/results').once('value'),
+    db.ref(getNode() + '/visits').once('value')
   ]).then(([us, rs, vs]) => {
     const data = {
       exportedAt: new Date().toISOString(),
