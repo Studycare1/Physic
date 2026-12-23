@@ -3032,20 +3032,148 @@ if (!window._userId) {
   window._userId = 'u_' + Date.now() + '_' + Math.random().toString(36).substr(2,9);
   localStorage.setItem('studycare_userId', window._userId);
 }
-window._getDeviceInfo = function() {
+window._deviceInfo = null;
+window._initDeviceInfo = async function() {
   const ua = navigator.userAgent;
-  let model = 'Unknown', browser = 'Unknown', os = 'Unknown';
-  if (/iPhone/.test(ua)) { model='iPhone'; os='iOS'; }
-  else if (/iPad/.test(ua)) { model='iPad'; os='iPadOS'; }
-  else if (/Android/.test(ua)) { const m=ua.match(/Android [\d.]+; ([^;)]+)/); model=m?m[1].trim():'Android'; os='Android'; }
-  else if (/Windows/.test(ua)) { model='Windows PC'; os='Windows'; }
-  else if (/Mac/.test(ua)) { model='Mac'; os='macOS'; }
-  else if (/Linux/.test(ua)) { model='Linux PC'; os='Linux'; }
-  if (/Chrome/.test(ua) && !/Edge/.test(ua)) browser='Chrome';
-  else if (/Firefox/.test(ua)) browser='Firefox';
-  else if (/Edg/.test(ua)) browser='Edge';
-  else if (/Safari/.test(ua)) browser='Safari';
-  return { model, browser, os, platform: navigator.platform, screen: screen.width+'x'+screen.height, lang: navigator.language };
+  let model = '', browser = '', browserVersion = '', os = '', osVersion = '';
+  
+  // Client Hints
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    try {
+      const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion', 'fullVersionList']);
+      if (hints.model && hints.model.length > 2) model = hints.model;
+      if (hints.platform) os = hints.platform;
+      if (hints.platformVersion) osVersion = hints.platformVersion;
+      if (hints.fullVersionList) {
+        const list = hints.fullVersionList;
+        const edge = list.find(h => h.brand === 'Microsoft Edge');
+        const chrome = list.find(h => h.brand === 'Google Chrome');
+        if (edge) { browser = 'Edge'; browserVersion = edge.version.split('.')[0]; }
+        else if (chrome) { browser = 'Chrome'; browserVersion = chrome.version.split('.')[0]; }
+      }
+    } catch(e) {}
+  }
+  
+  // Fallback UA
+  if (!model || model.length <= 2) {
+    if (/iPhone/.test(ua)) model = 'iPhone';
+    else if (/iPad/.test(ua)) model = 'iPad';
+    else if (/Android/.test(ua)) {
+      const m = ua.match(/Android [\d.]+;\s*([^;)]+)/);
+      const candidate = m ? m[1].trim() : '';
+      if (candidate && candidate.length > 2 && candidate !== 'K') model = candidate;
+      else model = /Mobile/.test(ua) ? 'Android Phone' : 'Android Tablet';
+    }
+    else if (/Windows/.test(ua)) model = 'Windows PC';
+    else if (/Mac/.test(ua)) model = 'Mac';
+    else if (/Linux/.test(ua)) model = 'Linux PC';
+    else model = 'Unknown Device';
+  }
+  
+  if (!os) {
+    if (/iPhone|iPad/.test(ua)) os = 'iOS';
+    else if (/Android/.test(ua)) { const m = ua.match(/Android ([\d.]+)/); os = 'Android' + (m ? ' ' + m[1] : ''); }
+    else if (/Windows/.test(ua)) os = 'Windows';
+    else if (/Mac/.test(ua)) os = 'macOS';
+    else if (/Linux/.test(ua)) os = 'Linux';
+  }
+  
+  if (!browser) {
+    if (/Edg\//.test(ua)) { const m = ua.match(/Edg\/([\d.]+)/); browser = 'Edge'; browserVersion = m ? m[1].split('.')[0] : ''; }
+    else if (/Chrome\//.test(ua) && !/Edg/.test(ua)) { const m = ua.match(/Chrome\/([\d.]+)/); browser = 'Chrome'; browserVersion = m ? m[1].split('.')[0] : ''; }
+    else if (/Firefox\//.test(ua)) { const m = ua.match(/Firefox\/([\d.]+)/); browser = 'Firefox'; browserVersion = m ? m[1].split('.')[0] : ''; }
+    else if (/Safari\//.test(ua)) { const m = ua.match(/Version\/([\d.]+)/); browser = 'Safari'; browserVersion = m ? m[1].split('.')[0] : ''; }
+  }
+  
+  let deviceType = 'Desktop';
+  if (/iPhone|Android.*Mobile|Mobile.*Android/.test(ua)) deviceType = 'Mobile';
+  else if (/iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))) deviceType = 'Tablet';
+  
+  let timezone = '';
+  try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+  
+  let networkType = '', downlink = '', rtt = '';
+  try {
+    if (navigator.connection) {
+      networkType = navigator.connection.effectiveType || '';
+      downlink = navigator.connection.downlink || '';
+      rtt = navigator.connection.rtt || '';
+    }
+  } catch(e) {}
+  
+  let batteryLevel = '', batteryCharging = '';
+  try {
+    if (navigator.getBattery) {
+      const battery = await navigator.getBattery();
+      batteryLevel = Math.round(battery.level * 100);
+      batteryCharging = battery.charging;
+    }
+  } catch(e) {}
+  
+  let ip = '', city = '', region = '', country = '', isp = '';
+  try {
+    const resp = await fetch('https://ipapi.co/json/');
+    if (resp.ok) {
+      const data = await resp.json();
+      ip = data.ip || '';
+      city = data.city || '';
+      region = data.region || '';
+      country = data.country_name || '';
+      isp = data.org || '';
+    }
+  } catch(e) {
+    try {
+      const resp = await fetch('https://api.ipify.org?format=json');
+      if (resp.ok) { const data = await resp.json(); ip = data.ip || ''; }
+    } catch(e2) {}
+  }
+  
+  window._deviceInfo = {
+    model: model || 'Unknown Device',
+    browser: browser || 'Unknown Browser',
+    browserVersion: browserVersion,
+    os: os || 'Unknown OS',
+    osVersion: osVersion,
+    deviceType: deviceType,
+    screen: screen.width + 'x' + screen.height,
+    dpr: window.devicePixelRatio || 1,
+    colorDepth: screen.colorDepth || '',
+    orientation: (screen.orientation && screen.orientation.type) || '',
+    lang: navigator.language,
+    languages: (navigator.languages || []).join(','),
+    timezone: timezone,
+    touch: 'ontouchstart' in window,
+    platform: navigator.platform,
+    cores: navigator.hardwareConcurrency || 0,
+    memory: navigator.deviceMemory || 0,
+    networkType: networkType,
+    downlink: downlink,
+    rtt: rtt,
+    batteryLevel: batteryLevel,
+    batteryCharging: batteryCharging,
+    ip: ip,
+    city: city,
+    region: region,
+    country: country,
+    isp: isp,
+    dnt: navigator.doNotTrack || '',
+    ua: ua.substring(0, 250)
+  };
+  
+  return window._deviceInfo;
+};
+
+window._getDeviceInfo = function() {
+  if (window._deviceInfo) return window._deviceInfo;
+  return {
+    model: 'Detecting...', browser: 'Detecting...', browserVersion: '',
+    os: 'Detecting...', osVersion: '',
+    deviceType: /iPhone|Android.*Mobile|Mobile/.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+    screen: screen.width+'x'+screen.height, dpr: window.devicePixelRatio || 1,
+    lang: navigator.language, touch: 'ontouchstart' in window, platform: navigator.platform,
+    cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory || 0,
+    ua: navigator.userAgent.substring(0, 250)
+  };
 };
 window._clickTracker = {};
 document.addEventListener('change', function(e) {
@@ -3137,7 +3265,8 @@ window.addEventListener('online', () => { window._flushPendingSync(); });
 window.addEventListener('offline', () => { window._updateSyncBadge(); });
 setTimeout(() => { window._updateSyncBadge(); if (navigator.onLine) window._flushPendingSync(); }, 1500);
 
-window.addEventListener('load', function() {
+window.addEventListener('load', async function() {
+  try { await window._initDeviceInfo(); } catch(e) {}
   const savedName = localStorage.getItem('studycare_username');
   window._logVisit(savedName || 'Anonymous');
 });
