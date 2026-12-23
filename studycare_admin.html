@@ -1421,6 +1421,473 @@ function stopGlobalMockTest() {
   style.textContent = '@keyframes ptrSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
   document.head.appendChild(style);
 })();
+
+
+// ═══════════════════════════════════════════════════════════════
+//   ADVANCED ADMIN FEATURES
+// ═══════════════════════════════════════════════════════════════
+
+// === 1. Real-time Analytics ===
+window._analyticsData = { activeNow: [], hourlyActivity: {}, chapterStats: {} };
+
+function loadAnalytics() {
+  Promise.all([
+    db.ref('studycare_physics/visits').orderByChild('ts').limitToLast(500).once('value'),
+    db.ref('studycare_physics/results').orderByChild('ts').limitToLast(1000).once('value')
+  ]).then(([vs, rs]) => {
+    const visits = vs.val() || {};
+    const results = rs.val() || {};
+    const now = Date.now();
+    const oneHour = 60 * 60 * 1000;
+    
+    // Active users (last hour)
+    const active = {};
+    Object.values(visits).forEach(v => {
+      if (v.ts > now - oneHour) {
+        active[v.userId] = { name: v.name, ts: v.ts, device: v.device };
+      }
+    });
+    window._analyticsData.activeNow = Object.values(active);
+    
+    // Hourly activity (last 24h)
+    const hourly = {};
+    for (let i = 23; i >= 0; i--) {
+      const bucket = Math.floor((now - i * oneHour) / oneHour);
+      hourly[bucket] = 0;
+    }
+    Object.values(visits).forEach(v => {
+      const bucket = Math.floor(v.ts / oneHour);
+      if (hourly[bucket] !== undefined) hourly[bucket]++;
+    });
+    window._analyticsData.hourlyActivity = hourly;
+    
+    // Chapter stats
+    const chStats = {};
+    Object.values(results).forEach(r => {
+      if (!r.chapter) return;
+      if (!chStats[r.chapter]) chStats[r.chapter] = { attempts: 0, totalPct: 0, totalQs: 0 };
+      chStats[r.chapter].attempts++;
+      chStats[r.chapter].totalPct += r.percentage || 0;
+      chStats[r.chapter].totalQs += r.total || 0;
+    });
+    window._analyticsData.chapterStats = chStats;
+    
+    renderAnalytics();
+  });
+}
+
+function renderAnalytics() {
+  const app = document.getElementById('app');
+  const data = window._analyticsData;
+  const maxHourly = Math.max(...Object.values(data.hourlyActivity), 1);
+  const hours = Object.entries(data.hourlyActivity).sort((a,b) => a[0] - b[0]);
+  
+  const chEntries = Object.entries(data.chapterStats).map(([ch, s]) => ({
+    chapter: ch,
+    attempts: s.attempts,
+    avgPct: Math.round(s.totalPct / s.attempts),
+    totalQs: s.totalQs
+  })).sort((a,b) => b.attempts - a.attempts).slice(0, 10);
+  
+  app.innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 py-6 fade-in">
+      <button onclick="backToUsers()" class="btn-3d btn-3d-secondary mb-4">← Back to Users</button>
+      <div class="text-center mb-6">
+        <div class="text-4xl mb-2">📈</div>
+        <h1 class="text-3xl font-black" style="background: linear-gradient(135deg, #6366f1, #4f46e5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Live Analytics</h1>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">Real-time user activity</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-4 mb-6">
+        <div class="stat-tile">
+          <div class="num" style="background: linear-gradient(180deg, #10b981, #059669); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">${data.activeNow.length}</div>
+          <div class="lbl">🟢 Active Now (1h)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="num" style="background: linear-gradient(180deg, #3b82f6, #2563eb); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">${chEntries.length}</div>
+          <div class="lbl">📚 Active Chapters</div>
+        </div>
+        <div class="stat-tile">
+          <div class="num" style="background: linear-gradient(180deg, #f59e0b, #d97706); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">${chEntries.reduce((s,c) => s+c.attempts, 0)}</div>
+          <div class="lbl">📝 Total Attempts</div>
+        </div>
+      </div>
+      
+      <div class="card-3d p-5 mb-4">
+        <div class="font-black mb-3">🕐 Hourly Activity (Last 24h)</div>
+        <div class="flex items-end gap-1 h-32">
+          ${hours.map(([h, c]) => {
+            const height = Math.max((c / maxHourly) * 100, 4);
+            const label = new Date(parseInt(h) * 3600000).getHours();
+            return `<div class="flex-1 flex flex-col items-center gap-1" title="${c} visits">
+              <div class="w-full rounded-t" style="height: ${height}%; background: linear-gradient(180deg, #818cf8, #6366f1); min-height: 4px; box-shadow: 0 2px 4px rgba(99,102,241,.3);"></div>
+              <div class="text-[9px]" style="color: #94a3b8;">${label}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      
+      <div class="card-3d p-5 mb-4">
+        <div class="font-black mb-3">📊 Top Chapters</div>
+        ${chEntries.map(c => `
+          <div class="flex items-center gap-3 p-3 rounded-lg mb-2" style="background: linear-gradient(90deg, rgba(99,102,241,.05), transparent);">
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm truncate">${c.chapter}</div>
+              <div class="text-xs" style="color: var(--text-muted);">${c.attempts} attempts · ${c.totalQs} questions</div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-black" style="color: ${c.avgPct >= 60 ? '#10b981' : c.avgPct >= 40 ? '#f59e0b' : '#ef4444'};">${c.avgPct}%</div>
+              <div class="text-[10px]" style="color: #94a3b8;">avg</div>
+            </div>
+          </div>
+        `).join('') || '<div class="text-center py-4" style="color:#94a3b8">No attempts yet</div>'}
+      </div>
+      
+      <div class="card-3d p-5">
+        <div class="font-black mb-3">🟢 Active Now (Last Hour)</div>
+        ${data.activeNow.length === 0 ? '<div class="text-center py-4" style="color:#94a3b8">No active users</div>' : data.activeNow.map(u => `
+          <div class="user-row">
+            <div class="user-avatar">${initials(u.name)}</div>
+            <div class="flex-1">
+              <div class="font-bold">${u.name}</div>
+              <div class="text-xs" style="color: var(--text-muted);">${formatDevice(u.device)}</div>
+            </div>
+            <div class="text-xs" style="color: #10b981;">${Math.round((Date.now() - u.ts) / 60000)} min ago</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// === 2. Send Message / Broadcast ===
+function openMessageModal(userId, userName) {
+  const msg = prompt('Message to ' + (userName || 'user') + ':', '');
+  if (!msg || !msg.trim()) return;
+  if (!userId) { alert('No user selected'); return; }
+  db.ref('studycare_physics/chats/' + userId + '/messages').push({
+    from: 'admin', text: msg.trim(), ts: Date.now(), seenByUser: false
+  }).then(() => {
+    alert('✅ Message sent to ' + userName);
+  }).catch(e => alert('❌ Error: ' + e.message));
+}
+
+function openBroadcastModal() {
+  const msg = prompt('Broadcast message to ALL users:', '');
+  if (!msg || !msg.trim()) return;
+  if (!confirm('Send this broadcast to ALL users?\n\n' + msg.trim())) return;
+  db.ref('studycare_physics/broadcast').set({
+    text: msg.trim(), ts: Date.now(), active: true
+  }).then(() => {
+    alert('✅ Broadcast sent to all users');
+  }).catch(e => alert('❌ Error: ' + e.message));
+}
+
+// === 3. Send Popup ===
+function openPopupModal() {
+  const title = prompt('Popup title:', '📢 Announcement');
+  if (!title) return;
+  const text = prompt('Popup message:', '');
+  if (!text) return;
+  db.ref('studycare_physics/popup').set({
+    title: title.trim(), text: text.trim(), ts: Date.now()
+  }).then(() => {
+    alert('✅ Popup sent');
+  }).catch(e => alert('❌ Error: ' + e.message));
+}
+
+// === 4. Send Mock Test (Global Trigger) ===
+function triggerGlobalMock() {
+  if (!confirm('Send Mock Test (70 Qs) to ALL users?\nThey will see it on next visit.')) return;
+  db.ref('studycare_physics/globalMockTest').set({
+    active: true, ts: Date.now(), triggeredBy: 'admin'
+  }).then(() => {
+    alert('✅ Mock Test triggered for all users');
+  }).catch(e => alert('❌ Error: ' + e.message));
+}
+
+// === 5. User Actions ===
+function userActions(userId, userName) {
+  const actions = [
+    '1. Send message',
+    '2. Send popup to this user',
+    '3. View full device info',
+    '4. Delete user data',
+    '5. View IP + location',
+    '6. Reset user progress'
+  ];
+  const choice = prompt('Actions for ' + userName + ':\n\n' + actions.join('\n') + '\n\nEnter number:', '1');
+  if (!choice) return;
+  switch(choice.trim()) {
+    case '1': openMessageModal(userId, userName); break;
+    case '2': sendUserPopup(userId, userName); break;
+    case '3': viewUserDeviceDetails(userId); break;
+    case '4': if (confirm('Delete ' + userName + ' and all data?')) deleteUserData(userId, userName); break;
+    case '5': viewUserLocation(userId); break;
+    case '6': if (confirm('Reset progress for ' + userName + '?')) resetUserProgress(userId); break;
+    default: alert('Invalid choice');
+  }
+}
+
+function sendUserPopup(userId, userName) {
+  const text = prompt('Popup for ' + userName + ':', '');
+  if (!text) return;
+  db.ref('studycare_physics/popup/' + userId).set({
+    text: text.trim(), ts: Date.now(), personal: true
+  }).then(() => alert('✅ Popup sent to ' + userName)).catch(e => alert('❌ ' + e.message));
+}
+
+function viewUserDeviceDetails(userId) {
+  db.ref('studycare_physics/users/' + userId).once('value').then(snap => {
+    const u = snap.val();
+    if (!u) return alert('No data');
+    const d = u.device || {};
+    const lines = [
+      '📱 DEVICE INFO',
+      '━━━━━━━━━━━━━━━',
+      'Model: ' + (d.model || '?'),
+      'Browser: ' + (d.browser || '?') + ' ' + (d.browserVersion || ''),
+      'OS: ' + (d.os || '?') + ' ' + (d.osVersion || ''),
+      'Screen: ' + (d.screen || '?'),
+      'CPU: ' + (d.cores || '?') + ' cores',
+      'Memory: ' + (d.memory || '?') + ' GB',
+      'Timezone: ' + (d.timezone || '?'),
+      '━━━━━━━━━━━━━━━',
+      '🌍 LOCATION',
+      'IP: ' + (d.ip || '?'),
+      'City: ' + (d.city || '?'),
+      'Region: ' + (d.region || '?'),
+      'Country: ' + (d.country || '?'),
+      'ISP: ' + (d.isp || '?'),
+      '━━━━━━━━━━━━━━━',
+      '🔋 STATUS',
+      'Battery: ' + (d.batteryLevel || '?') + '%',
+      'Network: ' + (d.networkType || '?'),
+      'Downlink: ' + (d.downlink || '?') + ' Mbps'
+    ];
+    alert(lines.join('\n'));
+  });
+}
+
+function viewUserLocation(userId) {
+  db.ref('studycare_physics/users/' + userId).once('value').then(snap => {
+    const u = snap.val();
+    const d = u.device || {};
+    alert('🌍 ' + (u.name || 'User') + '\n\nIP: ' + (d.ip || '?') + '\nCity: ' + (d.city || '?') + '\nRegion: ' + (d.region || '?') + '\nCountry: ' + (d.country || '?') + '\nISP: ' + (d.isp || '?'));
+  });
+}
+
+function deleteUserData(userId, userName) {
+  Promise.all([
+    db.ref('studycare_physics/users/' + userId).remove(),
+    db.ref('studycare_physics/chats/' + userId).remove()
+  ]).then(() => {
+    alert('✅ ' + userName + ' deleted');
+    loadAdminData();
+  });
+}
+
+function resetUserProgress(userId) {
+  db.ref('studycare_physics/results').once('value').then(snap => {
+    const results = snap.val() || {};
+    const promises = [];
+    Object.entries(results).forEach(([id, r]) => {
+      if (r.userId === userId) promises.push(db.ref('studycare_physics/results/' + id).remove());
+    });
+    Promise.all(promises).then(() => alert('✅ Progress reset'));
+  });
+}
+
+// === 6. AI Insights (Simple Analysis) ===
+function showAIInsights() {
+  Promise.all([
+    db.ref('studycare_physics/users').once('value'),
+    db.ref('studycare_physics/results').once('value')
+  ]).then(([us, rs]) => {
+    const users = us.val() || {};
+    const results = rs.val() || {};
+    const totalUsers = Object.keys(users).length;
+    const testTakers = new Set(Object.values(results).map(r => r.userId)).size;
+    const avgPct = Object.values(results).length > 0 
+      ? Math.round(Object.values(results).reduce((s, r) => s + (r.percentage || 0), 0) / Object.values(results).length)
+      : 0;
+    
+    // Weak chapters (avg < 40%)
+    const chStats = {};
+    Object.values(results).forEach(r => {
+      if (!r.chapter) return;
+      if (!chStats[r.chapter]) chStats[r.chapter] = { total: 0, count: 0 };
+      chStats[r.chapter].total += r.percentage || 0;
+      chStats[r.chapter].count++;
+    });
+    const weak = Object.entries(chStats)
+      .map(([c, s]) => ({ ch: c, avg: Math.round(s.total / s.count), n: s.count }))
+      .filter(c => c.avg < 40 && c.n >= 3)
+      .sort((a, b) => a.avg - b.avg);
+    
+    // Top performers
+    const byUser = {};
+    Object.values(results).forEach(r => {
+      if (!byUser[r.userId]) byUser[r.userId] = { name: r.name, scores: [] };
+      byUser[r.userId].scores.push(r.percentage || 0);
+    });
+    const top = Object.values(byUser)
+      .map(u => ({ name: u.name, avg: Math.round(u.scores.reduce((a,b) => a+b, 0) / u.scores.length), n: u.scores.length }))
+      .sort((a, b) => b.avg - a.avg)
+      .slice(0, 5);
+    
+    let report = '🤖 AI INSIGHTS\n━━━━━━━━━━━━━━━━━\n\n';
+    report += '📊 OVERALL:\n';
+    report += '  Total Users: ' + totalUsers + '\n';
+    report += '  Test Takers: ' + testTakers + '\n';
+    report += '  Avg Score: ' + avgPct + '%\n';
+    report += '  Conversion: ' + (totalUsers > 0 ? Math.round((testTakers / totalUsers) * 100) : 0) + '%\n\n';
+    
+    if (weak.length > 0) {
+      report += '⚠️ WEAK CHAPTERS (need focus):\n';
+      weak.slice(0, 5).forEach(c => report += '  ' + c.ch + ' — ' + c.avg + '% (' + c.n + ' attempts)\n');
+      report += '\n';
+    }
+    
+    if (top.length > 0) {
+      report += '🏆 TOP PERFORMERS:\n';
+      top.forEach((u, i) => report += '  ' + (i+1) + '. ' + u.name + ' — ' + u.avg + '% (' + u.n + ' tests)\n');
+    }
+    
+    alert(report);
+  });
+}
+
+// === 7. Export Data ===
+function exportData() {
+  Promise.all([
+    db.ref('studycare_physics/users').once('value'),
+    db.ref('studycare_physics/results').once('value'),
+    db.ref('studycare_physics/visits').once('value')
+  ]).then(([us, rs, vs]) => {
+    const data = {
+      exportedAt: new Date().toISOString(),
+      users: us.val() || {},
+      results: rs.val() || {},
+      visits: vs.val() || {}
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'studycare-data-' + Date.now() + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    alert('✅ Data exported as JSON');
+  });
+}
+
+
+
+// ═══════════════════════════════════════════════════════════════
+//   AUTO-INJECT: Advanced Admin Buttons
+// ═══════════════════════════════════════════════════════════════
+setTimeout(() => {
+  // Find the button container (with loadAdminData button)
+  const refreshBtn = document.querySelector('button[onclick*="loadAdminData"]');
+  if (!refreshBtn) {
+    console.log('⚠️ Refresh button not found for injection');
+    return;
+  }
+  const container = refreshBtn.parentElement;
+  if (!container) return;
+  
+  // Check if already injected
+  if (document.getElementById('adv-inject-flag')) return;
+  
+  // Create new buttons
+  const newButtons = [
+    { icon: '📈', text: 'Analytics', onclick: 'loadAnalytics()', color: 'linear-gradient(180deg, #34d399, #10b981 55%, #059669)' },
+    { icon: '🤖', text: 'AI Insights', onclick: 'showAIInsights()', color: 'linear-gradient(180deg, #a78bfa, #8b5cf6 55%, #7c3aed)' },
+    { icon: '📢', text: 'Broadcast', onclick: 'openBroadcastModal()', color: 'linear-gradient(180deg, #f472b6, #ec4899 55%, #db2777)' },
+    { icon: '💬', text: 'Popup', onclick: 'openPopupModal()', color: 'linear-gradient(180deg, #fb923c, #f97316 55%, #ea580c)' },
+    { icon: '📝', text: 'Mock Test', onclick: 'triggerGlobalMock()', color: 'linear-gradient(180deg, #22d3ee, #06b6d4 55%, #0891b2)' },
+    { icon: '💾', text: 'Export', onclick: 'exportData()', color: '' }
+  ];
+  
+  newButtons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.innerHTML = b.icon + ' ' + b.text;
+    btn.onclick = () => eval(b.onclick);
+    btn.className = 'btn-3d';
+    if (b.color) btn.style.background = b.color;
+    container.appendChild(btn);
+  });
+  
+  // Add flag
+  const flag = document.createElement('div');
+  flag.id = 'adv-inject-flag';
+  flag.style.display = 'none';
+  document.body.appendChild(flag);
+  
+  console.log('✅ Advanced buttons injected');
+}, 1000);
+
+// Auto-inject Actions button to user rows
+setTimeout(() => {
+  if (window._actionsInjected) return;
+  const userRows = document.querySelectorAll('.user-row');
+  userRows.forEach(row => {
+    if (row.querySelector('.adv-actions-btn')) return;
+    const uid = row.querySelector('[onclick*="selectUser"]');
+    if (!uid) return;
+    const onclickAttr = uid.getAttribute('onclick') || '';
+    const match = onclickAttr.match(/selectUser\('([^']+)'\)/);
+    if (!match) return;
+    const userId = match[1];
+    
+    const nameEl = row.querySelector('.font-bold');
+    const userName = nameEl ? nameEl.textContent.trim().split(' ')[0] : 'User';
+    
+    const actionsBtn = document.createElement('button');
+    actionsBtn.className = 'adv-actions-btn mt-2 px-2 py-1 text-[10px] font-bold rounded';
+    actionsBtn.style.cssText = 'background: linear-gradient(180deg, #818cf8, #6366f1); color: white; box-shadow: 0 2px 4px rgba(99,102,241,.3); cursor: pointer;';
+    actionsBtn.textContent = '⚡ Actions';
+    actionsBtn.onclick = (e) => { e.stopPropagation(); userActions(userId, userName); };
+    
+    const rightSide = row.querySelector('.text-right') || row.lastElementChild;
+    if (rightSide) rightSide.appendChild(actionsBtn);
+  });
+  window._actionsInjected = true;
+}, 2000);
+
+// Re-inject on every tab switch
+const originalSwitch = window.switchUsersTab;
+if (originalSwitch) {
+  window.switchUsersTab = function(tab) {
+    originalSwitch(tab);
+    window._actionsInjected = false;
+    setTimeout(() => {
+      const userRows = document.querySelectorAll('.user-row');
+      userRows.forEach(row => {
+        if (row.querySelector('.adv-actions-btn')) return;
+        const uid = row.querySelector('[onclick*="selectUser"]');
+        if (!uid) return;
+        const onclickAttr = uid.getAttribute('onclick') || '';
+        const match = onclickAttr.match(/selectUser\('([^']+)'\)/);
+        if (!match) return;
+        const userId = match[1];
+        const nameEl = row.querySelector('.font-bold');
+        const userName = nameEl ? nameEl.textContent.trim().split(' ')[0] : 'User';
+        
+        const actionsBtn = document.createElement('button');
+        actionsBtn.className = 'adv-actions-btn mt-2 px-2 py-1 text-[10px] font-bold rounded';
+        actionsBtn.style.cssText = 'background: linear-gradient(180deg, #818cf8, #6366f1); color: white; box-shadow: 0 2px 4px rgba(99,102,241,.3); cursor: pointer;';
+        actionsBtn.textContent = '⚡ Actions';
+        actionsBtn.onclick = (e) => { e.stopPropagation(); userActions(userId, userName); };
+        
+        const rightSide = row.querySelector('.text-right') || row.lastElementChild;
+        if (rightSide) rightSide.appendChild(actionsBtn);
+      });
+    }, 500);
+  };
+}
+
 </script>
 
 <!-- Chat Modal -->
