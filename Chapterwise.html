@@ -6740,6 +6740,191 @@ window.aiQuickAction = function(type) {
   window.addEventListener('load', function(){ setTimeout(renderAllHist, 1600); });
   setTimeout(renderAllHist, 2500);
 })();
+
+// ══════════════════════════════════════════════════════════
+// WHATSAPP-LIKE CHAT: blue ticks, edit, copy, delete all
+// ══════════════════════════════════════════════════════════
+(function() {
+  window._chatDeletedForMe = [];
+  try { window._chatDeletedForMe = JSON.parse(localStorage.getItem('studycare_chat_deleted') || '[]'); } catch(_) {}
+  window._chatMsgCache = {};
+
+  window.markMsgDeletedForMe = function(id) {
+    if (window._chatDeletedForMe.indexOf(id) === -1) {
+      window._chatDeletedForMe.push(id);
+      try { localStorage.setItem('studycare_chat_deleted', JSON.stringify(window._chatDeletedForMe)); } catch(_) {}
+    }
+  };
+
+  window.copyMsgText = function(text) {
+    var showToast = function() {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:99999;background:#111827;color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.4);';
+      t.textContent = '📋 Copied to clipboard';
+      document.body.appendChild(t);
+      setTimeout(function(){ t.remove(); }, 1400);
+    };
+    function fallback(txt, cb) {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch(_) {}
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showToast).catch(function(){ fallback(text, showToast); });
+    } else {
+      fallback(text, showToast);
+    }
+  };
+
+  window.deleteMsgForEveryone = function(id) {
+    if (!confirm('Delete for everyone?\nYe message sabke liye delete ho jayega.')) return;
+    if (!window._db) return;
+    window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
+  };
+
+  window.deleteMsgForMe = function(id) {
+    if (!confirm('Delete for me only?\nSirf aapke view se message hata jayega.')) return;
+    window.markMsgDeletedForMe(id);
+    if (typeof window.loadUserChat === 'function') window.loadUserChat();
+  };
+
+  window.handleChatAction = function(e) {
+    var btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    e.stopPropagation();
+    var action = btn.dataset.action;
+    var msgId = btn.dataset.msgid;
+    var msgText = window._chatMsgCache[msgId] || '';
+    if (action === 'react') { if (typeof openEmojiPicker === 'function') openEmojiPicker(e, msgId); }
+    else if (action === 'reply') { if (typeof replyToUserMsg === 'function') replyToUserMsg(msgId, msgText); }
+    else if (action === 'copy') { window.copyMsgText(msgText); }
+    else if (action === 'edit') { if (typeof editUserMsg === 'function') editUserMsg(msgId, msgText); }
+    else if (action === 'delete-me') { window.deleteMsgForMe(msgId); }
+    else if (action === 'delete-all') { window.deleteMsgForEveryone(msgId); }
+  };
+
+  window.loadUserChat = function() {
+    var box = document.getElementById('user-chat-messages');
+    if (!box) return;
+    box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
+    if (_userChatListener) _userChatListener.off();
+    if (!window._db || !window._userId) return;
+
+    _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+    _userChatListener.on('value', function(snap) {
+      var msgs = snap.val() || {};
+      var arr = Object.entries(msgs)
+        .map(function(p){ return Object.assign({ id: p[0] }, p[1]); })
+        .filter(function(m){ return window._chatDeletedForMe.indexOf(m.id) === -1; })
+        .sort(function(a,b){ return (a.ts || 0) - (b.ts || 0); });
+
+      window._chatMsgCache = {};
+      arr.forEach(function(m){ window._chatMsgCache[m.id] = m.text || ''; });
+
+      if (arr.length === 0) {
+        box.innerHTML = '<div class="text-center py-8" style="color:var(--muted);font-size:13px;">No messages yet.<br>Admin can message you here.</div>';
+        return;
+      }
+
+      // mark admin messages as seen by user
+      arr.forEach(function(m) {
+        if (m.from === 'admin' && !m.seenByUser) {
+          window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
+        }
+      });
+
+      var lastDate = '';
+      var html = '';
+      arr.forEach(function(m) {
+        var dLabel = (typeof getUserDateLabel === 'function') ? getUserDateLabel(m.ts) : '';
+        if (dLabel !== lastDate) {
+          html += '<div class="date-sep"><span>' + dLabel + '</span></div>';
+          lastDate = dLabel;
+        }
+
+        var isUser = m.from === 'user';
+        var timeStr = new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+        // WhatsApp-style ticks
+        var tickHtml = '';
+        if (isUser) {
+          if (m.seenByAdmin) {
+            tickHtml = '<span class="wa-tick wa-tick-read" title="Read by Admin">✓✓</span>';
+          } else {
+            tickHtml = '<span class="wa-tick" title="Sent">✓</span>';
+          }
+        }
+
+        var editedTag = m.edited ? ' <span class="edited-tag">(edited)</span>' : '';
+        var imgHtml = m.image ? '<img src="' + m.image + '" class="msg-img" style="border-radius:12px;margin-bottom:4px;max-width:200px;display:block;" onclick="window.open(this.src)">' : '';
+
+        var replyHtml = '';
+        if (m.replyTo && m.replyTo.text) {
+          replyHtml = '<div style="background:rgba(0,0,0,.12);border-left:3px solid #a855f7;padding:4px 8px;border-radius:6px;margin-bottom:6px;font-size:11px;opacity:.85;">↪ ' + esc(m.replyTo.text.substring(0,40)) + '</div>';
+        }
+
+        var reaction = m.reactions && m.reactions.user ? m.reactions.user : (m.reactions && m.reactions.admin ? m.reactions.admin : '');
+
+        var rawText = m.text || '';
+        var isImageOnly = rawText === '[image]';
+        var canEdit = isUser && !isImageOnly && !m.isResultCard && rawText;
+        var canCopy = !isImageOnly && rawText;
+
+        var actionsHtml = '<div class="wa-actions">'
+          + '<button data-action="react" data-msgid="' + m.id + '" title="React">😊</button>'
+          + '<button data-action="reply" data-msgid="' + m.id + '" title="Reply">↪</button>';
+        if (canCopy) actionsHtml += '<button data-action="copy" data-msgid="' + m.id + '" title="Copy">📋</button>';
+        if (canEdit) actionsHtml += '<button data-action="edit" data-msgid="' + m.id + '" title="Edit">✏️</button>';
+        actionsHtml += '<button data-action="delete-me" data-msgid="' + m.id + '" title="Delete for me" class="wa-del-me">🗑</button>';
+        if (isUser) {
+          actionsHtml += '<button data-action="delete-all" data-msgid="' + m.id + '" title="Delete for everyone" class="wa-del-all">❌</button>';
+        }
+        actionsHtml += '</div>';
+
+        html += '<div style="display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin-bottom:14px;padding-bottom:8px;position:relative;">'
+          + '<div class="' + (isUser ? 'chat-bubble-user' : 'chat-bubble-admin') + '" data-msgid="' + m.id + '">'
+          + replyHtml + imgHtml
+          + '<div>' + esc(m.text) + editedTag + '</div>'
+          + '<div class="chat-meta">' + timeStr + ' ' + tickHtml + '</div>'
+          + actionsHtml
+          + (reaction ? '<div class="reaction-pill">' + reaction + '</div>' : '')
+          + '</div></div>';
+      });
+
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+
+      if (!box.__actionBound) {
+        box.__actionBound = true;
+        box.addEventListener('click', window.handleChatAction);
+      }
+
+      var lastTs = 0;
+      arr.forEach(function(m){ if ((m.ts||0) > lastTs) lastTs = m.ts; });
+      if (lastTs) localStorage.setItem('studycare_chat_last_seen', String(lastTs));
+    });
+  };
+
+  // CSS for ticks + actions
+  if (!document.getElementById('wa-chat-upgrade-css')) {
+    var style = document.createElement('style');
+    style.id = 'wa-chat-upgrade-css';
+    style.textContent = ''
+      + '.wa-tick { display:inline-block; font-size:12px; color:#8696a0; font-weight:900; letter-spacing:-4px; padding-right:4px; margin-left:2px; vertical-align:middle; } '
+      + '.wa-tick-read { color:#53bdeb; text-shadow:0 0 5px rgba(83,189,235,.55); } '
+      + '.wa-actions { display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; opacity:.9; } '
+      + '.wa-actions button { min-width:28px; height:28px; padding:0 5px; border:none; border-radius:9px; font-size:13px; background:rgba(0,0,0,.08); cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.6); transition:transform .1s ease; display:inline-flex; align-items:center; justify-content:center; } '
+      + '.chat-bubble-user .wa-actions button { background:rgba(255,255,255,.62); } '
+      + '.wa-actions button:active { transform:scale(.9); } '
+      + '.wa-actions .wa-del-me { background:rgba(148,163,184,.75) !important; } '
+      + '.wa-actions .wa-del-all { background:rgba(224,52,77,.65) !important; } ';
+    document.head.appendChild(style);
+  }
+})();
 </script>
 
 <!-- Studycare AI Explanation Modal -->
