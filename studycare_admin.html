@@ -453,10 +453,17 @@ function formatDeviceDetailed(d) {
     ['Model', d.model || 'Unknown'],
     ['Browser', (d.browser || 'Unknown') + (d.browserVersion ? ' ' + d.browserVersion : '')],
     ['OS', (d.os || 'Unknown') + (d.osVersion ? ' ' + d.osVersion : '')],
-    ['Screen', (d.screen || '?') + (d.dpr && d.dpr !== 1 ? ' @ ' + d.dpr + 'x' : '')],
+    ['Screen', (d.screen || '?') + (d.dpr && d.dpr !== 1 ? ' @ ' + d.dpr + 'x' : '') + (d.colorDepth ? ' · ' + d.colorDepth + 'bit' : '')],
     ['Language', d.lang || '?'],
+    ['Timezone', d.timezone || '?'],
     ['Touch', d.touch ? '✅ Yes' : '❌ No'],
-    ['CPU Cores', d.cores ? d.cores : '?']
+    ['CPU Cores', d.cores ? d.cores : '?'],
+    ['Memory', d.memory ? d.memory + ' GB' : '?'],
+    ['Network', d.networkType ? d.networkType + (d.downlink ? ' · ' + d.downlink + ' Mbps' : '') : '?'],
+    ['Battery', d.batteryLevel !== '' ? d.batteryLevel + '%' + (d.batteryCharging ? ' ⚡ charging' : '') : '?'],
+    ['IP Address', d.ip || '?'],
+    ['Location', d.city || d.region || d.country ? [d.city, d.region, d.country].filter(Boolean).join(', ') : '?'],
+    ['ISP', d.isp || '?']
   ];
   return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">' + rows.map(r =>
     '<div class="flex justify-between py-1.5" style="border-bottom:1px solid rgba(224,231,255,.5)"><span style="color:#64748b">' + r[0] + '</span><span class="font-semibold text-right">' + r[1] + '</span></div>'
