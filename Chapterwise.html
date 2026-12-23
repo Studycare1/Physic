@@ -5563,7 +5563,7 @@ document.addEventListener('keydown', (e) => {
 // Auto-run check on load (only logs, doesn't popup)
 setTimeout(() => {
   try {
-    const r = window._runHealthCheck && window._runHealthCheck();
+    if (localStorage.getItem('studycare_debug') === '1') { const r = window._runHealthCheck && window._runHealthCheck(); }
     // Don't show modal automatically — just log
   } catch(e) { console.error('Health check error:', e); }
 }, 2000);
@@ -5951,6 +5951,7 @@ window.startDailyQuiz = function() {
 window.addEventListener('load', function() {
   setTimeout(function() {
     try {
+      if (localStorage.getItem('studycare_debug') !== '1') return;
       const info = {
         'AI function': typeof openAICoach,
         'Daily function': typeof startDailyQuiz,
