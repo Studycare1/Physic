@@ -3326,7 +3326,7 @@ setTimeout(() => {
 }, 200);
 
 // 8. Override startChapter to include progress
-const _origStartChapter = startChapter;
+var _origStartChapter = startChapter;
 window.startChapter = function(ch) {
   const nameInput = document.getElementById('username');
   if (nameInput && !nameInput.value.trim() && !userName) { alert("Please enter your name first!"); return; }
@@ -3364,7 +3364,7 @@ window.startChapter = function(ch) {
 };
 
 // 9. Override submitCurrentSection to save progress + history + wrong answers
-const _origSubmitCurrentSection = submitCurrentSection;
+var _origSubmitCurrentSection = submitCurrentSection;
 window.submitCurrentSection = function() {
   const tab = currentTab;
   if (sectionSubmitted[tab]) return;
@@ -4274,7 +4274,7 @@ function generateCertificate(chapterTitle, score, pct) {
 }
 
 // Override renderAICoach to include streak + chart + best
-const _origRenderAICoach = renderAICoach;
+var _origRenderAICoach = renderAICoach;
 renderAICoach = function() {
   _origRenderAICoach();
   const box = document.getElementById('ai-coach-content');
@@ -4958,7 +4958,7 @@ window.addEventListener('offline', updateOfflineBannerEnhanced);
 // ══════════════════════════════════════════════════════════
 // Hook: Cleanup custom quiz on exit
 // ══════════════════════════════════════════════════════════
-const _origExitQuiz = exitQuiz;
+var _origExitQuiz = exitQuiz;
 exitQuiz = function() {
   // Restore tabs
   ['sectionA','sectionB','sectionC','ai'].forEach(t => {
@@ -4977,7 +4977,7 @@ exitQuiz = function() {
 // ══════════════════════════════════════════════════════════
 // Hook: Save custom quiz results
 // ══════════════════════════════════════════════════════════
-const _origSubmitCurrentSection = window.submitCurrentSection;
+var _origSubmitCurrentSection = window.submitCurrentSection;
 window.submitCurrentSection = function() {
   if (window._customQuiz && currentChapter.startsWith('_custom_')) {
     // Custom quiz result
@@ -5748,7 +5748,7 @@ window._showDebug = function(msg) {
 };
 
 // Override startDailyQuiz with debug
-const _origSDQ = window.startDailyQuiz;
+var _origSDQ = window.startDailyQuiz;
 window.startDailyQuiz = function() {
   window._showDebug('▶ startDailyQuiz called');
   try {
