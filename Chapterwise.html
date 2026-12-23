@@ -2725,6 +2725,15 @@ tailwind.config = {
 [id="debug-info-box"] { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 </style>
 
+
+<style id="debug-panel-hidden">
+  /* Hide debug panel and buttons from users */
+  #debug-panel, .debug-panel, [id*="debug-"], [class*="debug-"] { display: none !important; }
+  #health-check, .health-check { display: none !important; }
+  /* Hide any DEBUG or Health Check buttons */
+  button:has(> span:contains("DEBUG")), button:has(> :contains("Health Check")) { display: none !important; }
+</style>
+
 </head>
 <body class="pb-24">
 
@@ -8846,6 +8855,26 @@ window.aiQuickAction = function(type) {
   setTimeout(bindEnter, 2000);
   window.addEventListener('load', bindEnter);
 })();
+</script>
+
+
+<script>
+// Hide debug panel from regular users
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    // Hide debug info panel
+    document.querySelectorAll('[id*="debug"], [class*="debug"], [id*="Debug"], [class*="Debug"]').forEach(el => {
+      el.style.display = 'none';
+    });
+    // Hide DEBUG and Health Check buttons
+    document.querySelectorAll('button').forEach(btn => {
+      const text = btn.textContent || '';
+      if (text.includes('DEBUG') || text.includes('Health Check') || text.includes('🐛') || text.includes('🔍')) {
+        btn.style.display = 'none';
+      }
+    });
+  }, 500);
+});
 </script>
 
 </body>
