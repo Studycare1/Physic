@@ -2243,6 +2243,22 @@ tailwind.config = {
     </button>
     <p id="pwa-install-hint" class="hidden text-xs mt-2" style="color: var(--muted);">Install for offline access + faster loading</p>
   </div>
+  <!-- Daily & Mock History -->
+  <div id="history-extras-wrap" style="margin-top:8px;margin-bottom:20px;">
+    <div id="daily-history-card" style="display:none;margin-bottom:10px;">
+      <div class="glass rounded-2xl" style="padding:12px 14px;">
+        <h3 style="font-weight:900;font-size:14px;margin:0 0 8px 0;color:var(--ink);">📅 Daily Quiz History</h3>
+        <div id="daily-history-list" style="max-height:240px;overflow-y:auto;"></div>
+      </div>
+    </div>
+    <div id="mock-history-card" style="display:none;">
+      <div class="glass rounded-2xl" style="padding:12px 14px;">
+        <h3 style="font-weight:900;font-size:14px;margin:0 0 8px 0;color:var(--ink);">📝 Mock Test History</h3>
+        <div id="mock-history-list" style="max-height:240px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- QUIZ SCREEN -->
@@ -6408,6 +6424,195 @@ window.aiQuickAction = function(type) {
     }
     if (_origAQA) return _origAQA.apply(this, arguments);
   };
+})();
+
+// ══════════════════════════════════════════════════════════
+// DAILY & MOCK HISTORY — reattempt past quizzes
+// ══════════════════════════════════════════════════════════
+(function() {
+  // Save mock test history (with questions)
+  window.saveMockHistory = function(score, total, questions) {
+    try {
+      var hist = JSON.parse(localStorage.getItem('studycare_mock_history') || '[]');
+      if (!Array.isArray(hist)) hist = [];
+      hist.push({
+        ts: Date.now(),
+        score: score,
+        total: total,
+        questions: (questions || []).slice(0, 80)
+      });
+      if (hist.length > 10) hist = hist.slice(-10);
+      localStorage.setItem('studycare_mock_history', JSON.stringify(hist));
+      if (typeof window.renderMockHistory === 'function') window.renderMockHistory();
+    } catch(e) { console.error('saveMockHistory:', e); }
+  };
+
+  // Override markDailyComplete → save questions too
+  window.markDailyComplete = function(score, total) {
+    try {
+      var today = new Date().toDateString();
+      var dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+      var questions = [];
+      if (window._customQuiz && Array.isArray(window._customQuiz.questions)) {
+        questions = window._customQuiz.questions.slice(0, 25);
+      } else if (window._dailyData && Array.isArray(window._dailyData.questions)) {
+        questions = window._dailyData.questions.slice(0, 25);
+      }
+      dailyHist[today] = {
+        score: score,
+        total: total,
+        ts: Date.now(),
+        questions: questions
+      };
+      var keys = Object.keys(dailyHist);
+      if (keys.length > 14) {
+        keys.sort(function(a,b){ return (dailyHist[a].ts || 0) - (dailyHist[b].ts || 0); });
+        keys.slice(0, keys.length - 14).forEach(function(k){ delete dailyHist[k]; });
+      }
+      localStorage.setItem('studycare_daily_history', JSON.stringify(dailyHist));
+      if (typeof window.renderDailyHistory === 'function') window.renderDailyHistory();
+    } catch(e) { console.error('markDailyComplete:', e); }
+  };
+
+  // Hook renderDetailedCustomResult → save mock history when mock completes
+  var _origRDCR = window.renderDetailedCustomResult;
+  if (typeof _origRDCR === 'function') {
+    window.renderDetailedCustomResult = function(qs, details, score, correct, wrong, skipped, percentage, title) {
+      try {
+        if (window._customQuiz && window._customQuiz.type === 'mock') {
+          window.saveMockHistory(score, qs.length, qs);
+        }
+      } catch(e) { console.error('mock save hook:', e); }
+      return _origRDCR.apply(this, arguments);
+    };
+  }
+
+  // Render daily history
+  window.renderDailyHistory = function() {
+    var card = document.getElementById('daily-history-card');
+    var list = document.getElementById('daily-history-list');
+    if (!card || !list) return;
+
+    var hist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+    var cache = null;
+    try { cache = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null'); } catch(_) {}
+
+    var entries = Object.keys(hist).map(function(k) {
+      var e = hist[k];
+      if (!e || typeof e !== 'object') return null;
+      var questions = e.questions || [];
+      if ((!questions || questions.length === 0) && cache && cache.date === k && cache.questions) {
+        questions = cache.questions;
+      }
+      return { date: k, score: e.score || 0, total: e.total || 0, ts: e.ts || 0, questions: questions };
+    }).filter(function(e){ return e; }).sort(function(a,b){ return b.ts - a.ts; });
+
+    if (entries.length === 0) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    list.innerHTML = entries.map(function(e) {
+      var pct = e.total > 0 ? Math.round((e.score / e.total) * 100) : 0;
+      var dateShort = e.date;
+      try { dateShort = new Date(e.ts || e.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch(_) {}
+      var hasQ = e.questions && e.questions.length > 0;
+      var btn = hasQ
+        ? '<button onclick="reattemptDaily(\'' + e.date.replace(/'/g, "\\'") + '\')" style="padding:6px 12px;border-radius:10px;border:none;background:linear-gradient(180deg,#a855f7,#7c3aed);color:#fff;font-weight:900;font-size:11px;cursor:pointer;white-space:nowrap;margin-left:8px;box-shadow:0 2px 0 #5b21b6;">🔁 Reattempt</button>'
+        : '<span style="padding:6px 10px;border-radius:10px;background:#e2e8f0;color:#64748b;font-weight:800;font-size:10px;margin-left:8px;">Qs N/A</span>';
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:linear-gradient(145deg,#f5f3ff,#ede9fe);border:1.5px solid #c4b5fd;border-radius:12px;margin-bottom:6px;">'
+        + '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:12px;color:#5b21b6;">' + esc(dateShort) + '</div>'
+        + '<div style="font-size:11px;font-weight:700;color:#7c3aed;">Score: ' + e.score + '/' + e.total + ' (' + pct + '%)</div></div>'
+        + btn + '</div>';
+    }).join('');
+  };
+
+  // Render mock history
+  window.renderMockHistory = function() {
+    var card = document.getElementById('mock-history-card');
+    var list = document.getElementById('mock-history-list');
+    if (!card || !list) return;
+
+    var hist = JSON.parse(localStorage.getItem('studycare_mock_history') || '[]');
+    if (!Array.isArray(hist) || hist.length === 0) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    list.innerHTML = hist.slice().reverse().map(function(e, revIdx) {
+      var realIdx = hist.length - 1 - revIdx;
+      var pct = e.total > 0 ? Math.round((e.score / e.total) * 100) : 0;
+      var dateShort = '';
+      try { dateShort = new Date(e.ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch(_) {}
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:linear-gradient(145deg,#e0f2fe,#bae6fd);border:1.5px solid #7dd3fc;border-radius:12px;margin-bottom:6px;">'
+        + '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:12px;color:#0369a1;">' + esc(dateShort) + '</div>'
+        + '<div style="font-size:11px;font-weight:700;color:#075985;">Score: ' + e.score + '/' + e.total + ' (' + pct + '%)</div></div>'
+        + '<button onclick="reattemptMock(' + realIdx + ')" style="padding:6px 12px;border-radius:10px;border:none;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:11px;cursor:pointer;white-space:nowrap;margin-left:8px;box-shadow:0 2px 0 #047857;">🔁 Reattempt</button></div>';
+    }).join('');
+  };
+
+  // Reattempt daily
+  window.reattemptDaily = function(dateStr) {
+    try {
+      var hist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
+      var entry = hist[dateStr];
+      if (!entry) { alert('Entry not found'); return; }
+      var questions = entry.questions || [];
+      if (!questions || questions.length === 0) {
+        try {
+          var cache = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null');
+          if (cache && cache.date === dateStr && cache.questions) questions = cache.questions;
+        } catch(_) {}
+      }
+      if (!questions || questions.length === 0) { alert('Is din ke questions save nahi hain.'); return; }
+      if (!userName || userName === 'Anonymous') {
+        var saved = localStorage.getItem('studycare_username');
+        if (saved) userName = saved;
+        else { alert('Pehle apna naam enter karo!'); return; }
+      }
+      if (typeof startCustomQuiz !== 'function') { alert('Quiz system unavailable'); return; }
+      var dateShort = dateStr.substring(0, 16);
+      try { dateShort = new Date(entry.ts || dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); } catch(_) {}
+      window._mockTest = null;
+      startCustomQuiz('daily_reattempt', questions, '🔁 Daily Reattempt — ' + dateShort);
+    } catch(e) { console.error('reattemptDaily:', e); alert('Error: ' + e.message); }
+  };
+
+  // Reattempt mock
+  window.reattemptMock = function(idx) {
+    try {
+      var hist = JSON.parse(localStorage.getItem('studycare_mock_history') || '[]');
+      var entry = hist[idx];
+      if (!entry || !entry.questions || entry.questions.length === 0) { alert('Questions save nahi hain.'); return; }
+      if (!userName || userName === 'Anonymous') {
+        var saved = localStorage.getItem('studycare_username');
+        if (saved) userName = saved;
+        else { alert('Pehle apna naam enter karo!'); return; }
+      }
+      if (typeof startCustomQuiz !== 'function') { alert('Quiz system unavailable'); return; }
+      var dateShort = '';
+      try { dateShort = new Date(entry.ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); } catch(_) {}
+      window._mockTest = null;
+      startCustomQuiz('mock_reattempt', entry.questions, '🔁 Mock Reattempt — ' + dateShort);
+    } catch(e) { console.error('reattemptMock:', e); alert('Error: ' + e.message); }
+  };
+
+  // Initial render
+  function renderAll() {
+    try { window.renderDailyHistory(); } catch(e) { console.error(e); }
+    try { window.renderMockHistory(); } catch(e) { console.error(e); }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(renderAll, 900); });
+  } else {
+    setTimeout(renderAll, 900);
+  }
+  window.addEventListener('load', function() { setTimeout(renderAll, 1600); });
+  setTimeout(renderAll, 2500);
+
+  // Re-render after exitQuiz (wapas homepage pe aane pe)
+  var _origExitQ = window.exitQuiz;
+  if (typeof _origExitQ === 'function') {
+    window.exitQuiz = function() {
+      var r = _origExitQ.apply(this, arguments);
+      setTimeout(renderAll, 150);
+      return r;
+    };
+  }
 })();
 </script>
 
