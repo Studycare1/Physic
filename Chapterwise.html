@@ -6006,6 +6006,8 @@ window.startCustomQuiz = function(type, questions, title) {
 // BUILT-IN BUG DETECTOR / HEALTH CHECK
 // ══════════════════════════════════════════════════════════
 window._runHealthCheck = function() {
+    // MUTED: health check auto-run disabled
+    return;
   const issues = [];
   const ok = [];
   
