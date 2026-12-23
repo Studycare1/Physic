@@ -5916,6 +5916,37 @@ window.addEventListener('load', function() {
     }
   }, 2000);
 });
+
+// ══════════════════════════════════════════════════════════
+// FIX: Sync window.* state → lexical vars after startCustomQuiz
+// ══════════════════════════════════════════════════════════
+(function() {
+  var _origSCQ = window.startCustomQuiz;
+  window.startCustomQuiz = function(type, questions, title) {
+    console.log('▶ startCustomQuiz sync wrapper called');
+    try {
+      _origSCQ.apply(this, arguments);
+      
+      // CRITICAL: window.* state → lexical let vars (only same scope can do this)
+      currentChapter = window.currentChapter || ('_custom_' + type);
+      currentTab = window.currentTab || 'sectionA';
+      userAnswers = window.userAnswers || { sectionA: new Array(questions.length).fill(null), sectionB: [], sectionC: [], ai: [] };
+      timeLeft = window.timeLeft || { sectionA: questions.length * 30, sectionB: 0, sectionC: 0, ai: 0 };
+      tabDone = window.tabDone || { sectionA: false, sectionB: true, sectionC: true, ai: true };
+      sectionSubmitted = window.sectionSubmitted || { sectionA: false, sectionB: true, sectionC: true, ai: true };
+      sectionScores = window.sectionScores || { sectionA: null, sectionB: null, sectionC: null, ai: null };
+      
+      // Re-render + restart timer with correct state
+      renderQuestions();
+      startTabTimer();
+      
+      console.log('✅ STATE SYNCED — chapter=' + currentChapter + ' | tab=' + currentTab + ' | timeLeft=' + timeLeft[currentTab] + 's');
+    } catch(e) {
+      console.error('❌ sync wrapper error:', e);
+      if (window._showDebug) window._showDebug('❌ sync error: ' + e.message);
+    }
+  };
+})();
 </script>
 
 <!-- Studycare AI Explanation Modal -->
