@@ -6098,6 +6098,120 @@ window.addEventListener('load', function() {
   st.textContent = '.qtext, .opt-text { -webkit-user-select: text !important; user-select: text !important; }';
   document.head.appendChild(st);
 })();
+
+// ══════════════════════════════════════════════════════════
+// FIX: AI Quick Tools — Plan + Key Formulas (perfect)
+// ══════════════════════════════════════════════════════════
+window.aiQuickAction = function(type) {
+  try {
+    var box = document.getElementById('ai-coach-content');
+    if (!box) return;
+
+    var backBtn = '<div style="margin-bottom:12px;"><button onclick="if(typeof window.renderAICoach===\'function\'){window.renderAICoach();}" style="padding:8px 14px;border-radius:12px;border:none;background:#e0f2fe;color:#0369a1;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 2px 6px rgba(14,165,233,.25);">← Back to AI Coach</button></div>';
+
+    var hist = [];
+    try { hist = JSON.parse(localStorage.getItem('studycare_history') || '[]'); } catch(e) {}
+
+    if (type === 'plan') {
+      var avgAll = hist.length ? Math.round(hist.reduce(function(s,h){ return s + (h.pct || 0); }, 0) / hist.length) : 0;
+      var today = new Date().toDateString();
+      var todayDone = hist.filter(function(h){
+        try { return new Date(h.date).toDateString() === today; } catch(e) { return false; }
+      }).length;
+      var todayTarget = avgAll >= 70 ? 30 : (avgAll >= 40 ? 20 : 10);
+
+      // Weak chapter nikaalo (agar analytics available hai)
+      var weakName = null;
+      try {
+        if (typeof getAIAnalytics === 'function') {
+          var an = getAIAnalytics();
+          if (an.chapters && an.chapters.length) weakName = an.chapters[0].name;
+        }
+      } catch(e) {}
+
+      // Agar history hai aur last test low score tha
+      var targetText = '';
+      if (weakName) {
+        targetText = 'Weak chapter focus: <b>' + weakName.substring(0, 40) + '</b>';
+      } else if (hist.length === 0) {
+        var firstTitle = 'Ch 1';
+        if (typeof pyqData !== 'undefined' && pyqData) {
+          var keys = Object.keys(pyqData);
+          if (keys.length) firstTitle = pyqData[keys[0]].title || keys[0];
+        }
+        targetText = 'Start with <b>' + firstTitle.substring(0, 40) + '</b> (Section A)';
+      } else {
+        targetText = 'Recent test: <b>' + (hist[0].chapter || 'Test').substring(0, 40) + '</b> (' + (hist[0].pct || 0) + '%)';
+      }
+
+      var pctDone = Math.min(100, Math.round((todayDone / todayTarget) * 100));
+
+      box.innerHTML = backBtn + '<div class="ai-card">' +
+        '<div class="ai-title">📅 Aaj ka Smart Plan</div>' +
+        '<div class="ai-advice-item">🎯 Focus: ' + targetText + '</div>' +
+        '<div class="ai-advice-item">📊 Aaj ka Target: <b>' + todayTarget + ' tests</b> · Ab tak: <b>' + todayDone + '</b></div>' +
+        '<div style="height:10px;background:#e0f2fe;border-radius:999px;overflow:hidden;margin:8px 0 4px 0;">' +
+          '<div style="height:100%;width:' + pctDone + '%;background:linear-gradient(90deg,#0ea5e9,#6366f1);border-radius:999px;"></div>' +
+        '</div>' +
+        '<div style="font-size:11px;font-weight:700;color:#64748b;">' + pctDone + '% complete</div>' +
+        '<div class="ai-advice-item">⏱️ Time: 20–30 minutes (30s per Q)</div>' +
+        '<div class="ai-advice-item">💡 Tip: Pehle 5 questions solve karo, phir 2 min break lo.</div>' +
+      '</div>';
+
+      // Weak chapter ke liye direct practice button
+      if (weakName && typeof pyqData !== 'undefined') {
+        var keyMatch = null;
+        for (var k in pyqData) {
+          if (pyqData[k].title === weakName) { keyMatch = k; break; }
+        }
+        if (keyMatch) {
+          box.innerHTML += '<div style="text-align:center;margin-top:10px;"><button onclick="closeAICoach(); startChapter(\'' + keyMatch + '\');" style="padding:12px 20px;border-radius:14px;border:none;background:linear-gradient(180deg,#4f9dff,#2563eb);color:#fff;font-weight:900;font-size:13px;cursor:pointer;">🚀 Practice Now</button></div>';
+        }
+      }
+
+    } else if (type === 'formula') {
+      var ch = null;
+      var chTitle = '';
+      if (typeof currentChapter !== 'undefined' && currentChapter && typeof pyqData !== 'undefined' && pyqData[currentChapter]) {
+        ch = pyqData[currentChapter];
+        chTitle = ch.title || currentChapter;
+      }
+
+      var fList = (ch && ch.formulas && ch.formulas.length) ? ch.formulas : null;
+
+      var html = backBtn + '<div class="ai-card"><div class="ai-title">📐 Key Formulas' + (chTitle ? ' — ' + chTitle.substring(0, 40) : '') + '</div>';
+
+      if (fList) {
+        html += fList.map(function(f){
+          return '<div class="ai-advice-item"><b>' + f.name + ':</b> ' + f.formula + '</div>';
+        }).join('');
+      } else {
+        html += '<div class="ai-tip" style="margin-bottom:8px;">Is chapter ke chapter-specific formulas abhi add nahi hue. Neeche common Physics formulas hain:</div>' +
+          '<div class="ai-advice-item"><b>Coulomb Force:</b> F = (1/4πε₀) · q₁q₂ / r²</div>' +
+          '<div class="ai-advice-item"><b>Electric Field:</b> E = F / q</div>' +
+          '<div class="ai-advice-item"><b>Potential:</b> V = W / q</div>' +
+          '<div class="ai-advice-item"><b>Dipole Moment:</b> p = q · 2a</div>' +
+          '<div class="ai-advice-item"><b>Ohm\'s Law:</b> V = I · R</div>' +
+          '<div class="ai-advice-item"><b>Power:</b> P = V · I = I²R = V²/R</div>' +
+          '<div class="ai-advice-item"><b>Lorentz Force:</b> F = q(v × B)</div>' +
+          '<div class="ai-tip" style="margin-top:10px;">💡 Kisi chapter ke andar jaake formula sheet kholo toh wahan specific formulas dikhenge (agar add hain).</div>';
+      }
+
+      html += '</div>';
+      box.innerHTML = html;
+
+    } else if (type === 'mistakes') {
+      // Purana mistakes logic (agar pehle define nahi hai toh simple fallback)
+      if (typeof openMistakesReview === 'function') {
+        openMistakesReview();
+      } else {
+        box.innerHTML = backBtn + '<div class="ai-card"><div class="ai-title">⚠️ Top Mistakes</div><div class="ai-tip">Abhi tak koi mistake record nahi hui.</div></div>';
+      }
+    }
+  } catch(e) {
+    console.error('aiQuickAction error:', e);
+  }
+};
 </script>
 
 <!-- Studycare AI Explanation Modal -->
