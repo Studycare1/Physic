@@ -2333,6 +2333,104 @@ tailwind.config = {
   }
   .sc-3d-alert-btn:active { transform: translateY(2px); box-shadow: none; }
 
+
+  /* ══════════════════════════════════════════
+     3D CONFIRM MODAL (replaces native confirm)
+     ══════════════════════════════════════════ */
+  #sc-3d-confirm-modal {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(10, 16, 35, .68);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .sc-confirm-card {
+    width: 100%; max-width: 410px;
+    background: linear-gradient(145deg, #ffffff 0%, #eef5ff 100%);
+    border: 2px solid #c7d8ff;
+    border-radius: 28px;
+    padding: 22px 20px 20px;
+    box-shadow:
+      inset 0 2px 0 #fff,
+      0 4px 0 #aec4ff,
+      0 24px 60px rgba(15, 23, 42, .55);
+    animation: scConfirmPop .26s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes scConfirmPop {
+    from { opacity: 0; transform: translateY(20px) scale(.92); }
+    to   { opacity: 1; transform: none; }
+  }
+  .sc-confirm-head { text-align: center; margin-bottom: 12px; }
+  .sc-confirm-icon {
+    width: 62px; height: 62px; margin: 0 auto 10px;
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    background: linear-gradient(180deg, #6cb2ff 0%, #3b82f6 50%, #2563eb 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 4px 0 #1d4ed8, 0 12px 24px rgba(37,99,235,.4);
+  }
+  .sc-confirm-icon.warn {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 4px 0 #b45309, 0 12px 24px rgba(245,158,11,.4);
+  }
+  .sc-confirm-icon.err {
+    background: linear-gradient(180deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 4px 0 #b91c1c, 0 12px 24px rgba(239,68,68,.4);
+  }
+  .sc-confirm-icon.ok {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 4px 0 #047857, 0 12px 24px rgba(16,185,129,.4);
+  }
+  .sc-confirm-title { font-weight: 900; font-size: 19px; color: #0f172a; margin: 0; letter-spacing: -.3px; }
+  .sc-confirm-sub { font-size: 12px; font-weight: 700; color: #64748b; margin-top: 3px; }
+  .sc-confirm-tiles {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; margin: 14px 0;
+  }
+  .sc-confirm-tile {
+    background: linear-gradient(145deg, #ffffff, #eaf2ff);
+    border: 1.5px solid #d0dfff; border-radius: 14px;
+    padding: 10px 6px; text-align: center;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 0 #c3d4ff;
+  }
+  .sc-confirm-tile .val {
+    font-size: 18px; font-weight: 900; line-height: 1.1;
+    background: linear-gradient(180deg, #3b82ff, #4f46e5);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sc-confirm-tile .lbl {
+    font-size: 9.5px; font-weight: 800; color: #64748b;
+    text-transform: uppercase; letter-spacing: .4px; margin-top: 3px;
+  }
+  .sc-confirm-msg {
+    font-size: 14px; font-weight: 800; color: #1e293b;
+    line-height: 1.5; text-align: center; margin-bottom: 12px;
+  }
+  .sc-confirm-warn {
+    background: linear-gradient(145deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 14px;
+    padding: 10px 12px; font-size: 12px; font-weight: 800; color: #9a3412;
+    line-height: 1.45; margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 8px;
+    box-shadow: inset 0 1px 0 #fff;
+  }
+  .sc-confirm-actions { display: flex; gap: 10px; }
+  .sc-confirm-btn-cancel {
+    flex: 1; padding: 13px 14px; border-radius: 14px;
+    border: 1.5px solid #cbd5e1;
+    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #475569; font-weight: 900; font-size: 14px; cursor: pointer;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 0 #94a3b8;
+  }
+  .sc-confirm-btn-cancel:active { transform: translateY(2px); box-shadow: none; }
+  .sc-confirm-btn-ok {
+    flex: 1.3; padding: 13px 14px; border-radius: 14px; border: none;
+    background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%);
+    color: #fff; font-weight: 900; font-size: 14px; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 #047857, 0 3px 0 #065f46, 0 10px 20px rgba(16,185,129,.45);
+  }
+  .sc-confirm-btn-ok:active { transform: translateY(2px); box-shadow: none; }
+
 </style>
 </head>
 <body class="pb-24">
@@ -7243,6 +7341,208 @@ window.aiQuickAction = function(type) {
   window.alert = function(msg) {
     if (document.body) window.sc3dAlert(msg);
     else setTimeout(function(){ window.sc3dAlert(msg); }, 50);
+  };
+})();
+
+// ══════════════════════════════════════════════════════════
+// GLOBAL 3D CONFIRM MODAL (replaces native confirm())
+// ══════════════════════════════════════════════════════════
+(function() {
+  function safeEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  window.closeSc3dConfirm = function() {
+    var m = document.getElementById('sc-3d-confirm-modal');
+    if (m) m.remove();
+  };
+
+  window.sc3dConfirm = function(opts) {
+    if (typeof opts === 'string') opts = { message: opts };
+    opts = opts || {};
+    var old = document.getElementById('sc-3d-confirm-modal');
+    if (old) old.remove();
+
+    var icon = opts.icon || '⚠️';
+    var iconCls = opts.iconCls || 'warn';
+    var title = opts.title || 'Confirm';
+    var subtitle = opts.subtitle || '';
+    var message = opts.message || '';
+    var okText = opts.okText || '✅ OK';
+    var cancelText = opts.cancelText || 'Cancel';
+    var onOk = opts.onOk || function(){};
+    var onCancel = opts.onCancel || function(){};
+    var tilesHtml = '';
+    if (Array.isArray(opts.tiles) && opts.tiles.length) {
+      tilesHtml = '<div class="sc-confirm-tiles">' + opts.tiles.map(function(t){
+        return '<div class="sc-confirm-tile"><div class="val">' + safeEsc(t.val) + '</div><div class="lbl">' + safeEsc(t.lbl) + '</div></div>';
+      }).join('') + '</div>';
+    }
+    var warnHtml = opts.warn ? '<div class="sc-confirm-warn"><span style="font-size:16px;">⚠️</span><span>' + safeEsc(opts.warn) + '</span></div>' : '';
+
+    var modal = document.createElement('div');
+    modal.id = 'sc-3d-confirm-modal';
+    modal.innerHTML = ''
+      + '<div class="sc-confirm-card" onclick="event.stopPropagation()">'
+      +   '<div class="sc-confirm-head">'
+      +     '<div class="sc-confirm-icon ' + iconCls + '">' + icon + '</div>'
+      +     '<h3 class="sc-confirm-title">' + safeEsc(title) + '</h3>'
+      +     (subtitle ? '<div class="sc-confirm-sub">' + safeEsc(subtitle) + '</div>' : '')
+      +   '</div>'
+      +   tilesHtml
+      +   '<div class="sc-confirm-msg">' + safeEsc(message) + '</div>'
+      +   warnHtml
+      +   '<div class="sc-confirm-actions">'
+      +     '<button class="sc-confirm-btn-cancel" id="sc-conf-cancel">' + safeEsc(cancelText) + '</button>'
+      +     '<button class="sc-confirm-btn-ok" id="sc-conf-ok">' + safeEsc(okText) + '</button>'
+      +   '</div>'
+      + '</div>';
+
+    modal.onclick = function(e) {
+      if (e.target === modal) { window.closeSc3dConfirm(); if (onCancel) onCancel(); }
+    };
+    document.body.appendChild(modal);
+
+    document.getElementById('sc-conf-cancel').onclick = function() {
+      window.closeSc3dConfirm();
+      if (onCancel) onCancel();
+    };
+    document.getElementById('sc-conf-ok').onclick = function() {
+      window.closeSc3dConfirm();
+      if (onOk) onOk();
+    };
+  };
+
+  // Override promptSubmitSection (Section A/B/C/AI submit confirm)
+  window.promptSubmitSection = function() {
+    if (sectionSubmitted[currentTab]) return;
+
+    if (!userName || userName === 'Anonymous' || userName.trim() === '') {
+      var nameInput = document.getElementById('username');
+      var entered = nameInput ? nameInput.value.trim() : '';
+      if (entered) {
+        userName = entered;
+        localStorage.setItem('studycare_username', userName);
+        if (window._db) {
+          window._db.ref('studycare_physics/users/' + window._userId).update({
+            name: userName,
+            device: window._getDeviceInfo(),
+            lastVisit: Date.now()
+          }).catch(function(){});
+        }
+      } else {
+        window.alert('Pehle apna naam enter karo!');
+        if (nameInput) { nameInput.focus(); nameInput.scrollIntoView({behavior:'smooth', block:'center'}); }
+        return;
+      }
+    }
+
+    var qs = getSectionQuestions(currentTab);
+    var answers = userAnswers[currentTab] || [];
+    var total = qs.length;
+    var attempted = answers.filter(function(a){ return a !== null && a !== undefined; }).length;
+    var left = total - attempted;
+    var tabLabel = typeof getTabLabel === 'function' ? getTabLabel(currentTab) : currentTab;
+
+    window.sc3dConfirm({
+      icon: left > 0 ? '⚠️' : '✅',
+      iconCls: left > 0 ? 'warn' : 'ok',
+      title: 'Submit ' + tabLabel + '?',
+      subtitle: left > 0 ? 'Kuch questions unattempted hain' : 'Sab questions attempt ho gaye hain',
+      message: left > 0
+        ? 'You left ' + left + ' question' + (left > 1 ? 's' : '') + ' unattempted in ' + tabLabel + '. Submit anyway?'
+        : 'Are you sure you want to submit ' + tabLabel + '?',
+      tiles: [
+        { val: total, lbl: 'Total Qs' },
+        { val: attempted, lbl: 'Attempted' },
+        { val: left, lbl: 'Left' }
+      ],
+      warn: left > 0 ? (left + ' question' + (left > 1 ? 's' : '') + ' unattempted! Submit ke baad wapas change nahi kar sakte.') : null,
+      okText: left > 0 ? '✅ Submit Anyway' : '✅ Submit Now',
+      cancelText: '← Cancel',
+      onOk: function() {
+        if (typeof submitCurrentSection === 'function') submitCurrentSection();
+      }
+    });
+  };
+  try { promptSubmitSection = window.promptSubmitSection; } catch(e){}
+
+  // Override startDailyQuiz (replace confirm for "already done")
+  window.startDailyQuiz = function() {
+    try {
+      if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+        if (typeof window.autoInitDailyQuiz === 'function') window.autoInitDailyQuiz();
+      }
+      if (!window._dailyData || !window._dailyData.questions || window._dailyData.questions.length === 0) {
+        window.alert('Daily Quiz load nahi ho raha. Page reload karo.');
+        return;
+      }
+      if (!userName || userName === 'Anonymous') {
+        var saved = localStorage.getItem('studycare_username');
+        if (saved) userName = saved;
+        else { window.alert('Pehle apna naam enter karo!'); return; }
+      }
+      var today = new Date().toDateString();
+      var dailyHist = {};
+      try { dailyHist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}'); } catch(_) {}
+      var proceed = function() {
+        if (typeof window.startCustomQuiz === 'function') {
+          window.startCustomQuiz('daily', window._dailyData.questions, '🎲 Aaj ka Daily Quiz (20 Qs)');
+        } else {
+          window.alert('startCustomQuiz missing — page reload karo');
+        }
+      };
+      if (dailyHist[today]) {
+        window.sc3dConfirm({
+          icon: '🎲', iconCls: '',
+          title: 'Daily Quiz Already Done',
+          subtitle: 'Aaj ka quiz complete ho chuka hai',
+          message: 'Aaj ka Daily Quiz complete ho chuka hai. Phir try karna chahte ho?',
+          okText: '🔁 Try Again',
+          cancelText: '← Cancel',
+          onOk: proceed
+        });
+        return;
+      }
+      proceed();
+    } catch(e) {
+      console.error('startDailyQuiz error:', e);
+      window.alert('Daily Quiz error: ' + e.message);
+    }
+  };
+  try { startDailyQuiz = window.startDailyQuiz; } catch(e){}
+
+  // Override chat delete confirms
+  window.deleteMsgForEveryone = function(id) {
+    window.sc3dConfirm({
+      icon: '❌', iconCls: 'err',
+      title: 'Delete for Everyone?',
+      subtitle: 'Sabke liye delete ho jayega',
+      message: 'Delete for everyone? Ye message sabke liye hat jayega.',
+      okText: '❌ Delete for Everyone',
+      cancelText: '← Cancel',
+      onOk: function() {
+        if (!window._db) return;
+        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
+      }
+    });
+  };
+
+  window.deleteMsgForMe = function(id) {
+    window.sc3dConfirm({
+      icon: '🗑', iconCls: 'warn',
+      title: 'Delete for Me?',
+      subtitle: 'Sirf aapke view se hatega',
+      message: 'Delete for me only? Sirf aapke view se message hata jayega.',
+      okText: '🗑 Delete for Me',
+      cancelText: '← Cancel',
+      onOk: function() {
+        if (typeof window.markMsgDeletedForMe === 'function') window.markMsgDeletedForMe(id);
+        if (typeof window.loadUserChat === 'function') window.loadUserChat();
+      }
+    });
   };
 })();
 </script>
