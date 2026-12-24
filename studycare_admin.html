@@ -508,26 +508,18 @@ function switchSubject(subj) {
   state.selectedAttemptId = null;
   _usersData = { users: {}, visits: {}, results: {} };
   _usersTab = 'all';
-  // Update button styles
-  const physicsBtn = document.getElementById('subj-physics');
-  const chemBtn = document.getElementById('subj-chemistry');
-  if (physicsBtn && chemBtn) {
-    if (subj === 'physics') {
-      physicsBtn.className = 'btn-3d';
-      physicsBtn.style.padding = '10px 20px';
-      physicsBtn.style.fontSize = '13px';
-      chemBtn.className = 'btn-3d btn-3d-secondary';
-      chemBtn.style.padding = '10px 20px';
-      chemBtn.style.fontSize = '13px';
+  // Update all button styles
+  ['physics', 'chemistry', 'accountancy'].forEach(s => {
+    const btn = document.getElementById('subj-' + s);
+    if (!btn) return;
+    btn.style.padding = '10px 20px';
+    btn.style.fontSize = '13px';
+    if (s === subj) {
+      btn.className = 'btn-3d';
     } else {
-      physicsBtn.className = 'btn-3d btn-3d-secondary';
-      physicsBtn.style.padding = '10px 20px';
-      physicsBtn.style.fontSize = '13px';
-      chemBtn.className = 'btn-3d';
-      chemBtn.style.padding = '10px 20px';
-      chemBtn.style.fontSize = '13px';
+      btn.className = 'btn-3d btn-3d-secondary';
     }
-  }
+  });
   render();
 }
 
@@ -555,6 +547,7 @@ function renderUsers(app) {
         <div class="flex justify-center gap-2 mt-4">
           <button id="subj-physics" onclick="switchSubject('physics')" class="btn-3d" style="padding: 10px 20px; font-size: 13px;">⚛️ Physics</button>
           <button id="subj-chemistry" onclick="switchSubject('chemistry')" class="btn-3d btn-3d-secondary" style="padding: 10px 20px; font-size: 13px;">🧪 Chemistry</button>
+          <button id="subj-accountancy" onclick="switchSubject('accountancy')" class="btn-3d btn-3d-secondary" style="padding: 10px 20px; font-size: 13px;">💰 Accountancy</button>
         </div>
       </div>
 
