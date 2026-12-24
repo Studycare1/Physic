@@ -432,8 +432,21 @@ window._db = db;
 // === State ===
 let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subject: 'physics' };
 const SUBJECTS = {
-  physics: { name: 'Physics', icon: '⚛️', node: 'studycare_physics' },
-  chemistry: { name: 'Chemistry', icon: '🧪', node: 'studycare_chemistry' }
+  accountancy:       { name: 'Accountancy',       icon: '📊', node: 'studycare_accountancy' },
+  chemistry:         { name: 'Chemistry',         icon: '🧪', node: 'studycare_chemistry' },
+  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_physics' },
+  biology:           { name: 'Biology',           icon: '🧬', node: 'studycare_biology' },
+  mathematics:       { name: 'Mathematics',       icon: '📐', node: 'studycare_math' },
+  economics:         { name: 'Economics',         icon: '💰', node: 'studycare_economics' },
+  business_studies:  { name: 'Business Studies',  icon: '💼', node: 'studycare_business_studies' },
+  history:           { name: 'History',           icon: '🏛️', node: 'studycare_history' },
+  geography:         { name: 'Geography',         icon: '🌍', node: 'studycare_geography' },
+  homescience:       { name: 'Home Science',      icon: '🏠', node: 'studycare_homescience' },
+  hindi:             { name: 'Hindi',             icon: '📖', node: 'studycare_hindi' },
+  urdu:              { name: 'Urdu',              icon: '📝', node: 'studycare_urdu' },
+  english:           { name: 'English',           icon: '🔤', node: 'studycare_english' },
+  political_science: { name: 'Political Science', icon: '🏛️', node: 'studycare_politicalscience' },
+  science_9th:       { name: '9th Science',       icon: '🔬', node: 'studycare_science9th' }
 };
 function getNode() { return SUBJECTS[state.subject].node; }
 let _usersData = { users: {}, visits: {}, results: {} };
