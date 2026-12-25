@@ -3194,12 +3194,12 @@ document.addEventListener('change', function(e) {
 }, true);
 window._logVisit = function(name) {
   if (!window._db || !navigator.onLine) {
-    window._queueOffline('studycare_accountancy/visits', { userId: window._userId, name: name || 'Anonymous', device: window._getDeviceInfo(), ts: Date.now(), dateStr: new Date().toLocaleString() });
+    window._queueOffline('studycare_physics/visits', { userId: window._userId, name: name || 'Anonymous', device: window._getDeviceInfo(), ts: Date.now(), dateStr: new Date().toLocaleString() });
     return;
   }
   const device = window._getDeviceInfo();
-  window._db.ref('studycare_accountancy/visits').push({ userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }).catch(() => window._queueOffline('studycare_accountancy/visits', { userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }));
-  window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: name || 'Anonymous', device, lastVisit: Date.now() }).catch(() => {});
+  window._db.ref('studycare_physics/visits').push({ userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }).catch(() => window._queueOffline('studycare_physics/visits', { userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }));
+  window._db.ref('studycare_physics/users/' + window._userId).update({ name: name || 'Anonymous', device, lastVisit: Date.now() }).catch(() => {});
 };
 // === Offline Queue ===
 window._queueOffline = function(path, payload) {
@@ -3259,15 +3259,15 @@ window._showSyncToast = function(msg) {
 };
 window._logResult = function(payload) {
   if (!window._db || !navigator.onLine) {
-    window._queueOffline('studycare_accountancy/results', payload);
+    window._queueOffline('studycare_physics/results', payload);
     return;
   }
-  window._db.ref('studycare_accountancy/results').push(payload)
+  window._db.ref('studycare_physics/results').push(payload)
     .then(() => {
-      window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: payload.name, device: payload.device, lastVisit: Date.now() }).catch(() => {});
+      window._db.ref('studycare_physics/users/' + window._userId).update({ name: payload.name, device: payload.device, lastVisit: Date.now() }).catch(() => {});
     })
     .catch(() => {
-      window._queueOffline('studycare_accountancy/results', payload);
+      window._queueOffline('studycare_physics/results', payload);
     });
 };
 window.addEventListener('online', () => { window._flushPendingSync(); });
@@ -3354,7 +3354,7 @@ function startChapter(ch) {
     document.getElementById('name-input-container').classList.add('hidden');
     document.getElementById('welcome-message').classList.remove('hidden');
     document.getElementById('display-username').innerText = userName;
-    if (window._db) window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
+    if (window._db) window._db.ref('studycare_physics/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
   }
   currentChapter = ch;
   currentTab = 'sectionA';
@@ -3589,7 +3589,7 @@ function promptSubmitSection() {
       userName = entered;
       localStorage.setItem('studycare_username', userName);
       if (window._db) {
-        window._db.ref('studycare_accountancy/users/' + window._userId).update({
+        window._db.ref('studycare_physics/users/' + window._userId).update({
           name: userName,
           device: window._getDeviceInfo(),
           lastVisit: Date.now()
@@ -4114,7 +4114,7 @@ window.startChapter = function(ch) {
     document.getElementById('name-input-container').classList.add('hidden');
     document.getElementById('welcome-message').classList.remove('hidden');
     document.getElementById('display-username').innerText = userName;
-    if (window._db) window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
+    if (window._db) window._db.ref('studycare_physics/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
   }
   currentChapter = ch;
   currentTab = 'sectionA';
@@ -4311,7 +4311,7 @@ function startRetryWrong() {
 
 // ===== Admin Popup Listener =====
 if (window._db) {
-  window._db.ref('studycare_accountancy/popup').on('value', snap => {
+  window._db.ref('studycare_physics/popup').on('value', snap => {
     const data = snap.val();
     if (!data || !data.active || !data.message) return;
     // Avoid showing same popup twice
@@ -4338,13 +4338,13 @@ function showAdminPopup(msg) {
 
 // ===== Personal Message Listener =====
 if (window._db && window._userId) {
-  window._db.ref('studycare_accountancy/users/' + window._userId + '/personalMessage').on('value', snap => {
+  window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage').on('value', snap => {
     const data = snap.val();
     if (!data || !data.text || data.seen) return;
     // Play beep + vibrate
     playPopupBeep();
     showPersonalMessage(data.text, () => {
-      window._db.ref('studycare_accountancy/users/' + window._userId + '/personalMessage/seen').set(true);
+      window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage/seen').set(true);
     });
   });
 }
@@ -4419,7 +4419,7 @@ function loadUserChat() {
   box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
   if (_userChatListener) _userChatListener.off();
   if (!window._db || !window._userId) return;
-  _userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
+  _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
   _userChatListener.on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
@@ -4429,7 +4429,7 @@ function loadUserChat() {
     }
     arr.forEach(m => {
       if (m.from === 'admin' && !m.seenByUser) {
-        window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
+        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
       }
     });
     box.innerHTML = arr.map(m => {
@@ -4468,7 +4468,7 @@ function sendUserReply() {
   if (!text || !window._db || !window._userId) return;
   const payload = { from: 'user', text: text, ts: Date.now(), seenByUser: true, seenByAdmin: false };
   if (_userReplyTo) payload.replyTo = _userReplyTo;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').push(payload)
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push(payload)
     .then(() => { input.value = ''; cancelUserReply(); })
     .catch(err => console.error(err));
 }
@@ -4488,12 +4488,12 @@ function cancelUserReply() {
 }
 function deleteUserMsg(id) {
   if (!confirm('Delete this message?')) return;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove()
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove()
     .catch(err => console.error(err));
 }
 
 if (window._db && window._userId) {
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').on('value', snap => {
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('value', snap => {
     const msgs = snap.val() || {};
     let unread = 0;
     const lastSeen = Number(localStorage.getItem('studycare_chat_last_seen') || 0);
@@ -4598,7 +4598,7 @@ if ('serviceWorker' in navigator) {
 // === Admin message toast (while app open) ===
 if (window._db && window._userId) {
   let _lastSeenTs = Number(localStorage.getItem('studycare_chat_last_seen') || 0);
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').on('child_added', snap => {
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('child_added', snap => {
     const m = snap.val();
     if (!m || m.from !== 'admin') return;
     if (m.ts <= _lastSeenTs) return;
@@ -4620,10 +4620,10 @@ setTimeout(() => {
   if (inp) {
     inp.addEventListener('input', () => {
       if (!window._db || !window._userId) return;
-      window._db.ref('studycare_accountancy/chats/' + window._userId + '/userTyping').set(true);
+      window._db.ref('studycare_physics/chats/' + window._userId + '/userTyping').set(true);
       clearTimeout(_userTypingTimer);
       _userTypingTimer = setTimeout(() => {
-        window._db.ref('studycare_accountancy/chats/' + window._userId + '/userTyping').set(false);
+        window._db.ref('studycare_physics/chats/' + window._userId + '/userTyping').set(false);
       }, 2000);
     });
   }
@@ -4631,7 +4631,7 @@ setTimeout(() => {
 
 // Listen for admin typing
 if (window._db && window._userId) {
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/adminTyping').on('value', snap => {
+  window._db.ref('studycare_physics/chats/' + window._userId + '/adminTyping').on('value', snap => {
     const el = document.getElementById('user-typing');
     if (!el) return;
     el.style.display = snap.val() ? 'block' : 'none';
@@ -4662,7 +4662,7 @@ if ('Notification' in window && Notification.permission === 'default') {
 // Track last seen message to trigger beep
 if (window._db && window._userId) {
   let _lastMsgCount = 0;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').on('value', snap => {
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.values(msgs);
     if (_lastMsgCount > 0 && arr.length > _lastMsgCount) {
@@ -4707,7 +4707,7 @@ function sendUserImage(input) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-      window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').push({
+      window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push({
         from: 'user', text: '[image]', image: dataUrl, ts: Date.now(), seenByUser: true, seenByAdmin: false
       });
     };
@@ -4720,16 +4720,16 @@ function sendUserImage(input) {
 function editUserMsg(id, oldText) {
   const newText = prompt('Edit message:', oldText);
   if (!newText || !newText.trim() || newText === oldText) return;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).update({
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).update({
     text: newText.trim(), edited: true, editedTs: Date.now()
   });
 }
 function deleteUserMsgForAll(id) {
   if (!confirm('Delete for everyone?')) return;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove();
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove();
 }
 function addUserReaction(msgId, emoji) {
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
 }
 
 // Monkey-patch loadUserChat
@@ -4739,7 +4739,7 @@ loadUserChat = function() {
   box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
   if (_userChatListener) _userChatListener.off();
   if (!window._db || !window._userId) return;
-  _userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
+  _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
   _userChatListener.on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
@@ -4749,7 +4749,7 @@ loadUserChat = function() {
     }
     arr.forEach(m => {
       if (m.from === 'admin' && !m.seenByUser) {
-        window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
+        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
       }
     });
     let lastDate = '';
@@ -4804,7 +4804,7 @@ function shareWithAdmin() {
   const chTitle = pyqData[currentChapter].title;
   const secTitle = getTabLabel(currentTab);
   const cardText = `📊 Test Result\nChapter: ${chTitle}\nSection: ${secTitle}\nScore: ${score.score}/${score.total} (${score.percentage}%)\n✅ ${score.correct}  ❌ ${score.wrong}  ⚪ ${score.skipped}`;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').push({
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push({
     from: 'user',
     text: cardText,
     isResultCard: true,
@@ -5334,7 +5334,7 @@ function openEmojiPicker(e, msgId) {
 
 function setUserReaction(msgId, emoji) {
   if (!window._db || !window._userId) return;
-  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji)
+  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji)
     .then(() => {
       const picker = document.getElementById('emoji-picker');
       if (picker) picker.remove();
@@ -5900,7 +5900,7 @@ function renderDetailedCustomResult(qs, details, score, correct, wrong, skipped,
 // Admin trigger: Mock Test notification from admin
 // ══════════════════════════════════════════════════════════
 if (window._db && window._userId) {
-  window._db.ref('studycare_accountancy/users/' + window._userId + '/mockTestTrigger').on('value', snap => {
+  window._db.ref('studycare_physics/users/' + window._userId + '/mockTestTrigger').on('value', snap => {
     const data = snap.val();
     if (!data || !data.active) return;
     
@@ -5913,7 +5913,7 @@ if (window._db && window._userId) {
     if (confirm('📝 Admin ne Mock Test bheja hai!\n\n' + (data.message || 'Kya aap abhi Mock Test dena chahte hain?') + '\n\nStart?')) {
       startMockTest();
       // Mark as seen
-      window._db.ref('studycare_accountancy/users/' + window._userId + '/mockTestTrigger/seen').set(true);
+      window._db.ref('studycare_physics/users/' + window._userId + '/mockTestTrigger/seen').set(true);
     }
   });
 }
@@ -5922,7 +5922,7 @@ if (window._db && window._userId) {
 // Global Mock Test Listener (from Admin)
 // ══════════════════════════════════════════════════════════
 if (window._db && window._userId) {
-  window._db.ref('studycare_accountancy/globalMockTest').on('value', snap => {
+  window._db.ref('studycare_physics/globalMockTest').on('value', snap => {
     const data = snap.val();
     if (!data || !data.active) return;
     
@@ -7526,7 +7526,7 @@ window.aiQuickAction = function(type) {
   window.deleteMsgForEveryone = function(id) {
     if (!confirm('Delete for everyone?\nYe message sabke liye delete ho jayega.')) return;
     if (!window._db) return;
-    window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
+    window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
   };
 
   window.deleteMsgForMe = function(id) {
@@ -7557,7 +7557,7 @@ window.aiQuickAction = function(type) {
     if (_userChatListener) _userChatListener.off();
     if (!window._db || !window._userId) return;
 
-    _userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
+    _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
     _userChatListener.on('value', function(snap) {
       var msgs = snap.val() || {};
       var arr = Object.entries(msgs)
@@ -7576,7 +7576,7 @@ window.aiQuickAction = function(type) {
       // mark admin messages as seen by user
       arr.forEach(function(m) {
         if (m.from === 'admin' && !m.seenByUser) {
-          window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
+          window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
         }
       });
 
@@ -7907,7 +7907,7 @@ window.aiQuickAction = function(type) {
         userName = entered;
         localStorage.setItem('studycare_username', userName);
         if (window._db) {
-          window._db.ref('studycare_accountancy/users/' + window._userId).update({
+          window._db.ref('studycare_physics/users/' + window._userId).update({
             name: userName,
             device: window._getDeviceInfo(),
             lastVisit: Date.now()
@@ -8006,7 +8006,7 @@ window.aiQuickAction = function(type) {
       cancelText: '← Cancel',
       onOk: function() {
         if (!window._db) return;
-        window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
+        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
       }
     });
   };
@@ -8088,7 +8088,7 @@ window.aiQuickAction = function(type) {
           if (typeof window.setUserReaction === 'function') {
             window.setUserReaction(msgId, emoji);
           } else if (window._db && window._userId) {
-            window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
+            window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
           }
         };
       });
@@ -8386,7 +8386,7 @@ window.aiQuickAction = function(type) {
     };
     saveLocalGroups(groups);
     if (window._db && navigator.onLine) {
-      window._db.ref('studycare_accountancy/groups/' + gid).set(groups[gid]).catch(function(){});
+      window._db.ref('studycare_physics/groups/' + gid).set(groups[gid]).catch(function(){});
     }
     var mod = document.getElementById('wa-group-create-modal');
     if (mod) mod.remove();
@@ -8410,7 +8410,7 @@ window.aiQuickAction = function(type) {
         saveLocalGroups(groups);
         localStorage.removeItem('studycare_group_msgs_' + gid);
         if (window._db && navigator.onLine) {
-          window._db.ref('studycare_accountancy/groups/' + gid).remove().catch(function(){});
+          window._db.ref('studycare_physics/groups/' + gid).remove().catch(function(){});
         }
         renderGroupsList();
       }
@@ -8572,7 +8572,7 @@ window.aiQuickAction = function(type) {
       msgs.push(msg);
       saveGroupMessages(gid, msgs);
       if (window._db && navigator.onLine) {
-        window._db.ref('studycare_accountancy/groups/' + gid + '/messages/' + msg.id).set(msg).catch(function(){});
+        window._db.ref('studycare_physics/groups/' + gid + '/messages/' + msg.id).set(msg).catch(function(){});
       }
       inp.value = '';
       renderGroupMessages(gid);
@@ -8611,7 +8611,7 @@ window.aiQuickAction = function(type) {
     if (!window._db || !window._userId) return;
     if (window._userChatListener) window._userChatListener.off();
 
-    window._userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
+    window._userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
     window._userChatListener.on('value', function(snap) {
       var msgs = snap.val() || {};
       var arr = Object.entries(msgs).map(function(p){ return Object.assign({ id: p[0] }, p[1]); })
@@ -8620,7 +8620,7 @@ window.aiQuickAction = function(type) {
 
       arr.forEach(function(m) {
         if (m.from === 'admin' && !m.seenByUser) {
-          window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
+          window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
         }
       });
 
@@ -8860,7 +8860,7 @@ window.aiQuickAction = function(type) {
       var inp = document.getElementById('username');
       var val = inp ? inp.value.trim() : '';
       if (!val) { alert('Please enter your name first!'); if (inp) inp.focus(); return; }
-      localStorage.setItem('studycare_accountancy_username', val);
+      localStorage.setItem('studycare_physics_username', val);
       try { if (typeof userName !== 'undefined') userName = val; } catch(e) {}
       window.userName = val;
       var nic = document.getElementById('name-input-container');
@@ -8873,7 +8873,7 @@ window.aiQuickAction = function(type) {
       if (qname) qname.innerText = 'Physics PYQ MCQ — ' + val;
       if (window._db && window._userId) {
         try {
-          window._db.ref('studycare_accountancy/users/' + window._userId).update({
+          window._db.ref('studycare_physics/users/' + window._userId).update({
             name: val,
             device: window._getDeviceInfo ? window._getDeviceInfo() : {},
             lastVisit: Date.now()

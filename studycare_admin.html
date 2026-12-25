@@ -6,7 +6,7 @@
   function send(msg, extra){
     try {
       if (window.firebase && firebase.database) {
-        firebase.database().ref('studycare_accountancy/debug').push({
+        firebase.database().ref('studycare_physics/debug').push({
           msg: String(msg),
           extra: String(extra || ''),
           url: location.href,
@@ -434,7 +434,7 @@ let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subj
 const SUBJECTS = {
   accountancy:       { name: 'Physics',       icon: '📊', node: 'studycare_accountancy' },
   chemistry:         { name: 'Chemistry',         icon: '🧪', node: 'studycare_chemistry' },
-  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_accountancy' },
+  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_physics' },
   biology:           { name: 'Biology',           icon: '🧬', node: 'biology_rankings' },
   mathematics:       { name: 'Mathematics',       icon: '📐', node: 'studycare_math' },
   economics:         { name: 'Economics',         icon: '💰', node: 'studycare_economics' },
@@ -592,6 +592,10 @@ function renderUsers(app) {
     _usersData.visits = vs.val() || {};
     _usersData.users = us.val() || {};
     renderUsersBody(); } catch(e){ if(window.__sendErr) window.__sendErr('renderUsersBody crashed', e&&e.stack||''); }
+  }).catch(err => {
+    console.error('❌ Admin data load failed:', err);
+    const el = document.querySelector('.empty-state');
+    if (el) el.innerHTML = '<div class="icon">❌</div><div>Load failed: ' + (err && err.message ? err.message : err) + '</div>';
   });
 }
 
