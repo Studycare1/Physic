@@ -1,17129 +1,8871 @@
-// ai_questions.js — Studycare Physics Champion 2026
-// AI Analysis-Based Important Questions
-
+// AI Question Bank — No Repeat, No PYQ
 const aiData = {
   "ch1": {
-    "title": "Ch 1 – Electric Charges & Fields",
+    "title": "Ch 1 – Accounting for Not-for-Profit Organisations",
     "questions": [
       {
-        "q": "Force between two point charges in vacuum is F. If the medium of dielectric constant K is introduced, force becomes:",
+        "q": "Receipts and Payments Account is a summary of:",
         "o": [
-          "KF",
-          "F/K",
-          "F/K²",
-          "K²F"
+          "Cash and bank transactions",
+          "Credit transactions",
+          "Accrual transactions",
+          "None"
         ],
-        "a": "B",
-        "e": "F_medium = F_vacuum / K."
+        "a": "A",
+        "e": "Cash & bank transactions."
       },
       {
-        "q": "Two identical charges separated by distance r repel with force F. If each charge is doubled and distance halved, new force is:",
+        "q": "In Receipts and Payments Account, opening cash balance is shown on:",
         "o": [
-          "4F",
-          "8F",
-          "16F",
-          "32F"
+          "Debit side",
+          "Credit side",
+          "Not shown",
+          "Both"
+        ],
+        "a": "A",
+        "e": "Debit side."
+      },
+      {
+        "q": "In Income and Expenditure Account, only items of:",
+        "o": [
+          "Capital nature are recorded",
+          "Revenue nature are recorded",
+          "Both capital & revenue",
+          "None"
+        ],
+        "a": "B",
+        "e": "Revenue nature only."
+      },
+      {
+        "q": "Donation received in cash for general purpose is treated as:",
+        "o": [
+          "Capital receipt",
+          "Revenue income",
+          "Liability",
+          "Asset"
+        ],
+        "a": "B",
+        "e": "Revenue income."
+      },
+      {
+        "q": "The excess of expenditure over income in I&E A/c is called:",
+        "o": [
+          "Surplus",
+          "Deficit",
+          "Profit",
+          "Loss"
+        ],
+        "a": "B",
+        "e": "Deficit."
+      },
+      {
+        "q": "In NPO, a 'Life Membership Fee' is generally treated as:",
+        "o": [
+          "Revenue receipt",
+          "Capital receipt",
+          "Asset",
+          "Expense"
+        ],
+        "a": "B",
+        "e": "Capital receipt."
+      },
+      {
+        "q": "Expenses paid in advance by an NPO are shown as:",
+        "o": [
+          "Liability",
+          "Asset",
+          "Income",
+          "Expense"
+        ],
+        "a": "B",
+        "e": "Asset."
+      },
+      {
+        "q": "Income received in advance by an NPO is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
+        ],
+        "a": "B",
+        "e": "Liability."
+      },
+      {
+        "q": "The Balance Sheet of an NPO shows:",
+        "o": [
+          "Only assets",
+          "Only liabilities",
+          "Assets and liabilities",
+          "None"
         ],
         "a": "C",
-        "e": "F ∝ q²/r² → (2²)/(1/2)² = 4×4 = 16F."
+        "e": "Assets & liabilities."
       },
       {
-        "q": "Coulomb force between two electrons placed 1 m apart is about:",
+        "q": "In NPO, 'Capital Fund' is shown on:",
         "o": [
-          "2.3 × 10⁻²⁸ N",
-          "2.3 × 10⁻¹⁹ N",
-          "9 × 10⁹ N",
-          "1.6 × 10⁻¹⁹ N"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
+        ],
+        "a": "B",
+        "e": "Liabilities side."
+      },
+      {
+        "q": "If an NPO earns a surplus, it is added to:",
+        "o": [
+          "Capital Fund",
+          "Capital Reserve",
+          "Revenue Receipt",
+          "Cash Fund"
         ],
         "a": "A",
-        "e": "F = k e²/r² ≈ 9×10⁹ × (1.6×10⁻¹⁹)² ≈ 2.3×10⁻²⁸ N."
+        "e": "Capital Fund."
       },
       {
-        "q": "The ratio of electrostatic force to gravitational force between two protons is of order:",
+        "q": "If an NPO incurs a deficit, it is deducted from:",
         "o": [
-          "10³⁶",
-          "10²⁰",
-          "10¹⁰",
-          "10⁻³⁶"
+          "Capital Fund",
+          "Capital Reserve",
+          "Revenue Receipt",
+          "Cash Fund"
         ],
         "a": "A",
-        "e": "F_e/F_g ≈ 10³⁶ for protons."
+        "e": "Capital Fund."
       },
       {
-        "q": "Three charges q, q, −q are placed at vertices of an equilateral triangle of side a. Net force on −q is:",
+        "q": "In NPO, sale of old furniture is treated as:",
         "o": [
-          "kq²/a²",
-          "√3 kq²/a²",
-          "2kq²/a²",
-          "zero"
+          "Capital receipt",
+          "Revenue receipt",
+          "Liability",
+          "Expense"
         ],
         "a": "B",
-        "e": "Two equal forces at 60° → resultant √3 kq²/a²."
+        "e": "Revenue receipt."
       },
       {
-        "q": "Two equal charges +q are placed at ±a on x-axis. Electric field at point (0, x) on perpendicular bisector is:",
+        "q": "In NPO, purchase of fixed assets is treated as:",
         "o": [
-          "2kqx/(x²+a²)^(3/2)",
-          "kqx/(x²+a²)",
-          "2kq/(x²+a²)",
-          "zero"
+          "Revenue expenditure",
+          "Capital expenditure",
+          "Income",
+          "Liability"
+        ],
+        "a": "B",
+        "e": "Capital expenditure."
+      },
+      {
+        "q": "In NPO, payment of salaries is treated as:",
+        "o": [
+          "Revenue expenditure",
+          "Capital expenditure",
+          "Income",
+          "Liability"
         ],
         "a": "A",
-        "e": "E = 2kqx/(x²+a²)^(3/2), directed away from axis for positive charges."
+        "e": "Revenue expenditure."
       },
       {
-        "q": "Electric field due to an infinite straight line charge of linear density λ at distance r is:",
+        "q": "In NPO, rent received is treated as:",
         "o": [
-          "λ/(4πε₀r)",
-          "λ/(2πε₀r)",
-          "2λ/(πε₀r)",
-          "λr/(2πε₀)"
+          "Capital receipt",
+          "Revenue receipt",
+          "Liability",
+          "Expense"
         ],
         "a": "B",
-        "e": "E = λ/(2πε₀r)."
+        "e": "Revenue receipt."
       },
       {
-        "q": "Electric field due to an infinite non-conducting sheet of surface charge density σ is:",
+        "q": "In NPO, a 'Building Fund' is shown on:",
         "o": [
-          "σ/ε₀",
-          "σ/(2ε₀)",
-          "2σ/ε₀",
-          "zero"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "B",
-        "e": "E = σ/(2ε₀) for non-conducting sheet."
+        "e": "Liabilities side."
       },
       {
-        "q": "Two infinite parallel sheets have charges +σ and −σ. Electric field between them and outside respectively are:",
+        "q": "In NPO, a 'Sports Fund' is shown on:",
         "o": [
-          "σ/ε₀ and σ/ε₀",
-          "σ/ε₀ and zero",
-          "σ/2ε₀ and zero",
-          "zero and σ/ε₀"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "B",
-        "e": "Between: σ/ε₀; outside fields cancel → 0."
+        "e": "Liabilities side."
       },
       {
-        "q": "Electric field inside a uniformly charged non-conducting solid sphere (radius R, total Q) at distance r<R from centre is:",
+        "q": "In NPO, the excess of assets over liabilities is called:",
         "o": [
-          "kQ/r²",
-          "kQr/R³",
-          "kQ/R²",
-          "zero"
-        ],
-        "a": "B",
-        "e": "E = kQr/R³ (∝ r inside)."
-      },
-      {
-        "q": "Electric field outside a uniformly charged sphere of radius R and charge Q at distance r>R is:",
-        "o": [
-          "kQr/R³",
-          "kQ/r²",
-          "kQ/R²",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Behaves like point charge at centre → kQ/r²."
-      },
-      {
-        "q": "Electric potential at the centre of a uniformly charged ring of radius R and charge Q is:",
-        "o": [
-          "zero",
-          "kQ/R",
-          "kQ/R²",
-          "kQ/2R"
-        ],
-        "a": "B",
-        "e": "V = kQ/R at centre of ring."
-      },
-      {
-        "q": "Electric field at the centre of a uniformly charged ring is:",
-        "o": [
-          "zero",
-          "kQ/R²",
-          "kQ/R",
-          "maximum"
+          "Capital Fund",
+          "Capital",
+          "Profit",
+          "Net Profit"
         ],
         "a": "A",
-        "e": "By symmetry, fields cancel at centre → 0."
+        "e": "Capital Fund."
       },
       {
-        "q": "Electric field on the axis of a ring of radius R, charge Q at distance x from centre is:",
+        "q": "In NPO, subscriptions received in advance are shown in:",
         "o": [
-          "kQx/(R²+x²)^(3/2)",
-          "kQ/(R²+x²)",
-          "kQx/(R+x)²",
-          "kQ/R²"
+          "Receipts & Payments A/c only",
+          "Balance Sheet as liability",
+          "Income & Expenditure A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Balance Sheet liability."
+      },
+      {
+        "q": "In NPO, outstanding subscriptions are shown as:",
+        "o": [
+          "Asset in Balance Sheet",
+          "Liability in Balance Sheet",
+          "Income in I&E A/c",
+          "Expense in I&E A/c"
         ],
         "a": "A",
-        "e": "E_axis = kQx/(R²+x²)^(3/2)."
+        "e": "Asset."
       },
       {
-        "q": "A closed surface encloses charges +2q and −q. Net electric flux through surface is:",
+        "q": "In NPO, the entry for donation of medicines is:",
         "o": [
-          "3q/ε₀",
-          "q/ε₀",
-          "q/2ε₀",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Φ = q_net/ε₀ = q/ε₀."
-      },
-      {
-        "q": "A uniform electric field E passes parallel to the axis of a hemisphere of radius R. Flux through curved surface is:",
-        "o": [
-          "zero",
-          "πR²E",
-          "2πR²E",
-          "E/πR²"
-        ],
-        "a": "B",
-        "e": "Flux through hemisphere equals through circular base = πR²E."
-      },
-      {
-        "q": "A square plate of side a is placed perpendicular to uniform field E. Flux through it is:",
-        "o": [
-          "Ea",
-          "Ea²",
-          "E/a²",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Φ = EA = Ea²."
-      },
-      {
-        "q": "A charge q is placed at centre of a cube. Flux through one face is:",
-        "o": [
-          "q/ε₀",
-          "q/6ε₀",
-          "q/3ε₀",
-          "q/8ε₀"
-        ],
-        "a": "B",
-        "e": "By symmetry, total q/ε₀ divides equally among 6 faces."
-      },
-      {
-        "q": "A charge q is placed at a corner of a cube. Flux through the face opposite to that corner is:",
-        "o": [
-          "q/ε₀",
-          "q/8ε₀",
-          "q/24ε₀",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Corner charge shared by 8 cubes; opposite face gets q/(8×3ε₀)=q/24ε₀."
-      },
-      {
-        "q": "A charge q is placed at the centre of an edge of a cube. Total flux through the cube is:",
-        "o": [
-          "q/ε₀",
-          "q/2ε₀",
-          "q/4ε₀",
-          "q/8ε₀"
-        ],
-        "a": "C",
-        "e": "Edge centre shared by 4 cubes → q/(4ε₀)."
-      },
-      {
-        "q": "Gauss's law is valid for a closed surface of:",
-        "o": [
-          "spherical shape only",
-          "any arbitrary shape",
-          "cubical shape only",
-          "plane surface only"
-        ],
-        "a": "B",
-        "e": "Gauss's law holds for any closed surface shape."
-      },
-      {
-        "q": "A uniform electric field E exists in a region. Net electric flux through any closed surface in that region is:",
-        "o": [
-          "EA",
-          "E/A",
-          "zero",
-          "infinite"
-        ],
-        "a": "C",
-        "e": "No net charge enclosed → flux zero for uniform field."
-      },
-      {
-        "q": "An electric dipole has charges +2 μC and −2 μC separated by 4 cm. Its dipole moment is:",
-        "o": [
-          "8 × 10⁻⁸ C·m",
-          "4 × 10⁻⁸ C·m",
-          "2 × 10⁻⁸ C·m",
-          "8 × 10⁻⁶ C·m"
+          "Debited to Medicine A/c, credited to Donation A/c",
+          "Debited to Cash A/c",
+          "Credited to Cash A/c",
+          "None"
         ],
         "a": "A",
-        "e": "p = qd = 2×10⁻⁶ × 0.04 = 8×10⁻⁸ C·m."
+        "e": "Medicine A/c Dr, Donation A/c Cr."
       },
       {
-        "q": "For a short electric dipole, electric field on its axial line at distance r (r>>a) is:",
+        "q": "In NPO, if a donor donates furniture, it is recorded as:",
         "o": [
-          "kp/r³",
-          "2kp/r³",
-          "kp/2r³",
-          "zero"
-        ],
-        "a": "B",
-        "e": "E_axial = 2kp/r³."
-      },
-      {
-        "q": "Electric field at a point on equatorial line of a short dipole at distance r is:",
-        "o": [
-          "kp/r³",
-          "2kp/r³",
-          "kp/r²",
-          "zero"
+          "Furniture A/c Dr, Donation A/c Cr",
+          "Cash A/c Dr",
+          "Donation A/c Dr",
+          "None"
         ],
         "a": "A",
-        "e": "E_eq = kp/r³."
+        "e": "Furniture A/c Dr, Donation A/c Cr."
       },
       {
-        "q": "Ratio of electric field on axial line to equatorial line of a short dipole at same distance is:",
+        "q": "In NPO, 'Endowment Fund' is shown on:",
         "o": [
-          "1:2",
-          "2:1",
-          "1:1",
-          "1:4"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "B",
-        "e": "E_axial : E_eq = 2:1."
+        "e": "Liabilities side."
       },
       {
-        "q": "Electric potential on axial line of a short dipole is:",
+        "q": "In NPO, 'Grants received from government' is treated as:",
         "o": [
-          "zero",
-          "kp/r²",
-          "2kp/r²",
-          "kp/r³"
-        ],
-        "a": "B",
-        "e": "V_axial = kp/r²; V_equatorial = 0."
-      },
-      {
-        "q": "Torque on an electric dipole placed perpendicular to uniform electric field is:",
-        "o": [
-          "zero",
-          "pE",
-          "pE/2",
-          "2pE"
-        ],
-        "a": "B",
-        "e": "τ = pE sin90° = pE."
-      },
-      {
-        "q": "Potential energy of a dipole in uniform field is maximum when angle between p⃗ and E⃗ is:",
-        "o": [
-          "0°",
-          "90°",
-          "180°",
-          "45°"
-        ],
-        "a": "C",
-        "e": "U = −pE cosθ; max (+pE) at θ=180°."
-      },
-      {
-        "q": "Work done in rotating a dipole from stable equilibrium (θ=0°) to unstable equilibrium (θ=180°) is:",
-        "o": [
-          "pE",
-          "2pE",
-          "zero",
-          "pE/2"
-        ],
-        "a": "B",
-        "e": "W = pE(1−cos180°) = 2pE."
-      },
-      {
-        "q": "Net force on an electric dipole placed in a uniform electric field is:",
-        "o": [
-          "zero",
-          "pE",
-          "2pE",
-          "qE"
+          "Capital receipt or revenue receipt depending on purpose",
+          "Always revenue",
+          "Always capital",
+          "None"
         ],
         "a": "A",
-        "e": "Equal and opposite forces cancel → net force 0."
+        "e": "Depends on purpose."
       },
       {
-        "q": "Two equal positive point charges are placed at some separation. The electric field at midpoint is:",
+        "q": "In NPO, payment of honorarium is a:",
         "o": [
-          "maximum",
-          "zero",
-          "kq/r²",
-          "2kq/r²"
+          "Capital expenditure",
+          "Revenue expenditure",
+          "Income",
+          "Liability"
         ],
         "a": "B",
-        "e": "Fields equal and opposite → cancel at midpoint."
+        "e": "Revenue expenditure."
       },
       {
-        "q": "In electrostatics, electric field lines can:",
+        "q": "In NPO, purchase of books for library is:",
         "o": [
-          "form closed loops",
-          "never form closed loops",
-          "intersect each other",
-          "start from negative charge and end at positive"
+          "Revenue expenditure",
+          "Capital expenditure",
+          "Income",
+          "Liability"
         ],
         "a": "B",
-        "e": "Electrostatic field lines are open curves (start +, end −)."
+        "e": "Capital expenditure."
       },
       {
-        "q": "Work done in moving a charge along a closed path in an electrostatic field is:",
+        "q": "In NPO, if a club sells old newspapers, it is credited to:",
         "o": [
-          "qE",
-          "zero",
-          "infinite",
-          "2qE"
-        ],
-        "a": "B",
-        "e": "Electrostatic field is conservative → W_closed = 0."
-      },
-      {
-        "q": "Electric potential energy of two point charges q₁ and q₂ separated by r is:",
-        "o": [
-          "kq₁q₂/r",
-          "kq₁q₂/r²",
-          "zero",
-          "k(q₁+q₂)/r"
+          "Income & Expenditure A/c",
+          "Balance Sheet",
+          "Capital Fund",
+          "None"
         ],
         "a": "A",
-        "e": "U = kq₁q₂/r."
+        "e": "I&E A/c."
       },
       {
-        "q": "Three equal charges q are placed at vertices of equilateral triangle side a. Total electrostatic PE is:",
+        "q": "In NPO, if a club pays charity, it is debited to:",
         "o": [
-          "kq²/a",
-          "2kq²/a",
-          "3kq²/a",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Three pairs → U = 3kq²/a."
-      },
-      {
-        "q": "A body carries charge 1.6 × 10⁻¹⁸ C. Number of electrons transferred is:",
-        "o": [
-          "1",
-          "10",
-          "16",
-          "100"
-        ],
-        "a": "B",
-        "e": "n = 1.6×10⁻¹⁸ / 1.6×10⁻¹⁹ = 10."
-      },
-      {
-        "q": "Which of the following charge values is not possible on an isolated body?",
-        "o": [
-          "1.6 × 10⁻¹⁹ C",
-          "3.2 × 10⁻¹⁹ C",
-          "2.4 × 10⁻¹⁹ C",
-          "4.8 × 10⁻¹⁹ C"
-        ],
-        "a": "C",
-        "e": "2.4×10⁻¹⁹ C is not an integral multiple of e."
-      },
-      {
-        "q": "Two charges 2 μC and 8 μC are separated by some distance. Ratio of forces acting on them is:",
-        "o": [
-          "1:4",
-          "4:1",
-          "1:1",
-          "2:1"
-        ],
-        "a": "C",
-        "e": "By Newton's third law, forces are equal and opposite → 1:1."
-      },
-      {
-        "q": "Force experienced by 1 coulomb charge at a point is 5 N. Electric field intensity at that point is:",
-        "o": [
-          "5 N/C",
-          "0.2 N/C",
-          "25 N/C",
-          "10 N/C"
+          "Income & Expenditure A/c",
+          "Balance Sheet",
+          "Capital Fund",
+          "None"
         ],
         "a": "A",
-        "e": "E = F/q = 5/1 = 5 N/C."
+        "e": "I&E A/c."
       },
       {
-        "q": "Force on an electron placed in electric field 10⁴ N/C is:",
+        "q": "In NPO, if a club receives rent from a building, it is credited to:",
         "o": [
-          "1.6 × 10⁻¹⁵ N",
-          "1.6 × 10⁻²³ N",
-          "1.6 × 10⁻¹⁹ N",
-          "zero"
+          "Income & Expenditure A/c",
+          "Balance Sheet",
+          "Capital Fund",
+          "None"
         ],
         "a": "A",
-        "e": "F = eE = 1.6×10⁻¹⁹ × 10⁴ = 1.6×10⁻¹⁵ N."
+        "e": "I&E A/c."
       },
       {
-        "q": "Acceleration of a proton in uniform electric field 10⁵ N/C is about:",
+        "q": "In NPO, if a club pays rent for a building, it is debited to:",
         "o": [
-          "9.6 × 10¹² m/s²",
-          "9.6 × 10⁸ m/s²",
-          "1.6 × 10¹³ m/s²",
-          "zero"
+          "Income & Expenditure A/c",
+          "Balance Sheet",
+          "Capital Fund",
+          "None"
         ],
         "a": "A",
-        "e": "a = qE/m = 1.6×10⁻¹⁹×10⁵ / 1.67×10⁻²⁷ ≈ 9.6×10¹² m/s²."
+        "e": "I&E A/c."
       },
       {
-        "q": "Electric field at a distance 30 cm from a point charge 3 μC is:",
+        "q": "In NPO, if a club receives interest on investments, it is credited to:",
         "o": [
-          "3 × 10⁵ N/C",
-          "9 × 10⁵ N/C",
-          "1 × 10⁵ N/C",
-          "3 × 10³ N/C"
+          "Income & Expenditure A/c",
+          "Balance Sheet",
+          "Capital Fund",
+          "None"
         ],
         "a": "A",
-        "e": "E = 9×10⁹ × 3×10⁻⁶ / (0.3)² = 3×10⁵ N/C."
+        "e": "I&E A/c."
       },
       {
-        "q": "Electric field due to an isolated point charge varies with distance r as:",
+        "q": "In NPO, if a club pays interest on loan, it is debited to:",
         "o": [
-          "1/r",
-          "1/r²",
-          "1/r³",
-          "r²"
-        ],
-        "a": "B",
-        "e": "E = kq/r²."
-      },
-      {
-        "q": "Coulomb force between two 1 C charges separated by 1 m in vacuum is:",
-        "o": [
-          "9 × 10⁹ N",
-          "1 N",
-          "9 × 10⁻⁹ N",
-          "10⁹ N"
+          "Income & Expenditure A/c",
+          "Balance Sheet",
+          "Capital Fund",
+          "None"
         ],
         "a": "A",
-        "e": "F = kq₁q₂/r² = 9×10⁹ × 1 × 1 / 1² = 9×10⁹ N."
+        "e": "I&E A/c."
       },
       {
-        "q": "Two charges +2 μC and −2 μC are 10 cm apart. Electric field at midpoint is:",
+        "q": "In NPO, if a club has a 'Sinking Fund', it is shown on:",
         "o": [
-          "zero",
-          "1.44 × 10⁷ N/C toward −2 μC",
-          "7.2 × 10⁶ N/C toward +2 μC",
-          "1.44 × 10⁵ N/C"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "B",
-        "e": "Both fields add toward negative: E=2×9×10⁹×2×10⁻⁶/(0.05)²=1.44×10⁷ N/C."
+        "e": "Liabilities side."
       },
       {
-        "q": "Electric field just outside a charged conductor surface with σ is:",
+        "q": "In NPO, if a club has a 'Sinking Fund Investment', it is shown on:",
         "o": [
-          "σ/2ε₀ tangential",
-          "σ/ε₀ normal",
-          "zero",
-          "σ/4πε₀r²"
-        ],
-        "a": "B",
-        "e": "E = σ/ε₀, normal to surface."
-      },
-      {
-        "q": "Two charged conductors connected by a wire will transfer charge until:",
-        "o": [
-          "charges equal",
-          "potentials equal",
-          "radii equal",
-          "fields equal"
-        ],
-        "a": "B",
-        "e": "Charge flows until both have same potential."
-      },
-      {
-        "q": "Surface charge density on a charged conductor is maximum at:",
-        "o": [
-          "flat surface",
-          "sharp points/edges",
-          "centre",
-          "inside"
-        ],
-        "a": "B",
-        "e": "At sharp points, σ is largest."
-      },
-      {
-        "q": "A conducting sphere of radius R carries charge Q. Surface charge density is:",
-        "o": [
-          "Q/(4πR²)",
-          "Q/(2πR²)",
-          "Q/(4πε₀R²)",
-          "Q/(πR²)"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "A",
-        "e": "σ = Q/A = Q/(4πR²)."
+        "e": "Assets side."
       },
       {
-        "q": "Force between two charges is F. If both charges and the separation are each doubled, force becomes:",
+        "q": "In NPO, the 'Receipts and Payments Account' is prepared:",
         "o": [
-          "F/2",
-          "F",
-          "2F",
-          "4F"
-        ],
-        "a": "B",
-        "e": "F ∝ q₁q₂/r² → (2×2)/(2²)=1 → remains F."
-      },
-      {
-        "q": "Coulomb's law fails at very small distances (nuclear dimensions) because:",
-        "o": [
-          "charge is quantized",
-          "strong nuclear force dominates",
-          "charges vanish",
-          "electric field is zero"
-        ],
-        "a": "B",
-        "e": "At ~10⁻¹⁵ m, strong nuclear force dominates over Coulomb force."
-      },
-      {
-        "q": "Dielectric constant K of a medium in terms of forces is:",
-        "o": [
-          "F_medium/F_vacuum",
-          "F_vacuum/F_medium",
-          "F_vacuum × F_medium",
-          "√F_medium"
-        ],
-        "a": "B",
-        "e": "K = F_vacuum / F_medium."
-      },
-      {
-        "q": "Force between two charges in vacuum is F. In a medium of dielectric constant 2, force is:",
-        "o": [
-          "2F",
-          "F/2",
-          "F/4",
-          "4F"
-        ],
-        "a": "B",
-        "e": "F' = F/K = F/2."
-      },
-      {
-        "q": "Direction of electric field due to a positive charge is:",
-        "o": [
-          "towards the charge",
-          "away from the charge",
-          "perpendicular",
-          "random"
-        ],
-        "a": "B",
-        "e": "Field points radially away from positive charge."
-      },
-      {
-        "q": "A test charge used to measure electric field should be:",
-        "o": [
-          "large",
-          "small enough not to disturb source field",
-          "negative only",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Test charge must be very small to avoid modifying the field."
-      },
-      {
-        "q": "1 V/m is equal to:",
-        "o": [
-          "1 N/C",
-          "1 N·m",
-          "1 C/N",
-          "1 J/C"
+          "At the end of the year",
+          "At the beginning of the year",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "Both are units of electric field: 1 V/m = 1 N/C."
+        "e": "At year end."
       },
       {
-        "q": "Why do electric field lines never intersect each other?",
+        "q": "In NPO, the 'Income and Expenditure Account' is prepared:",
         "o": [
-          "They are parallel",
-          "Direction of field would be two values at intersection",
-          "They form loops",
-          "They start from negative"
-        ],
-        "a": "B",
-        "e": "Unique direction of E at a point prevents intersection."
-      },
-      {
-        "q": "Dimension of permittivity of free space ε₀ is:",
-        "o": [
-          "[M⁻¹L⁻³T⁴A²]",
-          "[ML³T⁻⁴A⁻²]",
-          "[M⁻¹L⁻³T²A²]",
-          "[MLT⁻²A⁻¹]"
+          "At the end of the year",
+          "At the beginning of the year",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "ε₀ dimension: [M⁻¹L⁻³T⁴A²]."
+        "e": "At year end."
       },
       {
-        "q": "SI unit of electric flux is:",
+        "q": "In NPO, the 'Balance Sheet' is prepared:",
         "o": [
-          "N·m²/C",
-          "N/(C·m²)",
-          "C/m²",
-          "N·m/C"
+          "At the end of the year",
+          "At the beginning of the year",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "Φ unit = N·m²/C (or V·m)."
+        "e": "At year end."
       },
       {
-        "q": "Differential form of Gauss's law is:",
+        "q": "In NPO, a 'Receipts and Payments Account' is a:",
         "o": [
-          "∇·E⃗ = ρ/ε₀",
-          "∇×E⃗ = ρ/ε₀",
-          "∇·E⃗ = ρ ε₀",
-          "∇²E = 0"
+          "Nominal A/c",
+          "Real A/c",
+          "Personal A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Real A/c."
+      },
+      {
+        "q": "In NPO, an 'Income and Expenditure Account' is a:",
+        "o": [
+          "Nominal A/c",
+          "Real A/c",
+          "Personal A/c",
+          "None"
         ],
         "a": "A",
-        "e": "∇·E⃗ = ρ/ε₀."
+        "e": "Nominal A/c."
       },
       {
-        "q": "Equipotential surfaces of an isolated point charge are:",
+        "q": "In NPO, the 'Balance Sheet' is a:",
         "o": [
-          "planes",
-          "concentric spheres",
-          "cylinders",
-          "ellipsoids"
-        ],
-        "a": "B",
-        "e": "V constant at fixed r → concentric spheres."
-      },
-      {
-        "q": "Electrostatic shielding is provided by:",
-        "o": [
-          "a Faraday cage (conducting enclosure)",
-          "a dielectric slab",
-          "a magnet",
-          "an insulator"
+          "Statement",
+          "Account",
+          "Nominal A/c",
+          "Real A/c"
         ],
         "a": "A",
-        "e": "Inside a conductor enclosure, E = 0 → Faraday cage."
+        "e": "Statement."
       },
       {
-        "q": "Charge on a conductor distributes itself so as to:",
+        "q": "In NPO, if a club has 'Investments', they are shown on:",
         "o": [
-          "maximize electrostatic PE",
-          "minimize electrostatic PE",
-          "increase field inside",
-          "create tangential field"
-        ],
-        "a": "B",
-        "e": "Equilibrium corresponds to minimum electrostatic potential energy."
-      },
-      {
-        "q": "Two identical conducting spheres with charges q₁ and q₂ are brought in contact and separated. Charge on each is:",
-        "o": [
-          "q₁+q₂",
-          "(q₁+q₂)/2",
-          "(q₁−q₂)/2",
-          "q₁q₂"
-        ],
-        "a": "B",
-        "e": "Identical spheres share total charge equally."
-      },
-      {
-        "q": "If a charged conductor is connected to earth, its potential becomes:",
-        "o": [
-          "infinite",
-          "zero",
-          "negative",
-          "unchanged"
-        ],
-        "a": "B",
-        "e": "Earth acts as zero potential reservoir."
-      },
-      {
-        "q": "Electric field at the surface of a conductor must be:",
-        "o": [
-          "tangential",
-          "perpendicular (normal)",
-          "at 45°",
-          "zero always"
-        ],
-        "a": "B",
-        "e": "Any tangential component would move surface charges; E is normal."
-      },
-      {
-        "q": "Value of Coulomb's constant k = 1/(4πε₀) is approximately:",
-        "o": [
-          "9 × 10⁹ N·m²/C²",
-          "8.85 × 10⁻¹² N·m²/C²",
-          "1.6 × 10⁻¹⁹ N·m²/C²",
-          "3 × 10⁸ N·m²/C²"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "A",
-        "e": "k ≈ 9×10⁹ N·m²/C²."
+        "e": "Assets side."
       },
       {
-        "q": "1 microcoulomb and 1 nanocoulomb respectively equal:",
+        "q": "In NPO, if a club has 'Bank Loan', it is shown on:",
         "o": [
-          "10⁻⁶ C and 10⁻⁹ C",
-          "10⁻³ C and 10⁻⁶ C",
-          "10⁻⁹ C and 10⁻⁶ C",
-          "10⁶ C and 10⁹ C"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
+        ],
+        "a": "B",
+        "e": "Liabilities side."
+      },
+      {
+        "q": "In NPO, if a club has 'Outstanding Expenses', they are shown on:",
+        "o": [
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
+        ],
+        "a": "B",
+        "e": "Liabilities side."
+      },
+      {
+        "q": "In NPO, if a club has 'Prepaid Expenses', they are shown on:",
+        "o": [
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "A",
-        "e": "μC = 10⁻⁶ C; nC = 10⁻⁹ C."
+        "e": "Assets side."
       },
       {
-        "q": "An electric dipole placed in a non-uniform electric field experiences:",
+        "q": "In NPO, if a club has 'Accrued Income', it is shown on:",
         "o": [
-          "only torque",
-          "net force and torque",
-          "neither force nor torque",
-          "only force"
-        ],
-        "a": "B",
-        "e": "Non-uniform field → unequal forces → net force + torque."
-      },
-      {
-        "q": "An electric dipole in a uniform electric field experiences:",
-        "o": [
-          "net force only",
-          "net torque only",
-          "both net force and torque",
-          "neither"
-        ],
-        "a": "B",
-        "e": "Uniform field: net force zero, torque τ=pE sinθ."
-      },
-      {
-        "q": "Electric field of a dipole at large distance r falls off as:",
-        "o": [
-          "1/r",
-          "1/r²",
-          "1/r³",
-          "1/r⁴"
-        ],
-        "a": "C",
-        "e": "Dipole field ∝ 1/r³."
-      },
-      {
-        "q": "Four charges +q, +q, −q, −q are placed alternately at corners of a square. Electric field at centre is:",
-        "o": [
-          "maximum",
-          "zero",
-          "kq/r²",
-          "2kq/r²"
-        ],
-        "a": "B",
-        "e": "By symmetry, all contributions cancel → 0."
-      },
-      {
-        "q": "A circular area of radius R lies in a uniform field E, with normal making 60° with E. Flux through it is:",
-        "o": [
-          "EπR²",
-          "EπR²/2",
-          "EπR²√3/2",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Φ = EA cos60° = EπR²/2."
-      },
-      {
-        "q": "If electric field is parallel to a plane surface, flux through that surface is:",
-        "o": [
-          "maximum",
-          "zero",
-          "EA",
-          "EA/2"
-        ],
-        "a": "B",
-        "e": "θ = 90° → cosθ = 0 → flux zero."
-      },
-      {
-        "q": "Electric flux is a:",
-        "o": [
-          "vector quantity",
-          "scalar quantity",
-          "tensor quantity",
-          "pseudovector"
-        ],
-        "a": "B",
-        "e": "Flux is a scalar (dot product)."
-      },
-      {
-        "q": "SI unit of surface charge density is:",
-        "o": [
-          "C/m",
-          "C/m²",
-          "C/m³",
-          "C·m"
-        ],
-        "a": "B",
-        "e": "σ = Q/A → C/m²."
-      },
-      {
-        "q": "SI unit of volume charge density is:",
-        "o": [
-          "C/m",
-          "C/m²",
-          "C/m³",
-          "C·m³"
-        ],
-        "a": "C",
-        "e": "ρ = Q/V → C/m³."
-      },
-      {
-        "q": "SI unit of linear charge density is:",
-        "o": [
-          "C/m",
-          "C/m²",
-          "C/m³",
-          "C·m"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "A",
-        "e": "λ = Q/L → C/m."
+        "e": "Assets side."
       },
       {
-        "q": "Volume charge density inside a conductor in electrostatic equilibrium is:",
+        "q": "In NPO, if a club has 'Income Received in Advance', it is shown on:",
         "o": [
-          "maximum",
-          "zero",
-          "infinite",
-          "negative"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "B",
-        "e": "All excess charge resides on surface; inside ρ=0."
+        "e": "Liabilities side."
       },
       {
-        "q": "Electric field lines in electrostatics start from and end at:",
+        "q": "In NPO, if a club has 'Outstanding Income', it is shown on:",
         "o": [
-          "negative to positive",
-          "positive to negative",
-          "positive to positive",
-          "nowhere"
-        ],
-        "a": "B",
-        "e": "Field lines start on + and terminate on −."
-      },
-      {
-        "q": "Electric field lines are always perpendicular to:",
-        "o": [
-          "equipotential surfaces",
-          "conducting surfaces only",
-          "magnetic field",
-          "current direction"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "A",
-        "e": "E is normal to equipotential surfaces."
+        "e": "Assets side."
       },
       {
-        "q": "A positive charge released from rest in uniform electric field moves:",
+        "q": "In NPO, if a club has 'Unpaid Salary', it is shown on:",
         "o": [
-          "opposite to field",
-          "along the field",
-          "perpendicular to field",
-          "in circle"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "B",
-        "e": "F = qE in direction of E for positive charge."
+        "e": "Liabilities side."
       },
       {
-        "q": "A negative charge released from rest in uniform electric field moves:",
+        "q": "In NPO, if a club has 'Advance Salary Paid', it is shown on:",
         "o": [
-          "along the field",
-          "opposite to field",
-          "perpendicular",
-          "random"
-        ],
-        "a": "B",
-        "e": "F = qE opposite to E for negative charge."
-      },
-      {
-        "q": "Electric field at equatorial point of dipole is directed:",
-        "o": [
-          "along p⃗",
-          "opposite to p⃗",
-          "perpendicular to p⃗",
-          "zero"
-        ],
-        "a": "B",
-        "e": "E_equatorial antiparallel to dipole moment p⃗."
-      },
-      {
-        "q": "Work done in rotating a dipole by 90° from stable equilibrium is:",
-        "o": [
-          "zero",
-          "pE",
-          "2pE",
-          "pE/2"
-        ],
-        "a": "B",
-        "e": "W = pE(1−cos90°) = pE."
-      },
-      {
-        "q": "Dipole moment of charges +q and −q separated by 2a is:",
-        "o": [
-          "qa",
-          "2qa",
-          "q/2a",
-          "4qa"
-        ],
-        "a": "B",
-        "e": "p = q × (2a) = 2qa."
-      },
-      {
-        "q": "Electric field at midpoint between dipole charges +q and −q separated by 2a is:",
-        "o": [
-          "zero",
-          "2kq/a² from + to −",
-          "kq/a² from − to +",
-          "kp/a³"
-        ],
-        "a": "B",
-        "e": "Both fields point from +q toward −q and add → 2kq/a²."
-      },
-      {
-        "q": "Electric potential at midpoint between dipole charges +q and −q is:",
-        "o": [
-          "2kq/a",
-          "kq/a",
-          "zero",
-          "kp/a²"
-        ],
-        "a": "C",
-        "e": "V = kq/a + k(−q)/a = 0."
-      },
-      {
-        "q": "Dimension of electric dipole moment is:",
-        "o": [
-          "[A L T]",
-          "[A T L⁻¹]",
-          "[A L² T]",
-          "[M L T A]"
+          "Assets side",
+          "Liabilities side",
+          "Income side",
+          "Expense side"
         ],
         "a": "A",
-        "e": "p = charge × length → [A T][L] = [A L T]."
-      },
-      {
-        "q": "A conductor has a cavity with no charge inside. Electric field inside cavity when conductor is charged is:",
-        "o": [
-          "σ/ε₀",
-          "zero",
-          "infinite",
-          "same as outside"
-        ],
-        "a": "B",
-        "e": "No charge in cavity → E_cavity = 0 regardless of outer charge."
-      },
-      {
-        "q": "A charge +q is placed inside a cavity of a neutral conductor. Induced charges on inner and outer surfaces are:",
-        "o": [
-          "−q inner, +q outer",
-          "+q inner, −q outer",
-          "zero both",
-          "−q both"
-        ],
-        "a": "A",
-        "e": "Inner surface gets −q, outer surface gets +q."
-      },
-      {
-        "q": "Coulomb's electrostatic force is:",
-        "o": [
-          "non-central and non-conservative",
-          "central and conservative",
-          "central and non-conservative",
-          "non-central and conservative"
-        ],
-        "a": "B",
-        "e": "Acts along line joining charges (central) and work is path-independent (conservative)."
-      },
-      {
-        "q": "Three 1 μC charges are placed at corners of equilateral triangle side 10 cm. Force on one charge is about:",
-        "o": [
-          "0.9 N",
-          "1.56 N",
-          "2.7 N",
-          "zero"
-        ],
-        "a": "B",
-        "e": "F_pair = 9×10⁹×(10⁻⁶)²/(0.1)²=0.9 N; resultant at 60° → √3×0.9≈1.56 N."
-      },
-      {
-        "q": "Four equal charges +q placed at corners of a square. Electric field at centre is:",
-        "o": [
-          "maximum",
-          "zero",
-          "kq/r²",
-          "4kq/r²"
-        ],
-        "a": "B",
-        "e": "Symmetric contributions cancel pairwise → E_centre = 0."
-      },
-      {
-        "q": "A charge q is placed at a corner of a cube. Total flux through the cube is:",
-        "o": [
-          "q/ε₀",
-          "q/8ε₀",
-          "q/6ε₀",
-          "q/24ε₀"
-        ],
-        "a": "B",
-        "e": "Corner shared by 8 cubes; one cube gets q/(8ε₀)."
-      },
-      {
-        "q": "If a closed surface encloses zero net charge, then electric field on the surface:",
-        "o": [
-          "must be zero everywhere",
-          "need not be zero everywhere",
-          "must be infinite",
-          "must be uniform"
-        ],
-        "a": "B",
-        "e": "Zero net charge → net flux 0, but E can be nonzero locally (e.g., dipole)."
-      },
-      {
-        "q": "Electric field due to a point charge q at distance r inside a medium of dielectric constant K is:",
-        "o": [
-          "kq/r²",
-          "kq/(K r²)",
-          "K kq/r²",
-          "kKq/r"
-        ],
-        "a": "B",
-        "e": "E_medium = (1/4πε₀K)(q/r²)."
-      },
-      {
-        "q": "Electric flux through a closed surface when a charge lies completely outside it is:",
-        "o": [
-          "q/ε₀",
-          "zero",
-          "infinite",
-          "q/2ε₀"
-        ],
-        "a": "B",
-        "e": "No charge enclosed → flux = 0."
-      },
-      {
-        "q": "Electric field at distance 2 m from a point charge 4 μC is:",
-        "o": [
-          "9 × 10³ N/C",
-          "9 × 10⁹ N/C",
-          "3.6 × 10⁴ N/C",
-          "9 × 10⁵ N/C"
-        ],
-        "a": "A",
-        "e": "E = 9×10⁹ × 4×10⁻⁶ / 2² = 9×10³ N/C."
+        "e": "Assets side."
       }
     ]
   },
   "ch2": {
-    "title": "Ch 2 – Electrostatic Potential & Capacitance",
+    "title": "Ch 2 – Accounting for Partnership Firms: Fundamentals",
     "questions": [
       {
-        "q": "Electric potential at the centre of a uniformly charged ring of radius R and charge Q is:",
+        "q": "In a partnership firm, the liability of partners is:",
         "o": [
-          "zero",
-          "kQ/R",
-          "kQ/R²",
-          "kQ/2R"
+          "Limited to capital",
+          "Unlimited",
+          "Limited to profit",
+          "None"
         ],
         "a": "B",
-        "e": "All elements equidistant R → V = kQ/R."
+        "e": "Unlimited."
       },
       {
-        "q": "Four equal charges +q are placed at corners of a square of side a. Potential at centre is:",
+        "q": "A partnership firm can be registered under:",
         "o": [
-          "zero",
-          "4kq/(a/√2)",
-          "kq/a",
-          "2kq/a"
+          "Indian Partnership Act, 1932",
+          "Companies Act, 2013",
+          "Partnership Act, 1956",
+          "None"
         ],
-        "a": "B",
-        "e": "Each at distance a/√2 → V = 4kq/(a/√2)."
+        "a": "A",
+        "e": "Indian Partnership Act, 1932."
       },
       {
-        "q": "Work done in moving a charge q along an equipotential surface is:",
+        "q": "In absence of a partnership deed, interest on a partner's loan is allowed at:",
         "o": [
-          "qV",
-          "zero",
-          "qV/2",
-          "infinite"
+          "6% p.a.",
+          "8% p.a.",
+          "10% p.a.",
+          "No interest"
         ],
-        "a": "B",
-        "e": "ΔV = 0 → W = qΔV = 0."
+        "a": "A",
+        "e": "6% p.a."
       },
       {
-        "q": "Potential at the midpoint between charges +Q and −Q separated by 2a is:",
+        "q": "In absence of a partnership deed, a partner is entitled to:",
         "o": [
-          "kQ/a",
-          "2kQ/a",
-          "zero",
-          "kQ/2a"
-        ],
-        "a": "C",
-        "e": "V = kQ/a + k(−Q)/a = 0."
-      },
-      {
-        "q": "Potential at an axial point (distance r >> a) of a dipole is:",
-        "o": [
-          "kp/r³",
-          "kp/r²",
-          "2kp/r²",
-          "zero"
-        ],
-        "a": "B",
-        "e": "V_axial = kp/r²."
-      },
-      {
-        "q": "Potential on the equatorial line of a dipole at any point is:",
-        "o": [
-          "kp/r²",
-          "2kp/r²",
-          "kp/r³",
-          "zero"
+          "Salary",
+          "Interest on capital",
+          "Profit share in capital ratio",
+          "None"
         ],
         "a": "D",
-        "e": "Equatorial potential is always zero."
+        "e": "None of these."
       },
       {
-        "q": "Electric potential at a point due to two point charges q₁ and q₂ at distances r₁ and r₂ is:",
+        "q": "In absence of a partnership deed, profits are shared:",
         "o": [
-          "k(q₁+q₂)/(r₁+r₂)",
-          "k(q₁/r₁ + q₂/r₂)",
-          "kq₁q₂/(r₁r₂)",
-          "k(q₁−q₂)/(r₁−r₂)"
+          "In capital ratio",
+          "Equally",
+          "As per court",
+          "None"
         ],
         "a": "B",
-        "e": "Scalar sum: V = kq₁/r₁ + kq₂/r₂."
+        "e": "Equally."
       },
       {
-        "q": "Electrostatic PE of a system of two charges q₁ and q₂ separated by r is:",
+        "q": "In absence of a partnership deed, drawings made by a partner:",
         "o": [
-          "kq₁q₂/r",
-          "kq₁q₂/r²",
-          "zero",
-          "k(q₁+q₂)/r"
+          "Carry interest",
+          "Do not carry interest",
+          "Carry interest at 6%",
+          "None"
+        ],
+        "a": "B",
+        "e": "No interest."
+      },
+      {
+        "q": "Partnership deed is a document containing:",
+        "o": [
+          "Terms and conditions of partnership",
+          "Only capital",
+          "Only profit ratio",
+          "None"
         ],
         "a": "A",
-        "e": "U = kq₁q₂/r."
+        "e": "Terms & conditions."
       },
       {
-        "q": "Three equal charges q at vertices of an equilateral triangle of side a. Total PE is:",
+        "q": "Which of the following is not a feature of partnership?",
         "o": [
-          "kq²/a",
-          "2kq²/a",
-          "3kq²/a",
-          "zero"
+          "Two or more partners",
+          "Profit sharing",
+          "Limited liability",
+          "Agreement"
         ],
         "a": "C",
-        "e": "Three pairs → U = 3kq²/a."
+        "e": "Limited liability is not a feature."
       },
       {
-        "q": "Potential at the centre of a uniformly charged spherical shell of radius R and charge Q is:",
+        "q": "A partnership firm's profit-sharing ratio can be changed with:",
         "o": [
-          "zero",
-          "kQ/R",
-          "kQ/R²",
-          "kQ/2R"
+          "Consent of all partners",
+          "Consent of majority",
+          "Consent of one partner",
+          "None"
         ],
-        "a": "B",
-        "e": "Inside shell V is constant = kQ/R."
+        "a": "A",
+        "e": "Consent of all."
       },
       {
-        "q": "Potential inside a uniformly charged non-conducting sphere at distance r<R from centre (total Q, radius R) is:",
+        "q": "In a partnership firm, if a partner gives a loan to the firm, he is entitled to interest at:",
         "o": [
-          "kQ/r",
-          "kQ(3R²−r²)/(2R³)",
-          "kQ/R²",
-          "zero"
+          "6% p.a.",
+          "8% p.a.",
+          "10% p.a.",
+          "No interest"
         ],
-        "a": "B",
-        "e": "V = kQ(3R²−r²)/(2R³)."
+        "a": "A",
+        "e": "6% p.a."
       },
       {
-        "q": "Potential outside a uniformly charged sphere of radius R and charge Q at distance r>R is:",
+        "q": "Which account is prepared to distribute divisible profit among partners?",
         "o": [
-          "kQ/R",
-          "kQ/r²",
-          "kQ/r",
-          "zero"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "Behaves like point charge: V = kQ/r."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "Potential at the surface of a charged sphere of radius R and charge Q is:",
+        "q": "Interest on capital is debited to:",
         "o": [
-          "kQ/R²",
-          "kQ/r²",
-          "kQ/R",
-          "zero"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "V_surface = kQ/R."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "Work done in bringing a charge q from infinity to a point at potential V is:",
+        "q": "Interest on drawings is credited to:",
         "o": [
-          "qV",
-          "q/V",
-          "V/q",
-          "zero"
-        ],
-        "a": "A",
-        "e": "W = qV."
-      },
-      {
-        "q": "In a uniform electric field E along x-axis, potential gradient dV/dx equals:",
-        "o": [
-          "+E",
-          "−E",
-          "zero",
-          "E²"
-        ],
-        "a": "B",
-        "e": "E = −dV/dx → dV/dx = −E."
-      },
-      {
-        "q": "Potential at the centre of a uniformly charged disc of radius R and surface charge density σ is:",
-        "o": [
-          "σR/2ε₀",
-          "σR/ε₀",
-          "σ/2ε₀",
-          "σR²/2ε₀"
-        ],
-        "a": "A",
-        "e": "V = σR/(2ε₀) at centre of disc."
-      },
-      {
-        "q": "PE of an electric dipole in a uniform electric field is:",
-        "o": [
-          "pE cosθ",
-          "−pE cosθ",
-          "pE sinθ",
-          "zero"
-        ],
-        "a": "B",
-        "e": "U = −pE cosθ."
-      },
-      {
-        "q": "Torque on an electric dipole of moment p in field E at angle θ is:",
-        "o": [
-          "pE sinθ",
-          "pE cosθ",
-          "pE tanθ",
-          "zero"
-        ],
-        "a": "A",
-        "e": "τ = pE sinθ."
-      },
-      {
-        "q": "PE of a dipole in stable equilibrium (θ = 0°) is:",
-        "o": [
-          "+pE",
-          "−pE",
-          "zero",
-          "2pE"
-        ],
-        "a": "B",
-        "e": "U = −pE cos0° = −pE."
-      },
-      {
-        "q": "PE of a dipole in unstable equilibrium (θ = 180°) is:",
-        "o": [
-          "−pE",
-          "+pE",
-          "zero",
-          "pE/2"
-        ],
-        "a": "B",
-        "e": "U = −pE cos180° = +pE."
-      },
-      {
-        "q": "Work done to rotate a dipole from θ = 0° to θ = 180° is:",
-        "o": [
-          "pE",
-          "2pE",
-          "zero",
-          "pE/2"
-        ],
-        "a": "B",
-        "e": "W = pE(1 − cos180°) = 2pE."
-      },
-      {
-        "q": "Force between plates of a parallel plate capacitor with charge Q and area A is:",
-        "o": [
-          "Q²/(2ε₀A)",
-          "Q²/(ε₀A)",
-          "Q/(ε₀A)",
-          "zero"
-        ],
-        "a": "A",
-        "e": "F = Q²/(2ε₀A)."
-      },
-      {
-        "q": "Electric field between plates of a parallel plate capacitor is:",
-        "o": [
-          "V·d",
-          "V/d",
-          "Vd²",
-          "d/V"
-        ],
-        "a": "B",
-        "e": "E = V/d (uniform between plates)."
-      },
-      {
-        "q": "Charge density on plates of a parallel plate capacitor is:",
-        "o": [
-          "σ = Q·A",
-          "σ = Q/A",
-          "σ = A/Q",
-          "σ = Q·d"
-        ],
-        "a": "B",
-        "e": "σ = Q/A."
-      },
-      {
-        "q": "Charge on a capacitor is Q = CV. If V is doubled, Q becomes:",
-        "o": [
-          "Q/2",
-          "Q",
-          "2Q",
-          "4Q"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "Q ∝ V at constant C."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "Capacitance of a parallel plate capacitor is C. If area is doubled and separation is also doubled, C becomes:",
+        "q": "Salary to a partner is debited to:",
         "o": [
-          "C",
-          "2C",
-          "C/2",
-          "4C"
-        ],
-        "a": "A",
-        "e": "C ∝ A/d → (2)/(2) = 1 → remains C."
-      },
-      {
-        "q": "A parallel plate capacitor with plate separation d has capacitance C. If a metal slab of thickness t is inserted, new capacitance is:",
-        "o": [
-          "C",
-          "C·d/(d−t)",
-          "C(d−t)/d",
-          "C·t/d"
-        ],
-        "a": "B",
-        "e": "C' = ε₀A/(d−t) = C·d/(d−t)."
-      },
-      {
-        "q": "A dielectric slab of thickness t and dielectric constant K is inserted between plates. New capacitance is:",
-        "o": [
-          "C",
-          "ε₀A/(d−t+t/K)",
-          "C·K",
-          "C/K"
-        ],
-        "a": "B",
-        "e": "C' = ε₀A/(d−t+t/K)."
-      },
-      {
-        "q": "Two capacitors 2 μF and 3 μF in series. Equivalent capacitance is:",
-        "o": [
-          "5 μF",
-          "1.2 μF",
-          "6 μF",
-          "0.83 μF"
-        ],
-        "a": "B",
-        "e": "1/C = 1/2 + 1/3 = 5/6 → C = 6/5 = 1.2 μF."
-      },
-      {
-        "q": "Two capacitors 2 μF and 3 μF in parallel. Equivalent is:",
-        "o": [
-          "1.2 μF",
-          "5 μF",
-          "6 μF",
-          "0.83 μF"
-        ],
-        "a": "B",
-        "e": "C_p = 2+3 = 5 μF."
-      },
-      {
-        "q": "Three equal capacitors C in series. Equivalent is:",
-        "o": [
-          "3C",
-          "C/3",
-          "C",
-          "C/9"
-        ],
-        "a": "B",
-        "e": "1/C_s = 3/C → C_s = C/3."
-      },
-      {
-        "q": "Three equal capacitors C in parallel. Equivalent is:",
-        "o": [
-          "C/3",
-          "C",
-          "3C",
-          "9C"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "C_p = 3C."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "Two capacitors C and 2C in series. Equivalent is:",
+        "q": "Commission to a partner is debited to:",
         "o": [
-          "3C",
-          "2C/3",
-          "C/3",
-          "C/2"
-        ],
-        "a": "B",
-        "e": "1/C_s = 1/C + 1/2C = 3/2C → C_s = 2C/3."
-      },
-      {
-        "q": "Two capacitors C and 2C in parallel. Equivalent is:",
-        "o": [
-          "2C/3",
-          "3C",
-          "C/3",
-          "C"
-        ],
-        "a": "B",
-        "e": "C_p = C + 2C = 3C."
-      },
-      {
-        "q": "Energy stored in a capacitor can be expressed as:",
-        "o": [
-          "½CV²",
-          "CV²",
-          "2CV²",
-          "CV"
-        ],
-        "a": "A",
-        "e": "U = ½CV² (also ½QV = Q²/2C)."
-      },
-      {
-        "q": "Energy density of an electric field in vacuum is:",
-        "o": [
-          "½ε₀E²",
-          "ε₀E²",
-          "½ε₀E",
-          "2ε₀E²"
-        ],
-        "a": "A",
-        "e": "u = ½ε₀E²."
-      },
-      {
-        "q": "Energy density inside a dielectric medium of constant K is:",
-        "o": [
-          "½ε₀E²",
-          "½Kε₀E²",
-          "Kε₀E²",
-          "2Kε₀E²"
-        ],
-        "a": "B",
-        "e": "u = ½Kε₀E²."
-      },
-      {
-        "q": "Energy stored in a capacitor can also be written as:",
-        "o": [
-          "Q²/(2C)",
-          "Q²C",
-          "Q/2C",
-          "2QC"
-        ],
-        "a": "A",
-        "e": "U = Q²/(2C)."
-      },
-      {
-        "q": "Two charged capacitors connected in parallel share charge until:",
-        "o": [
-          "charges equal",
-          "potentials equal",
-          "energies equal",
-          "radii equal"
-        ],
-        "a": "B",
-        "e": "Equilibrium → same potential across both."
-      },
-      {
-        "q": "When two capacitors are connected, energy is always:",
-        "o": [
-          "gained",
-          "lost (as heat)",
-          "unchanged",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Some energy is always lost as heat/radiation during redistribution."
-      },
-      {
-        "q": "Work done by a battery in charging a capacitor C to voltage V is:",
-        "o": [
-          "½CV²",
-          "CV²",
-          "2CV²",
-          "CV"
-        ],
-        "a": "B",
-        "e": "Battery supplies W = CV²; half stored, half dissipated."
-      },
-      {
-        "q": "Heat dissipated while charging a capacitor through a resistor is:",
-        "o": [
-          "½CV²",
-          "CV²",
-          "zero",
-          "2CV²"
-        ],
-        "a": "A",
-        "e": "Equal to energy stored: ½CV²."
-      },
-      {
-        "q": "Capacitance of an isolated spherical conductor of radius R is:",
-        "o": [
-          "4πε₀R²",
-          "4πε₀R",
-          "4πε₀/R",
-          "ε₀R"
-        ],
-        "a": "B",
-        "e": "C = 4πε₀R."
-      },
-      {
-        "q": "Capacitance per unit length of a cylindrical capacitor (inner a, outer b) is:",
-        "o": [
-          "2πε₀/ln(b/a)",
-          "πε₀/ln(b/a)",
-          "4πε₀/ln(b/a)",
-          "2πε₀·ln(b/a)"
-        ],
-        "a": "A",
-        "e": "C/L = 2πε₀/ln(b/a)."
-      },
-      {
-        "q": "Capacitance of two concentric spherical shells (radii a, b with b>a) is:",
-        "o": [
-          "4πε₀ab/(b−a)",
-          "4πε₀a²/(b−a)",
-          "4πε₀(a+b)",
-          "4πε₀/(b−a)"
-        ],
-        "a": "A",
-        "e": "C = 4πε₀ab/(b−a)."
-      },
-      {
-        "q": "Capacitance of Earth (radius 6400 km) is about:",
-        "o": [
-          "711 μF",
-          "71 μF",
-          "7 μF",
-          "7.11 mF"
-        ],
-        "a": "A",
-        "e": "C = 4πε₀R ≈ 711 μF."
-      },
-      {
-        "q": "Dielectric constant K of a medium is defined as:",
-        "o": [
-          "C_medium/C_vacuum",
-          "C_vacuum/C_medium",
-          "C_medium + C_vacuum",
-          "C_medium × C_vacuum"
-        ],
-        "a": "A",
-        "e": "K = C_medium/C_vacuum = ε/ε₀."
-      },
-      {
-        "q": "Maximum safe voltage across a capacitor with dielectric strength Emax and separation d is:",
-        "o": [
-          "Emax/d",
-          "Emax·d",
-          "Emax/d²",
-          "d/Emax"
-        ],
-        "a": "B",
-        "e": "V_max = Emax × d."
-      },
-      {
-        "q": "A capacitor is charged and battery disconnected. A dielectric K is inserted. New potential is:",
-        "o": [
-          "V₀",
-          "KV₀",
-          "V₀/K",
-          "V₀K²"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "Q fixed → V' = V₀/K."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "A capacitor stays connected to battery. Dielectric K inserted. New charge is:",
+        "q": "Reserve created out of profit is debited to:",
         "o": [
-          "Q₀",
-          "Q₀/K",
-          "KQ₀",
-          "Q₀K²"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "V fixed → Q' = KQ₀."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "A capacitor is disconnected from battery and dielectric inserted. New energy is:",
+        "q": "Interest on partner's loan is debited to:",
         "o": [
-          "U₀",
-          "KU₀",
-          "U₀/K",
-          "U₀K²"
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
+        ],
+        "a": "B",
+        "e": "Profit & Loss A/c."
+      },
+      {
+        "q": "Rent paid to a partner is debited to:",
+        "o": [
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
+        ],
+        "a": "B",
+        "e": "Profit & Loss A/c."
+      },
+      {
+        "q": "If profit is distributed among partners, it is credited to:",
+        "o": [
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "C",
-        "e": "Q fixed → U' = U₀/K."
+        "e": "P&L Appropriation A/c."
       },
       {
-        "q": "A capacitor stays connected to battery while dielectric K is inserted. New energy is:",
+        "q": "Partners' capital accounts can be maintained under:",
         "o": [
-          "U₀",
-          "U₀/K",
-          "KU₀",
-          "2U₀"
+          "Fixed capital method only",
+          "Fluctuating capital method only",
+          "Both fixed and fluctuating methods",
+          "None"
         ],
         "a": "C",
-        "e": "V fixed → U' = KU₀."
+        "e": "Both methods."
       },
       {
-        "q": "Force between plates of a charged capacitor is F. If separation is halved (charge fixed), new force is:",
+        "q": "In fixed capital method, drawings are debited to:",
         "o": [
-          "F/2",
-          "F",
-          "2F",
-          "4F"
+          "Capital A/c",
+          "Current A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "B",
-        "e": "F = Q²/(2ε₀A) independent of d."
+        "e": "Current A/c."
       },
       {
-        "q": "In series combination of capacitors, voltage across each is proportional to:",
+        "q": "In fluctuating capital method, drawings are debited to:",
         "o": [
-          "C",
-          "1/C",
-          "C²",
-          "√C"
-        ],
-        "a": "B",
-        "e": "V ∝ 1/C since Q is same."
-      },
-      {
-        "q": "In series combination of capacitors, charge on each is:",
-        "o": [
-          "different",
-          "same",
-          "zero",
-          "proportional to C"
-        ],
-        "a": "B",
-        "e": "Series → same charge."
-      },
-      {
-        "q": "In parallel combination of capacitors, charge on each is proportional to:",
-        "o": [
-          "1/C",
-          "C",
-          "C²",
-          "√C"
-        ],
-        "a": "B",
-        "e": "V same → Q ∝ C."
-      },
-      {
-        "q": "Capacitance of parallel plates with partially filled dielectric of area A/2 (K, remaining air) is:",
-        "o": [
-          "ε₀A/d",
-          "(K+1)ε₀A/(2d)",
-          "Kε₀A/d",
-          "ε₀A/(Kd)"
-        ],
-        "a": "B",
-        "e": "Two halves in parallel: C = (K+1)ε₀A/(2d)."
-      },
-      {
-        "q": "Two capacitors C and 2C charged to potentials V and 2V respectively are connected. Final common potential is:",
-        "o": [
-          "V",
-          "5V/3",
-          "3V/2",
-          "2V"
-        ],
-        "a": "B",
-        "e": "V_f = (CV + 2C·2V)/(C+2C) = 5V/3."
-      },
-      {
-        "q": "Energy density of electric field at a point where E = 10⁴ N/C in air (ε₀ = 8.85×10⁻¹²):",
-        "o": [
-          "4.4 × 10⁻⁴ J/m³",
-          "8.85 × 10⁻⁴ J/m³",
-          "4.4 × 10⁻⁸ J/m³",
-          "1.77 × 10⁻³ J/m³"
+          "Capital A/c",
+          "Current A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "u = ½ε₀E² = ½×8.85×10⁻¹² × 10⁸ ≈ 4.4×10⁻⁴ J/m³."
+        "e": "Capital A/c."
       },
       {
-        "q": "Two identical capacitors C are charged to V and −V, then connected. Final energy is:",
+        "q": "The average period for interest on drawings made at the beginning of each month is:",
         "o": [
-          "CV²",
-          "½CV²",
-          "zero",
-          "2CV²"
+          "6½ months",
+          "6 months",
+          "5½ months",
+          "12 months"
+        ],
+        "a": "A",
+        "e": "6½ months."
+      },
+      {
+        "q": "The average period for interest on drawings made at the end of each month is:",
+        "o": [
+          "6½ months",
+          "6 months",
+          "5½ months",
+          "12 months"
         ],
         "a": "C",
-        "e": "Charges cancel → Q=0, V=0, all energy dissipated."
+        "e": "5½ months."
       },
       {
-        "q": "Equipotential surfaces around a point charge are:",
+        "q": "The average period for interest on drawings made in the middle of each month is:",
         "o": [
-          "planes",
-          "concentric spheres",
-          "cylinders",
-          "ellipsoids"
+          "6½ months",
+          "6 months",
+          "5½ months",
+          "12 months"
         ],
         "a": "B",
-        "e": "V constant at fixed r → concentric spheres."
+        "e": "6 months."
       },
       {
-        "q": "Equipotential surface of a uniform electric field consists of:",
+        "q": "Interest on drawings is calculated on:",
         "o": [
-          "spheres",
-          "planes perpendicular to E",
-          "cylinders along E",
-          "hemispheres"
+          "Opening capital",
+          "Drawings",
+          "Closing capital",
+          "Profit"
         ],
         "a": "B",
-        "e": "V decreases along E; equipotential planes are ⊥ to E."
+        "e": "Drawings."
       },
       {
-        "q": "Potential at infinity is taken as:",
+        "q": "Interest on capital is calculated on:",
         "o": [
-          "infinite",
-          "zero",
-          "kQ/R",
-          "undefined"
-        ],
-        "a": "B",
-        "e": "Reference: V(∞) = 0."
-      },
-      {
-        "q": "Potential at a point due to a dipole at angle θ with dipole axis is:",
-        "o": [
-          "kp cosθ/r²",
-          "kp sinθ/r²",
-          "kp/r²",
-          "zero"
+          "Opening capital",
+          "Drawings",
+          "Closing capital",
+          "Profit"
         ],
         "a": "A",
-        "e": "V = kp cosθ/r²."
+        "e": "Opening capital."
       },
       {
-        "q": "Four equal positive charges +q at corners of a square. Potential at centre is:",
+        "q": "Partner's capital account always shows:",
         "o": [
-          "zero",
-          "4kq/(a/√2)",
-          "kq/a",
-          "2kq/a"
-        ],
-        "a": "B",
-        "e": "Each at distance a/√2 → V = 4kq/(a/√2) = 4√2 kq/a."
-      },
-      {
-        "q": "Four charges +q, +q, −q, −q at corners of a square. Potential at centre is:",
-        "o": [
-          "zero",
-          "2kq/(a/√2)",
-          "4kq/(a/√2)",
-          "kq/a"
+          "Credit balance",
+          "Debit balance",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "+q and −q pairs cancel → V_centre = 0."
+        "e": "Credit balance."
       },
       {
-        "q": "Four equal charges +q at corners of a square. E at centre is:",
+        "q": "If a partner's capital account is fixed, the balance of current account is transferred to:",
         "o": [
-          "maximum",
-          "zero",
-          "kq/r²",
-          "4kq/r²"
-        ],
-        "a": "B",
-        "e": "By symmetry, all contributions cancel → E = 0."
-      },
-      {
-        "q": "Two identical conducting spheres with charges Q and 2Q are touched and separated. Charge on each is:",
-        "o": [
-          "Q",
-          "1.5Q",
-          "3Q",
-          "2Q"
-        ],
-        "a": "B",
-        "e": "Total 3Q shared equally → 1.5Q each."
-      },
-      {
-        "q": "PE of two concentric spherical shells with charges Q₁ (inner) and Q₂ (outer, radius R):",
-        "o": [
-          "kQ₁Q₂/R",
-          "kQ₁Q₂/2R",
-          "zero",
-          "2kQ₁Q₂/R"
-        ],
-        "a": "A",
-        "e": "U = kQ₁Q₂/R (when Q₂ on outer, Q₁ on inner)."
-      },
-      {
-        "q": "A capacitor is kept connected to battery. Moving plates further apart (d doubled) means:",
-        "o": [
-          "C doubles, Q doubles",
-          "C halves, Q halves",
-          "C halves, Q same",
-          "C doubles, Q same"
-        ],
-        "a": "B",
-        "e": "C ∝ 1/d → C/2. V same → Q = CV → Q/2."
-      },
-      {
-        "q": "A capacitor is charged and disconnected. Moving plates further apart means:",
-        "o": [
-          "V doubles, Q same",
-          "V same, Q halves",
-          "V halves, Q same",
-          "V doubles, Q doubles"
-        ],
-        "a": "A",
-        "e": "Q fixed → C ∝ 1/d halves → V = Q/C doubles."
-      },
-      {
-        "q": "Dimensional formula of capacitance is:",
-        "o": [
-          "[M⁻¹L⁻²T⁴A²]",
-          "[ML²T⁻²A⁻²]",
-          "[M⁻¹L⁻³T⁴A²]",
-          "[ML²T⁻⁴A²]"
-        ],
-        "a": "A",
-        "e": "C = Q/V → [M⁻¹L⁻²T⁴A²]."
-      },
-      {
-        "q": "Parallel plate capacitor: A = 1 m², d = 1 mm, V = 100 V. Charge is about:",
-        "o": [
-          "8.85 × 10⁻⁷ C",
-          "8.85 × 10⁻⁶ C",
-          "8.85 × 10⁻⁹ C",
-          "8.85 × 10⁻⁴ C"
-        ],
-        "a": "A",
-        "e": "C = ε₀A/d = 8.85×10⁻⁹ F → Q = CV = 8.85×10⁻⁷ C."
-      },
-      {
-        "q": "Two charged spheres of radii r and R connected by wire. Common potential depends on:",
-        "o": [
-          "r only",
-          "R only",
-          "total charge and (r+R)",
-          "none"
+          "Capital A/c",
+          "P&L A/c",
+          "Balance Sheet",
+          "None"
         ],
         "a": "C",
-        "e": "C_total = 4πε₀(r+R); V = Q_total/C_total."
+        "e": "Balance Sheet."
       },
       {
-        "q": "A capacitor is disconnected from battery; a dielectric is inserted. Charge on plate:",
+        "q": "If a partner's capital account is fluctuating, the balance of capital account is transferred to:",
         "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
+          "Capital A/c",
+          "P&L A/c",
+          "Balance Sheet",
+          "None"
         ],
         "a": "C",
-        "e": "Disconnected → Q unchanged."
+        "e": "Balance Sheet."
       },
       {
-        "q": "Two capacitors 2 μF, 4 μF in series across 100 V. Charge on each:",
+        "q": "Which of the following is not debited to P&L Appropriation A/c?",
         "o": [
-          "200 μC",
-          "133 μC",
-          "400 μC",
-          "100 μC"
+          "Interest on capital",
+          "Salary to partner",
+          "Commission to partner",
+          "Interest on partner's loan"
         ],
-        "a": "B",
-        "e": "C_s = 4/3 μF → Q = 133 μC."
+        "a": "D",
+        "e": "Interest on partner's loan."
       },
       {
-        "q": "Energy of 100 μF capacitor at 200 V is:",
+        "q": "Which of the following is not credited to P&L Appropriation A/c?",
         "o": [
-          "1 J",
-          "2 J",
-          "4 J",
-          "0.5 J"
-        ],
-        "a": "B",
-        "e": "U = ½CV² = ½ × 100×10⁻⁶ × 4×10⁴ = 2 J."
-      },
-      {
-        "q": "Work to charge a 10 μF capacitor from 100 V to 200 V is:",
-        "o": [
-          "0.05 J",
-          "0.10 J",
-          "0.15 J",
-          "0.20 J"
+          "Interest on drawings",
+          "Net profit",
+          "Reserve",
+          "None"
         ],
         "a": "C",
-        "e": "W = ½C(V₂²−V₁²) = ½×10×10⁻⁶×(4−1)×10⁴ = 0.15 J."
+        "e": "Reserve."
       },
       {
-        "q": "Three 3 μF caps in series → in parallel. Ratio C_parallel/C_series is:",
+        "q": "In absence of partnership deed, interest on capital is:",
+        "o": [
+          "Allowed at 6%",
+          "Allowed at 8%",
+          "Not allowed",
+          "Allowed at 10%"
+        ],
+        "a": "C",
+        "e": "Not allowed."
+      },
+      {
+        "q": "In absence of partnership deed, salary to partner is:",
+        "o": [
+          "Allowed",
+          "Not allowed",
+          "Allowed at 6%",
+          "Allowed at 8%"
+        ],
+        "a": "B",
+        "e": "Not allowed."
+      },
+      {
+        "q": "In absence of partnership deed, commission to partner is:",
+        "o": [
+          "Allowed",
+          "Not allowed",
+          "Allowed at 6%",
+          "Allowed at 8%"
+        ],
+        "a": "B",
+        "e": "Not allowed."
+      },
+      {
+        "q": "In absence of partnership deed, interest on drawings is:",
+        "o": [
+          "Allowed",
+          "Not allowed",
+          "Allowed at 6%",
+          "Allowed at 8%"
+        ],
+        "a": "B",
+        "e": "Not allowed."
+      },
+      {
+        "q": "In absence of partnership deed, registration of firm is:",
+        "o": [
+          "Compulsory",
+          "Optional",
+          "Illegal",
+          "None"
+        ],
+        "a": "B",
+        "e": "Optional."
+      },
+      {
+        "q": "In absence of partnership deed, a minor can be admitted as:",
+        "o": [
+          "Partner",
+          "Beneficiary only",
+          "Both",
+          "None"
+        ],
+        "a": "B",
+        "e": "Beneficiary only."
+      },
+      {
+        "q": "A partnership firm has separate legal entity?",
+        "o": [
+          "Yes",
+          "No",
+          "Partially",
+          "None"
+        ],
+        "a": "B",
+        "e": "No."
+      },
+      {
+        "q": "Partnership deed can be modified with the consent of:",
+        "o": [
+          "All partners",
+          "Majority partners",
+          "One partner",
+          "None"
+        ],
+        "a": "A",
+        "e": "All partners."
+      },
+      {
+        "q": "In absence of partnership deed, if a partner advances loan to firm, interest is:",
+        "o": [
+          "Allowed at 6%",
+          "Allowed at 8%",
+          "Not allowed",
+          "Allowed at 10%"
+        ],
+        "a": "A",
+        "e": "6% p.a."
+      },
+      {
+        "q": "In absence of partnership deed, if profit is less than appropriations, the shortfall is:",
+        "o": [
+          "Ignored",
+          "Distributed in PSR",
+          "Charged to capital",
+          "None"
+        ],
+        "a": "B",
+        "e": "Distributed in PSR."
+      },
+      {
+        "q": "In absence of partnership deed, if a partner retires, his share is:",
+        "o": [
+          "Paid in cash",
+          "Transferred to loan A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "B",
+        "e": "Transferred to loan A/c."
+      },
+      {
+        "q": "In partnership, every partner is:",
+        "o": [
+          "An owner",
+          "An agent",
+          "Both owner and agent",
+          "None"
+        ],
+        "a": "C",
+        "e": "Both owner and agent."
+      },
+      {
+        "q": "The maximum number of partners in a firm is:",
+        "o": [
+          "10",
+          "20",
+          "50",
+          "100"
+        ],
+        "a": "C",
+        "e": "50."
+      },
+      {
+        "q": "The minimum number of partners in a firm is:",
         "o": [
           "1",
+          "2",
           "3",
-          "9",
-          "27"
-        ],
-        "a": "C",
-        "e": "Parallel 9 μF; series 1 μF → ratio 9."
-      },
-      {
-        "q": "Capacitance of Earth (R = 6400 km) is about:",
-        "o": [
-          "711 μF",
-          "71 μF",
-          "7 μF",
-          "7 mF"
-        ],
-        "a": "A",
-        "e": "C = 4πε₀R ≈ 711 μF."
-      },
-      {
-        "q": "Potential due to combination of +q and −q charges at perpendicular bisector:",
-        "o": [
-          "kq/r + kq/r",
-          "zero",
-          "2kq/r",
-          "kq/2r"
+          "7"
         ],
         "a": "B",
-        "e": "Equal & opposite → V = 0 on perpendicular bisector."
+        "e": "2."
       },
       {
-        "q": "E at midpoint between +Q and +Q separated by d:",
+        "q": "Partnership deed me kya mention hota hai?",
         "o": [
-          "2kQ/d²",
-          "zero",
-          "kQ/d²",
-          "4kQ/d²"
+          "Capital ratio",
+          "Profit sharing ratio",
+          "Salary/commission",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Partnership ka main objective kya hota hai?",
+        "o": [
+          "Profit earn karna",
+          "Social service",
+          "Charity",
+          "None"
+        ],
+        "a": "A",
+        "e": "Profit earn karna."
+      },
+      {
+        "q": "Partner ka liability firm ke debts ke liye kaisa hota hai?",
+        "o": [
+          "Limited",
+          "Unlimited",
+          "Zero",
+          "Proportional"
         ],
         "a": "B",
-        "e": "Equal & opposite at midpoint → E = 0."
+        "e": "Unlimited."
       },
       {
-        "q": "PE of two interacting dipoles at distance r (collinear, aligned):",
+        "q": "Partnership me 'active partner' ka matlab kya hai?",
         "o": [
-          "∝1/r",
-          "∝1/r²",
-          "∝1/r³",
-          "∝1/r⁴"
-        ],
-        "a": "C",
-        "e": "U ∝ 1/r³ for dipole-dipole."
-      },
-      {
-        "q": "Work done in rotating a dipole from θ = 0° to θ = 60° is:",
-        "o": [
-          "pE/2",
-          "pE",
-          "2pE",
-          "zero"
+          "Jo management me participate kare",
+          "Jo sirf capital de",
+          "Jo sleeping partner ho",
+          "None"
         ],
         "a": "A",
-        "e": "W = pE(1−cos60°) = pE/2."
-      },
-      {
-        "q": "Two capacitors 3 μF and 6 μF in parallel, charged to 100 V, total energy:",
-        "o": [
-          "0.045 J",
-          "0.045 mJ",
-          "0.045 J × 2",
-          "45 J"
-        ],
-        "a": "A",
-        "e": "C_p = 9 μF → U = ½×9×10⁻⁶×10⁴ = 0.045 J."
-      },
-      {
-        "q": "Capacitance of parallel plate with A = 0.02 m², d = 2 mm is:",
-        "o": [
-          "8.85 × 10⁻¹¹ F",
-          "8.85 × 10⁻¹² F",
-          "8.85 × 10⁻⁹ F",
-          "8.85 × 10⁻¹⁰ F"
-        ],
-        "a": "A",
-        "e": "C = ε₀A/d = 8.85×10⁻¹² × 0.02 / 0.002 = 8.85×10⁻¹¹ F."
-      },
-      {
-        "q": "A 2 μF capacitor charged to 100 V, then connected to uncharged 3 μF. Final potential:",
-        "o": [
-          "40 V",
-          "50 V",
-          "60 V",
-          "100 V"
-        ],
-        "a": "A",
-        "e": "Q = 200 μC; C_total = 5 μF → V = 40 V."
-      },
-      {
-        "q": "Energy lost when 2 μF (100 V) is connected to 3 μF (uncharged):",
-        "o": [
-          "0.004 J",
-          "0.006 J",
-          "0.01 J",
-          "0.002 J"
-        ],
-        "a": "A",
-        "e": "U_i = 0.01 J; U_f = ½×5×10⁻⁶×1600 = 0.004 J. Loss = 0.01−0.004 = 0.006 J — actually 0.006 J lost."
-      },
-      {
-        "q": "If a dielectric K is placed between plates of a capacitor, the electric field (V fixed) inside:",
-        "o": [
-          "increases K times",
-          "decreases K times",
-          "remains same",
-          "zero"
-        ],
-        "a": "C",
-        "e": "V fixed → E = V/d unchanged; D increases."
-      },
-      {
-        "q": "If a dielectric K is inserted with Q fixed, the electric field inside:",
-        "o": [
-          "increases",
-          "decreases by K",
-          "remains same",
-          "zero"
-        ],
-        "a": "B",
-        "e": "E' = E₀/K (Q fixed)."
-      },
-      {
-        "q": "Ratio of charge on inner to outer surfaces of concentric shells forming spherical capacitor:",
-        "o": [
-          "1:1",
-          "1:2",
-          "2:1",
-          "1:4"
-        ],
-        "a": "A",
-        "e": "Equal and opposite charges on the two shells."
-      },
-      {
-        "q": "A capacitor stores energy U. If the charge on it is doubled, energy becomes:",
-        "o": [
-          "U",
-          "2U",
-          "4U",
-          "U/4"
-        ],
-        "a": "C",
-        "e": "U = Q²/2C → Q doubled → U becomes 4U."
-      },
-      {
-        "q": "Capacitor of C is charged to V. If V is doubled, energy becomes:",
-        "o": [
-          "U",
-          "2U",
-          "4U",
-          "U/2"
-        ],
-        "a": "C",
-        "e": "U = ½CV² → V doubled → 4U."
-      },
-      {
-        "q": "Two identical capacitors charged to V each are connected in parallel. Total energy:",
-        "o": [
-          "½CV²",
-          "CV²",
-          "2CV²",
-          "4CV²"
-        ],
-        "a": "B",
-        "e": "Each ½CV² → total CV²."
-      },
-      {
-        "q": "The energy of a capacitor divided by its charge gives:",
-        "o": [
-          "V/2",
-          "V",
-          "2V",
-          "V²"
-        ],
-        "a": "A",
-        "e": "U/Q = (½QV)/Q = V/2."
-      },
-      {
-        "q": "The ratio U/Q² for a capacitor equals:",
-        "o": [
-          "1/C",
-          "1/(2C)",
-          "C",
-          "2C"
-        ],
-        "a": "B",
-        "e": "U = Q²/2C → U/Q² = 1/(2C)."
-      },
-      {
-        "q": "In a circuit, work done by a battery charging capacitor C to V through R is:",
-        "o": [
-          "½CV²",
-          "CV²",
-          "2CV²",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Battery supplies CV²; ½CV² stored + ½CV² dissipated."
-      },
-      {
-        "q": "A 1 μF capacitor is charged to 100 V. Number of electrons transferred to it is about:",
-        "o": [
-          "6.25 × 10¹⁴",
-          "6.25 × 10¹²",
-          "6.25 × 10¹⁶",
-          "6.25 × 10¹⁰"
-        ],
-        "a": "A",
-        "e": "Q = 100 μC = 10⁻⁴ C → n = 10⁻⁴/1.6×10⁻¹⁹ ≈ 6.25×10¹⁴."
-      },
-      {
-        "q": "The unit of electric field in terms of potential and distance is:",
-        "o": [
-          "V·m",
-          "V/m",
-          "V·m²",
-          "V/m²"
-        ],
-        "a": "B",
-        "e": "E = V/d → V/m."
-      },
-      {
-        "q": "When a capacitor is connected across a DC source for a long time:",
-        "o": [
-          "current is maximum",
-          "current is zero (fully charged)",
-          "current is infinite",
-          "capacitor explodes"
-        ],
-        "a": "B",
-        "e": "After full charge, no current flows in DC circuit."
+        "e": "Jo management me participate kare."
       }
     ]
   },
   "ch3": {
-    "title": "Ch 3 – Current Electricity",
+    "title": "Ch 3 – Goodwill",
     "questions": [
       {
-        "q": "Three resistors 2 Ω, 3 Ω, 6 Ω are connected in parallel. Equivalent resistance is:",
+        "q": "Goodwill is an intangible asset because it:",
         "o": [
-          "1 Ω",
-          "2 Ω",
-          "11 Ω",
-          "6 Ω"
+          "Can be seen",
+          "Cannot be seen or touched",
+          "Is a current asset",
+          "Is a liability"
+        ],
+        "a": "B",
+        "e": "Cannot be seen or touched."
+      },
+      {
+        "q": "The value of goodwill is affected by:",
+        "o": [
+          "Location of business",
+          "Quality of products",
+          "Management efficiency",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "The need for valuation of goodwill arises at the time of:",
+        "o": [
+          "Admission of partner",
+          "Retirement of partner",
+          "Death of partner",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Under the average profit method, goodwill is calculated as:",
+        "o": [
+          "Average profit × years' purchase",
+          "Super profit × years' purchase",
+          "Capitalised value",
+          "None"
         ],
         "a": "A",
-        "e": "1/R = 1/2 + 1/3 + 1/6 = 1 → R = 1 Ω."
+        "e": "Average profit × years' purchase."
       },
       {
-        "q": "A wire of resistance R is stretched to double its length. New resistance is:",
+        "q": "Under the super profit method, goodwill is calculated as:",
         "o": [
-          "R/2",
-          "2R",
-          "4R",
-          "R/4"
-        ],
-        "a": "C",
-        "e": "R ∝ l² (volume constant) → length double → R becomes 4R."
-      },
-      {
-        "q": "A wire of resistance R is uniformly compressed to half its length. New resistance:",
-        "o": [
-          "R/4",
-          "R/2",
-          "2R",
-          "4R"
-        ],
-        "a": "A",
-        "e": "R ∝ l² → half length → R becomes R/4."
-      },
-      {
-        "q": "A wire is drawn so that its diameter is halved. New resistance (original R):",
-        "o": [
-          "4R",
-          "8R",
-          "16R",
-          "R/16"
-        ],
-        "a": "C",
-        "e": "r→r/2, l→4l → R ∝ l/r² → 16R."
-      },
-      {
-        "q": "Two resistors R₁ and R₂ in parallel. Equivalent is:",
-        "o": [
-          "R₁+R₂",
-          "R₁R₂/(R₁+R₂)",
-          "(R₁+R₂)/2",
-          "R₁−R₂"
-        ],
-        "a": "B",
-        "e": "R_p = R₁R₂/(R₁+R₂)."
-      },
-      {
-        "q": "A cell of emf 2 V and internal resistance 1 Ω drives current through 1 Ω. Current:",
-        "o": [
-          "0.5 A",
-          "1 A",
-          "2 A",
-          "4 A"
-        ],
-        "a": "B",
-        "e": "I = E/(R+r) = 2/2 = 1 A."
-      },
-      {
-        "q": "A cell of emf 1.5 V and internal resistance 0.5 Ω has terminal voltage:",
-        "o": [
-          "1.5 V always",
-          "1.5 V when current is zero",
-          "0 V always",
-          "0.5 V always"
-        ],
-        "a": "B",
-        "e": "Terminal V = E when I = 0 (open circuit)."
-      },
-      {
-        "q": "n identical cells each of emf E and internal resistance r are in series. Net emf and resistance are:",
-        "o": [
-          "E, r",
-          "nE, nr",
-          "nE, r/n",
-          "E/n, nr"
-        ],
-        "a": "B",
-        "e": "Series → nE, nr."
-      },
-      {
-        "q": "n identical cells each of emf E and internal resistance r are in parallel. Net emf:",
-        "o": [
-          "nE",
-          "E",
-          "E/n",
-          "n²E"
-        ],
-        "a": "B",
-        "e": "Parallel → emf = E; internal r = r/n."
-      },
-      {
-        "q": "For maximum current through external R from a cell (emf E, internal r):",
-        "o": [
-          "R = r",
-          "R >> r",
-          "R = 0",
-          "R = 2r"
-        ],
-        "a": "C",
-        "e": "I = E/(R+r), max when R → 0."
-      },
-      {
-        "q": "For maximum power delivered to external R, condition is:",
-        "o": [
-          "R = r",
-          "R = 0",
-          "R = 2r",
-          "R >> r"
-        ],
-        "a": "A",
-        "e": "Max power transfer when R = r; P_max = E²/(4r)."
-      },
-      {
-        "q": "Efficiency of a cell delivering max power to external R is:",
-        "o": [
-          "100%",
-          "50%",
-          "25%",
-          "75%"
-        ],
-        "a": "B",
-        "e": "At R = r, half power lost internally → 50% efficiency."
-      },
-      {
-        "q": "1 kWh equals:",
-        "o": [
-          "3.6 × 10⁶ J",
-          "3.6 × 10³ J",
-          "3.6 × 10⁹ J",
-          "3.6 J"
-        ],
-        "a": "A",
-        "e": "1 kWh = 1000×3600 = 3.6 × 10⁶ J."
-      },
-      {
-        "q": "A 100 W bulb operates at 220 V. Its resistance is:",
-        "o": [
-          "484 Ω",
-          "220 Ω",
-          "100 Ω",
-          "44 Ω"
-        ],
-        "a": "A",
-        "e": "R = V²/P = 220²/100 = 484 Ω."
-      },
-      {
-        "q": "Two bulbs 100 W (220 V) and 60 W (220 V) connected in series across 220 V. Which glows brighter?",
-        "o": [
-          "100 W bulb",
-          "60 W bulb",
-          "Both equally",
+          "Average profit × years' purchase",
+          "Super profit × years' purchase",
+          "Capitalised value",
           "None"
         ],
         "a": "B",
-        "e": "In series, P ∝ R; 60 W has higher R → brighter."
+        "e": "Super profit × years' purchase."
       },
       {
-        "q": "Three bulbs 25 W, 60 W, 100 W (same rated V) in parallel across rated V. Which glows brightest?",
+        "q": "Normal profit is calculated as:",
         "o": [
-          "25 W",
-          "60 W",
-          "100 W",
-          "All equal"
+          "Capital employed × normal rate of return",
+          "Average profit × years",
+          "Super profit + capital",
+          "None"
+        ],
+        "a": "A",
+        "e": "Capital employed × normal rate."
+      },
+      {
+        "q": "Super profit is calculated as:",
+        "o": [
+          "Average profit + normal profit",
+          "Average profit − normal profit",
+          "Normal profit − average profit",
+          "None"
+        ],
+        "a": "B",
+        "e": "Average profit − normal profit."
+      },
+      {
+        "q": "Goodwill under capitalisation of average profit method is:",
+        "o": [
+          "Capitalised value − actual capital employed",
+          "Super profit × years",
+          "Average profit × years",
+          "None"
+        ],
+        "a": "A",
+        "e": "Capitalised value − actual capital."
+      },
+      {
+        "q": "Goodwill under capitalisation of super profit method is:",
+        "o": [
+          "Super profit × 100 / normal rate",
+          "Super profit × years",
+          "Average profit × years",
+          "None"
+        ],
+        "a": "A",
+        "e": "Super profit × 100 / NRR."
+      },
+      {
+        "q": "If average profit is ₹20,000 and years' purchase is 3, goodwill is:",
+        "o": [
+          "₹20,000",
+          "₹40,000",
+          "₹60,000",
+          "₹80,000"
         ],
         "a": "C",
-        "e": "In parallel, P ∝ 1/R; 100 W has lowest R → brightest."
+        "e": "₹20,000 × 3 = ₹60,000."
       },
       {
-        "q": "Two resistors in series dissipate P₁ and P₂. Ratio P₁:P₂ is:",
+        "q": "If super profit is ₹10,000 and years' purchase is 2, goodwill is:",
         "o": [
-          "R₁:R₂",
-          "R₂:R₁",
-          "1:1",
-          "√R₁:√R₂"
-        ],
-        "a": "A",
-        "e": "Same current → P = I²R → ratio = R₁:R₂."
-      },
-      {
-        "q": "Two resistors in parallel dissipate P₁ and P₂. Ratio P₁:P₂ is:",
-        "o": [
-          "R₁:R₂",
-          "R₂:R₁",
-          "1:1",
-          "R₁²:R₂²"
+          "₹10,000",
+          "₹20,000",
+          "₹30,000",
+          "₹40,000"
         ],
         "a": "B",
-        "e": "Same V → P = V²/R → ratio = R₂:R₁."
+        "e": "₹10,000 × 2 = ₹20,000."
       },
       {
-        "q": "Resistance of a conductor depends on:",
+        "q": "If capital employed is ₹2,00,000 and normal rate of return is 10%, normal profit is:",
         "o": [
-          "only current",
-          "length, area and material",
-          "only voltage",
-          "only temperature"
+          "₹10,000",
+          "₹20,000",
+          "₹30,000",
+          "₹40,000"
         ],
         "a": "B",
-        "e": "R = ρl/A."
+        "e": "₹20,000."
       },
       {
-        "q": "Temperature coefficient of resistance of metals is:",
+        "q": "If capital employed is ₹5,00,000 and normal rate of return is 8%, normal profit is:",
         "o": [
-          "negative",
-          "positive",
-          "zero",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "For metals, R increases with T → positive α."
-      },
-      {
-        "q": "At 0 K, resistance of a superconductor is:",
-        "o": [
-          "infinite",
-          "maximum",
-          "zero",
-          "finite"
+          "₹20,000",
+          "₹30,000",
+          "₹40,000",
+          "₹50,000"
         ],
         "a": "C",
-        "e": "Superconductors have zero resistance below critical temperature."
+        "e": "₹40,000."
       },
       {
-        "q": "Fuse wire is made of:",
+        "q": "Goodwill is written off among partners in:",
         "o": [
-          "copper",
-          "tin-lead alloy with high resistivity & low mp",
-          "iron",
-          "tungsten"
-        ],
-        "a": "B",
-        "e": "Fuse wire: high resistivity, low melting point (tin-lead alloy)."
-      },
-      {
-        "q": "A 60 W bulb at 240 V draws current:",
-        "o": [
-          "0.25 A",
-          "0.5 A",
-          "0.4 A",
-          "4 A"
+          "Old profit sharing ratio",
+          "New profit sharing ratio",
+          "Gaining ratio",
+          "Capital ratio"
         ],
         "a": "A",
-        "e": "I = P/V = 60/240 = 0.25 A."
+        "e": "Old PSR."
       },
       {
-        "q": "Resistance of filament of a bulb at operating temperature compared to cold is:",
+        "q": "At admission, goodwill brought by new partner is credited to:",
         "o": [
-          "same",
-          "lower",
-          "higher",
-          "zero"
+          "New partner's capital A/c",
+          "Old partners' capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Old partners' capital A/c."
+      },
+      {
+        "q": "At admission, if goodwill is not brought in cash, it is debited to:",
+        "o": [
+          "New partner's capital A/c",
+          "Old partners' capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "New partner's capital A/c."
+      },
+      {
+        "q": "At retirement, goodwill of retiring partner is credited to:",
+        "o": [
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "His capital A/c."
+      },
+      {
+        "q": "At retirement, goodwill of remaining partners is debited to:",
+        "o": [
+          "Their capital A/c in gaining ratio",
+          "Retiring partner's capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "Their capital A/c."
+      },
+      {
+        "q": "At death, goodwill of deceased partner is credited to:",
+        "o": [
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "His capital A/c."
+      },
+      {
+        "q": "At death, goodwill of remaining partners is debited to:",
+        "o": [
+          "Their capital A/c in gaining ratio",
+          "Deceased partner's capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "Their capital A/c."
+      },
+      {
+        "q": "Goodwill is an example of:",
+        "o": [
+          "Current asset",
+          "Intangible asset",
+          "Fixed tangible asset",
+          "Liability"
+        ],
+        "a": "B",
+        "e": "Intangible asset."
+      },
+      {
+        "q": "Which of the following is not a method of goodwill valuation?",
+        "o": [
+          "Average profit method",
+          "Super profit method",
+          "Capitalisation method",
+          "Revaluation method"
+        ],
+        "a": "D",
+        "e": "Revaluation method."
+      },
+      {
+        "q": "If the firm has a monopoly, its goodwill is:",
+        "o": [
+          "High",
+          "Low",
+          "Zero",
+          "Negative"
+        ],
+        "a": "A",
+        "e": "High."
+      },
+      {
+        "q": "If profits are rising continuously, goodwill is:",
+        "o": [
+          "High",
+          "Low",
+          "Zero",
+          "Negative"
+        ],
+        "a": "A",
+        "e": "High."
+      },
+      {
+        "q": "If profits are falling continuously, goodwill is:",
+        "o": [
+          "High",
+          "Low",
+          "Zero",
+          "Negative"
+        ],
+        "a": "B",
+        "e": "Low."
+      },
+      {
+        "q": "Goodwill is shown in:",
+        "o": [
+          "Trading A/c",
+          "Profit & Loss A/c",
+          "Balance Sheet",
+          "None"
         ],
         "a": "C",
-        "e": "Metallic filament → hot R is much higher."
+        "e": "Balance Sheet."
       },
       {
-        "q": "In a household wiring, appliances are connected in:",
+        "q": "Goodwill is amortised over:",
         "o": [
-          "series",
-          "parallel",
-          "mixed",
-          "random"
+          "1 year",
+          "A fixed period",
+          "Never",
+          "None"
         ],
         "a": "B",
-        "e": "Parallel → same voltage across each, independent operation."
+        "e": "A fixed period."
       },
       {
-        "q": "In house wiring, the earth wire is:",
+        "q": "Average profit is calculated as:",
         "o": [
-          "same as live",
-          "green-coloured safety wire at zero potential",
-          "always red",
-          "carries current always"
-        ],
-        "a": "B",
-        "e": "Green/yellow earth wire connects to body to protect from shock."
-      },
-      {
-        "q": "Drift velocity of electrons in a metal is of order:",
-        "o": [
-          "10⁶ m/s",
-          "10⁻⁴ m/s",
-          "10⁸ m/s",
-          "10² m/s"
-        ],
-        "a": "B",
-        "e": "Typical drift velocity ≈ 10⁻⁴ m/s."
-      },
-      {
-        "q": "Current density is a:",
-        "o": [
-          "scalar",
-          "vector",
-          "tensor",
-          "pseudovector"
-        ],
-        "a": "B",
-        "e": "J⃗ = I/A along the direction of current."
-      },
-      {
-        "q": "A copper wire carrying current I is bent into a circle. Current density at any cross-section:",
-        "o": [
-          "remains I/A",
-          "becomes zero",
-          "infinite",
-          "decreases"
+          "Total profit ÷ number of years",
+          "Total profit × number of years",
+          "Super profit + normal",
+          "None"
         ],
         "a": "A",
-        "e": "Same cross-section area → same J = I/A."
+        "e": "Total ÷ years."
       },
       {
-        "q": "Relation between current I and drift velocity vd is:",
+        "q": "Weighted average profit method uses:",
         "o": [
-          "I = neAvd",
-          "I = neAvd²",
-          "I = nA/vd",
-          "I = nvd/(eA)"
+          "Weights to past profits",
+          "Only current profit",
+          "Only average",
+          "None"
         ],
         "a": "A",
-        "e": "I = neAvd."
+        "e": "Weights to profits."
       },
       {
-        "q": "If the temperature of a conductor increases, relaxation time τ:",
+        "q": "Capital employed is calculated as:",
         "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "zero"
-        ],
-        "a": "B",
-        "e": "More collisions → τ decreases."
-      },
-      {
-        "q": "Resistivity ρ is related to relaxation time τ by:",
-        "o": [
-          "ρ = m/(ne²τ)",
-          "ρ = ne²τ/m",
-          "ρ = neτ/m",
-          "ρ = mτ/(ne²)"
+          "Total assets − liabilities",
+          "Assets + liabilities",
+          "Profit − loss",
+          "None"
         ],
         "a": "A",
-        "e": "ρ = m/(ne²τ)."
+        "e": "Total assets − liabilities."
       },
       {
-        "q": "Conductivity σ = 1/ρ in terms of mobility μ:",
+        "q": "Normal rate of return is expressed as:",
         "o": [
-          "σ = neμ",
-          "σ = ne/μ",
-          "σ = ne²μ",
-          "σ = nμ/e"
+          "Percentage",
+          "Amount",
+          "Ratio",
+          "None"
         ],
         "a": "A",
-        "e": "σ = neμ where μ = eτ/m."
+        "e": "Percentage."
       },
       {
-        "q": "When a metallic wire is heated, its resistance:",
+        "q": "If average profit is ₹30,000 and years' purchase is 2, goodwill is:",
         "o": [
-          "decreases",
-          "increases",
-          "remains same",
-          "becomes zero"
+          "₹30,000",
+          "₹60,000",
+          "₹90,000",
+          "₹1,20,000"
         ],
         "a": "B",
-        "e": "Metals → positive temperature coefficient → R increases."
+        "e": "₹60,000."
       },
       {
-        "q": "Kirchhoff's junction rule is based on:",
+        "q": "If super profit is ₹15,000 and years' purchase is 4, goodwill is:",
         "o": [
-          "conservation of energy",
-          "conservation of charge",
-          "conservation of momentum",
-          "conservation of mass"
+          "₹15,000",
+          "₹30,000",
+          "₹45,000",
+          "₹60,000"
         ],
-        "a": "B",
-        "e": "ΣI = 0 at a junction → charge conservation."
+        "a": "D",
+        "e": "₹60,000."
       },
       {
-        "q": "Kirchhoff's loop rule is based on:",
+        "q": "If capital employed is ₹3,00,000 and normal rate is 12%, normal profit is:",
         "o": [
-          "conservation of charge",
-          "conservation of energy",
-          "conservation of momentum",
-          "conservation of mass"
-        ],
-        "a": "B",
-        "e": "ΣΔV = 0 around closed loop → energy conservation."
-      },
-      {
-        "q": "In a balanced Wheatstone bridge (P/Q = R/S), galvanometer current is:",
-        "o": [
-          "maximum",
-          "zero",
-          "half of total",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Balanced bridge → no current through galvanometer."
-      },
-      {
-        "q": "Wheatstone bridge is best for measuring:",
-        "o": [
-          "very high resistance",
-          "medium resistance (~1 Ω to 1 MΩ)",
-          "very low only",
-          "capacitance"
-        ],
-        "a": "B",
-        "e": "Accurate for moderate resistance range; both extreme ranges need other methods."
-      },
-      {
-        "q": "A metre bridge is based on the principle of:",
-        "o": [
-          "Ohm's law",
-          "Wheatstone bridge",
-          "Faraday's law",
-          "Ampere's law"
-        ],
-        "a": "B",
-        "e": "Meter bridge is a practical Wheatstone bridge."
-      },
-      {
-        "q": "In a metre bridge experiment, balance point is at 40 cm from left with R = 6 Ω in left gap. S is:",
-        "o": [
-          "4 Ω",
-          "9 Ω",
-          "6 Ω",
-          "3 Ω"
-        ],
-        "a": "B",
-        "e": "R/S = 40/60 → S = 6×60/40 = 9 Ω."
-      },
-      {
-        "q": "End corrections in a metre bridge account for:",
-        "o": [
-          "temperature",
-          "resistance of connecting wires and contacts",
-          "internal resistance of cell",
-          "EMF of cell"
-        ],
-        "a": "B",
-        "e": "End corrections account for end resistance / contact resistance."
-      },
-      {
-        "q": "Potentiometer measures emf of a cell accurately because:",
-        "o": [
-          "it draws no current at balance",
-          "it draws large current",
-          "it uses high voltage",
-          "it uses AC"
-        ],
-        "a": "A",
-        "e": "At balance point, no current drawn from cell → true EMF."
-      },
-      {
-        "q": "Sensitivity of potentiometer increases with:",
-        "o": [
-          "decreasing length",
-          "increasing length and decreasing current",
-          "increasing current",
-          "decreasing resistance"
-        ],
-        "a": "B",
-        "e": "Sensitivity ∝ length; also ∝ 1/current."
-      },
-      {
-        "q": "The potential gradient of a potentiometer wire of length 10 m and potential difference 2 V is:",
-        "o": [
-          "0.2 V/m",
-          "2 V/m",
-          "20 V/m",
-          "0.02 V/m"
-        ],
-        "a": "A",
-        "e": "k = V/L = 2/10 = 0.2 V/m."
-      },
-      {
-        "q": "In a potentiometer, two cells of emf E₁ and E₂ give balance lengths l₁ and l₂. Then:",
-        "o": [
-          "E₁/E₂ = l₁/l₂",
-          "E₁/E₂ = l₂/l₁",
-          "E₁/E₂ = (l₁/l₂)²",
-          "E₁/E₂ = l₁l₂"
-        ],
-        "a": "A",
-        "e": "E ∝ l at balance: E₁/E₂ = l₁/l₂."
-      },
-      {
-        "q": "A potentiometer is preferred to a voltmeter because:",
-        "o": [
-          "voltmeter is bulkier",
-          "voltmeter draws current from circuit",
-          "potentiometer uses AC",
-          "potentiometer is cheaper"
-        ],
-        "a": "B",
-        "e": "Voltmeter draws some current → measures terminal voltage not true EMF."
-      },
-      {
-        "q": "A wire of resistivity ρ is cut into n equal parts. Resistivity of each part:",
-        "o": [
-          "ρ/n",
-          "nρ",
-          "ρ",
-          "ρ/n²"
+          "₹20,000",
+          "₹30,000",
+          "₹36,000",
+          "₹40,000"
         ],
         "a": "C",
-        "e": "Resistivity is a material property — unchanged."
+        "e": "₹36,000."
       },
       {
-        "q": "A wire of resistance R is cut into n equal parts and connected in parallel. Equivalent is:",
+        "q": "Goodwill is debited when:",
         "o": [
-          "nR",
-          "R/n",
-          "R/n²",
-          "n²R"
-        ],
-        "a": "C",
-        "e": "Each R/n; n in parallel → R/n²."
-      },
-      {
-        "q": "A cell of emf 12 V and internal resistance 2 Ω delivers current 0.5 A. Terminal voltage is:",
-        "o": [
-          "12 V",
-          "11 V",
-          "10 V",
-          "13 V"
-        ],
-        "a": "B",
-        "e": "V = E − Ir = 12 − 1 = 11 V."
-      },
-      {
-        "q": "A battery of 10 V is connected to a 5 Ω resistor. Power dissipated is:",
-        "o": [
-          "2 W",
-          "20 W",
-          "50 W",
-          "100 W"
-        ],
-        "a": "B",
-        "e": "P = V²/R = 100/5 = 20 W."
-      },
-      {
-        "q": "An electric heater rated 1000 W at 250 V. Its resistance is:",
-        "o": [
-          "62.5 Ω",
-          "250 Ω",
-          "1000 Ω",
-          "125 Ω"
+          "Purchased",
+          "Sold",
+          "Retired",
+          "None"
         ],
         "a": "A",
-        "e": "R = V²/P = 62500/1000 = 62.5 Ω."
+        "e": "Purchased."
       },
       {
-        "q": "How much energy does a 100 W bulb consume in 10 hours?",
+        "q": "The value of goodwill is:",
         "o": [
-          "1 kWh",
-          "10 kWh",
-          "100 kWh",
-          "0.1 kWh"
-        ],
-        "a": "A",
-        "e": "E = 100×10 = 1000 Wh = 1 kWh."
-      },
-      {
-        "q": "A 1 kW heater runs 2 hrs/day for 30 days. Energy consumed:",
-        "o": [
-          "60 kWh",
-          "30 kWh",
-          "120 kWh",
-          "15 kWh"
-        ],
-        "a": "A",
-        "e": "E = 1×2×30 = 60 kWh."
-      },
-      {
-        "q": "A 100 W bulb and 60 W bulb in parallel across 220 V. Ratio of currents:",
-        "o": [
-          "5:3",
-          "3:5",
-          "1:1",
-          "25:9"
-        ],
-        "a": "A",
-        "e": "I = P/V → I₁:I₂ = 100:60 = 5:3."
-      },
-      {
-        "q": "The unit of resistivity is:",
-        "o": [
-          "Ω",
-          "Ω·m",
-          "Ω/m",
-          "Ω·m²"
-        ],
-        "a": "B",
-        "e": "ρ = RA/L → Ω·m."
-      },
-      {
-        "q": "Conductance is measured in:",
-        "o": [
-          "ohm",
-          "mho (siemens)",
-          "farad",
-          "henry"
-        ],
-        "a": "B",
-        "e": "G = 1/R → mho (S)."
-      },
-      {
-        "q": "If resistivity of a metal is 10⁻⁸ Ω·m and length 1 m, area 10⁻⁶ m², resistance is:",
-        "o": [
-          "10⁻² Ω",
-          "10⁻³ Ω",
-          "10⁻¹ Ω",
-          "10 Ω"
-        ],
-        "a": "A",
-        "e": "R = ρl/A = 10⁻⁸ × 1 / 10⁻⁶ = 10⁻² Ω."
-      },
-      {
-        "q": "Resistivity of a semiconductor with rise in temperature:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes infinite"
-        ],
-        "a": "B",
-        "e": "Semiconductors → negative temperature coefficient."
-      },
-      {
-        "q": "Manganin is used to make standard resistors because:",
-        "o": [
-          "low resistivity, low α",
-          "high resistivity, low α",
-          "high α",
-          "low mp"
-        ],
-        "a": "B",
-        "e": "Manganin: high ρ and very low temperature coefficient."
-      },
-      {
-        "q": "Carbon resistors are used for:",
-        "o": [
-          "high-power circuits",
-          "low-power circuits",
-          "transformers",
-          "motors"
-        ],
-        "a": "B",
-        "e": "Carbon resistors are cheap, small, low-wattage."
-      },
-      {
-        "q": "Two identical cells of emf E, internal r in parallel drive R. Current:",
-        "o": [
-          "E/(R+r)",
-          "E/(R+r/2)",
-          "E/(R+2r)",
-          "2E/(R+r)"
-        ],
-        "a": "B",
-        "e": "Parallel → emf E, r/2 → I = E/(R+r/2)."
-      },
-      {
-        "q": "Two identical cells in series drive R. Current:",
-        "o": [
-          "E/(R+r)",
-          "E/(R+2r)",
-          "2E/(R+2r)",
-          "2E/(R+r)"
-        ],
-        "a": "C",
-        "e": "Series → emf 2E, r_total 2r → I = 2E/(R+2r)."
-      },
-      {
-        "q": "Mixed grouping of cells is used when:",
-        "o": [
-          "cells have different EMFs",
-          "external R is very large/small",
-          "cells have no internal resistance",
-          "only one cell"
-        ],
-        "a": "B",
-        "e": "Mixed grouping optimizes for extreme external resistances."
-      },
-      {
-        "q": "The condition for maximum current from mixed grouping of cells (m rows of n cells each):",
-        "o": [
-          "R = mr/n",
-          "R = nr/m",
-          "R = mnr",
-          "R = r/mn"
-        ],
-        "a": "A",
-        "e": "R = (m/n)r gives max current."
-      },
-      {
-        "q": "The relation between V, E and internal drop: V = E − Ir. If I increases, V:",
-        "o": [
-          "increases",
-          "decreases",
-          "constant",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "More current → more internal drop → lower terminal V."
-      },
-      {
-        "q": "A battery of emf 6 V, internal 1 Ω is short-circuited. Current:",
-        "o": [
-          "6 A",
-          "5 A",
-          "1 A",
-          "0.5 A"
-        ],
-        "a": "A",
-        "e": "I_sc = E/r = 6/1 = 6 A."
-      },
-      {
-        "q": "A current of 2 A flows through a 5 Ω resistor for 1 min. Heat produced:",
-        "o": [
-          "600 J",
-          "1200 J",
-          "300 J",
-          "2400 J"
-        ],
-        "a": "B",
-        "e": "H = I²Rt = 4×5×60 = 1200 J."
-      },
-      {
-        "q": "A heater of resistance 50 Ω operates at 100 V for 10 s. Heat produced:",
-        "o": [
-          "2000 J",
-          "1000 J",
-          "5000 J",
-          "500 J"
-        ],
-        "a": "A",
-        "e": "H = V²t/R = 10000×10/50 = 2000 J."
-      },
-      {
-        "q": "The resistance of a wire is R. Its length is doubled and area halved. New resistance:",
-        "o": [
-          "R",
-          "2R",
-          "4R",
-          "8R"
-        ],
-        "a": "C",
-        "e": "R ∝ l/A → (2)/(1/2) → 4R."
-      },
-      {
-        "q": "For a metallic wire, if the voltage across is doubled, the current:",
-        "o": [
-          "doubles",
-          "halves",
-          "remains same",
-          "quadruples"
-        ],
-        "a": "A",
-        "e": "I = V/R, R constant → I doubles."
-      },
-      {
-        "q": "Two identical resistors R in series across V. Power dissipated is:",
-        "o": [
-          "V²/(4R)",
-          "V²/(2R)",
-          "V²/R",
-          "2V²/R"
-        ],
-        "a": "B",
-        "e": "R_eq = 2R → P = V²/(2R)."
-      },
-      {
-        "q": "Two identical resistors R in parallel across V. Power dissipated is:",
-        "o": [
-          "V²/R",
-          "V²/(2R)",
-          "2V²/R",
-          "V²/(4R)"
-        ],
-        "a": "C",
-        "e": "R_eq = R/2 → P = 2V²/R."
-      },
-      {
-        "q": "The resistance of a wire at 0°C is 10 Ω; at 50°C if α = 0.004 /°C:",
-        "o": [
-          "10 Ω",
-          "12 Ω",
-          "14 Ω",
-          "8 Ω"
-        ],
-        "a": "B",
-        "e": "R = R₀(1 + αΔT) = 10(1 + 0.2) = 12 Ω."
-      },
-      {
-        "q": "In a typical house wiring, the neutral wire is:",
-        "o": [
-          "red",
-          "blue or black",
-          "green",
-          "yellow"
-        ],
-        "a": "B",
-        "e": "Blue/black is neutral; red live; green/yellow earth."
-      },
-      {
-        "q": "A fuse of rating 5 A in a 220 V line can safely handle power up to:",
-        "o": [
-          "1100 W",
-          "220 W",
-          "4400 W",
-          "500 W"
-        ],
-        "a": "A",
-        "e": "P = VI = 220×5 = 1100 W."
-      },
-      {
-        "q": "Resistance of a bulb is R at V. If the bulb is operated at V/2, its power:",
-        "o": [
-          "same",
-          "half",
-          "one-fourth",
-          "double"
-        ],
-        "a": "C",
-        "e": "P = V²/R → V halved → P becomes P/4."
-      },
-      {
-        "q": "An electric iron rated 500 W at 200 V runs at 100 V. Actual power:",
-        "o": [
-          "500 W",
-          "250 W",
-          "125 W",
-          "1000 W"
-        ],
-        "a": "C",
-        "e": "P ∝ V² → V halved → P = 500/4 = 125 W."
-      },
-      {
-        "q": "The current drawn by a 2 kW geyser at 220 V is about:",
-        "o": [
-          "9 A",
-          "2 A",
-          "22 A",
-          "0.9 A"
-        ],
-        "a": "A",
-        "e": "I = P/V = 2000/220 ≈ 9 A."
-      },
-      {
-        "q": "Two resistors 4 Ω and 6 Ω in series across 20 V. Current:",
-        "o": [
-          "2 A",
-          "4 A",
-          "1 A",
-          "0.5 A"
-        ],
-        "a": "A",
-        "e": "R = 10 Ω → I = 2 A."
-      },
-      {
-        "q": "Two resistors 4 Ω and 6 Ω in parallel across 12 V. Total current:",
-        "o": [
-          "5 A",
-          "2 A",
-          "3 A",
-          "10 A"
-        ],
-        "a": "A",
-        "e": "R_p = 2.4 Ω → I = 12/2.4 = 5 A."
-      },
-      {
-        "q": "A resistance of 2 Ω has tolerance 10%. Range of resistance:",
-        "o": [
-          "1.8 to 2.2 Ω",
-          "1.9 to 2.1 Ω",
-          "1.0 to 3.0 Ω",
-          "2.0 to 2.2 Ω"
-        ],
-        "a": "A",
-        "e": "±10% of 2 = ±0.2 → 1.8 to 2.2 Ω."
-      },
-      {
-        "q": "A carbon resistor with bands brown, black, red, gold has value:",
-        "o": [
-          "1 kΩ ± 5%",
-          "100 Ω ± 5%",
-          "10 kΩ ± 5%",
-          "1 MΩ ± 5%"
-        ],
-        "a": "A",
-        "e": "Brown=1, Black=0, Red=×10² → 1000 Ω ± 5% = 1 kΩ ± 5%."
-      },
-      {
-        "q": "A resistor with colour bands orange, orange, orange has value:",
-        "o": [
-          "33 kΩ",
-          "3.3 kΩ",
-          "330 Ω",
-          "33 Ω"
-        ],
-        "a": "A",
-        "e": "Orange=3, Orange=3, Orange=×10³ → 33 kΩ."
-      },
-      {
-        "q": "The maximum current that can flow through a 10 Ω resistor without exceeding 2 W is:",
-        "o": [
-          "√0.2 A",
-          "√20 A",
-          "0.2 A",
-          "2 A"
-        ],
-        "a": "A",
-        "e": "P = I²R → I = √(P/R) = √0.2 A."
-      },
-      {
-        "q": "Terminal voltage of a cell is greater than emf when:",
-        "o": [
-          "current flows normally",
-          "cell is being charged (current driven backwards)",
-          "internal resistance is zero",
-          "always"
-        ],
-        "a": "B",
-        "e": "During charging, V = E + Ir > E."
-      },
-      {
-        "q": "Resistance of a 1000 W heater at 100 V is:",
-        "o": [
-          "10 Ω",
-          "100 Ω",
-          "1 Ω",
-          "1000 Ω"
-        ],
-        "a": "A",
-        "e": "R = V²/P = 10000/1000 = 10 Ω."
-      },
-      {
-        "q": "The current in a conductor increases 10% when voltage increases by:",
-        "o": [
-          "10%",
-          "100%",
-          "20%",
-          "5%"
-        ],
-        "a": "A",
-        "e": "I ∝ V → 10% increase in V → 10% in I."
-      },
-      {
-        "q": "If R = 4 Ω and current 2 A, the voltage across is:",
-        "o": [
-          "2 V",
-          "4 V",
-          "8 V",
-          "16 V"
-        ],
-        "a": "C",
-        "e": "V = IR = 8 V."
-      },
-      {
-        "q": "A cell of emf 2 V, internal 0.5 Ω connected to 1.5 Ω. Terminal V:",
-        "o": [
-          "1 V",
-          "1.5 V",
-          "2 V",
-          "1.2 V"
-        ],
-        "a": "B",
-        "e": "I = 2/2 = 1 A → V = E − Ir = 2 − 0.5 = 1.5 V."
-      },
-      {
-        "q": "The equivalent resistance of three 6 Ω resistors in parallel is:",
-        "o": [
-          "18 Ω",
-          "2 Ω",
-          "6 Ω",
-          "3 Ω"
-        ],
-        "a": "B",
-        "e": "6/3 = 2 Ω."
-      },
-      {
-        "q": "The equivalent resistance of three 6 Ω resistors in series is:",
-        "o": [
-          "2 Ω",
-          "6 Ω",
-          "18 Ω",
-          "3 Ω"
-        ],
-        "a": "C",
-        "e": "6+6+6 = 18 Ω."
-      },
-      {
-        "q": "A 10 A current passes through a 0.5 Ω wire for 4 s. Heat produced:",
-        "o": [
-          "100 J",
-          "200 J",
-          "400 J",
-          "800 J"
-        ],
-        "a": "B",
-        "e": "H = I²Rt = 100×0.5×4 = 200 J."
-      },
-      {
-        "q": "A 1 Ω resistor is in parallel with a 1 Ω resistor, and this combination is in series with 1 Ω. Total R:",
-        "o": [
-          "3 Ω",
-          "1.5 Ω",
-          "1 Ω",
-          "2 Ω"
-        ],
-        "a": "B",
-        "e": "1||1 = 0.5 → +1 = 1.5 Ω."
-      },
-      {
-        "q": "A 2 Ω and 3 Ω resistor in parallel are in series with 4 Ω. Total R:",
-        "o": [
-          "6 Ω",
-          "5.2 Ω",
-          "1.2 Ω",
-          "7 Ω"
-        ],
-        "a": "B",
-        "e": "2||3 = 1.2 → +4 = 5.2 Ω."
-      },
-      {
-        "q": "If the resistance of a wire is doubled by stretching, its resistivity:",
-        "o": [
-          "doubles",
-          "halves",
-          "unchanged",
-          "four times"
-        ],
-        "a": "C",
-        "e": "Resistivity depends on material only, unchanged."
-      },
-      {
-        "q": "If a 40 W bulb and 100 W bulb are in series, voltage across which is higher?",
-        "o": [
-          "40 W bulb",
-          "100 W bulb",
-          "Both equal",
+          "Always positive",
+          "Always negative",
+          "Can be positive or negative",
           "Zero"
         ],
-        "a": "A",
-        "e": "Series: V ∝ R; 40 W bulb has larger R → larger V."
-      },
-      {
-        "q": "A 60 W bulb rated at 220 V is operated at 110 V. Actual power:",
-        "o": [
-          "60 W",
-          "30 W",
-          "15 W",
-          "120 W"
-        ],
         "a": "C",
-        "e": "P ∝ V² → V halved → P = 60/4 = 15 W."
+        "e": "Can be positive or negative."
       },
       {
-        "q": "The resistance of a copper wire is 5 Ω at 20°C. Its resistance at 0°C (α = 0.004/°C):",
+        "q": "Goodwill is an asset because it:",
         "o": [
-          "4.6 Ω",
-          "5.4 Ω",
-          "5.0 Ω",
-          "4.0 Ω"
+          "Can be sold",
+          "Earns extra profit",
+          "Is tangible",
+          "Is a liability"
         ],
-        "a": "A",
-        "e": "R₀ = R/(1 + αΔT) = 5/(1 + 0.08) ≈ 4.63 Ω."
+        "a": "B",
+        "e": "Earns extra profit."
       },
       {
-        "q": "A cell of emf 1.5 V, internal 0.5 Ω with 1.5 Ω external. Current:",
+        "q": "Goodwill is valued for:",
         "o": [
-          "0.75 A",
-          "1 A",
-          "0.5 A",
-          "1.5 A"
+          "Profit",
+          "Reputation",
+          "Asset",
+          "Liability"
         ],
-        "a": "A",
-        "e": "I = E/(R+r) = 0.75 A."
+        "a": "B",
+        "e": "Reputation."
       },
       {
-        "q": "Equivalent of (3Ω+3Ω series) in parallel with 3Ω:",
+        "q": "Goodwill is recorded in the books:",
         "o": [
-          "2 Ω",
-          "3 Ω",
-          "4.5 Ω",
-          "6 Ω"
+          "Only when purchased",
+          "Always",
+          "Never",
+          "Only when self-generated"
         ],
         "a": "A",
-        "e": "6||3 = 2 Ω."
+        "e": "Only when purchased."
+      },
+      {
+        "q": "Goodwill ki value kis par depend karti hai?",
+        "o": [
+          "Firm ki reputation",
+          "Capital",
+          "Assets",
+          "Liabilities"
+        ],
+        "a": "A",
+        "e": "Firm ki reputation."
+      },
+      {
+        "q": "Goodwill kis type ka asset hai?",
+        "o": [
+          "Tangible",
+          "Intangible",
+          "Current",
+          "Fictitious"
+        ],
+        "a": "B",
+        "e": "Intangible asset."
+      },
+      {
+        "q": "Goodwill ka formula average profit method me kya hai?",
+        "o": [
+          "Average profit × years",
+          "Super profit × years",
+          "Capital employed × rate",
+          "None"
+        ],
+        "a": "A",
+        "e": "Average profit × years."
+      },
+      {
+        "q": "Goodwill valuation ke liye kis method ka use nahi hota?",
+        "o": [
+          "Average profit",
+          "Super profit",
+          "Capitalisation",
+          "Revaluation"
+        ],
+        "a": "D",
+        "e": "Revaluation method nahi hota."
+      },
+      {
+        "q": "Goodwill ki value kabhi negative bhi ho sakti hai?",
+        "o": [
+          "Yes",
+          "No",
+          "Always positive",
+          "None"
+        ],
+        "a": "A",
+        "e": "Yes, negative ho sakti hai."
+      },
+      {
+        "q": "Goodwill ko book me kab record karte hain?",
+        "o": [
+          "Jab purchase kiya ho",
+          "Jab self-generated ho",
+          "Always",
+          "Never"
+        ],
+        "a": "A",
+        "e": "Jab purchase kiya ho."
+      },
+      {
+        "q": "Goodwill amortise kya hota hai?",
+        "o": [
+          "Write off over period",
+          "Increase",
+          "Ignore",
+          "None"
+        ],
+        "a": "A",
+        "e": "Over period write off."
+      },
+      {
+        "q": "Goodwill ka relation kis se hai?",
+        "o": [
+          "Reputation",
+          "Cash",
+          "Loan",
+          "Stock"
+        ],
+        "a": "A",
+        "e": "Reputation."
+      },
+      {
+        "q": "Goodwill valuation me normal profit ka formula?",
+        "o": [
+          "Capital employed × normal rate",
+          "Average profit × years",
+          "Super profit + capital",
+          "None"
+        ],
+        "a": "A",
+        "e": "Capital employed × normal rate."
+      },
+      {
+        "q": "Super profit ka formula?",
+        "o": [
+          "Average profit − normal profit",
+          "Average profit + normal profit",
+          "Normal profit − average",
+          "None"
+        ],
+        "a": "A",
+        "e": "Average − normal."
+      },
+      {
+        "q": "Goodwill kis account me dikhta hai?",
+        "o": [
+          "Balance Sheet asset",
+          "P&L debit",
+          "Trading debit",
+          "None"
+        ],
+        "a": "A",
+        "e": "Balance Sheet asset side."
       }
     ]
   },
   "ch4": {
-    "title": "Ch 4 – Moving Charges & Magnetism",
+    "title": "Ch 4 – Reconstitution of Partnership: Change in Profit-Sharing Ratio",
     "questions": [
       {
-        "q": "Magnetic force on a moving charge is zero when angle between velocity and magnetic field is:",
+        "q": "Which of the following is a cause of reconstitution?",
         "o": [
-          "0° or 180°",
-          "90°",
-          "45°",
-          "60°"
-        ],
-        "a": "A",
-        "e": "F = qvB sinθ = 0 when θ = 0° or 180°."
-      },
-      {
-        "q": "A charged particle enters a uniform magnetic field perpendicular to it. Its path is:",
-        "o": [
-          "Straight line",
-          "Circle",
-          "Parabola",
-          "Helix"
-        ],
-        "a": "B",
-        "e": "v ⊥ B → magnetic force provides centripetal force → circle."
-      },
-      {
-        "q": "A proton and an α-particle enter same magnetic field perpendicularly with same velocity. Ratio of radii is:",
-        "o": [
-          "1 : 2",
-          "1 : 4",
-          "2 : 1",
-          "1 : 1"
-        ],
-        "a": "A",
-        "e": "r = mv/qB → r_p/r_α = (m/e)/(4m/2e) = 1/2."
-      },
-      {
-        "q": "If kinetic energy of a charged particle moving perpendicular to magnetic field is doubled, radius of path becomes:",
-        "o": [
-          "same",
-          "√2 times",
-          "2 times",
-          "4 times"
-        ],
-        "a": "B",
-        "e": "r ∝ √K → radius becomes √2 times."
-      },
-      {
-        "q": "If momentum of a charged particle in magnetic field is doubled, radius of circular path:",
-        "o": [
-          "halves",
-          "same",
-          "doubles",
-          "four times"
-        ],
-        "a": "C",
-        "e": "r = p/qB → p doubled → r doubled."
-      },
-      {
-        "q": "Time period of revolution of a charged particle in uniform magnetic field depends on:",
-        "o": [
-          "speed",
-          "radius",
-          "q/m and B",
-          "mass only"
-        ],
-        "a": "C",
-        "e": "T = 2πm/qB → depends on q/m and B."
-      },
-      {
-        "q": "Cyclotron frequency of a charged particle is:",
-        "o": [
-          "qB/2πm",
-          "2πm/qB",
-          "qB/m",
-          "mv/qB"
-        ],
-        "a": "A",
-        "e": "f = qB/(2πm)."
-      },
-      {
-        "q": "A cyclotron cannot accelerate:",
-        "o": [
-          "proton",
-          "α-particle",
-          "electron",
-          "neutron"
+          "Change in profit sharing ratio",
+          "Admission of partner",
+          "Retirement of partner",
+          "All of these"
         ],
         "a": "D",
-        "e": "Neutron is neutral → cannot be accelerated by electric field."
+        "e": "All of these."
       },
       {
-        "q": "In a velocity selector, charged particle goes undeflected when:",
+        "q": "Revaluation Account is prepared at the time of:",
         "o": [
-          "v = E/B",
-          "v = EB",
-          "v = B/E",
-          "v = E²/B"
+          "Change in PSR",
+          "Admission",
+          "Retirement",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Electric force balances magnetic force: qE = qvB → v = E/B."
+        "a": "D",
+        "e": "All reconstitution events."
       },
       {
-        "q": "An electron accelerated through potential V enters perpendicular magnetic field B. Radius of path is:",
+        "q": "General reserve is distributed among partners in:",
         "o": [
-          "√(2mV/eB²)",
-          "√(2meV)/B",
-          "√(2mV)/eB",
-          "mV/eB"
-        ],
-        "a": "A",
-        "e": "r = √(2mV/eB²)."
-      },
-      {
-        "q": "Magnetic force does no work on a moving charged particle because:",
-        "o": [
-          "force is zero",
-          "force is always perpendicular to velocity",
-          "charge is small",
-          "field is uniform"
+          "New ratio",
+          "Old ratio",
+          "Gaining ratio",
+          "Capital ratio"
         ],
         "a": "B",
-        "e": "F ⊥ v → W = F·v = 0."
+        "e": "Old ratio."
       },
       {
-        "q": "Kinetic energy of a charged particle moving in a uniform magnetic field:",
+        "q": "Accumulated profit is distributed among partners in:",
         "o": [
-          "increases",
-          "decreases",
-          "remains constant",
-          "becomes zero"
-        ],
-        "a": "C",
-        "e": "Magnetic force does no work → KE constant."
-      },
-      {
-        "q": "Direction of magnetic force on a positive charge moving in magnetic field is given by:",
-        "o": [
-          "Fleming's left hand rule",
-          "Fleming's right hand rule",
-          "Lenz's law",
-          "Ohm's law"
-        ],
-        "a": "A",
-        "e": "Fleming's left hand rule gives force direction on moving charge/current."
-      },
-      {
-        "q": "For a negative charge moving in magnetic field, magnetic force direction is:",
-        "o": [
-          "same as positive charge",
-          "opposite to positive charge",
-          "perpendicular to both only",
-          "zero"
+          "New ratio",
+          "Old ratio",
+          "Gaining ratio",
+          "Capital ratio"
         ],
         "a": "B",
-        "e": "F = q(v × B); negative q reverses direction."
+        "e": "Old ratio."
       },
       {
-        "q": "A charged particle moving parallel to magnetic field experiences force:",
+        "q": "Accumulated loss is borne by partners in:",
         "o": [
-          "maximum",
-          "zero",
-          "qvB",
-          "qvB/2"
+          "New ratio",
+          "Old ratio",
+          "Gaining ratio",
+          "Capital ratio"
         ],
         "a": "B",
-        "e": "v ∥ B → sinθ = 0 → F = 0."
+        "e": "Old ratio."
       },
       {
-        "q": "A charge at rest in a magnetic field experiences force:",
+        "q": "If PSR changes from 3:2 to 2:3, the gaining partner is:",
         "o": [
-          "qvB",
-          "zero",
-          "qE",
-          "infinite"
+          "A",
+          "B",
+          "Both",
+          "None"
         ],
         "a": "B",
-        "e": "v = 0 → F = 0."
+        "e": "B gains."
       },
       {
-        "q": "Magnetic force on a moving charge is maximum when velocity is:",
+        "q": "If PSR changes from 3:2 to 2:3, the sacrificing partner is:",
         "o": [
-          "parallel to B",
-          "antiparallel to B",
-          "perpendicular to B",
-          "at 30° to B"
-        ],
-        "a": "C",
-        "e": "F = qvB sinθ; max at θ = 90°."
-      },
-      {
-        "q": "SI unit of specific charge q/m is:",
-        "o": [
-          "C/kg",
-          "kg/C",
-          "C·kg",
-          "N/C"
+          "A",
+          "B",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "Specific charge unit = C/kg."
+        "e": "A sacrifices."
       },
       {
-        "q": "Magnetic rigidity of a charged particle is given by:",
+        "q": "If a partner sacrifices, his capital A/c is:",
         "o": [
-          "p/qB",
-          "qB/p",
-          "pB/q",
-          "q/pB"
+          "Credited (goodwill)",
+          "Debited (goodwill)",
+          "Unchanged",
+          "None"
         ],
         "a": "A",
-        "e": "Rigidity = p/qB (radius of path)."
+        "e": "Credited."
       },
       {
-        "q": "Ratio of q/m for α-particle to proton is:",
+        "q": "If a partner gains, his capital A/c is:",
         "o": [
-          "1 : 2",
-          "2 : 1",
-          "1 : 4",
-          "4 : 1"
-        ],
-        "a": "A",
-        "e": "α: q/m = 2e/4m = e/2m; proton: e/m → ratio 1:2."
-      },
-      {
-        "q": "Magnetic field due to an infinitely long straight wire carrying current I at distance r is:",
-        "o": [
-          "μ₀I/(2πr)",
-          "μ₀I/(4πr)",
-          "μ₀I/(2r)",
-          "μ₀I r/(2π)"
-        ],
-        "a": "A",
-        "e": "B = μ₀I/(2πr)."
-      },
-      {
-        "q": "Magnetic field at the centre of a circular loop of radius R carrying current I is:",
-        "o": [
-          "μ₀I/(2R)",
-          "μ₀I/(4πR)",
-          "μ₀I/(2πR)",
-          "μ₀I R/2"
-        ],
-        "a": "A",
-        "e": "B = μ₀I/(2R)."
-      },
-      {
-        "q": "Magnetic field on the axis of a circular loop of radius R, current I, at distance x from centre is:",
-        "o": [
-          "μ₀IR²/(2(R²+x²)^(3/2))",
-          "μ₀I/(2R)",
-          "μ₀I/(2πx)",
-          "μ₀IR/(2x²)"
-        ],
-        "a": "A",
-        "e": "B_axis = μ₀IR²/[2(R²+x²)^(3/2)]."
-      },
-      {
-        "q": "Magnetic field at a point near one end of a semi-infinite straight wire at perpendicular distance r is:",
-        "o": [
-          "μ₀I/(4πr)",
-          "μ₀I/(2πr)",
-          "μ₀I/(πr)",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Semi-infinite wire: B = μ₀I/(4πr)."
-      },
-      {
-        "q": "Magnetic field at the centre of a circular arc of radius R subtending angle θ (radian) is:",
-        "o": [
-          "μ₀Iθ/(4πR)",
-          "μ₀I/(2R)",
-          "μ₀Iθ/(2R)",
-          "μ₀I/(4πRθ)"
-        ],
-        "a": "A",
-        "e": "B = μ₀Iθ/(4πR)."
-      },
-      {
-        "q": "Magnetic field at the centre of a semicircular current loop of radius R is:",
-        "o": [
-          "μ₀I/(4R)",
-          "μ₀I/(2R)",
-          "μ₀I/(2πR)",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Half of full loop → μ₀I/(4R)."
-      },
-      {
-        "q": "A point lies on the axis of a straight current carrying wire. Magnetic field at that point is:",
-        "o": [
-          "maximum",
-          "zero",
-          "μ₀I/2πr",
-          "infinite"
+          "Credited (goodwill)",
+          "Debited (goodwill)",
+          "Unchanged",
+          "None"
         ],
         "a": "B",
-        "e": "dl ∥ r → dl × r = 0 → B = 0."
+        "e": "Debited."
       },
       {
-        "q": "According to Biot-Savart law, magnetic field dB is proportional to:",
+        "q": "If assets increase on revaluation, it is a:",
         "o": [
-          "dl/r",
-          "dl/r²",
-          "dl²/r",
-          "r/dl²"
+          "Profit",
+          "Loss",
+          "Asset",
+          "Liability"
+        ],
+        "a": "A",
+        "e": "Profit."
+      },
+      {
+        "q": "If assets decrease on revaluation, it is a:",
+        "o": [
+          "Profit",
+          "Loss",
+          "Asset",
+          "Liability"
         ],
         "a": "B",
-        "e": "dB ∝ I dl sinθ / r²."
+        "e": "Loss."
       },
       {
-        "q": "Direction of magnetic field around a straight current carrying wire is given by:",
+        "q": "If liabilities increase on revaluation, it is a:",
         "o": [
-          "Right hand thumb rule",
-          "Fleming's left hand rule",
-          "Lenz's law",
-          "Ampere's law"
-        ],
-        "a": "A",
-        "e": "Right hand thumb rule gives B direction around straight wire."
-      },
-      {
-        "q": "Value of permeability of free space μ₀ is:",
-        "o": [
-          "4π × 10⁻⁷ T·m/A",
-          "8.85 × 10⁻¹² F/m",
-          "9 × 10⁹ N·m²/C²",
-          "1.6 × 10⁻¹⁹ C"
-        ],
-        "a": "A",
-        "e": "μ₀ = 4π × 10⁻⁷ T·m/A."
-      },
-      {
-        "q": "Magnetic field inside a toroid of N turns, radius r, current I is:",
-        "o": [
-          "μ₀NI/(2πr)",
-          "μ₀NI/(2r)",
-          "μ₀I/(2πr)",
-          "μ₀NI r"
-        ],
-        "a": "A",
-        "e": "B = μ₀NI/(2πr)."
-      },
-      {
-        "q": "Magnetic field inside a long solenoid with n turns per unit length is:",
-        "o": [
-          "μ₀nI",
-          "μ₀nI/2",
-          "μ₀I/(2πn)",
-          "μ₀n²I"
-        ],
-        "a": "A",
-        "e": "B = μ₀nI."
-      },
-      {
-        "q": "Magnetic field at the end of a long solenoid is:",
-        "o": [
-          "μ₀nI",
-          "μ₀nI/2",
-          "2μ₀nI",
-          "zero"
+          "Profit",
+          "Loss",
+          "Asset",
+          "Liability"
         ],
         "a": "B",
-        "e": "At end → half of central value = μ₀nI/2."
+        "e": "Loss."
       },
       {
-        "q": "Force per unit length between two long parallel wires carrying currents I₁ and I₂ separated by d is:",
+        "q": "If liabilities decrease on revaluation, it is a:",
         "o": [
-          "μ₀I₁I₂/(2πd)",
-          "μ₀I₁I₂/(4πd)",
-          "μ₀(I₁+I₂)/(2πd)",
-          "μ₀I₁I₂ d/2π"
+          "Profit",
+          "Loss",
+          "Asset",
+          "Liability"
         ],
         "a": "A",
-        "e": "F/L = μ₀I₁I₂/(2πd)."
+        "e": "Profit."
       },
       {
-        "q": "Two parallel wires carrying currents in same direction:",
+        "q": "Revaluation Account is closed by transferring the balance to:",
         "o": [
-          "attract each other",
-          "repel each other",
-          "no force",
-          "rotate"
+          "Partners' Capital A/c",
+          "Cash A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Same direction currents → attractive force."
+        "e": "Partners' Capital A/c."
       },
       {
-        "q": "Two parallel wires carrying currents in opposite directions:",
+        "q": "Revaluation Account is not prepared at the time of:",
         "o": [
-          "attract",
-          "repel",
-          "no force",
-          "both attract and repel"
+          "Change in PSR",
+          "Admission",
+          "Retirement",
+          "Dissolution"
+        ],
+        "a": "D",
+        "e": "Dissolution."
+      },
+      {
+        "q": "If A gives 1/4 of his share to B, A's sacrificing ratio is:",
+        "o": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "None"
+        ],
+        "a": "A",
+        "e": "1/4."
+      },
+      {
+        "q": "If A gives 1/5 of his share to B, A's sacrificing ratio is:",
+        "o": [
+          "1/5",
+          "1/4",
+          "1/3",
+          "None"
+        ],
+        "a": "A",
+        "e": "1/5."
+      },
+      {
+        "q": "If old ratio is 4:3 and new ratio is 3:2:2, the sacrificing ratio of A and B is:",
+        "o": [
+          "4:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "Opposite currents → repulsive force."
+        "e": "1:1."
       },
       {
-        "q": "The ampere is defined on the basis of:",
+        "q": "If old ratio is 3:2 and new ratio is 2:2:1, the sacrificing ratio of A and B is:",
         "o": [
-          "force between two parallel current carrying wires",
-          "charge on electron",
-          "Ohm's law",
-          "Faraday's law"
+          "1:1",
+          "3:2",
+          "2:1",
+          "None"
         ],
         "a": "A",
-        "e": "1 A defined from force per metre between two long parallel wires."
+        "e": "1:1."
       },
       {
-        "q": "Two long parallel wires carry equal currents in opposite directions. Magnetic field at midpoint is:",
+        "q": "If old ratio is 5:3:2 and new ratio is 2:2:1, the sacrificing ratio of A and B is:",
         "o": [
-          "zero",
-          "μ₀I/(πd)",
-          "μ₀I/(2πd)",
-          "2μ₀I/d"
+          "5:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "Fields add: B = 2 × μ₀I/(2π(d/2)) = μ₀I/(πd)."
+        "e": "1:1."
       },
       {
-        "q": "Two long parallel wires carry equal currents in same direction. Magnetic field at midpoint is:",
+        "q": "If old ratio is 5:3:2 and new ratio is 3:2:2, the sacrificing ratio of A and B is:",
         "o": [
-          "zero",
-          "μ₀I/(πd)",
-          "μ₀I/(2πd)",
-          "2μ₀I/d"
-        ],
-        "a": "A",
-        "e": "Equal and opposite fields cancel → B = 0."
-      },
-      {
-        "q": "Magnetic field at the centre of a circular current loop is directed:",
-        "o": [
-          "along plane of loop",
-          "perpendicular to plane of loop",
-          "radially outward",
-          "along radius"
+          "5:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "B is normal to the plane of loop."
+        "e": "1:1."
       },
       {
-        "q": "Magnetic field lines around a straight current carrying wire are:",
+        "q": "If old ratio is 5:3:2 and new ratio is 4:3:2, the sacrificing ratio of A and B is:",
         "o": [
-          "straight lines parallel to wire",
-          "concentric circles",
-          "radial lines",
-          "elliptical"
+          "5:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "B lines are concentric circles around wire."
+        "e": "1:1."
       },
       {
-        "q": "Magnetic field due to a current element at a point along the line of element is:",
+        "q": "If old ratio is 5:3:2 and new ratio is 2:2:1, the gaining ratio of A and B is:",
         "o": [
-          "maximum",
-          "zero",
-          "μ₀I/2πr",
-          "infinite"
+          "5:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "dl ∥ r → sinθ = 0 → dB = 0."
+        "e": "1:1."
       },
       {
-        "q": "For a circular loop, if radius is increased keeping current same, magnetic field at centre:",
+        "q": "If old ratio is 5:3:2 and new ratio is 3:2:2, the gaining ratio of A and B is:",
         "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes infinite"
+          "5:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "B = μ₀I/2R → R increases → B decreases."
+        "e": "1:1."
       },
       {
-        "q": "If current in a circular loop is doubled, magnetic field at centre:",
+        "q": "If old ratio is 5:3:2 and new ratio is 4:3:2, the gaining ratio of A and B is:",
         "o": [
-          "halves",
-          "same",
-          "doubles",
-          "four times"
-        ],
-        "a": "C",
-        "e": "B ∝ I → doubled."
-      },
-      {
-        "q": "If radius of a circular current loop is halved, magnetic field at centre:",
-        "o": [
-          "halves",
-          "same",
-          "doubles",
-          "four times"
-        ],
-        "a": "C",
-        "e": "B ∝ 1/R → halved radius → doubled B."
-      },
-      {
-        "q": "1 tesla is equal to:",
-        "o": [
-          "1 N/(A·m)",
-          "1 N·A/m",
-          "1 A/(N·m)",
-          "1 Wb·m"
-        ],
-        "a": "A",
-        "e": "1 T = 1 N/(A·m)."
-      },
-      {
-        "q": "1 gauss is equal to:",
-        "o": [
-          "10⁻⁴ T",
-          "10⁴ T",
-          "10⁻² T",
-          "1 T"
-        ],
-        "a": "A",
-        "e": "1 gauss = 10⁻⁴ tesla."
-      },
-      {
-        "q": "Ampere's circuital law is:",
-        "o": [
-          "∮B⃗·dl⃗ = μ₀I_enclosed",
-          "∮E⃗·dl⃗ = q/ε₀",
-          "∮B⃗·dA⃗ = 0",
-          "∮B⃗·dl⃗ = μ₀I/r"
-        ],
-        "a": "A",
-        "e": "∮B·dl = μ₀I_enclosed."
-      },
-      {
-        "q": "Ampere's circuital law is valid for:",
-        "o": [
-          "only circular paths",
-          "any closed path",
-          "only straight paths",
-          "only solenoid"
+          "5:3",
+          "1:1",
+          "3:2",
+          "None"
         ],
         "a": "B",
-        "e": "Valid for any closed path."
+        "e": "1:1."
       },
       {
-        "q": "Magnetic field inside a hollow current carrying cylindrical conductor (no current inside cavity) is:",
+        "q": "If old ratio is 3:2 and new ratio is 2:3, the gaining ratio is:",
         "o": [
-          "zero",
-          "μ₀I/2πr",
-          "μ₀Ir/2πR²",
-          "infinite"
+          "3:2",
+          "2:3",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "No enclosed current inside → B = 0."
+        "e": "3:2."
       },
       {
-        "q": "Magnetic field outside a long cylindrical conductor carrying uniform current I at distance r>R is:",
+        "q": "If old ratio is 3:2 and new ratio is 2:3, the sacrificing ratio is:",
         "o": [
-          "μ₀I/(2πr)",
-          "μ₀Ir/(2πR²)",
-          "μ₀I/(2R)",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Outside behaves like line current: B = μ₀I/(2πr)."
-      },
-      {
-        "q": "Magnetic field inside a solid cylindrical conductor of radius R carrying uniform current I at r<R is:",
-        "o": [
-          "μ₀I/(2πr)",
-          "μ₀Ir/(2πR²)",
-          "μ₀I/(2R)",
-          "zero"
+          "3:2",
+          "2:3",
+          "1:1",
+          "None"
         ],
         "a": "B",
-        "e": "B = μ₀Ir/(2πR²)."
+        "e": "2:3."
       },
       {
-        "q": "Inside a long solenoid, magnetic field is:",
+        "q": "If old ratio is 4:3 and new ratio is 3:4, the gaining ratio is:",
         "o": [
-          "zero",
-          "uniform",
-          "maximum at ends",
-          "radial"
+          "4:3",
+          "3:4",
+          "1:1",
+          "None"
+        ],
+        "a": "A",
+        "e": "4:3."
+      },
+      {
+        "q": "If old ratio is 4:3 and new ratio is 3:4, the sacrificing ratio is:",
+        "o": [
+          "4:3",
+          "3:4",
+          "1:1",
+          "None"
         ],
         "a": "B",
-        "e": "Uniform and parallel to axis inside long solenoid."
+        "e": "3:4."
       },
       {
-        "q": "Magnetic field outside an ideal toroid is:",
+        "q": "If old ratio is 5:3 and new ratio is 3:5, the gaining ratio is:",
         "o": [
-          "zero",
-          "μ₀NI/2πr",
-          "μ₀nI",
-          "infinite"
+          "5:3",
+          "3:5",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "Outside toroid, enclosed current = 0 → B = 0."
+        "e": "5:3."
       },
       {
-        "q": "Ampere's circuital law is most useful when current distribution has:",
+        "q": "If old ratio is 5:3 and new ratio is 3:5, the sacrificing ratio is:",
         "o": [
-          "no symmetry",
-          "high symmetry",
-          "random shape",
-          "only point charges"
+          "5:3",
+          "3:5",
+          "1:1",
+          "None"
         ],
         "a": "B",
-        "e": "Useful for symmetric current distributions."
+        "e": "3:5."
       },
       {
-        "q": "For a closed loop enclosing no current, ∮B⃗·dl⃗ is:",
+        "q": "If old ratio is 6:4 and new ratio is 4:6, the gaining ratio is:",
         "o": [
-          "μ₀I",
-          "zero",
-          "infinite",
-          "negative"
+          "6:4",
+          "4:6",
+          "1:1",
+          "None"
+        ],
+        "a": "A",
+        "e": "6:4."
+      },
+      {
+        "q": "If old ratio is 6:4 and new ratio is 4:6, the sacrificing ratio is:",
+        "o": [
+          "6:4",
+          "4:6",
+          "1:1",
+          "None"
         ],
         "a": "B",
-        "e": "No enclosed current → line integral zero."
+        "e": "4:6."
       },
       {
-        "q": "Force on a straight conductor of length L carrying current I in magnetic field B at angle θ is:",
+        "q": "If old ratio is 7:3 and new ratio is 3:7, the gaining ratio is:",
         "o": [
-          "BIL sinθ",
-          "BIL cosθ",
-          "BIL tanθ",
-          "BIL"
+          "7:3",
+          "3:7",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "F = BIL sinθ."
+        "e": "7:3."
       },
       {
-        "q": "Force on a current carrying conductor is maximum when it is:",
+        "q": "If old ratio is 7:3 and new ratio is 3:7, the sacrificing ratio is:",
         "o": [
-          "parallel to B",
-          "perpendicular to B",
-          "at 45° to B",
-          "antiparallel"
+          "7:3",
+          "3:7",
+          "1:1",
+          "None"
         ],
         "a": "B",
-        "e": "F = BIL sinθ max at θ = 90°."
+        "e": "3:7."
       },
       {
-        "q": "Force on a current carrying conductor parallel to magnetic field is:",
+        "q": "If old ratio is 8:2 and new ratio is 2:8, the gaining ratio is:",
         "o": [
-          "BIL",
-          "zero",
-          "BIL/2",
-          "2BIL"
+          "8:2",
+          "2:8",
+          "1:1",
+          "None"
+        ],
+        "a": "A",
+        "e": "8:2."
+      },
+      {
+        "q": "If old ratio is 8:2 and new ratio is 2:8, the sacrificing ratio is:",
+        "o": [
+          "8:2",
+          "2:8",
+          "1:1",
+          "None"
         ],
         "a": "B",
-        "e": "θ = 0 → sinθ = 0 → F = 0."
+        "e": "2:8."
       },
       {
-        "q": "Force on a semicircular wire of radius R carrying current I in uniform magnetic field B (plane perpendicular to B) is:",
+        "q": "PSR change hone par reconstitution hota hai?",
         "o": [
-          "BIR",
-          "2BIR",
-          "πBIR",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Effective length = diameter = 2R → F = 2BIR."
-      },
-      {
-        "q": "Net force on a closed current loop placed in uniform magnetic field is:",
-        "o": [
-          "zero",
-          "BIL",
-          "2BIL",
-          "infinite"
+          "Yes",
+          "No",
+          "Always dissolution",
+          "None"
         ],
         "a": "A",
-        "e": "Vector sum of forces on closed loop = 0 in uniform B."
+        "e": "Yes."
       },
       {
-        "q": "Torque on a rectangular current loop of N turns, area A, current I in field B at angle θ is:",
+        "q": "Sacrificing ratio ka formula?",
         "o": [
-          "NIAB sinθ",
-          "NIAB cosθ",
-          "NIAB tanθ",
-          "NIAB"
+          "Old − New",
+          "New − Old",
+          "Old + New",
+          "None"
         ],
         "a": "A",
-        "e": "τ = NIAB sinθ."
+        "e": "Old − New."
       },
       {
-        "q": "Torque on a current loop is maximum when angle between normal and magnetic field is:",
+        "q": "Gaining ratio ka formula?",
         "o": [
-          "0°",
-          "45°",
-          "90°",
-          "180°"
-        ],
-        "a": "C",
-        "e": "τ = NIAB sinθ max at θ = 90°."
-      },
-      {
-        "q": "SI unit of magnetic dipole moment is:",
-        "o": [
-          "A·m²",
-          "A/m",
-          "T·m",
-          "N/A"
+          "New − Old",
+          "Old − New",
+          "Old + New",
+          "None"
         ],
         "a": "A",
-        "e": "Magnetic moment unit = A·m²."
+        "e": "New − Old."
       },
       {
-        "q": "Moving coil galvanometer works on the principle of:",
+        "q": "Revaluation A/c kis type ka account hai?",
         "o": [
-          "torque on current loop in magnetic field",
-          "electromagnetic induction",
-          "Hall effect",
-          "thermoelectric effect"
+          "Nominal",
+          "Real",
+          "Personal",
+          "None"
         ],
         "a": "A",
-        "e": "Galvanometer → torque on current carrying coil."
+        "e": "Nominal."
       },
       {
-        "q": "In a moving coil galvanometer, restoring torque is proportional to:",
+        "q": "Revaluation profit kis ratio me distribute hota hai?",
         "o": [
-          "current",
-          "deflection θ",
-          "magnetic field",
-          "area"
-        ],
-        "a": "B",
-        "e": "Restoring torque ∝ θ (spring)."
-      },
-      {
-        "q": "Current sensitivity of a moving coil galvanometer is:",
-        "o": [
-          "NAB/k",
-          "k/NAB",
-          "NABk",
-          "N/kAB"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "Capital ratio"
         ],
         "a": "A",
-        "e": "θ/I = NAB/k."
+        "e": "Old ratio."
       },
       {
-        "q": "A galvanometer is converted into a voltmeter by connecting:",
+        "q": "General reserve ka distribution kis ratio me hota hai?",
         "o": [
-          "low resistance in series",
-          "high resistance in series",
-          "low resistance in parallel",
-          "high resistance in parallel"
-        ],
-        "a": "B",
-        "e": "High resistance in series → voltmeter."
-      },
-      {
-        "q": "A galvanometer is converted into an ammeter by connecting:",
-        "o": [
-          "low resistance in series",
-          "low resistance in parallel",
-          "high resistance in series",
-          "high resistance in parallel"
-        ],
-        "a": "B",
-        "e": "Low resistance shunt in parallel → ammeter."
-      },
-      {
-        "q": "Shunt resistance S for converting galvanometer (G, Ig) to ammeter range I is:",
-        "o": [
-          "IgG/(I−Ig)",
-          "G(I−Ig)/Ig",
-          "IgG/(I+Ig)",
-          "G/I"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "Capital ratio"
         ],
         "a": "A",
-        "e": "S = IgG/(I−Ig)."
+        "e": "Old ratio."
       },
       {
-        "q": "Series resistance R for converting galvanometer (G, Vg) to voltmeter range V is:",
+        "q": "Goodwill adjustment kis ratio me hota hai?",
         "o": [
-          "G(V/Vg−1)",
-          "G(Vg/V−1)",
-          "GV/Vg",
-          "G/(V−Vg)"
+          "Gaining/Sacrificing",
+          "Old",
+          "New",
+          "Capital"
         ],
         "a": "A",
-        "e": "R = G(V/Vg − 1)."
+        "e": "Gaining/Sacrificing."
       },
       {
-        "q": "Resistance of an ideal voltmeter is:",
+        "q": "Revaluation A/c me assets increase hone par entry?",
         "o": [
-          "zero",
-          "finite",
-          "infinite",
-          "negative"
-        ],
-        "a": "C",
-        "e": "Ideal voltmeter → infinite resistance."
-      },
-      {
-        "q": "The scale of a moving coil galvanometer is uniform because:",
-        "o": [
-          "torque ∝ θ",
-          "torque ∝ I",
-          "torque ∝ I²",
-          "torque ∝ B²"
-        ],
-        "a": "B",
-        "e": "Torque ∝ I and restoring torque ∝ θ → θ ∝ I (linear)."
-      },
-      {
-        "q": "Radial magnetic field in a moving coil galvanometer is used to:",
-        "o": [
-          "make torque independent of coil orientation",
-          "decrease sensitivity",
-          "increase resistance",
-          "stop current"
+          "Credit",
+          "Debit",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "Radial field makes torque always maximum and independent of angle."
+        "e": "Credit."
       },
       {
-        "q": "Soft iron core in a moving coil galvanometer is used to:",
+        "q": "Revaluation A/c me liability increase hone par entry?",
         "o": [
-          "decrease magnetic field",
-          "increase magnetic field and make it radial",
-          "increase resistance",
-          "decrease torque"
-        ],
-        "a": "B",
-        "e": "Soft iron core strengthens field and makes it radial."
-      },
-      {
-        "q": "Damping in a moving coil galvanometer is provided by:",
-        "o": [
-          "air friction only",
-          "eddy currents in metal frame",
-          "spring",
-          "magnet"
-        ],
-        "a": "B",
-        "e": "Eddy currents in metal frame damp oscillations."
-      },
-      {
-        "q": "Hall voltage across a conductor of thickness t, current I in magnetic field B is:",
-        "o": [
-          "IB/(net)",
-          "I/(neBt)",
-          "neIB/t",
-          "IBt/(ne)"
+          "Debit",
+          "Credit",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "V_H = IB/(n e t)."
+        "e": "Debit."
       },
       {
-        "q": "Sign of Hall voltage helps to determine:",
+        "q": "P&L credit balance kis ratio me distribute hota hai?",
         "o": [
-          "type of charge carriers",
-          "mass of electron",
-          "resistance of wire",
-          "current direction only"
+          "Old ratio",
+          "New ratio",
+          "Gaining",
+          "Capital"
         ],
         "a": "A",
-        "e": "Hall sign → electrons or holes."
+        "e": "Old ratio."
       },
       {
-        "q": "Hall effect is used to measure:",
+        "q": "P&L debit balance kis ratio me bear hota hai?",
         "o": [
-          "carrier concentration",
-          "temperature only",
-          "EMF of cell",
-          "capacitance"
+          "Old ratio",
+          "New ratio",
+          "Gaining",
+          "Capital"
         ],
         "a": "A",
-        "e": "Used to determine n and mobility."
+        "e": "Old ratio."
       },
       {
-        "q": "For positive charge carriers, Hall voltage polarity is:",
+        "q": "Reconstitution me business continue rehta hai?",
         "o": [
-          "same as for electrons",
-          "opposite to that for electrons",
-          "always zero",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Positive carriers give opposite Hall sign."
-      },
-      {
-        "q": "Magnetic dipole moment of a revolving electron is:",
-        "o": [
-          "evr/2",
-          "evr",
-          "2evr",
-          "ev/r"
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
         ],
         "a": "A",
-        "e": "μ = evr/2."
+        "e": "Yes."
       },
       {
-        "q": "Bohr magneton is equal to:",
+        "q": "Revaluation A/c ka balance kahan transfer hota hai?",
         "o": [
-          "eh/(4πm)",
-          "eh/(2πm)",
-          "eh/m",
-          "e/(4πmh)"
+          "Partners capital",
+          "Cash",
+          "P&L",
+          "None"
         ],
         "a": "A",
-        "e": "μ_B = eh/(4πm)."
-      },
-      {
-        "q": "Torque on a magnetic dipole of moment M⃗ in magnetic field B⃗ is:",
-        "o": [
-          "M⃗ × B⃗",
-          "M⃗ · B⃗",
-          "MB",
-          "M/B"
-        ],
-        "a": "A",
-        "e": "τ = M⃗ × B⃗."
-      },
-      {
-        "q": "Potential energy of a magnetic dipole in uniform magnetic field is:",
-        "o": [
-          "+M·B",
-          "−M·B",
-          "MB²",
-          "zero"
-        ],
-        "a": "B",
-        "e": "U = −M⃗ · B⃗."
-      },
-      {
-        "q": "Work done in rotating a magnetic dipole from θ = 0° to θ = 180° in uniform field B is:",
-        "o": [
-          "MB",
-          "2MB",
-          "zero",
-          "MB/2"
-        ],
-        "a": "B",
-        "e": "W = MB(1−cos180°) = 2MB."
-      },
-      {
-        "q": "For a distant point, a current loop behaves as:",
-        "o": [
-          "electric dipole",
-          "magnetic dipole",
-          "monopole",
-          "capacitor"
-        ],
-        "a": "B",
-        "e": "Current loop → magnetic dipole field at large distance."
-      },
-      {
-        "q": "Voltage sensitivity of a moving coil galvanometer is:",
-        "o": [
-          "NAB/(kG)",
-          "NABG/k",
-          "kG/NAB",
-          "NABkG"
-        ],
-        "a": "A",
-        "e": "Voltage sensitivity = NAB/(kG)."
-      },
-      {
-        "q": "A galvanometer has G = 50 Ω and Ig = 1 mA. To convert it into 10 A ammeter, shunt resistance is about:",
-        "o": [
-          "0.005 Ω",
-          "0.5 Ω",
-          "5 Ω",
-          "50 Ω"
-        ],
-        "a": "A",
-        "e": "S = IgG/(I−Ig) ≈ 10⁻³×50/10 = 0.005 Ω."
-      },
-      {
-        "q": "A galvanometer has G = 50 Ω and Ig = 1 mA. To convert it into 10 V voltmeter, series resistance is about:",
-        "o": [
-          "9950 Ω",
-          "9500 Ω",
-          "5000 Ω",
-          "10000 Ω"
-        ],
-        "a": "A",
-        "e": "R = G(V/Vg −1), Vg=IgG=0.05V → R≈50(200−1)=9950 Ω."
-      },
-      {
-        "q": "Maximum kinetic energy of a charged particle in a cyclotron of radius R is:",
-        "o": [
-          "q²B²R²/(2m)",
-          "qBR/m",
-          "qB²R²/(2m)",
-          "q²B²R²/m"
-        ],
-        "a": "A",
-        "e": "K_max = q²B²R²/(2m)."
-      },
-      {
-        "q": "Ratio of cyclotron frequencies of α-particle and proton is:",
-        "o": [
-          "1 : 2",
-          "2 : 1",
-          "1 : 4",
-          "4 : 1"
-        ],
-        "a": "A",
-        "e": "f ∝ q/m → α/proton = 1/2."
-      },
-      {
-        "q": "Ratio of radii of α-particle and proton with same kinetic energy in same magnetic field is:",
-        "o": [
-          "1 : 1",
-          "1 : 2",
-          "2 : 1",
-          "1 : 4"
-        ],
-        "a": "A",
-        "e": "r = √(2mK)/qB → α/proton = √4/2 = 1."
-      },
-      {
-        "q": "Magnetic field at centre of a circular arc of 3/4 of a circle of radius R is:",
-        "o": [
-          "3μ₀I/(8R)",
-          "μ₀I/(2R)",
-          "3μ₀I/(4R)",
-          "μ₀I/(8R)"
-        ],
-        "a": "A",
-        "e": "θ = 3π/2 → B = μ₀Iθ/(4πR) = 3μ₀I/(8R)."
-      },
-      {
-        "q": "An electron moves at 30° to magnetic field B. Magnetic force on it is:",
-        "o": [
-          "evB",
-          "evB/2",
-          "evB√3/2",
-          "zero"
-        ],
-        "a": "B",
-        "e": "F = evB sin30° = evB/2."
-      },
-      {
-        "q": "Pitch of helical path of a charged particle in magnetic field is:",
-        "o": [
-          "v cosθ × T",
-          "v sinθ × T",
-          "v × T",
-          "vT/sinθ"
-        ],
-        "a": "A",
-        "e": "Pitch = velocity component along B × time period = v cosθ T."
-      },
-      {
-        "q": "Magnetic field lines:",
-        "o": [
-          "start at north pole and end at south pole only",
-          "form closed loops",
-          "intersect each other",
-          "are always straight"
-        ],
-        "a": "B",
-        "e": "Magnetic field lines form closed continuous loops."
-      },
-      {
-        "q": "Magnetic monopole:",
-        "o": [
-          "exists in nature",
-          "does not exist",
-          "exists in magnets",
-          "exists in electrons"
-        ],
-        "a": "B",
-        "e": "Isolated magnetic monopoles do not exist."
-      },
-      {
-        "q": "A current loop placed in a non-uniform magnetic field experiences:",
-        "o": [
-          "only torque",
-          "net force and torque",
-          "neither force nor torque",
-          "only force"
-        ],
-        "a": "B",
-        "e": "Non-uniform B → unequal forces → net force + torque."
-      },
-      {
-        "q": "A moving coil galvanometer converted to ammeter has resistance:",
-        "o": [
-          "increased",
-          "decreased",
-          "same",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Shunt in parallel decreases effective resistance."
-      },
-      {
-        "q": "Charged particle at 60° to B. Force:",
-        "o": [
-          "qvB",
-          "qvB/2",
-          "qvB√3/2",
-          "zero"
-        ],
-        "a": "C",
-        "e": "F = qvB sin60°."
+        "e": "Partners capital."
       }
     ]
   },
   "ch5": {
-    "title": "Ch 5 – Magnetism & Matter",
+    "title": "Ch 5 – Reconstitution of Partnership: Admission of a Partner",
     "questions": [
       {
-        "q": "Magnetic field lines always form:",
+        "q": "A new partner is admitted when the firm requires:",
         "o": [
-          "open curves",
-          "closed continuous loops",
-          "straight lines",
-          "radial lines"
+          "Additional capital",
+          "Managerial skill",
+          "Both (a) and (b)",
+          "None of these"
         ],
-        "a": "B",
-        "e": "Magnetic field lines form closed loops (no monopoles)."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Isolated magnetic monopoles:",
+        "q": "On admission of a new partner, the old partnership:",
         "o": [
-          "exist in nature",
-          "do not exist",
-          "exist in bar magnets",
-          "exist in electrons"
+          "Is dissolved",
+          "Is reconstituted",
+          "Continues unchanged",
+          "Is sold"
         ],
         "a": "B",
-        "e": "Magnetic monopoles do not exist; poles always occur in pairs."
+        "e": "Reconstituted."
       },
       {
-        "q": "A bar magnet is cut into two equal halves perpendicular to its length. Each part is:",
+        "q": "At the time of admission, revaluation of assets and liabilities is done to:",
         "o": [
-          "a monopole",
-          "a new dipole with reduced moment",
-          "non-magnetic",
-          "demagnetised"
-        ],
-        "a": "B",
-        "e": "Each half becomes an independent dipole with smaller moment."
-      },
-      {
-        "q": "A bar magnet is cut into n equal parts along its length. Moment of each piece:",
-        "o": [
-          "M",
-          "M/n",
-          "nM",
-          "M/n²"
-        ],
-        "a": "B",
-        "e": "Parallel cut → moment of each piece M/n."
-      },
-      {
-        "q": "A bar magnet is cut into n equal parts transverse to its length. Moment of each piece:",
-        "o": [
-          "M",
-          "M/n",
-          "nM",
-          "M/n²"
-        ],
-        "a": "B",
-        "e": "Transverse cut → each piece has moment M/n."
-      },
-      {
-        "q": "Magnetic moment of a bar magnet depends on:",
-        "o": [
-          "pole strength and length only",
-          "mass and volume",
-          "color",
-          "temperature only"
+          "Find true net worth",
+          "Increase profit",
+          "Pay tax",
+          "Reduce capital"
         ],
         "a": "A",
-        "e": "M = m × 2l (pole strength × magnetic length)."
+        "e": "Find true net worth."
       },
       {
-        "q": "Magnetic length of a magnet is related to its geometrical length L by:",
+        "q": "Sacrificing ratio is the ratio in which:",
         "o": [
-          "L_m = L",
-          "L_m = 5L/6",
-          "L_m = 6L/5",
-          "L_m = L/2"
-        ],
-        "a": "B",
-        "e": "Magnetic length ≈ 5/6 of geometrical length."
-      },
-      {
-        "q": "SI unit of magnetic pole strength is:",
-        "o": [
-          "A·m",
-          "A/m",
-          "A·m²",
-          "T"
+          "Old partners give up their share",
+          "New partner gets profit",
+          "Reserves are shared",
+          "Assets are revalued"
         ],
         "a": "A",
-        "e": "Pole strength → A·m."
+        "e": "Old partners sacrifice."
       },
       {
-        "q": "Magnetic field due to a short bar magnet on its axial line at distance r is:",
+        "q": "If A and B share 3:2 and admit C for 1/5th share, sacrificing ratio of A and B is:",
         "o": [
-          "μ₀(2M)/(4πr³)",
-          "μ₀M/(4πr³)",
-          "μ₀M/(4πr²)",
-          "μ₀M/(2πr)"
-        ],
-        "a": "A",
-        "e": "B_axial = μ₀·2M/(4πr³)."
-      },
-      {
-        "q": "Magnetic field due to a short bar magnet on its equatorial line at distance r is:",
-        "o": [
-          "μ₀(2M)/(4πr³)",
-          "μ₀M/(4πr³)",
-          "μ₀M/(4πr²)",
-          "zero"
-        ],
-        "a": "B",
-        "e": "B_eq = μ₀M/(4πr³)."
-      },
-      {
-        "q": "Ratio of axial to equatorial field of a short bar magnet at the same distance:",
-        "o": [
+          "3:2",
+          "2:3",
           "1:1",
-          "1:2",
-          "2:1",
-          "4:1"
+          "None"
+        ],
+        "a": "A",
+        "e": "3:2."
+      },
+      {
+        "q": "If A and B share 4:3 and admit C for 1/7th share, sacrificing ratio is:",
+        "o": [
+          "4:3",
+          "3:4",
+          "1:1",
+          "None"
+        ],
+        "a": "A",
+        "e": "4:3."
+      },
+      {
+        "q": "If A and B share 5:3 and C is admitted for 1/4th share, new ratio is:",
+        "o": [
+          "15:9:8",
+          "5:3:2",
+          "3:2:1",
+          "None"
+        ],
+        "a": "A",
+        "e": "15:9:8."
+      },
+      {
+        "q": "At admission, goodwill brought by new partner in cash is distributed among old partners in:",
+        "o": [
+          "New ratio",
+          "Old ratio",
+          "Sacrificing ratio",
+          "Capital ratio"
         ],
         "a": "C",
-        "e": "B_axial : B_eq = 2 : 1."
+        "e": "Sacrificing ratio."
       },
       {
-        "q": "Magnetic field at a point on the axial line of a bar magnet is directed:",
+        "q": "If new partner brings ₹30,000 as goodwill for 1/4th share, total goodwill of firm is:",
         "o": [
-          "along M",
-          "opposite to M",
-          "perpendicular to M",
-          "zero"
+          "₹1,20,000",
+          "₹30,000",
+          "₹90,000",
+          "₹60,000"
         ],
         "a": "A",
-        "e": "On axial line, B is along magnetic moment."
+        "e": "₹30,000 × 4 = ₹1,20,000."
       },
       {
-        "q": "Magnetic field at a point on equatorial line of bar magnet is directed:",
+        "q": "If total goodwill is ₹2,00,000 and new partner's share is 1/5th, his share of goodwill is:",
         "o": [
-          "along M",
-          "opposite to M",
-          "perpendicular to M",
-          "zero"
+          "₹40,000",
+          "₹2,00,000",
+          "₹50,000",
+          "₹80,000"
+        ],
+        "a": "A",
+        "e": "₹2,00,000 × 1/5 = ₹40,000."
+      },
+      {
+        "q": "When goodwill is brought in cash and retained in business, it is credited to:",
+        "o": [
+          "Old partners' capital A/c",
+          "New partner's capital A/c",
+          "Goodwill A/c",
+          "Revaluation A/c"
         ],
         "a": "B",
-        "e": "On equatorial line, B is opposite to magnetic moment."
+        "e": "New partner's capital A/c."
       },
       {
-        "q": "Torque on a bar magnet of moment M placed in field B at angle θ with field is:",
+        "q": "When goodwill is brought in cash and not retained, it is credited to:",
         "o": [
-          "MB sinθ",
-          "MB cosθ",
-          "MB tanθ",
-          "zero"
+          "New partner's capital A/c",
+          "Old partners' capital A/c",
+          "Goodwill A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Old partners' capital A/c."
+      },
+      {
+        "q": "If new partner cannot bring goodwill in cash, his share is debited to:",
+        "o": [
+          "His capital A/c",
+          "Old partners' capital A/c",
+          "Goodwill A/c",
+          "P&L A/c"
         ],
         "a": "A",
-        "e": "τ = MB sinθ."
+        "e": "His capital A/c."
       },
       {
-        "q": "Torque on a magnet is maximum when angle between M and B is:",
+        "q": "At admission, General Reserve is transferred to:",
         "o": [
-          "0°",
-          "45°",
-          "90°",
-          "180°"
+          "New partner's capital A/c",
+          "Old partners' capital A/c in old ratio",
+          "Revaluation A/c",
+          "P&L A/c"
+        ],
+        "a": "B",
+        "e": "Old partners in old ratio."
+      },
+      {
+        "q": "At admission, accumulated loss is transferred to:",
+        "o": [
+          "New partner's capital A/c",
+          "Old partners' capital A/c in old ratio",
+          "Revaluation A/c",
+          "Reserve A/c"
+        ],
+        "a": "B",
+        "e": "Old partners in old ratio."
+      },
+      {
+        "q": "At admission, if the value of building increases by ₹20,000, Revaluation A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "B",
+        "e": "Credited."
+      },
+      {
+        "q": "At admission, if a liability increases by ₹5,000, Revaluation A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "At admission, if stock is revalued downwards by ₹8,000, Revaluation A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "At admission, if an unrecorded liability is brought into books, Revaluation A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "At admission, profit on revaluation is transferred to:",
+        "o": [
+          "Old partners' capital A/c in old ratio",
+          "New partner's capital A/c",
+          "P&L A/c",
+          "Reserve A/c"
+        ],
+        "a": "A",
+        "e": "Old partners in old ratio."
+      },
+      {
+        "q": "At admission, loss on revaluation is transferred to:",
+        "o": [
+          "New partner's capital A/c",
+          "Old partners' capital A/c in old ratio",
+          "P&L A/c",
+          "Reserve A/c"
+        ],
+        "a": "B",
+        "e": "Old partners in old ratio."
+      },
+      {
+        "q": "If revaluation A/c shows credit balance of ₹12,000 and old ratio is 2:1, A's share of profit is:",
+        "o": [
+          "₹8,000",
+          "₹4,000",
+          "₹12,000",
+          "₹6,000"
+        ],
+        "a": "A",
+        "e": "₹12,000 × 2/3 = ₹8,000."
+      },
+      {
+        "q": "If revaluation A/c shows debit balance of ₹9,000 and old ratio is 2:1, B's share of loss is:",
+        "o": [
+          "₹3,000",
+          "₹6,000",
+          "₹9,000",
+          "₹4,500"
+        ],
+        "a": "A",
+        "e": "₹9,000 × 1/3 = ₹3,000."
+      },
+      {
+        "q": "At admission, if goodwill already appears in books, it is written off among:",
+        "o": [
+          "All partners including new",
+          "Old partners in old ratio",
+          "New partner only",
+          "None"
+        ],
+        "a": "B",
+        "e": "Old partners in old ratio."
+      },
+      {
+        "q": "At admission, the new partner is entitled to share in:",
+        "o": [
+          "Past profits",
+          "Future profits only",
+          "Past reserves",
+          "Past losses"
+        ],
+        "a": "B",
+        "e": "Future profits only."
+      },
+      {
+        "q": "At admission, the new partner is not entitled to:",
+        "o": [
+          "Future profits",
+          "Past profits and reserves",
+          "Future losses",
+          "None"
+        ],
+        "a": "B",
+        "e": "Past profits and reserves."
+      },
+      {
+        "q": "At admission, a new partner can be admitted with the consent of:",
+        "o": [
+          "All existing partners",
+          "Majority partners",
+          "One partner",
+          "Court"
+        ],
+        "a": "A",
+        "e": "All existing partners."
+      },
+      {
+        "q": "At admission, if the new partner brings capital more than his share of net assets, the excess is:",
+        "o": [
+          "Goodwill",
+          "Capital Reserve",
+          "General Reserve",
+          "P&L A/c"
+        ],
+        "a": "A",
+        "e": "Goodwill."
+      },
+      {
+        "q": "At admission, the sacrificing ratio is used to:",
+        "o": [
+          "Revalue assets",
+          "Distribute reserves",
+          "Compensate sacrificing partners for goodwill",
+          "Pay expenses"
         ],
         "a": "C",
-        "e": "τ = MB sinθ max at 90°."
+        "e": "Compensate for goodwill."
       },
       {
-        "q": "Potential energy of a bar magnet in uniform field is minimum when:",
+        "q": "At admission, if old ratio is 3:2 and new ratio is 2:2:1, A sacrifices:",
         "o": [
-          "M aligned with B",
-          "M opposite to B",
-          "M perpendicular to B",
-          "never"
+          "1/5",
+          "1/10",
+          "1/2",
+          "None"
         ],
         "a": "A",
-        "e": "U = −MB cosθ; min (−MB) at θ = 0°."
+        "e": "3/5 − 2/5 = 1/5."
       },
       {
-        "q": "Work done in rotating a magnet from θ = 0° to θ = 90° is:",
+        "q": "At admission, if old ratio is 3:2 and new ratio is 2:2:1, B sacrifices:",
         "o": [
-          "MB",
-          "2MB",
-          "zero",
-          "MB/2"
-        ],
-        "a": "A",
-        "e": "W = MB(1−cos90°) = MB."
-      },
-      {
-        "q": "Work done in rotating a magnet from θ = 0° to θ = 180° is:",
-        "o": [
-          "MB",
-          "2MB",
-          "zero",
-          "MB/2"
+          "1/5",
+          "0",
+          "1/10",
+          "None"
         ],
         "a": "B",
-        "e": "W = MB(1−cos180°) = 2MB."
+        "e": "2/5 − 2/5 = 0."
       },
       {
-        "q": "Time period of oscillation of a magnet in horizontal field B_H is:",
+        "q": "At admission, if old ratio is 4:3 and new ratio is 3:2:2, A sacrifices:",
         "o": [
-          "2π√(I/MB_H)",
-          "2π√(MB_H/I)",
-          "2π√(I/M)",
-          "2π√(MB_H)"
+          "1/7",
+          "2/7",
+          "3/7",
+          "None"
         ],
         "a": "A",
-        "e": "T = 2π√(I/MB_H)."
+        "e": "4/7 − 3/7 = 1/7."
       },
       {
-        "q": "If moment of inertia of a suspended magnet is doubled keeping other factors same, time period becomes:",
+        "q": "At admission, if old ratio is 4:3 and new ratio is 3:2:2, B sacrifices:",
         "o": [
-          "same",
-          "√2 times",
-          "2 times",
-          "half"
+          "1/7",
+          "2/7",
+          "0",
+          "None"
+        ],
+        "a": "A",
+        "e": "3/7 − 2/7 = 1/7."
+      },
+      {
+        "q": "At admission, if the new partner brings goodwill in cash, the Cash A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "At admission, if the new partner brings capital in cash, the Cash A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "At admission, if the new partner brings capital in cash, his Capital A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
         ],
         "a": "B",
-        "e": "T ∝ √I → T becomes √2 T."
+        "e": "Credited."
       },
       {
-        "q": "If magnetic moment of a magnet is quadrupled, its time period of oscillation:",
+        "q": "At admission, if the old partners' capitals are to be adjusted, the excess is:",
         "o": [
-          "halves",
-          "doubles",
-          "4 times",
-          "same"
+          "Withdrawn or transferred to current A/c",
+          "Ignored",
+          "Debited to P&L",
+          "None"
         ],
         "a": "A",
-        "e": "T ∝ 1/√M → 4× M → T/2."
+        "e": "Withdrawn or transferred to current A/c."
       },
       {
-        "q": "Vibration magnetometer is used to compare:",
+        "q": "At admission, if the old partners' capitals are to be adjusted, the deficiency is:",
         "o": [
-          "magnetic moments of two magnets",
-          "electrical resistances",
-          "capacitances",
-          "masses"
+          "Brought in cash or transferred from current A/c",
+          "Ignored",
+          "Credited to P&L",
+          "None"
         ],
         "a": "A",
-        "e": "Vibration magnetometer compares M of two magnets."
+        "e": "Brought in cash or transferred from current A/c."
       },
       {
-        "q": "Two magnets with moments M₁ and M₂ have same moment of inertia and same field B_H. Ratio of time periods T₁/T₂:",
+        "q": "At admission, the new partner's share of goodwill is calculated as:",
         "o": [
-          "√(M₁/M₂)",
-          "√(M₂/M₁)",
-          "M₁/M₂",
-          "M₂/M₁"
+          "Total goodwill × new share",
+          "Total goodwill ÷ new share",
+          "Total goodwill + new share",
+          "None"
+        ],
+        "a": "A",
+        "e": "Total goodwill × share."
+      },
+      {
+        "q": "If a new partner brings ₹18,000 as goodwill for 1/3rd share, total goodwill is:",
+        "o": [
+          "₹54,000",
+          "₹18,000",
+          "₹36,000",
+          "₹72,000"
+        ],
+        "a": "A",
+        "e": "₹18,000 × 3 = ₹54,000."
+      },
+      {
+        "q": "If total goodwill is ₹90,000 and new partner's share is 1/3rd, his goodwill is:",
+        "o": [
+          "₹30,000",
+          "₹90,000",
+          "₹45,000",
+          "₹60,000"
+        ],
+        "a": "A",
+        "e": "₹90,000 × 1/3 = ₹30,000."
+      },
+      {
+        "q": "At admission, if new partner's capital is ₹50,000 and his share of net assets is ₹40,000, the excess ₹10,000 is:",
+        "o": [
+          "Goodwill",
+          "Capital Reserve",
+          "General Reserve",
+          "P&L A/c"
+        ],
+        "a": "A",
+        "e": "Goodwill."
+      },
+      {
+        "q": "At admission, if new partner's capital is ₹40,000 and his share of net assets is ₹50,000, the deficiency ₹10,000 is:",
+        "o": [
+          "Goodwill",
+          "Capital Reserve",
+          "General Reserve",
+          "P&L A/c"
         ],
         "a": "B",
-        "e": "T ∝ 1/√M → T₁/T₂ = √(M₂/M₁)."
+        "e": "Capital Reserve."
       },
       {
-        "q": "Tangent law relates B (external field) and B_H as:",
+        "q": "At admission, the revaluation of assets and liabilities is done as per:",
         "o": [
-          "B = B_H tanθ",
-          "B = B_H cosθ",
-          "B = B_H sinθ",
-          "B = B_H cotθ"
+          "Partnership deed",
+          "Companies Act",
+          "Court order",
+          "None"
         ],
         "a": "A",
-        "e": "Tangent law: B = B_H tanθ."
+        "e": "Partnership deed."
       },
       {
-        "q": "Magnetic potential due to a magnetic pole of strength m at distance r is:",
+        "q": "At admission, if the new partner brings goodwill in kind, it is recorded at:",
         "o": [
-          "μ₀m/(4πr)",
-          "μ₀m/(4πr²)",
-          "μ₀m/(4πr³)",
-          "zero"
+          "Market value",
+          "Book value",
+          "Face value",
+          "None"
         ],
         "a": "A",
-        "e": "V_m = μ₀m/(4πr)."
+        "e": "Market value."
       },
       {
-        "q": "Magnetic potential due to a dipole at point on equatorial line is:",
+        "q": "At admission, if the new partner is admitted for 1/4th share, the old partners' combined share becomes:",
         "o": [
-          "zero",
-          "μ₀M/(4πr²)",
-          "μ₀M/(4πr³)",
-          "2μ₀M/(4πr²)"
-        ],
-        "a": "A",
-        "e": "Equatorial magnetic potential is zero."
-      },
-      {
-        "q": "Magnetic potential on the axis of a short dipole is:",
-        "o": [
-          "μ₀M/(4πr²)",
-          "μ₀M/(4πr³)",
-          "2μ₀M/(4πr²)",
-          "zero"
-        ],
-        "a": "A",
-        "e": "V_axial = μ₀M/(4πr²)."
-      },
-      {
-        "q": "Neutral point is a point where:",
-        "o": [
-          "magnet's field adds to earth's B_H",
-          "magnet's field cancels earth's B_H",
-          "field is maximum",
-          "field is zero due to magnet only"
+          "1/4",
+          "3/4",
+          "1/2",
+          "None"
         ],
         "a": "B",
-        "e": "At neutral point, magnet's field exactly cancels B_H."
+        "e": "3/4."
       },
       {
-        "q": "Number of neutral points on equatorial line of a bar magnet placed with N pointing North:",
+        "q": "At admission, if the new partner is admitted for 1/5th share, the old partners' combined share becomes:",
         "o": [
-          "zero",
-          "one",
-          "two",
-          "infinite"
-        ],
-        "a": "C",
-        "e": "Two neutral points, symmetrically on either side of magnet."
-      },
-      {
-        "q": "A magnet is placed with its N-pole pointing geographic North. Neutral points lie:",
-        "o": [
-          "on axial line",
-          "on equatorial line",
-          "at both poles",
-          "inside magnet"
+          "1/5",
+          "4/5",
+          "3/5",
+          "None"
         ],
         "a": "B",
-        "e": "Neutral points on equatorial line when N → North."
+        "e": "4/5."
       },
       {
-        "q": "A magnet is placed with its N-pole pointing geographic South. Neutral points lie:",
+        "q": "At admission, if the new partner is admitted for 1/3rd share, the old partners' combined share becomes:",
         "o": [
-          "on equatorial line",
-          "on axial line",
-          "at poles",
-          "inside magnet"
+          "1/3",
+          "2/3",
+          "1/2",
+          "None"
         ],
         "a": "B",
-        "e": "Neutral points on axial line (N→South, so axial)."
+        "e": "2/3."
       },
       {
-        "q": "Magnetic length is the distance between:",
+        "q": "Admission par new partner ka share kaise decide hota hai?",
         "o": [
-          "two geometric ends",
-          "the two effective poles",
-          "centre and pole",
-          "two neutral points"
-        ],
-        "a": "B",
-        "e": "Magnetic length = distance between effective poles."
-      },
-      {
-        "q": "Gauss A position corresponds to:",
-        "o": [
-          "broadside-on position",
-          "end-on position",
-          "centre of magnet",
-          "neutral point"
-        ],
-        "a": "B",
-        "e": "Gauss A position = end-on (axial) position."
-      },
-      {
-        "q": "Gauss B position corresponds to:",
-        "o": [
-          "end-on position",
-          "broadside-on (equatorial) position",
-          "pole",
-          "neutral point"
-        ],
-        "a": "B",
-        "e": "Gauss B position = broadside-on (equatorial)."
-      },
-      {
-        "q": "At end-on position, magnet field is:",
-        "o": [
-          "along M",
-          "opposite to M",
-          "perpendicular to M",
-          "zero"
+          "Agreement se",
+          "Old ratio se",
+          "Capital ratio se",
+          "None"
         ],
         "a": "A",
-        "e": "End-on (axial): B along magnetic moment."
+        "e": "Agreement se."
       },
       {
-        "q": "At broadside-on position, magnet field is:",
+        "q": "Admission par revaluation kis liye karte hain?",
         "o": [
-          "along M",
-          "opposite to M",
-          "perpendicular to M",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Broadside-on (equatorial): B opposite to M."
-      },
-      {
-        "q": "A bar magnet is placed inside a uniform magnetic field. Net force on it is:",
-        "o": [
-          "zero",
-          "MB",
-          "2MB",
-          "qE"
+          "Net worth pata karne",
+          "Profit badhane",
+          "Tax ke liye",
+          "None"
         ],
         "a": "A",
-        "e": "Uniform field → net force zero, torque τ=MB sinθ."
-      },
-      {
-        "q": "A bar magnet placed in a non-uniform magnetic field experiences:",
-        "o": [
-          "only torque",
-          "net force and torque",
-          "neither",
-          "only force"
-        ],
-        "a": "B",
-        "e": "Non-uniform field → unequal forces → net force + torque."
-      },
-      {
-        "q": "A magnet of moment M is broken into two equal halves along its axis. The moments of parts are:",
-        "o": [
-          "M, M",
-          "M/2, M/2",
-          "2M, 2M",
-          "0, 0"
-        ],
-        "a": "B",
-        "e": "Parallel cut → each piece has M/2."
-      },
-      {
-        "q": "A bar magnet has length 10 cm and pole strength 20 A·m. Its magnetic moment is:",
-        "o": [
-          "2 A·m²",
-          "20 A·m²",
-          "200 A·m²",
-          "0.2 A·m²"
-        ],
-        "a": "A",
-        "e": "M = m × 2l ≈ 20 × 0.1 = 2 A·m²."
-      },
-      {
-        "q": "Earth's magnetic field at surface is of order:",
-        "o": [
-          "10⁻⁵ T",
-          "10⁻¹⁰ T",
-          "1 T",
-          "10² T"
-        ],
-        "a": "A",
-        "e": "Earth's field ≈ 10⁻⁵ T (0.5 gauss)."
-      },
-      {
-        "q": "Angle between geographic meridian and magnetic meridian is called:",
-        "o": [
-          "dip",
-          "declination",
-          "horizontal component",
-          "inclination"
-        ],
-        "a": "B",
-        "e": "Declination (angle between the two meridians)."
-      },
-      {
-        "q": "Angle made by earth's total magnetic field with horizontal is:",
-        "o": [
-          "declination",
-          "angle of dip",
-          "azimuth",
-          "magnetic moment"
-        ],
-        "a": "B",
-        "e": "Angle of dip (inclination)."
-      },
-      {
-        "q": "At magnetic equator, angle of dip is:",
-        "o": [
-          "0°",
-          "45°",
-          "90°",
-          "180°"
-        ],
-        "a": "A",
-        "e": "At magnetic equator, B is horizontal → δ = 0°."
-      },
-      {
-        "q": "At magnetic poles, angle of dip is:",
-        "o": [
-          "0°",
-          "45°",
-          "90°",
-          "180°"
-        ],
-        "a": "C",
-        "e": "At poles, B is vertical → δ = 90°."
-      },
-      {
-        "q": "Relation between B, B_H and dip δ is:",
-        "o": [
-          "B_H = B cosδ",
-          "B_H = B sinδ",
-          "B_H = B tanδ",
-          "B_H = B/cosδ"
-        ],
-        "a": "A",
-        "e": "B_H = B cosδ."
-      },
-      {
-        "q": "Relation between B, B_V and dip δ is:",
-        "o": [
-          "B_V = B cosδ",
-          "B_V = B sinδ",
-          "B_V = B tanδ",
-          "B_V = B/cosδ"
-        ],
-        "a": "B",
-        "e": "B_V = B sinδ."
-      },
-      {
-        "q": "Relation between B, B_H and B_V is:",
-        "o": [
-          "B² = B_H² + B_V²",
-          "B = B_H + B_V",
-          "B² = B_H² − B_V²",
-          "B = B_H − B_V"
-        ],
-        "a": "A",
-        "e": "B² = B_H² + B_V²."
-      },
-      {
-        "q": "If B_H = B_V at a place, angle of dip there is:",
-        "o": [
-          "0°",
-          "30°",
-          "45°",
-          "90°"
-        ],
-        "a": "C",
-        "e": "tanδ = B_V/B_H = 1 → δ = 45°."
-      },
-      {
-        "q": "At a place where dip is 60° and B_H is 3 × 10⁻⁵ T, total field B is:",
-        "o": [
-          "3 × 10⁻⁵ T",
-          "6 × 10⁻⁵ T",
-          "3√2 × 10⁻⁵ T",
-          "2 × 10⁻⁵ T"
-        ],
-        "a": "B",
-        "e": "B = B_H/cos60° = 3×10⁻⁵/0.5 = 6×10⁻⁵ T."
-      },
-      {
-        "q": "At a place, B_H = 0.4 G, B_V = 0.3 G. Total field B is:",
-        "o": [
-          "0.5 G",
-          "0.7 G",
-          "0.1 G",
-          "0.25 G"
-        ],
-        "a": "A",
-        "e": "B = √(0.4² + 0.3²) = 0.5 G."
-      },
-      {
-        "q": "Earth's horizontal component is zero at:",
-        "o": [
-          "equator",
-          "magnetic poles",
-          "mid-latitude",
-          "tropics"
-        ],
-        "a": "B",
-        "e": "At poles, field is vertical → B_H = 0."
-      },
-      {
-        "q": "Earth's vertical component is zero at:",
-        "o": [
-          "magnetic poles",
-          "magnetic equator",
-          "mid-latitude",
-          "north pole"
-        ],
-        "a": "B",
-        "e": "At magnetic equator, field is horizontal → B_V = 0."
-      },
-      {
-        "q": "The elements of earth's magnetism are:",
-        "o": [
-          "declination, dip, B_H",
-          "B_H, B_V, B",
-          "B, M, τ",
-          "only dip"
-        ],
-        "a": "A",
-        "e": "Three elements: declination, dip, horizontal component."
-      },
-      {
-        "q": "Magnetic susceptibility χ is defined as:",
-        "o": [
-          "M/H",
-          "H/M",
-          "μ/H",
-          "H/μ"
-        ],
-        "a": "A",
-        "e": "χ = M/H (intensity of magnetisation / magnetising field)."
-      },
-      {
-        "q": "SI unit of magnetic susceptibility is:",
-        "o": [
-          "no unit (dimensionless)",
-          "A/m",
-          "T",
-          "H"
-        ],
-        "a": "A",
-        "e": "χ is dimensionless."
-      },
-      {
-        "q": "Susceptibility of a diamagnetic material is:",
-        "o": [
-          "small negative",
-          "small positive",
-          "large positive",
-          "infinite"
-        ],
-        "a": "A",
-        "e": "Diamagnetic: χ small negative."
-      },
-      {
-        "q": "Susceptibility of a paramagnetic material is:",
-        "o": [
-          "small negative",
-          "small positive",
-          "large positive",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Paramagnetic: χ small positive."
-      },
-      {
-        "q": "Susceptibility of a ferromagnetic material is:",
-        "o": [
-          "small negative",
-          "small positive",
-          "large positive",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Ferromagnetic: χ large positive."
-      },
-      {
-        "q": "Relative permeability of diamagnetic material is:",
-        "o": [
-          "slightly less than 1",
-          "slightly more than 1",
-          "very large",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Diamagnetic: μr slightly < 1."
-      },
-      {
-        "q": "Relative permeability of paramagnetic material is:",
-        "o": [
-          "slightly less than 1",
-          "slightly more than 1",
-          "very large",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Paramagnetic: μr slightly > 1."
-      },
-      {
-        "q": "Relative permeability of ferromagnetic material is:",
-        "o": [
-          "slightly less than 1",
-          "slightly more than 1",
-          "very large (>>1)",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Ferromagnetic: μr >> 1."
-      },
-      {
-        "q": "Diamagnetic substances are:",
-        "o": [
-          "weakly attracted by magnet",
-          "weakly repelled by magnet",
-          "strongly attracted",
-          "strongly repelled"
-        ],
-        "a": "B",
-        "e": "Diamagnetic → weakly repelled."
-      },
-      {
-        "q": "Paramagnetic substances are:",
-        "o": [
-          "weakly repelled",
-          "weakly attracted",
-          "strongly attracted",
-          "neutral"
-        ],
-        "a": "B",
-        "e": "Paramagnetic → weakly attracted."
-      },
-      {
-        "q": "Ferromagnetic substances are:",
-        "o": [
-          "weakly repelled",
-          "weakly attracted",
-          "strongly attracted",
-          "neutral"
-        ],
-        "a": "C",
-        "e": "Ferromagnetic → strongly attracted."
-      },
-      {
-        "q": "Which of the following is diamagnetic?",
-        "o": [
-          "Water",
-          "Aluminium",
-          "Iron",
-          "Nickel"
-        ],
-        "a": "A",
-        "e": "Water is diamagnetic."
-      },
-      {
-        "q": "Which of the following is paramagnetic?",
-        "o": [
-          "Copper",
-          "Aluminium",
-          "Iron",
-          "Nickel"
-        ],
-        "a": "B",
-        "e": "Aluminium is paramagnetic."
-      },
-      {
-        "q": "Which of the following is ferromagnetic?",
-        "o": [
-          "Copper",
-          "Water",
-          "Cobalt",
-          "Bismuth"
-        ],
-        "a": "C",
-        "e": "Cobalt is ferromagnetic."
-      },
-      {
-        "q": "Magnetic susceptibility of a diamagnetic material does not depend on:",
-        "o": [
-          "temperature",
-          "field strength",
-          "field direction",
-          "shape"
-        ],
-        "a": "A",
-        "e": "χ_dia is almost temperature-independent."
-      },
-      {
-        "q": "Curie's law for paramagnetic material states χ ∝",
-        "o": [
-          "T",
-          "1/T",
-          "T²",
-          "1/T²"
-        ],
-        "a": "B",
-        "e": "χ = C/T (Curie's law)."
-      },
-      {
-        "q": "Curie temperature is the temperature above which:",
-        "o": [
-          "ferromagnetic becomes paramagnetic",
-          "paramagnetic becomes diamagnetic",
-          "diamagnetic becomes paramagnetic",
-          "substance becomes superconductor"
-        ],
-        "a": "A",
-        "e": "Above Curie temp, ferromagnetic → paramagnetic."
-      },
-      {
-        "q": "At Curie temperature, susceptibility of a ferromagnetic material:",
-        "o": [
-          "becomes infinite",
-          "drops sharply",
-          "remains constant",
-          "is zero"
-        ],
-        "a": "B",
-        "e": "At Curie point, ferromagnetism disappears; χ drops sharply."
-      },
-      {
-        "q": "Hysteresis loop area represents:",
-        "o": [
-          "energy lost per cycle per unit volume",
-          "magnetic moment",
-          "resistivity",
-          "susceptibility"
-        ],
-        "a": "A",
-        "e": "Area of hysteresis loop = energy dissipated per cycle per unit volume."
-      },
-      {
-        "q": "Retentivity of a material is indicated by:",
-        "o": [
-          "residual magnetism when H = 0",
-          "maximum H",
-          "slope of loop",
-          "area of loop"
-        ],
-        "a": "A",
-        "e": "Retentivity = residual magnetisation when external field is removed."
-      },
-      {
-        "q": "Coercivity of a material is:",
-        "o": [
-          "residual magnetism",
-          "reverse field needed to demagnetise",
-          "slope of loop",
-          "area of loop"
-        ],
-        "a": "B",
-        "e": "Coercivity = reverse H to reduce M to zero."
-      },
-      {
-        "q": "For permanent magnets, we want:",
-        "o": [
-          "high retentivity and high coercivity",
-          "low retentivity and low coercivity",
-          "high retentivity, low coercivity",
-          "low retentivity, high coercivity"
-        ],
-        "a": "A",
-        "e": "Permanent magnet: high retentivity + high coercivity."
-      },
-      {
-        "q": "For electromagnets (soft iron cores), we want:",
-        "o": [
-          "high retentivity, high coercivity",
-          "low retentivity, low coercivity",
-          "high retentivity, low coercivity",
-          "low retentivity, high coercivity"
-        ],
-        "a": "B",
-        "e": "Soft iron: low retentivity, low coercivity."
-      },
-      {
-        "q": "Which material is best for electromagnet cores?",
-        "o": [
-          "Steel",
-          "Soft iron",
-          "Alnico",
-          "Cobalt"
-        ],
-        "a": "B",
-        "e": "Soft iron: low coercivity → easy magnetisation."
-      },
-      {
-        "q": "Which material is best for permanent magnets?",
-        "o": [
-          "Soft iron",
-          "Steel or Alnico",
-          "Pure iron",
-          "Nickel only"
-        ],
-        "a": "B",
-        "e": "Steel/Alnico: high coercivity and retentivity."
-      },
-      {
-        "q": "Magnetic domains exist in:",
-        "o": [
-          "diamagnetic materials",
-          "paramagnetic materials",
-          "ferromagnetic materials",
-          "all materials"
-        ],
-        "a": "C",
-        "e": "Ferromagnetic materials have domains."
-      },
-      {
-        "q": "In an unmagnetised ferromagnetic material, domains are:",
-        "o": [
-          "all aligned",
-          "randomly oriented",
-          "opposite",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Randomly oriented → net magnetisation zero."
-      },
-      {
-        "q": "When a ferromagnetic material is magnetised, domains:",
-        "o": [
-          "align in direction of external field",
-          "randomise",
-          "disappear",
-          "reverse permanently"
-        ],
-        "a": "A",
-        "e": "Domains align with applied field → net magnetisation."
-      },
-      {
-        "q": "On heating a ferromagnetic material above its Curie point, domains:",
-        "o": [
-          "grow larger",
-          "break up and material becomes paramagnetic",
-          "align strongly",
-          "reverse"
-        ],
-        "a": "B",
-        "e": "Thermal agitation breaks domain order → paramagnetic."
-      },
-      {
-        "q": "Magnetic moment of a magnet is M. If it is bent into a semicircle, its new moment:",
-        "o": [
-          "M",
-          "2M/π",
-          "πM",
-          "M/2"
-        ],
-        "a": "B",
-        "e": "Effective chord length 2R; new M = 2M/π."
-      },
-      {
-        "q": "If a magnet is bent into a full circle, its magnetic moment is:",
-        "o": [
-          "M",
-          "M/2",
-          "2M",
-          "zero"
-        ],
-        "a": "D",
-        "e": "Complete circle → poles coincide → M = 0."
-      },
-      {
-        "q": "Magnetic field due to a solenoid is similar to that of:",
-        "o": [
-          "a bar magnet",
-          "a point charge",
-          "an electric dipole",
-          "a straight wire"
-        ],
-        "a": "A",
-        "e": "Solenoid field resembles bar magnet field."
-      },
-      {
-        "q": "The N-pole of a freely suspended bar magnet points towards:",
-        "o": [
-          "geographic North",
-          "geographic South",
-          "east",
-          "west"
-        ],
-        "a": "A",
-        "e": "Earth's geographic north behaves like magnetic south pole; magnet's N points geographic north."
-      },
-      {
-        "q": "The S-pole of a magnet placed on earth's surface points towards:",
-        "o": [
-          "geographic North",
-          "geographic South",
-          "east",
-          "west"
-        ],
-        "a": "B",
-        "e": "S-pole points geographic south."
-      },
-      {
-        "q": "Earth's geographic North pole behaves like a:",
-        "o": [
-          "magnetic north pole",
-          "magnetic south pole",
-          "magnetic monopole",
-          "non-magnetic region"
-        ],
-        "a": "B",
-        "e": "Geographic north acts as magnetic south pole."
-      },
-      {
-        "q": "A magnet of moment M is placed in field B at angle θ = 60° from B. Torque is:",
-        "o": [
-          "MB/2",
-          "MB√3/2",
-          "MB",
-          "zero"
-        ],
-        "a": "B",
-        "e": "τ = MB sin60° = MB√3/2."
-      },
-      {
-        "q": "A magnet of moment 2 A·m² is placed in field 5 T at 30°. Torque:",
-        "o": [
-          "5 N·m",
-          "10 N·m",
-          "2 N·m",
-          "20 N·m"
-        ],
-        "a": "A",
-        "e": "τ = MB sin30° = 2×5×0.5 = 5 N·m."
-      },
-      {
-        "q": "Two magnets of moments M and 2M are placed end-to-end along the same axis. Resultant moment:",
-        "o": [
-          "M",
-          "2M",
-          "3M",
-          "M/3"
-        ],
-        "a": "C",
-        "e": "End-to-end → moments add → 3M."
-      },
-      {
-        "q": "Two magnets of moments M and 2M placed antiparallel along same axis. Resultant moment:",
-        "o": [
-          "M",
-          "2M",
-          "3M",
-          "M/3"
-        ],
-        "a": "A",
-        "e": "Antiparallel → difference → M."
-      },
-      {
-        "q": "Magnetic moment of a uniformly magnetised cylinder is:",
-        "o": [
-          "magnetisation × volume",
-          "magnetisation/volume",
-          "magnetisation × area",
-          "magnetisation × length"
-        ],
-        "a": "A",
-        "e": "M = intensity × volume."
-      },
-      {
-        "q": "Intensity of magnetisation is defined as:",
-        "o": [
-          "magnetic moment per unit volume",
-          "magnetic moment per unit area",
-          "pole strength per unit length",
-          "field per unit charge"
-        ],
-        "a": "A",
-        "e": "M_intensity = M/V → A/m."
-      },
-      {
-        "q": "Unit of intensity of magnetisation is:",
-        "o": [
-          "A/m",
-          "A·m",
-          "A·m²",
-          "T"
-        ],
-        "a": "A",
-        "e": "Intensity of magnetisation → A/m."
-      },
-      {
-        "q": "Magnetic flux density B is related to H and M (intensity) by:",
-        "o": [
-          "B = μ₀(H + M)",
-          "B = μ₀H",
-          "B = μ₀M",
-          "B = H/μ₀"
-        ],
-        "a": "A",
-        "e": "B = μ₀(H + M)."
-      },
-      {
-        "q": "Relation between μ, μ₀ and χ is:",
-        "o": [
-          "μ = μ₀(1 + χ)",
-          "μ = μ₀(1 − χ)",
-          "μ = μ₀ + χ",
-          "μ = μ₀/χ"
-        ],
-        "a": "A",
-        "e": "μ = μ₀(1 + χ) = μr μ₀."
-      },
-      {
-        "q": "χ = −0.0001. Material is:",
-        "o": [
-          "paramagnetic",
-          "diamagnetic",
-          "ferromagnetic",
-          "non-magnetic"
-        ],
-        "a": "B",
-        "e": "Small negative χ → diamagnetic."
-      },
-      {
-        "q": "Magnetic moment M, pole strength m. Magnetic length 2l =",
-        "o": [
-          "M/m",
-          "m/M",
-          "Mm",
-          "M−m"
-        ],
-        "a": "A",
-        "e": "2l = M/m."
+        "e": "Net worth pata karne."
       }
     ]
   },
   "ch6": {
-    "title": "Ch 6 – Electromagnetic Induction",
+    "title": "Ch 6 – Reconstitution of Partnership: Retirement of a Partner",
     "questions": [
       {
-        "q": "Faraday's law of electromagnetic induction states that induced emf equals:",
+        "q": "When a partner retires, the firm's business:",
         "o": [
-          "dΦ/dt",
-          "−dΦ/dt",
-          "−N dΦ/dt",
-          "NΦ/t"
+          "Comes to an end",
+          "Continues with remaining partners",
+          "Is sold",
+          "Is dissolved"
         ],
-        "a": "C",
-        "e": "e = −N dΦ/dt (for N-turn coil)."
+        "a": "B",
+        "e": "Continues."
       },
       {
-        "q": "A straight conductor of length l moves with velocity v perpendicular to magnetic field B. Induced emf is:",
+        "q": "On retirement of a partner, the old partnership:",
         "o": [
-          "Blv",
-          "Blv sinθ",
-          "Blv cosθ",
-          "Blv²"
+          "Is dissolved",
+          "Is reconstituted",
+          "Continues unchanged",
+          "Is sold"
+        ],
+        "a": "B",
+        "e": "Reconstituted."
+      },
+      {
+        "q": "Gaining ratio is calculated at the time of retirement because:",
+        "o": [
+          "Remaining partners gain the retiring partner's share",
+          "Retiring partner gains",
+          "Firm gains",
+          "None"
         ],
         "a": "A",
-        "e": "e = Blv (when l, v, B mutually perpendicular)."
+        "e": "Remaining partners gain."
       },
       {
-        "q": "A rod of length l rotates about one end with angular velocity ω in a perpendicular field B. EMF induced between ends is:",
+        "q": "If A, B, C share 3:2:1 and C retires, gaining ratio of A and B is:",
         "o": [
-          "Blω",
-          "½Bl²ω",
-          "Bl²ω",
-          "¼Bl²ω"
-        ],
-        "a": "B",
-        "e": "e = ½Bl²ω."
-      },
-      {
-        "q": "A rod of length l rotates about its centre in perpendicular field B. EMF between ends is:",
-        "o": [
-          "Bl²ω",
-          "½Bl²ω",
-          "zero",
-          "2Bl²ω"
-        ],
-        "a": "C",
-        "e": "Both halves give equal & opposite emf → net zero between ends."
-      },
-      {
-        "q": "A coil of N turns, area A rotates with angular velocity ω in uniform field B. Peak emf is:",
-        "o": [
-          "NBAω",
-          "NBA",
-          "NBA/ω",
-          "N²BAω"
+          "3:2",
+          "2:3",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "e_max = NBAω."
+        "e": "3:2."
       },
       {
-        "q": "EMF induced in a rotating coil (N, A, B, ω) is given by:",
+        "q": "If A, B, C share 4:3:2 and B retires, gaining ratio of A and C is:",
         "o": [
-          "NBAω sinωt",
-          "NBAω cosωt",
-          "NBAω² sinωt",
-          "NBA/t"
+          "4:2",
+          "2:4",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "e = NBAω sinωt (sinusoidal)."
+        "e": "4:2."
       },
       {
-        "q": "Direction of induced current in a generator is given by:",
+        "q": "If A, B, C share 5:3:2 and B retires, gaining ratio of A and C is:",
         "o": [
-          "Fleming's right hand rule",
-          "Fleming's left hand rule",
-          "Lenz's law",
-          "Ohm's law"
+          "5:2",
+          "2:5",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "Fleming's right hand rule for generators."
+        "e": "5:2."
       },
       {
-        "q": "Induced charge in a circuit due to change in flux ΔΦ is:",
+        "q": "At retirement, the retiring partner's share of goodwill is compensated by:",
         "o": [
-          "ΔΦ·R",
-          "ΔΦ/R",
-          "ΔΦ·R²",
-          "R/ΔΦ"
-        ],
-        "a": "B",
-        "e": "q = ΔΦ/R (depends only on flux change, not rate)."
-      },
-      {
-        "q": "Induced charge in a coil depends on:",
-        "o": [
-          "rate of change of flux",
-          "time taken",
-          "change in flux and resistance",
-          "only resistance"
-        ],
-        "a": "C",
-        "e": "q = ΔΦ/R; independent of time taken."
-      },
-      {
-        "q": "A magnet is dropped through a vertical copper tube. Its acceleration is:",
-        "o": [
-          "g",
-          "greater than g",
-          "less than g",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Eddy currents oppose motion (Lenz's law) → acceleration < g."
-      },
-      {
-        "q": "A coil with N turns, area A is placed in a field B changing at rate dB/dt. EMF induced is:",
-        "o": [
-          "NA dB/dt",
-          "−NA dB/dt",
-          "−N dB/dt",
-          "−NA B/t"
-        ],
-        "a": "B",
-        "e": "e = −NA dB/dt (negative by Lenz's law)."
-      },
-      {
-        "q": "If the flux through a coil is constant, the induced emf is:",
-        "o": [
-          "infinite",
-          "zero",
-          "maximum",
-          "constant nonzero"
-        ],
-        "a": "B",
-        "e": "e = −dΦ/dt = 0 when Φ is constant."
-      },
-      {
-        "q": "In a conductor moving through magnetic field, the free electrons experience:",
-        "o": [
-          "gravitational force",
-          "Lorentz force",
-          "magnetic monopole force",
-          "no force"
-        ],
-        "a": "B",
-        "e": "Lorentz force causes charge separation → motional emf."
-      },
-      {
-        "q": "A copper ring is dropped over a magnet with N-pole up. The ring:",
-        "o": [
-          "is attracted",
-          "is repelled",
-          "is unaffected",
-          "rotates"
-        ],
-        "a": "B",
-        "e": "Lenz's law → induced current opposes approach → repels."
-      },
-      {
-        "q": "Two coils close together have mutual inductance M. Changing current in one induces:",
-        "o": [
-          "current only",
-          "emf only",
-          "both emf and current",
-          "nothing"
-        ],
-        "a": "C",
-        "e": "EMF in second coil drives current if circuit closed."
-      },
-      {
-        "q": "SI unit of mutual inductance is:",
-        "o": [
-          "ohm",
-          "henry",
-          "farad",
-          "weber"
-        ],
-        "a": "B",
-        "e": "Mutual inductance → henry (H)."
-      },
-      {
-        "q": "Mutual inductance between two coils depends on:",
-        "o": [
-          "geometry, orientation and medium",
-          "only resistance",
-          "only time",
-          "only EMF"
+          "Remaining partners in gaining ratio",
+          "New partner",
+          "All partners in old ratio",
+          "None"
         ],
         "a": "A",
-        "e": "Depends on relative position, turns, area, medium."
+        "e": "Remaining partners in gaining ratio."
       },
       {
-        "q": "Two long coaxial solenoids of length l, area A, N₁ and N₂ turns. Mutual inductance is:",
+        "q": "At retirement, the retiring partner's capital balance is transferred to:",
         "o": [
-          "μ₀N₁N₂A/l",
-          "μ₀N₁N₂/(Al)",
-          "μ₀N₁N₂l/A",
-          "μ₀N₁N₂A l"
+          "His Loan A/c",
+          "New partner's capital A/c",
+          "Revaluation A/c",
+          "Goodwill A/c"
         ],
         "a": "A",
-        "e": "M = μ₀N₁N₂A/l."
+        "e": "His Loan A/c (if not paid immediately)."
       },
       {
-        "q": "Self-inductance of a long solenoid (N turns, length l, area A) is:",
+        "q": "At retirement, Revaluation Account is prepared to:",
         "o": [
-          "μ₀N²A/l",
-          "μ₀NA/l",
-          "μ₀N²/(Al)",
-          "μ₀N²Al"
+          "Find current values of assets & liabilities",
+          "Find goodwill",
+          "Find profit",
+          "None"
         ],
         "a": "A",
-        "e": "L = μ₀N²A/l = μ₀n²Al."
+        "e": "Find current values."
       },
       {
-        "q": "If number of turns of a solenoid is doubled (length same), its self-inductance becomes:",
+        "q": "At retirement, loss on revaluation is debited to:",
         "o": [
-          "same",
-          "2 times",
-          "4 times",
-          "half"
-        ],
-        "a": "C",
-        "e": "L ∝ N² → doubled → 4L."
-      },
-      {
-        "q": "If length of a solenoid is doubled keeping N same, its self-inductance becomes:",
-        "o": [
-          "same",
-          "half",
-          "double",
-          "four times"
-        ],
-        "a": "B",
-        "e": "L ∝ 1/l → halved."
-      },
-      {
-        "q": "If a soft iron core (μr >> 1) is inserted in a solenoid, its inductance:",
-        "o": [
-          "decreases",
-          "increases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "B",
-        "e": "L ∝ μ → multiplied by μr."
-      },
-      {
-        "q": "Energy stored in an inductor L carrying current I is:",
-        "o": [
-          "LI",
-          "½LI²",
-          "LI²",
-          "2LI²"
-        ],
-        "a": "B",
-        "e": "U = ½LI²."
-      },
-      {
-        "q": "Energy density of magnetic field B is:",
-        "o": [
-          "B²/2μ₀",
-          "B/2μ₀",
-          "2μ₀/B²",
-          "μ₀B²/2"
+          "All partners in old ratio",
+          "Only retiring partner",
+          "Only remaining partners",
+          "None"
         ],
         "a": "A",
-        "e": "u = B²/(2μ₀)."
+        "e": "All partners in old ratio."
       },
       {
-        "q": "Energy stored in a 2 H inductor carrying 3 A current is:",
+        "q": "At retirement, accumulated losses are borne in:",
         "o": [
-          "3 J",
-          "6 J",
-          "9 J",
-          "18 J"
+          "New ratio",
+          "Old ratio",
+          "Gaining ratio",
+          "None"
         ],
-        "a": "C",
-        "e": "U = ½ × 2 × 3² = 9 J."
+        "a": "B",
+        "e": "Old ratio."
       },
       {
-        "q": "Energy stored in a 1 H inductor carrying 1 A is:",
+        "q": "At retirement, the retiring partner's share of profit up to date of retirement is credited to:",
         "o": [
-          "0.5 J",
-          "1 J",
-          "2 J",
-          "0.25 J"
+          "His capital A/c",
+          "Current A/c",
+          "Loan A/c",
+          "None"
         ],
         "a": "A",
-        "e": "U = ½ × 1 × 1 = 0.5 J."
+        "e": "His capital A/c."
       },
       {
-        "q": "If current in an inductor is doubled, energy stored becomes:",
+        "q": "Interest on retiring partner's loan is paid at:",
         "o": [
-          "2 times",
-          "4 times",
-          "same",
-          "half"
-        ],
-        "a": "B",
-        "e": "U ∝ I² → 4U."
-      },
-      {
-        "q": "Self-induced emf in an inductor L when current changes at rate dI/dt is:",
-        "o": [
-          "L dI/dt",
-          "−L dI/dt",
-          "L/(dI/dt)",
-          "L² dI/dt"
-        ],
-        "a": "B",
-        "e": "e = −L dI/dt."
-      },
-      {
-        "q": "An inductor of 2 H has current changing at 3 A/s. Induced emf:",
-        "o": [
-          "6 V",
-          "1.5 V",
-          "0.67 V",
-          "12 V"
+          "6% p.a.",
+          "8% p.a.",
+          "Not paid",
+          "None"
         ],
         "a": "A",
-        "e": "|e| = L dI/dt = 6 V."
+        "e": "6% p.a."
       },
       {
-        "q": "In a steady DC circuit, an inductor behaves as:",
+        "q": "At retirement, the retiring partner is entitled to:",
         "o": [
-          "open circuit",
-          "short (wire)",
-          "resistor",
-          "capacitor"
+          "Share of goodwill",
+          "Share of revaluation",
+          "Share of reserves",
+          "All of these"
         ],
-        "a": "B",
-        "e": "For constant current, dI/dt = 0 → e = 0 → behaves as wire."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "If current in an inductive circuit is abruptly stopped, we get:",
+        "q": "At retirement, the retiring partner's loan is shown in:",
         "o": [
-          "no effect",
-          "a large induced emf (spark)",
-          "zero emf",
-          "only heat"
-        ],
-        "a": "B",
-        "e": "Large dI/dt → large e = −L dI/dt → spark."
-      },
-      {
-        "q": "Time constant of an L-R circuit is:",
-        "o": [
-          "L/R",
-          "R/L",
-          "LR",
-          "L·R²"
+          "Balance Sheet (liability)",
+          "Asset",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "τ = L/R."
+        "e": "Balance Sheet liability."
       },
       {
-        "q": "Growth of current in an L-R circuit is given by:",
+        "q": "At retirement, if a partner's capital A/c shows debit balance, it is:",
         "o": [
-          "I = (E/R)(1 − e^(−Rt/L))",
-          "I = (E/R)e^(−Rt/L)",
-          "I = Ee^(−Rt/L)",
-          "I = ER(1 − e^(−t/L))"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
         ],
         "a": "A",
-        "e": "I = (E/R)(1 − e^(−Rt/L))."
+        "e": "Asset."
       },
       {
-        "q": "Decay of current in an L-R circuit is given by:",
+        "q": "At retirement, if a partner's capital A/c shows credit balance, it is:",
         "o": [
-          "I₀(1 − e^(−Rt/L))",
-          "I₀e^(−Rt/L)",
-          "I₀E/R",
-          "I₀e^(−t/L)"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
         ],
         "a": "B",
-        "e": "I = I₀ e^(−Rt/L)."
+        "e": "Liability."
       },
       {
-        "q": "Time constant of a 2 H, 4 Ω circuit is:",
+        "q": "If old ratio is 3:2:1 and C retires, new ratio of A and B is:",
         "o": [
-          "0.5 s",
-          "2 s",
-          "8 s",
-          "0.25 s"
+          "3:2",
+          "2:3",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "τ = L/R = 2/4 = 0.5 s."
+        "e": "3:2."
       },
       {
-        "q": "In an L-R circuit with L = 2 H, R = 4 Ω, E = 10 V, steady-state current:",
+        "q": "If old ratio is 4:3:2 and B retires, new ratio of A and C is:",
         "o": [
-          "5 A",
-          "2.5 A",
-          "20 A",
-          "1 A"
-        ],
-        "a": "B",
-        "e": "I = E/R = 10/4 = 2.5 A."
-      },
-      {
-        "q": "Inductance in electrical circuits is analogous to:",
-        "o": [
-          "mass/inertia in mechanics",
-          "velocity",
-          "force",
-          "displacement"
+          "4:2",
+          "2:4",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "L opposes change in current like mass opposes change in velocity."
+        "e": "4:2."
       },
       {
-        "q": "Capacitance relates to voltage as inductance relates to:",
+        "q": "If old ratio is 5:3:2 and B retires, new ratio of A and C is:",
         "o": [
-          "voltage",
-          "current",
-          "charge",
-          "power"
-        ],
-        "a": "B",
-        "e": "C stores charge/voltage; L stores flux/current."
-      },
-      {
-        "q": "Mutual inductance is maximum when coils are:",
-        "o": [
-          "far apart and perpendicular",
-          "coaxial and close together",
-          "parallel and far",
-          "perpendicular only"
-        ],
-        "a": "B",
-        "e": "Coaxial and adjacent → max coupling."
-      },
-      {
-        "q": "Coupling coefficient k is related to M by:",
-        "o": [
-          "M = k√(L₁L₂)",
-          "M = kL₁L₂",
-          "M = k/(√(L₁L₂))",
-          "M = k²√(L₁L₂)"
+          "5:2",
+          "2:5",
+          "1:1",
+          "None"
         ],
         "a": "A",
-        "e": "M = k√(L₁L₂)."
+        "e": "5:2."
       },
       {
-        "q": "For perfectly coupled coils (no flux leakage), k =",
+        "q": "At retirement, if old ratio is 3:2:1 and C retires, C's share of profit is:",
         "o": [
-          "0",
-          "0.5",
-          "1",
-          "∞"
-        ],
-        "a": "C",
-        "e": "Perfect coupling → k = 1."
-      },
-      {
-        "q": "Two coils with L₁ = 2 H, L₂ = 8 H and k = 0.5. Mutual inductance M is:",
-        "o": [
-          "2 H",
-          "4 H",
-          "8 H",
-          "1 H"
+          "1/6",
+          "1/3",
+          "1/2",
+          "None"
         ],
         "a": "A",
-        "e": "M = 0.5 × √(2×8) = 0.5 × 4 = 2 H."
+        "e": "1/6."
       },
       {
-        "q": "Energy stored in two coupled coils carrying currents I₁, I₂:",
+        "q": "At retirement, if old ratio is 4:3:2 and B retires, B's share of profit is:",
         "o": [
-          "½L₁I₁² + ½L₂I₂²",
-          "½L₁I₁² + ½L₂I₂² + MI₁I₂",
-          "MI₁I₂",
-          "L₁I₁ + L₂I₂"
-        ],
-        "a": "B",
-        "e": "U = ½L₁I₁² + ½L₂I₂² + MI₁I₂."
-      },
-      {
-        "q": "Eddy currents are induced in:",
-        "o": [
-          "thin wires only",
-          "bulk conductors when flux changes",
-          "insulators",
-          "vacuum"
-        ],
-        "a": "B",
-        "e": "Eddy currents in bulk conductors exposed to changing flux."
-      },
-      {
-        "q": "Which of the following uses eddy currents?",
-        "o": [
-          "Transformer core",
-          "Induction furnace",
-          "Radio",
-          "Battery"
-        ],
-        "a": "B",
-        "e": "Induction furnace uses eddy currents for heating."
-      },
-      {
-        "q": "Eddy currents in transformer core are reduced by:",
-        "o": [
-          "using thick solid core",
-          "laminating the core",
-          "using copper",
-          "using rubber"
-        ],
-        "a": "B",
-        "e": "Laminated core increases resistance path → reduces eddy currents."
-      },
-      {
-        "q": "The main cause of energy loss in a transformer core (other than copper) is:",
-        "o": [
-          "eddy currents and hysteresis",
-          "resistance of load",
-          "frequency change",
-          "phase shift"
+          "3/9",
+          "4/9",
+          "2/9",
+          "None"
         ],
         "a": "A",
-        "e": "Eddy + hysteresis losses in core."
+        "e": "3/9."
       },
       {
-        "q": "Transformer works on the principle of:",
+        "q": "At retirement, if old ratio is 5:3:2 and B retires, B's share of profit is:",
         "o": [
-          "self-induction",
-          "mutual induction",
-          "Ohm's law",
-          "Lenz's law"
-        ],
-        "a": "B",
-        "e": "Transformer → mutual induction between primary & secondary."
-      },
-      {
-        "q": "In a step-down transformer:",
-        "o": [
-          "N_s > N_p, V_s > V_p",
-          "N_s < N_p, V_s < V_p",
-          "N_s = N_p, V_s = V_p",
-          "N_s < N_p, V_s > V_p"
-        ],
-        "a": "B",
-        "e": "Step-down → fewer secondary turns → lower secondary voltage."
-      },
-      {
-        "q": "In a step-up transformer:",
-        "o": [
-          "N_s < N_p",
-          "N_s > N_p",
-          "N_s = N_p",
-          "N_s = 0"
-        ],
-        "a": "B",
-        "e": "Step-up → more secondary turns."
-      },
-      {
-        "q": "Transformer ratio V_s/V_p equals:",
-        "o": [
-          "N_s/N_p",
-          "N_p/N_s",
-          "I_s/I_p",
-          "I_p·I_s"
+          "3/10",
+          "5/10",
+          "2/10",
+          "None"
         ],
         "a": "A",
-        "e": "V_s/V_p = N_s/N_p."
+        "e": "3/10."
       },
       {
-        "q": "For an ideal transformer:",
+        "q": "At retirement, if the retiring partner's share is taken by remaining partners equally, gaining ratio is:",
         "o": [
-          "V_sI_s = V_pI_p",
-          "V_s/I_s = V_p/I_p",
-          "V_sI_s > V_pI_p",
-          "V_s = V_p always"
+          "Equal",
+          "Old ratio",
+          "New ratio",
+          "None"
         ],
         "a": "A",
-        "e": "Power is conserved in ideal transformer."
+        "e": "Equal."
       },
       {
-        "q": "Copper loss in transformer is due to:",
+        "q": "At retirement, if the retiring partner's share is taken in old ratio, gaining ratio is:",
         "o": [
-          "eddy currents in core",
-          "resistance of windings (I²R)",
-          "hysteresis",
-          "leakage flux"
-        ],
-        "a": "B",
-        "e": "Copper loss = I²R in winding wires."
-      },
-      {
-        "q": "Hysteresis loss in transformer is reduced by:",
-        "o": [
-          "using copper wire",
-          "using silicon steel core",
-          "thick lamination",
-          "oil cooling"
-        ],
-        "a": "B",
-        "e": "Silicon steel has narrow hysteresis loop."
-      },
-      {
-        "q": "Transformer works on:",
-        "o": [
-          "DC only",
-          "AC only",
-          "both AC and DC",
-          "neither"
-        ],
-        "a": "B",
-        "e": "Needs changing flux → only AC."
-      },
-      {
-        "q": "If a transformer is connected to DC, it may:",
-        "o": [
-          "work normally",
-          "burn out due to overheating",
-          "give DC output",
-          "act as rectifier"
-        ],
-        "a": "B",
-        "e": "No back emf on steady DC → excessive current → burn."
-      },
-      {
-        "q": "In a transformer, the frequency of output:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same as input",
-          "becomes zero"
-        ],
-        "a": "C",
-        "e": "Transformer does not change frequency."
-      },
-      {
-        "q": "An AC generator converts:",
-        "o": [
-          "electrical to mechanical",
-          "mechanical to electrical",
-          "chemical to electrical",
-          "heat to electrical"
-        ],
-        "a": "B",
-        "e": "Generator: mechanical → electrical."
-      },
-      {
-        "q": "Essential parts of an AC generator are:",
-        "o": [
-          "armature and magnetic field",
-          "capacitor and resistor",
-          "battery and switch",
-          "diode and transformer"
+          "Old ratio",
+          "Equal",
+          "New ratio",
+          "None"
         ],
         "a": "A",
-        "e": "Armature (coil) + magnetic field are essential."
+        "e": "Old ratio."
       },
       {
-        "q": "Frequency of AC from a generator with N poles rotating at n rev/s is:",
+        "q": "At retirement, if the retiring partner's share is taken in new ratio, gaining ratio is:",
         "o": [
-          "Nn",
-          "nN/2",
-          "2Nn",
-          "N/n"
-        ],
-        "a": "B",
-        "e": "f = nN/2."
-      },
-      {
-        "q": "EMF generated by an AC generator is:",
-        "o": [
-          "constant DC",
-          "pulsating DC",
-          "sinusoidal AC",
-          "triangular"
-        ],
-        "a": "C",
-        "e": "Rotating coil in uniform B → sinusoidal emf."
-      },
-      {
-        "q": "Standard AC frequency in India:",
-        "o": [
-          "60 Hz",
-          "50 Hz",
-          "100 Hz",
-          "25 Hz"
-        ],
-        "a": "B",
-        "e": "50 Hz."
-      },
-      {
-        "q": "Back emf in an electric motor is due to:",
-        "o": [
-          "self-induction only",
-          "motional emf opposing applied voltage",
-          "mutual induction",
-          "eddy currents"
-        ],
-        "a": "B",
-        "e": "Back emf = motional emf opposing applied voltage."
-      },
-      {
-        "q": "Choke coil in a tube light has:",
-        "o": [
-          "high inductance, low resistance",
-          "low inductance, high resistance",
-          "zero inductance",
-          "infinite resistance"
+          "New ratio",
+          "Old ratio",
+          "Equal",
+          "None"
         ],
         "a": "A",
-        "e": "Choke: high L, low R → limits current without power loss."
+        "e": "New ratio."
       },
       {
-        "q": "In an AC circuit, a pure inductor dissipates:",
+        "q": "At retirement, if the retiring partner is paid in cash, Cash A/c is:",
         "o": [
-          "maximum power",
-          "zero average power",
-          "half power",
-          "infinite power"
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
         ],
         "a": "B",
-        "e": "Pure L → current lags by 90° → zero average power."
+        "e": "Credited."
       },
       {
-        "q": "In an AC circuit, an inductor's current:",
+        "q": "At retirement, if the retiring partner's dues are transferred to his loan A/c, the loan A/c is:",
         "o": [
-          "leads voltage by 90°",
-          "lags voltage by 90°",
-          "in phase with voltage",
-          "opposite to voltage"
-        ],
-        "a": "B",
-        "e": "Inductive current lags voltage by 90°."
-      },
-      {
-        "q": "A square loop of side a is pulled out of a uniform field B at velocity v. Induced emf is:",
-        "o": [
-          "Bav",
-          "Ba²v",
-          "Bv/a",
-          "Bav²"
+          "Credited",
+          "Debited",
+          "Not affected",
+          "Closed"
         ],
         "a": "A",
-        "e": "e = Bav (only one side cutting flux)."
+        "e": "Credited."
       },
       {
-        "q": "A wire is pulled out of a field with constant velocity. If it stops moving, induced emf:",
+        "q": "At retirement, if the retiring partner's dues are paid in cash, his capital A/c is:",
         "o": [
-          "increases",
-          "decreases",
-          "becomes zero",
-          "remains same"
-        ],
-        "a": "C",
-        "e": "No motion → no flux change → e = 0."
-      },
-      {
-        "q": "Faraday's law in terms of flux linkage NΦ is:",
-        "o": [
-          "e = −d(NΦ)/dt",
-          "e = −NΦ/t",
-          "e = NΦ",
-          "e = d(NΦ)/dt"
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
         ],
         "a": "A",
-        "e": "e = −d(flux linkage)/dt."
+        "e": "Debited."
       },
       {
-        "q": "If flux linkage through a coil is constant:",
+        "q": "Retirement par retiring partner ki share ka kya hota hai?",
         "o": [
-          "induced emf is zero",
-          "induced emf is max",
-          "induced current is max",
-          "emf oscillates"
+          "Remaining partners ko milti hai",
+          "Firm ko milti hai",
+          "Government ko",
+          "None"
         ],
         "a": "A",
-        "e": "d(NΦ)/dt = 0 → e = 0."
+        "e": "Remaining partners ko."
       },
       {
-        "q": "Lenz's law is consistent with conservation of:",
+        "q": "Gaining ratio ka formula?",
         "o": [
-          "charge",
-          "momentum",
-          "energy",
-          "mass"
-        ],
-        "a": "C",
-        "e": "Lenz's law follows energy conservation (PYQ says same)."
-      },
-      {
-        "q": "Two inductors L₁ and L₂ in series (no mutual inductance). Equivalent L:",
-        "o": [
-          "L₁ + L₂",
-          "L₁L₂/(L₁+L₂)",
-          "L₁ − L₂",
-          "√(L₁L₂)"
+          "New − Old",
+          "Old − New",
+          "Old + New",
+          "None"
         ],
         "a": "A",
-        "e": "Series → L₁ + L₂."
+        "e": "New − Old."
       },
       {
-        "q": "Two inductors L₁ and L₂ in parallel (no mutual). Equivalent L:",
+        "q": "Retirement par goodwill adjustment kis ratio me?",
         "o": [
-          "L₁ + L₂",
-          "L₁L₂/(L₁+L₂)",
-          "L₁ − L₂",
-          "√(L₁L₂)"
-        ],
-        "a": "B",
-        "e": "Parallel → L₁L₂/(L₁+L₂)."
-      },
-      {
-        "q": "Two 4 H inductors in parallel (no mutual). Equivalent:",
-        "o": [
-          "8 H",
-          "4 H",
-          "2 H",
-          "1 H"
-        ],
-        "a": "C",
-        "e": "4||4 = 2 H."
-      },
-      {
-        "q": "Two 3 H inductors in series. Equivalent:",
-        "o": [
-          "1.5 H",
-          "3 H",
-          "6 H",
-          "9 H"
-        ],
-        "a": "C",
-        "e": "3 + 3 = 6 H."
-      },
-      {
-        "q": "A coil is wound on a soft iron core. Inductance compared to air core:",
-        "o": [
-          "lower",
-          "same",
-          "much higher",
-          "zero"
-        ],
-        "a": "C",
-        "e": "μ_iron >> μ₀ → L much higher."
-      },
-      {
-        "q": "Induced emf in a coil is independent of:",
-        "o": [
-          "number of turns",
-          "resistance of coil",
-          "rate of flux change",
-          "area of coil"
-        ],
-        "a": "B",
-        "e": "e = −N dΦ/dt → independent of resistance."
-      },
-      {
-        "q": "Induced current in a closed coil depends on:",
-        "o": [
-          "flux change only",
-          "rate of change of flux and resistance",
-          "turns only",
-          "area only"
-        ],
-        "a": "B",
-        "e": "I = e/R = (N dΦ/dt)/R."
-      },
-      {
-        "q": "An inductor of 1 H carrying current 2 A stores energy:",
-        "o": [
-          "1 J",
-          "2 J",
-          "4 J",
-          "0.5 J"
-        ],
-        "a": "B",
-        "e": "U = ½ × 1 × 4 = 2 J."
-      },
-      {
-        "q": "A wire of resistance R forms a circle of area A in changing field B. If radius is doubled (R changes), induced emf:",
-        "o": [
-          "doubles",
-          "4 times",
-          "halved",
-          "same"
-        ],
-        "a": "B",
-        "e": "e ∝ A ∝ r² → doubled r → 4e."
-      },
-      {
-        "q": "If a magnet is moved quickly into a coil, emf induced is:",
-        "o": [
-          "smaller",
-          "larger",
-          "zero",
-          "same as slowly"
-        ],
-        "a": "B",
-        "e": "Faster → larger dΦ/dt → larger emf."
-      },
-      {
-        "q": "Which of the following is a unit of magnetic flux linkage?",
-        "o": [
-          "N·m/A",
-          "weber-turn",
-          "T·m",
-          "J/C"
-        ],
-        "a": "B",
-        "e": "Flux linkage → weber-turn (Wb-turn)."
-      },
-      {
-        "q": "The SI unit of inductance in terms of other units:",
-        "o": [
-          "Wb/A",
-          "Wb·A",
-          "A/Wb",
-          "T/A"
+          "Gaining ratio",
+          "Old ratio",
+          "New ratio",
+          "Capital ratio"
         ],
         "a": "A",
-        "e": "L = Φ/I → Wb/A = henry."
+        "e": "Gaining ratio."
       },
       {
-        "q": "In a transformer, if V_p = 220 V, N_p = 1000, N_s = 500. V_s =",
+        "q": "Retirement par revaluation profit kis ratio me?",
         "o": [
-          "110 V",
-          "220 V",
-          "440 V",
-          "500 V"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "None"
         ],
         "a": "A",
-        "e": "V_s = 220 × (500/1000) = 110 V."
+        "e": "Old ratio."
       },
       {
-        "q": "If V_p = 220 V and V_s = 440 V, N_p = 1000. Then N_s =",
+        "q": "Retirement par revaluation loss kis ratio me?",
         "o": [
-          "500",
-          "1000",
-          "2000",
-          "4000"
-        ],
-        "a": "C",
-        "e": "N_s = 1000 × (440/220) = 2000."
-      },
-      {
-        "q": "A transformer has power 100 W at V_p = 200 V. Primary current:",
-        "o": [
-          "0.5 A",
-          "2 A",
-          "20 A",
-          "0.2 A"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "None"
         ],
         "a": "A",
-        "e": "I_p = P/V_p = 100/200 = 0.5 A."
+        "e": "Old ratio."
       },
       {
-        "q": "Efficiency of a transformer can be:",
+        "q": "Retirement par accumulated profit kis ratio me?",
         "o": [
-          "greater than 100%",
-          "up to 100%",
-          "greater than 200%",
-          "always 100%"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "None"
         ],
-        "a": "B",
-        "e": "Cannot exceed 100%; typical 95–99%."
+        "a": "A",
+        "e": "Old ratio."
       },
       {
-        "q": "Eddy currents in a moving coil galvanometer provide:",
+        "q": "Retirement par accumulated loss kis ratio me?",
         "o": [
-          "torque",
-          "damping",
-          "resistance",
-          "emf"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "None"
         ],
-        "a": "B",
-        "e": "Eddy currents damp the coil oscillations."
+        "a": "A",
+        "e": "Old ratio."
       },
       {
-        "q": "A disc of radius R rotates with angular velocity ω in field B perpendicular to disc. EMF between centre and edge:",
+        "q": "Retiring partner ka capital kaise close hota hai?",
         "o": [
-          "BωR²",
-          "½BωR²",
-          "¼BωR²",
-          "Bω/R²"
+          "Loan A/c me transfer",
+          "Cash me",
+          "P&L me",
+          "None"
         ],
-        "a": "B",
-        "e": "e = ½BωR² (Faraday disc)."
+        "a": "A",
+        "e": "Loan A/c me."
       },
       {
-        "q": "If a wire loop's area is reduced while in a fixed B, flux:",
+        "q": "Retirement par retiring partner ka share of profit kaise calculate hota hai?",
         "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
+          "Time/sales basis",
+          "Capital basis",
+          "Asset basis",
+          "None"
         ],
-        "a": "B",
-        "e": "Φ = BA → smaller A → smaller flux."
+        "a": "A",
+        "e": "Time/sales basis."
       },
       {
-        "q": "When N-pole of magnet approaches a closed coil, near face becomes:",
+        "q": "Retiring partner ka loan kitne % interest deta hai?",
         "o": [
-          "S-pole",
-          "N-pole",
-          "neutral",
-          "depends on wire"
+          "6%",
+          "8%",
+          "10%",
+          "No interest"
         ],
-        "a": "B",
-        "e": "Lenz's law: coil repels by becoming N-pole."
+        "a": "A",
+        "e": "6%."
       },
       {
-        "q": "When N-pole of magnet recedes from a closed coil, near face becomes:",
+        "q": "Retirement par business continue rehta hai?",
         "o": [
-          "N-pole",
-          "S-pole",
-          "neutral",
-          "zero field"
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
         ],
-        "a": "B",
-        "e": "Coil attracts → S-pole faces receding N."
+        "a": "A",
+        "e": "Yes."
       },
       {
-        "q": "A copper disc rotates between poles of a magnet. Work done against friction appears as:",
+        "q": "Retiring partner ki share remaining partners me kaise distribute hoti hai?",
         "o": [
-          "magnetic energy",
-          "heat (eddy currents)",
-          "light",
-          "sound only"
+          "Gaining ratio",
+          "Old ratio",
+          "New ratio",
+          "Capital ratio"
         ],
-        "a": "B",
-        "e": "Eddy currents → heating → energy loss."
+        "a": "A",
+        "e": "Gaining ratio."
       },
       {
-        "q": "An inductor acts like a resistor R for AC when:",
+        "q": "Retirement par revaluation A/c kis type ka hai?",
         "o": [
-          "ω = 0",
-          "ωL = R",
-          "ω = R/L²",
-          "ωL >> R"
+          "Nominal",
+          "Real",
+          "Personal",
+          "None"
         ],
-        "a": "B",
-        "e": "Inductive reactance equals R when ωL = R."
+        "a": "A",
+        "e": "Nominal."
       },
       {
-        "q": "The phenomenon of production of induced emf by changing current in the same coil is:",
+        "q": "Retirement par revaluation profit se capital badhta hai?",
         "o": [
-          "mutual induction",
-          "self-induction",
-          "eddy current",
-          "motional emf"
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
         ],
-        "a": "B",
-        "e": "Self-induction."
+        "a": "A",
+        "e": "Yes."
       },
       {
-        "q": "If an iron core is inserted between two coils, mutual inductance:",
+        "q": "Retirement par revaluation loss se capital ghatta hai?",
         "o": [
-          "decreases",
-          "increases significantly",
-          "remains same",
-          "zero"
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
         ],
-        "a": "B",
-        "e": "μ_iron >> μ₀ → M increases significantly."
+        "a": "A",
+        "e": "Yes."
       },
       {
-        "q": "Induced emf in a moving rod (l, v, B) makes the rod act as:",
+        "q": "Retirement par partner ka debit balance kya hota hai?",
         "o": [
-          "capacitor",
-          "battery (emf source)",
-          "resistor",
-          "inductor"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
         ],
-        "a": "B",
-        "e": "Motional emf → rod acts as a battery."
+        "a": "A",
+        "e": "Asset."
       },
       {
-        "q": "A rod of length 1 m moves at 10 m/s in 0.5 T perpendicular field. EMF:",
+        "q": "Retirement par partner ka credit balance kya hota hai?",
         "o": [
-          "0.5 V",
-          "5 V",
-          "10 V",
-          "0.05 V"
+          "Liability",
+          "Asset",
+          "Income",
+          "Expense"
         ],
-        "a": "B",
-        "e": "e = Blv = 0.5 × 1 × 10 = 5 V."
+        "a": "A",
+        "e": "Liability."
       },
       {
-        "q": "If the speed of a rotating coil in a generator is doubled, peak emf:",
+        "q": "Retirement par goodwill write off kis ratio me?",
         "o": [
-          "same",
-          "halved",
-          "doubled",
-          "quadrupled"
+          "Old ratio",
+          "New ratio",
+          "Gaining ratio",
+          "None"
         ],
-        "a": "C",
-        "e": "e_max = NBAω → ω doubled → emf doubled."
+        "a": "A",
+        "e": "Old ratio."
       },
       {
-        "q": "If the number of turns in a generator is doubled, peak emf:",
+        "q": "Retirement par partner ko kya-kya milta hai?",
         "o": [
-          "same",
-          "doubled",
-          "quadrupled",
-          "halved"
+          "Goodwill + revaluation + reserve",
+          "Sirf capital",
+          "Sirf goodwill",
+          "None"
         ],
-        "a": "B",
-        "e": "e_max ∝ N → doubled."
+        "a": "A",
+        "e": "All."
+      },
+      {
+        "q": "Retirement par cash payment hone par Cash A/c?",
+        "o": [
+          "Credit",
+          "Debit",
+          "No effect",
+          "None"
+        ],
+        "a": "A",
+        "e": "Credit."
+      },
+      {
+        "q": "Retirement par retiring partner ka loan Balance Sheet me?",
+        "o": [
+          "Liability",
+          "Asset",
+          "Income",
+          "Expense"
+        ],
+        "a": "A",
+        "e": "Liability."
       }
     ]
   },
   "ch7": {
-    "title": "Ch 7 – Alternating Current",
+    "title": "Ch 7 – Reconstitution of Partnership: Death of a Partner",
     "questions": [
       {
-        "q": "Form factor of a sinusoidal alternating current is:",
+        "q": "On death of a partner, the partnership is:",
         "o": [
-          "1",
-          "1.11",
-          "1.414",
-          "0.637"
-        ],
-        "a": "B",
-        "e": "Form factor = rms/avg = 1.11 for sine."
-      },
-      {
-        "q": "Peak factor of a sinusoidal AC is:",
-        "o": [
-          "1",
-          "1.11",
-          "1.414",
-          "0.707"
-        ],
-        "a": "C",
-        "e": "Peak factor = I₀/I_rms = √2."
-      },
-      {
-        "q": "Average value of I = I₀ sin ωt over half cycle is:",
-        "o": [
-          "I₀",
-          "2I₀/π",
-          "I₀/√2",
-          "zero"
-        ],
-        "a": "B",
-        "e": "2I₀/π ≈ 0.637 I₀."
-      },
-      {
-        "q": "Average value of sinusoidal AC over a complete cycle is:",
-        "o": [
-          "I₀",
-          "2I₀/π",
-          "I₀/√2",
-          "zero"
-        ],
-        "a": "D",
-        "e": "Positive and negative halves cancel → zero."
-      },
-      {
-        "q": "In a purely resistive AC circuit, phase between V and I is:",
-        "o": [
-          "0°",
-          "45°",
-          "90°",
-          "180°"
+          "Reconstituted",
+          "Dissolved",
+          "Continued",
+          "None"
         ],
         "a": "A",
-        "e": "In phase for pure resistor."
+        "e": "Reconstituted."
       },
       {
-        "q": "In a pure inductor, current:",
+        "q": "On death of a partner, his capital A/c is transferred to:",
         "o": [
-          "leads voltage by 90°",
-          "lags voltage by 90°",
-          "in phase",
-          "opposite"
-        ],
-        "a": "B",
-        "e": "Inductive current lags by 90°."
-      },
-      {
-        "q": "In a pure capacitor, current:",
-        "o": [
-          "lags by 90°",
-          "leads by 90°",
-          "in phase",
-          "opposite"
-        ],
-        "a": "B",
-        "e": "Capacitive current leads by 90°."
-      },
-      {
-        "q": "Power factor of a pure resistive circuit is:",
-        "o": [
-          "0",
-          "1",
-          "0.5",
-          "∞"
-        ],
-        "a": "B",
-        "e": "cosφ = 1."
-      },
-      {
-        "q": "Power factor of pure inductor is:",
-        "o": [
-          "1",
-          "0",
-          "0.5",
-          "∞"
-        ],
-        "a": "B",
-        "e": "cos90° = 0."
-      },
-      {
-        "q": "Power factor of pure capacitor is:",
-        "o": [
-          "1",
-          "0.5",
-          "0",
-          "∞"
-        ],
-        "a": "C",
-        "e": "cos90° = 0."
-      },
-      {
-        "q": "Frequency of domestic AC in India is:",
-        "o": [
-          "25 Hz",
-          "50 Hz",
-          "60 Hz",
-          "100 Hz"
-        ],
-        "a": "B",
-        "e": "50 Hz."
-      },
-      {
-        "q": "Standard domestic AC supply:",
-        "o": [
-          "220 V, 50 Hz",
-          "110 V, 60 Hz",
-          "220 V, 60 Hz",
-          "500 V, 50 Hz"
+          "Executor's A/c",
+          "Loan A/c",
+          "Cash A/c",
+          "None"
         ],
         "a": "A",
-        "e": "220 V, 50 Hz (rms)."
+        "e": "Executor's A/c."
       },
       {
-        "q": "Q-factor of a series LCR circuit is:",
+        "q": "On death of a partner, the deceased partner's share of goodwill is debited to:",
         "o": [
-          "(1/R)√(L/C)",
-          "R√(L/C)",
-          "√(LC)/R",
-          "R/(ωL)"
+          "Remaining partners' capital A/c in gaining ratio",
+          "Deceased partner's capital A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Q = (1/R)√(L/C)."
+        "e": "Remaining partners in gaining ratio."
       },
       {
-        "q": "At resonance in a series LCR circuit:",
+        "q": "On death of a partner, his share of profit up to date of death is credited to:",
         "o": [
-          "Z is maximum",
-          "Z is minimum = R",
-          "Z = ∞",
-          "Z = 0"
-        ],
-        "a": "B",
-        "e": "At resonance X_L = X_C → Z = R."
-      },
-      {
-        "q": "At resonance in series LCR, current is:",
-        "o": [
-          "zero",
-          "minimum",
-          "maximum",
-          "infinite"
-        ],
-        "a": "C",
-        "e": "I = V/R → max."
-      },
-      {
-        "q": "At resonance, power factor is:",
-        "o": [
-          "0",
-          "0.5",
-          "1",
-          "∞"
-        ],
-        "a": "C",
-        "e": "φ = 0 → cosφ = 1."
-      },
-      {
-        "q": "Bandwidth of a series resonant circuit is:",
-        "o": [
-          "R/L",
-          "L/R",
-          "R·L",
-          "√LC"
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Δω = R/L."
+        "e": "His capital A/c."
       },
       {
-        "q": "At resonance, the LC series circuit impedance equals:",
+        "q": "On death, the deceased partner's share of revaluation profit is credited to:",
         "o": [
-          "R",
-          "ωL",
-          "ωC",
-          "zero"
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Z = R."
+        "e": "His capital A/c."
       },
       {
-        "q": "Power consumed at resonance in series LCR:",
+        "q": "On death, the deceased partner's share of reserve is credited to:",
         "o": [
-          "zero",
-          "V_rms²/R",
-          "V_rms·R",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "P = V_rms²/R."
-      },
-      {
-        "q": "A choke coil is used to:",
-        "o": [
-          "increase current",
-          "reduce AC current without power loss",
-          "reduce voltage to zero",
-          "change frequency"
-        ],
-        "a": "B",
-        "e": "Choke reduces AC without energy loss."
-      },
-      {
-        "q": "Transformer works on the principle of:",
-        "o": [
-          "self induction",
-          "mutual induction",
-          "Ohm's law",
-          "motor effect"
-        ],
-        "a": "B",
-        "e": "Mutual induction."
-      },
-      {
-        "q": "A transformer can work with:",
-        "o": [
-          "DC only",
-          "AC only",
-          "both AC and DC",
-          "neither"
-        ],
-        "a": "B",
-        "e": "AC only (needs changing flux)."
-      },
-      {
-        "q": "In ideal transformer, V_p/V_s equals:",
-        "o": [
-          "N_p/N_s",
-          "N_s/N_p",
-          "I_s/I_p",
-          "I_p/I_s"
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "V_p/V_s = N_p/N_s."
+        "e": "His capital A/c."
       },
       {
-        "q": "In ideal transformer, power output equals:",
+        "q": "On death, the deceased partner's share of accumulated loss is debited to:",
         "o": [
-          "power input",
-          "zero",
-          "twice input",
-          "half input"
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "P_s = P_p (100% efficient)."
+        "e": "His capital A/c."
       },
       {
-        "q": "Energy losses in transformer include:",
+        "q": "On death, the deceased partner's share of revaluation loss is debited to:",
         "o": [
-          "copper loss only",
-          "eddy current only",
-          "hysteresis only",
-          "all of these"
-        ],
-        "a": "D",
-        "e": "Copper + eddy + hysteresis + leakage."
-      },
-      {
-        "q": "Eddy current losses are minimized by:",
-        "o": [
-          "thick solid core",
-          "laminating the core",
-          "silver wires",
-          "oil"
-        ],
-        "a": "B",
-        "e": "Lamination → reduced eddy currents."
-      },
-      {
-        "q": "Hysteresis loss is reduced by:",
-        "o": [
-          "silicon steel core",
-          "copper windings",
-          "thick laminations",
-          "oil cooling"
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Silicon steel → narrow hysteresis loop."
+        "e": "His capital A/c."
       },
       {
-        "q": "Copper loss in transformer is due to:",
+        "q": "On death, the firm gets the Joint Life Policy amount and it is credited to:",
         "o": [
-          "resistance of windings",
-          "eddy currents",
-          "hysteresis",
-          "leakage"
+          "All partners in old ratio",
+          "Only deceased",
+          "Only remaining",
+          "None"
         ],
         "a": "A",
-        "e": "I²R in windings."
+        "e": "All partners in old ratio."
       },
       {
-        "q": "An AC generator converts:",
+        "q": "On death, if the firm receives JLP amount in cash, Cash A/c is:",
         "o": [
-          "electrical → mechanical",
-          "mechanical → electrical",
-          "chemical → electrical",
-          "thermal → electrical"
-        ],
-        "a": "B",
-        "e": "Mechanical → electrical."
-      },
-      {
-        "q": "Working principle of AC generator is:",
-        "o": [
-          "electromagnetic induction",
-          "self induction",
-          "heating effect",
-          "magnetic effect"
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
         ],
         "a": "A",
-        "e": "EMI."
+        "e": "Debited."
       },
       {
-        "q": "Frequency of AC generator with P poles at N rpm:",
+        "q": "On death, the deceased partner's share of profit is calculated on:",
         "o": [
-          "PN/120",
-          "PN/60",
-          "N/P",
-          "PN"
+          "Time basis or sales basis",
+          "Capital basis",
+          "Assets basis",
+          "None"
         ],
         "a": "A",
-        "e": "f = PN/120."
+        "e": "Time/sales basis."
       },
       {
-        "q": "In AC generator, slip rings are used to:",
+        "q": "On death, the deceased partner's capital A/c is closed by:",
         "o": [
-          "rectify output",
-          "collect current from rotating coil",
-          "increase voltage",
-          "change frequency"
-        ],
-        "a": "B",
-        "e": "Slip rings take current out of rotating coil."
-      },
-      {
-        "q": "In DC generator, split-ring arrangement is called:",
-        "o": [
-          "slip rings",
-          "commutator",
-          "rectifier",
-          "transformer"
-        ],
-        "a": "B",
-        "e": "Commutator → DC output."
-      },
-      {
-        "q": "Peak emf of AC generator (N, A, B, ω):",
-        "o": [
-          "NBAω",
-          "NBA/ω",
-          "NBA",
-          "N²BAω"
+          "Transferring to Executor's A/c",
+          "Transferring to Cash",
+          "Transferring to P&L",
+          "None"
         ],
         "a": "A",
-        "e": "e₀ = NBAω."
+        "e": "Transferring to Executor's A/c."
       },
       {
-        "q": "RMS emf of AC generator (peak e₀):",
+        "q": "On death, revaluation A/c is prepared to adjust:",
         "o": [
-          "e₀",
-          "e₀/√2",
-          "√2 e₀",
-          "e₀/2"
-        ],
-        "a": "B",
-        "e": "e_rms = e₀/√2."
-      },
-      {
-        "q": "An electric motor converts:",
-        "o": [
-          "mechanical → electrical",
-          "electrical → mechanical",
-          "chemical → electrical",
-          "light → electrical"
-        ],
-        "a": "B",
-        "e": "Electrical → mechanical."
-      },
-      {
-        "q": "Back emf in an electric motor:",
-        "o": [
-          "assists applied voltage",
-          "opposes applied voltage",
-          "is always zero",
-          "changes frequency"
-        ],
-        "a": "B",
-        "e": "Back emf opposes applied voltage."
-      },
-      {
-        "q": "As frequency of AC increases, inductive reactance:",
-        "o": [
-          "decreases",
-          "increases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "B",
-        "e": "X_L ∝ f."
-      },
-      {
-        "q": "As frequency of AC increases, capacitive reactance:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "zero"
-        ],
-        "a": "B",
-        "e": "X_C ∝ 1/f."
-      },
-      {
-        "q": "L and C in series at resonance act as:",
-        "o": [
-          "open circuit",
-          "short circuit",
-          "pure resistor",
-          "pure inductor"
-        ],
-        "a": "B",
-        "e": "X_L = X_C → cancel → short."
-      },
-      {
-        "q": "In a parallel resonant circuit, total current is:",
-        "o": [
-          "maximum",
-          "minimum",
-          "zero",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Parallel resonance → Z max → I min."
-      },
-      {
-        "q": "Quality factor represents:",
-        "o": [
-          "lossiness",
-          "sharpness of resonance",
-          "impedance",
-          "power"
-        ],
-        "a": "B",
-        "e": "Q-factor = sharpness."
-      },
-      {
-        "q": "Average power in a pure inductor AC circuit is:",
-        "o": [
-          "zero",
-          "V_rms I_rms",
-          "V_rms I_rms cos90°",
-          "negative"
+          "Values of assets & liabilities",
+          "Goodwill",
+          "Reserves",
+          "Capital"
         ],
         "a": "A",
-        "e": "P_avg = 0 (φ = 90°)."
+        "e": "Values of assets & liabilities."
       },
       {
-        "q": "Average power in a pure capacitor AC circuit is:",
+        "q": "On death, the deceased partner's share of goodwill is credited to:",
         "o": [
-          "zero",
-          "V_rms I_rms",
-          "V_rms²/C",
-          "infinite"
+          "His capital A/c",
+          "Remaining partners' capital A/c",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "P_avg = 0."
+        "e": "His capital A/c."
       },
       {
-        "q": "A 100 W bulb at 220 V draws rms current:",
+        "q": "On death, the deceased partner's share of profit is debited to:",
         "o": [
-          "0.45 A",
-          "2.2 A",
-          "0.22 A",
-          "4.5 A"
+          "P&L Suspense A/c",
+          "Capital A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "A",
-        "e": "I_rms = 100/220 ≈ 0.45 A."
+        "e": "P&L Suspense A/c."
       },
       {
-        "q": "Resistance of a 100 W, 220 V bulb:",
+        "q": "On death, the Executor's A/c is shown in:",
         "o": [
-          "484 Ω",
-          "220 Ω",
-          "100 Ω",
-          "44 Ω"
+          "Balance Sheet (liability)",
+          "Asset",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "R = V²/P = 484 Ω."
+        "e": "Balance Sheet liability."
       },
       {
-        "q": "In an R-L series circuit, current:",
+        "q": "On death of a partner, the firm's business:",
         "o": [
-          "leads voltage",
-          "lags voltage",
-          "in phase",
-          "opposite"
+          "Comes to an end",
+          "Continues with remaining partners",
+          "Is sold",
+          "Is dissolved"
         ],
         "a": "B",
-        "e": "Current lags voltage."
+        "e": "Continues."
       },
       {
-        "q": "In an R-C series circuit, current:",
+        "q": "On death of a partner, the old partnership:",
         "o": [
-          "leads voltage",
-          "lags voltage",
-          "in phase",
-          "opposite"
+          "Is dissolved",
+          "Is reconstituted",
+          "Continues unchanged",
+          "Is sold"
+        ],
+        "a": "B",
+        "e": "Reconstituted."
+      },
+      {
+        "q": "On death of a partner, the remaining partners' gaining ratio is calculated as:",
+        "o": [
+          "New Ratio − Old Ratio",
+          "Old Ratio − New Ratio",
+          "Old + New",
+          "None"
         ],
         "a": "A",
-        "e": "Current leads voltage."
+        "e": "New − Old."
       },
       {
-        "q": "Impedance triangle in R-C circuit has:",
+        "q": "On death of a partner, the deceased partner's share in JLP is:",
         "o": [
-          "Z as hypotenuse",
-          "R as hypotenuse",
-          "X_C as hypotenuse",
-          "I as hypotenuse"
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "Z = √(R² + X_C²)."
+        "e": "Credited to his capital A/c."
       },
       {
-        "q": "Admittance of an AC circuit is:",
+        "q": "On death of a partner, if the firm has taken a Joint Life Policy, the amount received is:",
         "o": [
-          "Z",
-          "1/Z",
-          "Z²",
-          "R"
-        ],
-        "a": "B",
-        "e": "Y = 1/Z."
-      },
-      {
-        "q": "Phasor diagram in pure resistive circuit shows V and I:",
-        "o": [
-          "perpendicular",
-          "opposite",
-          "in same direction",
-          "at 45°"
-        ],
-        "a": "C",
-        "e": "In phase."
-      },
-      {
-        "q": "Frequency of oscillation in an L-C circuit is:",
-        "o": [
-          "1/(2π√(LC))",
-          "2π√(LC)",
-          "1/(2π√(L/C))",
-          "√(LC)/(2π)"
+          "Credited to all partners in old ratio",
+          "Credited only to deceased",
+          "Credited only to remaining",
+          "None"
         ],
         "a": "A",
-        "e": "f = 1/(2π√(LC))."
+        "e": "All partners in old ratio."
       },
       {
-        "q": "In L-C oscillation, energy alternates between:",
+        "q": "On death of a partner, if JLP is surrendered, the amount received is:",
         "o": [
-          "electrical and magnetic",
-          "kinetic and potential",
-          "heat and light",
-          "none"
+          "Credited to all partners in old ratio",
+          "Credited only to deceased",
+          "Credited only to remaining",
+          "None"
         ],
         "a": "A",
-        "e": "E ↔ B energy."
+        "e": "All partners in old ratio."
       },
       {
-        "q": "Wattless current is a current that:",
+        "q": "On death of a partner, if the deceased partner had given a loan to the firm, it is:",
         "o": [
-          "consumes power",
-          "does not consume power",
-          "produces heat only",
-          "increases voltage"
-        ],
-        "a": "B",
-        "e": "Wattless component → no net power."
-      },
-      {
-        "q": "Average value of cos ωt over full cycle is:",
-        "o": [
-          "1",
-          "0",
-          "2",
-          "−1"
-        ],
-        "a": "B",
-        "e": "Zero."
-      },
-      {
-        "q": "AC through a capacitor appears to flow because:",
-        "o": [
-          "charge flows through dielectric",
-          "charge on plates keeps changing",
-          "wire is hollow",
-          "current is DC"
-        ],
-        "a": "B",
-        "e": "Charging/discharging gives current."
-      },
-      {
-        "q": "AC through inductor is opposed by:",
-        "o": [
-          "resistance",
-          "self-induced emf",
-          "capacitance",
-          "gravity"
-        ],
-        "a": "B",
-        "e": "Self-induced emf."
-      },
-      {
-        "q": "For DC, inductive reactance is:",
-        "o": [
-          "infinite",
-          "zero",
-          "ωL",
-          "1/ωL"
-        ],
-        "a": "B",
-        "e": "ω=0 → X_L=0."
-      },
-      {
-        "q": "For DC, capacitive reactance is:",
-        "o": [
-          "zero",
-          "infinite",
-          "ωC",
-          "1/ωC"
-        ],
-        "a": "B",
-        "e": "X_C → ∞."
-      },
-      {
-        "q": "Transmission of electrical energy at high voltage because:",
-        "o": [
-          "safer",
-          "reduces I²R loss",
-          "cheaper",
-          "transformers need it"
-        ],
-        "a": "B",
-        "e": "High V → low I → low I²R loss."
-      },
-      {
-        "q": "Turns ratio =",
-        "o": [
-          "N_s/N_p",
-          "N_p/N_s",
-          "V_p·V_s",
-          "I_p·I_s"
+          "Paid to his executor",
+          "Ignored",
+          "Transferred to goodwill",
+          "None"
         ],
         "a": "A",
-        "e": "N_s/N_p."
+        "e": "Paid to his executor."
       },
       {
-        "q": "High efficiency of transformers because:",
+        "q": "On death of a partner, the deceased partner's drawings are:",
         "o": [
-          "no moving parts",
-          "no iron core",
-          "large windings",
-          "AC supply"
+          "Debited to his capital A/c",
+          "Credited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "No mechanical loss."
+        "e": "Debited to his capital A/c."
       },
       {
-        "q": "In a series resonant circuit at resonance, voltages across L and C are:",
+        "q": "On death of a partner, the deceased partner's salary due is:",
         "o": [
-          "equal and in phase",
-          "equal and out of phase",
-          "zero",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Equal magnitude, opposite phase."
-      },
-      {
-        "q": "Voltage magnification at resonance is given by:",
-        "o": [
-          "Q",
-          "1/Q",
-          "R/Z",
-          "Z/R"
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "Q-factor."
+        "e": "Credited to his capital A/c."
       },
       {
-        "q": "Q-factor in terms of bandwidth is:",
+        "q": "On death of a partner, the deceased partner's interest on capital is:",
         "o": [
-          "ω₀/Δω",
-          "Δω/ω₀",
-          "ω₀ × Δω",
-          "1/(ω₀Δω)"
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "Q = ω₀/Δω."
+        "e": "Credited to his capital A/c."
       },
       {
-        "q": "RMS value of AC voltage 220 V, its peak value is:",
+        "q": "On death of a partner, the deceased partner's share of profit is:",
         "o": [
-          "110 V",
-          "220 V",
-          "311 V",
-          "440 V"
-        ],
-        "a": "C",
-        "e": "√2 × 220 ≈ 311 V."
-      },
-      {
-        "q": "If V = 200 sin(100πt + π/6), angular frequency is:",
-        "o": [
-          "100 rad/s",
-          "100π rad/s",
-          "50 rad/s",
-          "π/6 rad/s"
-        ],
-        "a": "B",
-        "e": "ω = 100π."
-      },
-      {
-        "q": "If V = 200 sin(100πt + π/6), frequency is:",
-        "o": [
-          "100 Hz",
-          "50 Hz",
-          "25 Hz",
-          "π Hz"
-        ],
-        "a": "B",
-        "e": "f = 50 Hz."
-      },
-      {
-        "q": "If V = 200 sin(100πt + π/6), peak value is:",
-        "o": [
-          "100 V",
-          "200 V",
-          "200√2 V",
-          "141 V"
-        ],
-        "a": "B",
-        "e": "V₀ = 200 V."
-      },
-      {
-        "q": "If V = 200 sin(100πt + π/6), initial phase is:",
-        "o": [
-          "0",
-          "π/6",
-          "π/2",
-          "π"
-        ],
-        "a": "B",
-        "e": "π/6."
-      },
-      {
-        "q": "Instantaneous power in AC is:",
-        "o": [
-          "constant",
-          "varies with time",
-          "zero",
-          "negative only"
-        ],
-        "a": "B",
-        "e": "p(t) varies."
-      },
-      {
-        "q": "Active power in AC is:",
-        "o": [
-          "V_rms I_rms cos φ",
-          "V_rms I_rms sin φ",
-          "V_rms I_rms",
-          "V I"
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "P = VI cosφ."
+        "e": "Credited to his capital A/c."
       },
       {
-        "q": "Reactive power in AC is:",
+        "q": "On death of a partner, the deceased partner's share of loss is:",
         "o": [
-          "V_rms I_rms cos φ",
-          "V_rms I_rms sin φ",
-          "V_rms I_rms",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Q = VI sinφ."
-      },
-      {
-        "q": "Apparent power in AC is:",
-        "o": [
-          "V_rms I_rms cos φ",
-          "V_rms I_rms sin φ",
-          "V_rms I_rms",
-          "zero"
-        ],
-        "a": "C",
-        "e": "S = VI."
-      },
-      {
-        "q": "Power factor = ratio of:",
-        "o": [
-          "reactive to active",
-          "active to apparent",
-          "apparent to active",
-          "apparent to reactive"
-        ],
-        "a": "B",
-        "e": "P/S = cosφ."
-      },
-      {
-        "q": "If φ = 60°, power factor is:",
-        "o": [
-          "0",
-          "0.5",
-          "0.707",
-          "1"
-        ],
-        "a": "B",
-        "e": "cos60° = 0.5."
-      },
-      {
-        "q": "R = 10 Ω, X_L = 20 Ω, X_C = 20 Ω, Z is:",
-        "o": [
-          "50 Ω",
-          "30 Ω",
-          "10 Ω",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Z = R at resonance."
-      },
-      {
-        "q": "R = 10 Ω, X_L = 30 Ω, X_C = 20 Ω, Z is:",
-        "o": [
-          "10 Ω",
-          "14.14 Ω",
-          "50 Ω",
-          "30 Ω"
-        ],
-        "a": "B",
-        "e": "Z = √(10²+10²) ≈ 14.14 Ω."
-      },
-      {
-        "q": "tanφ =",
-        "o": [
-          "R/(X_L−X_C)",
-          "(X_L−X_C)/R",
-          "R/(X_L+X_C)",
-          "X_L+X_C"
-        ],
-        "a": "B",
-        "e": "tanφ = (X_L−X_C)/R."
-      },
-      {
-        "q": "R = 3 Ω, X_C = 4 Ω, Z is:",
-        "o": [
-          "7 Ω",
-          "1 Ω",
-          "5 Ω",
-          "12 Ω"
-        ],
-        "a": "C",
-        "e": "Z = 5 Ω."
-      },
-      {
-        "q": "R = 3 Ω, X_L = 4 Ω, current lags by:",
-        "o": [
-          "0°",
-          "37°",
-          "53°",
-          "90°"
-        ],
-        "a": "C",
-        "e": "tanφ = 4/3 → φ ≈ 53°."
-      },
-      {
-        "q": "R = 8 Ω, X_L = X_C = 6 Ω, Z is:",
-        "o": [
-          "20 Ω",
-          "14 Ω",
-          "10 Ω",
-          "8 Ω"
-        ],
-        "a": "D",
-        "e": "Z = R = 8 Ω."
-      },
-      {
-        "q": "If frequency doubled, reactance of inductor:",
-        "o": [
-          "halves",
-          "same",
-          "doubles",
-          "four times"
-        ],
-        "a": "C",
-        "e": "X_L ∝ f."
-      },
-      {
-        "q": "If frequency doubled, reactance of capacitor:",
-        "o": [
-          "halves",
-          "same",
-          "doubles",
-          "four times"
+          "Debited to his capital A/c",
+          "Credited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "X_C ∝ 1/f."
+        "e": "Debited to his capital A/c."
       },
       {
-        "q": "I_rms = 5 A, V_rms = 200 V, PF = 0.8. Power:",
+        "q": "On death of a partner, the deceased partner's share of goodwill is:",
         "o": [
-          "800 W",
-          "1000 W",
-          "400 W",
-          "200 W"
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "P = 800 W."
+        "e": "Credited to his capital A/c."
       },
       {
-        "q": "100 V rms, 50 Hz across 10 Ω. Current:",
+        "q": "On death of a partner, the deceased partner's share of revaluation profit is:",
         "o": [
-          "5 A",
-          "10 A",
-          "20 A",
-          "0.1 A"
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Credited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of revaluation loss is:",
+        "o": [
+          "Debited to his capital A/c",
+          "Credited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Debited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of reserve is:",
+        "o": [
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Credited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of accumulated loss is:",
+        "o": [
+          "Debited to his capital A/c",
+          "Credited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Debited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of accumulated profit is:",
+        "o": [
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Credited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of JLP is:",
+        "o": [
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Credited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of JLP surrender value is:",
+        "o": [
+          "Credited to his capital A/c",
+          "Debited to his capital A/c",
+          "Ignored",
+          "None"
+        ],
+        "a": "A",
+        "e": "Credited to his capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of profit is calculated on the basis of:",
+        "o": [
+          "Time or turnover",
+          "Capital",
+          "Assets",
+          "None"
+        ],
+        "a": "A",
+        "e": "Time or turnover."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of profit is credited to:",
+        "o": [
+          "Profit & Loss Suspense A/c",
+          "His capital A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "B",
-        "e": "I = 10 A."
+        "e": "His capital A/c."
       },
       {
-        "q": "Charge Q on capacitor (C across V):",
+        "q": "On death of a partner, if the deceased partner's capital A/c shows debit balance, it is:",
         "o": [
-          "CV",
-          "C/V",
-          "V/C",
-          "C²V"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
         ],
         "a": "A",
-        "e": "Q = CV."
+        "e": "Asset (to be recovered)."
       },
       {
-        "q": "Peak charge Q₀ with peak voltage V₀:",
+        "q": "On death of a partner, if the deceased partner's capital A/c shows credit balance, it is:",
         "o": [
-          "C V₀",
-          "C/V₀",
-          "V₀/C",
-          "C²V₀"
-        ],
-        "a": "A",
-        "e": "Q₀ = CV₀."
-      },
-      {
-        "q": "Power factor of LCR at resonance is:",
-        "o": [
-          "0",
-          "1",
-          "0.5",
-          "∞"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
         ],
         "a": "B",
-        "e": "cosφ = 1."
+        "e": "Liability (to be paid)."
       },
       {
-        "q": "Resonance angular frequency is:",
+        "q": "On death of a partner, the executor's A/c is credited with:",
         "o": [
-          "ω₀ = 1/√(LC)",
-          "ω₀ = √(LC)",
-          "ω₀ = 1/(LC)",
-          "ω₀ = LC"
+          "Amount due to deceased partner",
+          "Amount due from deceased",
+          "Goodwill only",
+          "None"
         ],
         "a": "A",
-        "e": "ω₀ = 1/√(LC)."
+        "e": "Amount due to deceased partner."
       },
       {
-        "q": "In inductive circuit, instantaneous current:",
+        "q": "On death of a partner, the executor's A/c is debited when:",
         "o": [
-          "in phase",
-          "lags by π/2",
-          "leads by π/2",
-          "zero"
-        ],
-        "a": "B",
-        "e": "I lags V by 90°."
-      },
-      {
-        "q": "In capacitive circuit, instantaneous current:",
-        "o": [
-          "leads by π/2",
-          "lags by π/2",
-          "in phase",
-          "opposite"
+          "Payment is made to executor",
+          "Amount is due",
+          "Goodwill is adjusted",
+          "None"
         ],
         "a": "A",
-        "e": "I leads V by 90°."
+        "e": "Payment is made."
       },
       {
-        "q": "Unit of reactive power:",
+        "q": "On death of a partner, the deceased partner's share of profit is calculated up to:",
         "o": [
-          "Watt",
-          "VAR",
-          "VA",
-          "Joule"
-        ],
-        "a": "B",
-        "e": "VAR."
-      },
-      {
-        "q": "Reciprocal of impedance is:",
-        "o": [
-          "reactance",
-          "admittance",
-          "susceptance",
-          "conductance"
-        ],
-        "a": "B",
-        "e": "Y = 1/Z."
-      },
-      {
-        "q": "A coil of 0.5 H with current changing at 20 A/s. Induced emf:",
-        "o": [
-          "5 V",
-          "10 V",
-          "0.5 V",
-          "20 V"
-        ],
-        "a": "B",
-        "e": "e = L dI/dt = 0.5 × 20 = 10 V."
-      },
-      {
-        "q": "A 5 μF capacitor charged to 100 V. Energy stored:",
-        "o": [
-          "0.025 J",
-          "0.05 J",
-          "0.25 J",
-          "0.5 J"
+          "Date of death",
+          "End of year",
+          "Date of retirement",
+          "None"
         ],
         "a": "A",
-        "e": "U = ½ × 5×10⁻⁶ × 10⁴ = 0.025 J."
+        "e": "Date of death."
       },
       {
-        "q": "In a purely resistive AC circuit, impedance equals:",
+        "q": "On death of a partner, the deceased partner's share of profit is credited to:",
         "o": [
-          "R",
-          "0",
-          "∞",
-          "XL"
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Z = R for pure resistor."
+        "e": "His capital A/c."
       },
       {
-        "q": "In a pure L-C circuit at resonance, impedance is:",
+        "q": "On death of a partner, the deceased partner's share of loss is debited to:",
         "o": [
-          "zero",
-          "∞",
-          "R",
-          "ωL"
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "A",
-        "e": "X_L = X_C → cancel → impedance zero."
+        "e": "His capital A/c."
       },
       {
-        "q": "Capacitor across AC source: current is:",
+        "q": "On death of a partner, the deceased partner's share of goodwill is credited to:",
         "o": [
-          "90° ahead (leading)",
-          "90° behind (lagging)",
-          "in phase",
-          "zero"
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Capacitive current leads by 90°."
+        "e": "His capital A/c."
       },
       {
-        "q": "Resonant frequency of L = 1 H, C = 1 μF:",
+        "q": "On death of a partner, the deceased partner's share of revaluation profit is credited to:",
         "o": [
-          "~159 Hz",
-          "~50 Hz",
-          "~100 Hz",
-          "~318 Hz"
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
         ],
         "a": "A",
-        "e": "f = 1/(2π√(LC)) ≈ 159 Hz."
+        "e": "His capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of revaluation loss is debited to:",
+        "o": [
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "His capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of reserve is credited to:",
+        "o": [
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "His capital A/c."
+      },
+      {
+        "q": "On death of a partner, the deceased partner's share of accumulated loss is debited to:",
+        "o": [
+          "His capital A/c",
+          "P&L A/c",
+          "Revaluation A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "His capital A/c."
       }
     ]
   },
   "ch8": {
-    "title": "Ch 8 – Electromagnetic Waves",
+    "title": "Ch 8 – Dissolution of a Partnership Firm",
     "questions": [
       {
-        "q": "Displacement current is produced due to:",
+        "q": "On dissolution, if a partner takes over goodwill, it is credited to:",
         "o": [
-          "constant electric field",
-          "changing electric field",
-          "constant magnetic field",
-          "changing magnetic field"
-        ],
-        "a": "B",
-        "e": "I_d = ε₀ dΦ_E/dt (changing electric field)."
-      },
-      {
-        "q": "Displacement current is given by:",
-        "o": [
-          "I_d = ε₀ dΦ_E/dt",
-          "I_d = ε₀ Φ_E",
-          "I_d = (1/ε₀) dΦ_E/dt",
-          "I_d = ε₀ dΦ_E"
+          "Realisation A/c",
+          "Partner's Capital A/c",
+          "Cash A/c",
+          "None"
         ],
         "a": "A",
-        "e": "I_d = ε₀ dΦ_E/dt."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Between the plates of a charging capacitor, the current that exists is:",
+        "q": "On dissolution, if a partner takes over investments, it is credited to:",
         "o": [
-          "conduction current",
-          "displacement current",
-          "both",
-          "none"
-        ],
-        "a": "B",
-        "e": "Inside dielectric, displacement current flows."
-      },
-      {
-        "q": "Maxwell's equations are in total:",
-        "o": [
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "a": "C",
-        "e": "Four Maxwell equations."
-      },
-      {
-        "q": "Ampere-Maxwell law is:",
-        "o": [
-          "∮B·dl = μ₀(I + I_d)",
-          "∮E·dl = 0",
-          "∮B·dA = 0",
-          "∮E·dA = q/ε₀"
+          "Realisation A/c",
+          "Partner's Capital A/c",
+          "Cash A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Includes displacement current."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Maxwell's equation ∮E·dl = −dΦ_B/dt is:",
+        "q": "Dissolution ka matlab kya hai?",
         "o": [
-          "Gauss's law",
-          "Faraday's law",
-          "Ampere's law",
-          "Coulomb's law"
-        ],
-        "a": "B",
-        "e": "Faraday's law of induction."
-      },
-      {
-        "q": "Differential form of Gauss's law for electricity:",
-        "o": [
-          "∇·E⃗ = ρ/ε₀",
-          "∇·B⃗ = 0",
-          "∇×E⃗ = −∂B/∂t",
-          "∇×B⃗ = μ₀J + μ₀ε₀∂E/∂t"
+          "Firm ka complete end",
+          "Reconstitution",
+          "Admission",
+          "Retirement"
         ],
         "a": "A",
-        "e": "∇·E⃗ = ρ/ε₀."
+        "e": "Complete end."
       },
       {
-        "q": "Maxwell's equation ∇·B⃗ = 0 implies:",
+        "q": "Realisation A/c kis time banata hai?",
         "o": [
-          "no electric monopole",
-          "no magnetic monopole",
-          "no charge",
-          "constant field"
-        ],
-        "a": "B",
-        "e": "No magnetic monopoles exist."
-      },
-      {
-        "q": "In an EM wave, E₀/B₀ equals:",
-        "o": [
-          "c",
-          "1/c",
-          "c²",
-          "1"
+          "Dissolution",
+          "Admission",
+          "Retirement",
+          "Death"
         ],
         "a": "A",
-        "e": "E₀/B₀ = c."
+        "e": "Dissolution."
       },
       {
-        "q": "Direction of propagation of EM wave is:",
+        "q": "Realisation A/c kis type ka account hai?",
         "o": [
-          "along E⃗",
-          "along B⃗",
-          "along E⃗ × B⃗",
-          "perpendicular to both E⃗ and B⃗ in no particular direction"
-        ],
-        "a": "C",
-        "e": "Direction of propagation = E⃗ × B⃗."
-      },
-      {
-        "q": "E⃗, B⃗ and direction of propagation of an EM wave are:",
-        "o": [
-          "coplanar",
-          "mutually perpendicular",
-          "at 45°",
-          "parallel"
-        ],
-        "a": "B",
-        "e": "All three mutually perpendicular."
-      },
-      {
-        "q": "In an EM wave, E⃗ and B⃗ are:",
-        "o": [
-          "out of phase by 90°",
-          "in phase",
-          "out of phase by 180°",
-          "out of phase by 45°"
-        ],
-        "a": "B",
-        "e": "E and B oscillate in phase."
-      },
-      {
-        "q": "Total energy density of EM wave is:",
-        "o": [
-          "½ε₀E²",
-          "B²/2μ₀",
-          "ε₀E²",
-          "½ε₀E² + B²/2μ₀"
-        ],
-        "a": "D",
-        "e": "u = ½ε₀E² + B²/(2μ₀)."
-      },
-      {
-        "q": "Average energy density of EM wave in terms of E₀:",
-        "o": [
-          "½ε₀E₀²",
-          "ε₀E₀²",
-          "2ε₀E₀²",
-          "zero"
+          "Nominal",
+          "Real",
+          "Personal",
+          "None"
         ],
         "a": "A",
-        "e": "Average u = ½ε₀E₀²."
+        "e": "Nominal."
       },
       {
-        "q": "Ratio of electric energy density to magnetic energy density in an EM wave is:",
+        "q": "Dissolution par assets kis value par transfer hote hain?",
         "o": [
-          "1:2",
-          "2:1",
-          "1:1",
-          "depends on frequency"
-        ],
-        "a": "C",
-        "e": "Both are equal in an EM wave."
-      },
-      {
-        "q": "Intensity of EM wave with peak field E₀ is:",
-        "o": [
-          "½ε₀E₀²c",
-          "ε₀E₀²c",
-          "2ε₀E₀²c",
-          "ε₀E₀²/c"
+          "Book value",
+          "Market value",
+          "Revalued value",
+          "None"
         ],
         "a": "A",
-        "e": "I = ½ε₀E₀²c."
+        "e": "Book value."
       },
       {
-        "q": "Relation between rms values: E_rms =",
+        "q": "Dissolution par liabilities kis value par transfer hoti hain?",
         "o": [
-          "E₀",
-          "E₀/√2",
-          "√2 E₀",
-          "E₀/2"
-        ],
-        "a": "B",
-        "e": "E_rms = E₀/√2."
-      },
-      {
-        "q": "B_rms in terms of B₀:",
-        "o": [
-          "B₀",
-          "B₀/√2",
-          "√2 B₀",
-          "B₀/2"
-        ],
-        "a": "B",
-        "e": "B_rms = B₀/√2."
-      },
-      {
-        "q": "Momentum of EM wave with energy U is:",
-        "o": [
-          "Uc",
-          "U/c",
-          "U/c²",
-          "Uc²"
-        ],
-        "a": "B",
-        "e": "p = U/c."
-      },
-      {
-        "q": "Momentum of a photon of wavelength λ is:",
-        "o": [
-          "hλ",
-          "h/λ",
-          "hc/λ",
-          "λ/h"
-        ],
-        "a": "B",
-        "e": "p = h/λ."
-      },
-      {
-        "q": "Radiation pressure on a perfectly absorbing surface is:",
-        "o": [
-          "I/c",
-          "2I/c",
-          "I/2c",
-          "zero"
+          "Book value",
+          "Market value",
+          "Revalued value",
+          "None"
         ],
         "a": "A",
-        "e": "P = I/c (absorbed)."
+        "e": "Book value."
       },
       {
-        "q": "Radiation pressure on a perfectly reflecting surface is:",
+        "q": "Dissolution expenses firm pay kare toh?",
         "o": [
-          "I/c",
-          "2I/c",
-          "I/2c",
-          "zero"
-        ],
-        "a": "B",
-        "e": "P = 2I/c (reflected)."
-      },
-      {
-        "q": "Radiation pressure in terms of electric field E is:",
-        "o": [
-          "ε₀E²",
-          "½ε₀E²",
-          "ε₀E²/2c",
-          "2ε₀E²"
-        ],
-        "a": "B",
-        "e": "For absorbing surface, P = ½ε₀E₀²."
-      },
-      {
-        "q": "Force on surface due to radiation equals:",
-        "o": [
-          "pressure × area",
-          "pressure / area",
-          "area / pressure",
-          "pressure + area"
+          "Realisation A/c debit",
+          "Cash A/c debit",
+          "P&L A/c debit",
+          "None"
         ],
         "a": "A",
-        "e": "F = P × A."
+        "e": "Realisation A/c debit."
       },
       {
-        "q": "Momentum transferred to a perfectly reflecting surface is:",
+        "q": "Dissolution expenses partner pay kare toh?",
         "o": [
-          "E/c",
-          "2E/c",
-          "E/2c",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Twice the momentum (rebound)."
-      },
-      {
-        "q": "Solar constant is about:",
-        "o": [
-          "1.4 × 10³ W/m²",
-          "1.4 × 10⁻³ W/m²",
-          "1.4 W/m²",
-          "1.4 × 10⁶ W/m²"
+          "Realisation A/c debit",
+          "Partner's capital credit",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "Solar constant ≈ 1.4 kW/m²."
+        "e": "Realisation A/c debit (partner credit)."
       },
       {
-        "q": "Poynting vector is defined as:",
+        "q": "Realisation profit kis account me credit hota hai?",
         "o": [
-          "S = (1/μ₀)(E⃗ × B⃗)",
-          "S = (1/ε₀)(E⃗ × B⃗)",
-          "S = μ₀(E⃗ × B⃗)",
-          "S = E⃗ · B⃗"
+          "Partners capital",
+          "Realisation",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "S⃗ = (1/μ₀)(E⃗ × B⃗)."
+        "e": "Partners capital."
       },
       {
-        "q": "Direction of Poynting vector is:",
+        "q": "Realisation loss kis account me debit hota hai?",
         "o": [
-          "opposite to propagation",
-          "along direction of energy flow",
-          "perpendicular to E only",
-          "along B⃗"
-        ],
-        "a": "B",
-        "e": "Along energy propagation."
-      },
-      {
-        "q": "SI unit of Poynting vector is:",
-        "o": [
-          "W/m²",
-          "W/m",
-          "W",
-          "J/m²"
+          "Partners capital",
+          "Realisation",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Poynting vector → W/m² (intensity)."
+        "e": "Partners capital."
       },
       {
-        "q": "Average Poynting vector equals:",
+        "q": "Dissolution par cash balance kahan transfer hota hai?",
         "o": [
-          "intensity",
-          "amplitude",
-          "wavelength",
-          "frequency"
+          "Cash A/c",
+          "Realisation A/c",
+          "Capital A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Average S⃗ = intensity."
+        "e": "Cash A/c."
       },
       {
-        "q": "Magnitude of Poynting vector at instant:",
+        "q": "Dissolution par bank overdraft kahan transfer hota hai?",
         "o": [
-          "EB/μ₀",
-          "EBμ₀",
-          "E/B",
-          "B/E"
+          "Realisation A/c",
+          "Cash A/c",
+          "Capital A/c",
+          "None"
         ],
         "a": "A",
-        "e": "S = EB/μ₀."
+        "e": "Realisation A/c."
       },
       {
-        "q": "EM spectrum in order of increasing frequency:",
+        "q": "Dissolution par partner loan kahan transfer hota hai?",
         "o": [
-          "Radio < Microwave < IR < Visible < UV < X-ray < γ-ray",
-          "γ-ray < X-ray < UV < Visible < IR < Microwave < Radio",
-          "Radio < IR < Microwave < Visible < UV < X-ray < γ-ray",
-          "same for all"
+          "Realisation A/c",
+          "Cash A/c",
+          "Capital A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Increasing frequency order."
+        "e": "Realisation A/c."
       },
       {
-        "q": "EM spectrum in order of increasing wavelength:",
+        "q": "Dissolution par reserves kahan transfer hote hain?",
         "o": [
-          "γ-ray < X-ray < UV < Visible < IR < Microwave < Radio",
-          "Radio < Microwave < IR < Visible < UV < X-ray < γ-ray",
-          "same for all",
-          "random"
+          "Partners capital",
+          "Realisation",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Increasing wavelength order."
+        "e": "Partners capital."
       },
       {
-        "q": "Radio wave wavelength range:",
+        "q": "Dissolution par P&L credit kahan transfer hota hai?",
         "o": [
-          "< 0.1 Å",
-          "~4000 Å",
-          "~0.1 m to km",
-          "~10⁻¹⁰ m"
-        ],
-        "a": "C",
-        "e": "Radio waves: ~0.1 m to several km."
-      },
-      {
-        "q": "Microwave wavelength range:",
-        "o": [
-          "~1 mm to 30 cm",
-          "~4000 Å",
-          "~0.1 Å",
-          "~10⁻¹⁰ m"
+          "Partners capital",
+          "Realisation",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Microwave: ~1 mm to 30 cm."
+        "e": "Partners capital."
       },
       {
-        "q": "Infrared wavelength range:",
+        "q": "Dissolution par P&L debit kahan transfer hota hai?",
         "o": [
-          "~700 nm to 1 mm",
-          "~400–700 nm",
-          "~10–400 nm",
-          "< 0.1 nm"
+          "Partners capital",
+          "Realisation",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "IR: 700 nm – 1 mm."
+        "e": "Partners capital."
       },
       {
-        "q": "Visible light wavelength range:",
+        "q": "Dissolution par goodwill kahan transfer hota hai?",
         "o": [
-          "~400–700 nm",
-          "~700 nm to 1 mm",
-          "~10–400 nm",
-          "< 1 pm"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Visible: 400–700 nm."
+        "e": "Realisation A/c."
       },
       {
-        "q": "UV wavelength range:",
+        "q": "Dissolution par provision for doubtful debts kahan transfer hota hai?",
         "o": [
-          "~10–400 nm",
-          "~400–700 nm",
-          "~700 nm–1 mm",
-          "~1 mm to 30 cm"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "UV: 10–400 nm."
+        "e": "Realisation A/c."
       },
       {
-        "q": "X-ray wavelength range:",
+        "q": "Dissolution par sundry debtors kahan transfer hote hain?",
         "o": [
-          "~10⁻³ to 10 nm",
-          "~400–700 nm",
-          "~1 mm to 30 cm",
-          "~1 m to km"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "X-ray: ~10⁻³ to 10 nm."
+        "e": "Realisation A/c."
       },
       {
-        "q": "γ-ray wavelength range:",
+        "q": "Dissolution par sundry creditors kahan transfer hote hain?",
         "o": [
-          "< ~10⁻³ nm",
-          "~400 nm",
-          "~1 cm",
-          "~1 m"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "γ-ray: < ~10⁻³ nm."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Which EM wave has shortest wavelength?",
+        "q": "Dissolution par bills payable kahan transfer hote hain?",
         "o": [
-          "Radio",
-          "Visible",
-          "γ-ray",
-          "IR"
-        ],
-        "a": "C",
-        "e": "γ-rays have shortest wavelength."
-      },
-      {
-        "q": "Which EM wave has highest frequency?",
-        "o": [
-          "Radio",
-          "γ-ray",
-          "IR",
-          "Visible"
-        ],
-        "a": "B",
-        "e": "γ-rays → highest frequency."
-      },
-      {
-        "q": "Which EM wave has lowest frequency?",
-        "o": [
-          "Radio",
-          "γ-ray",
-          "X-ray",
-          "Visible"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Radio waves → lowest frequency."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Which EM wave has longest wavelength?",
+        "q": "Dissolution par bills receivable kahan transfer hote hain?",
         "o": [
-          "Radio",
-          "γ-ray",
-          "X-ray",
-          "UV"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Radio waves → longest wavelength."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Frequency range of visible light:",
+        "q": "Dissolution par investments kahan transfer hote hain?",
         "o": [
-          "~4×10¹⁴ to 7×10¹⁴ Hz",
-          "~10⁴ to 10⁶ Hz",
-          "~10⁹ to 10¹² Hz",
-          "~10¹⁶ to 10²⁰ Hz"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Visible: ~4–7 × 10¹⁴ Hz."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Frequency range of radio waves:",
+        "q": "Dissolution par furniture kahan transfer hota hai?",
         "o": [
-          "~10⁴ to 10⁹ Hz",
-          "~10¹⁴ to 10¹⁵ Hz",
-          "~10¹⁶ to 10¹⁸ Hz",
-          "~10¹⁹ to 10²¹ Hz"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Radio: ~10⁴–10⁹ Hz."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Radio waves are used for:",
+        "q": "Dissolution par machinery kahan transfer hoti hai?",
         "o": [
-          "radio and TV communication",
-          "sterilization",
-          "cancer treatment",
-          "medical imaging"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Radio → communication."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Microwaves are used in:",
+        "q": "Dissolution par building kahan transfer hoti hai?",
         "o": [
-          "radar and microwave ovens",
-          "cancer treatment",
-          "X-ray imaging",
-          "visible light photography"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "Microwaves → radar, ovens."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Infrared waves are used in:",
+        "q": "Dissolution par stock kahan transfer hota hai?",
         "o": [
-          "TV remote controls and night vision",
-          "sterilization",
-          "X-ray imaging",
-          "radar"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "IR → remote controls, night vision, heating."
+        "e": "Realisation A/c."
       },
       {
-        "q": "UV radiation is used for:",
+        "q": "Dissolution par prepaid expenses kahan transfer hote hain?",
         "o": [
-          "sterilization of water/equipment",
-          "communication",
-          "cooking",
-          "radar"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "UV → sterilization, germicidal lamps."
+        "e": "Realisation A/c."
       },
       {
-        "q": "X-rays are used for:",
+        "q": "Dissolution par outstanding expenses kahan transfer hote hain?",
         "o": [
-          "medical imaging (bones)",
-          "cooking",
-          "radio communication",
-          "heating"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "X-rays → medical imaging."
+        "e": "Realisation A/c."
       },
       {
-        "q": "γ-rays are used for:",
+        "q": "Dissolution par accrued income kahan transfer hota hai?",
         "o": [
-          "cancer treatment (radiotherapy)",
-          "cooking",
-          "TV remote",
-          "night vision"
+          "Realisation A/c",
+          "Partners capital",
+          "Cash",
+          "None"
         ],
         "a": "A",
-        "e": "γ-rays → radiotherapy."
+        "e": "Realisation A/c."
       },
       {
-        "q": "Radar waves are in which region?",
+        "q": "Unrecorded assets dissolution par?",
         "o": [
-          "Radio",
-          "Microwave",
-          "X-ray",
-          "Gamma"
-        ],
-        "a": "B",
-        "e": "Radar uses microwaves."
-      },
-      {
-        "q": "Night vision devices use:",
-        "o": [
-          "IR",
-          "UV",
-          "X-ray",
-          "γ-ray"
+          "Realisation me record when realised",
+          "Ignore",
+          "P&L me",
+          "None"
         ],
         "a": "A",
-        "e": "IR for night vision."
+        "e": "Realisation me."
       },
       {
-        "q": "EM waves are produced by:",
+        "q": "Unrecorded liabilities dissolution par?",
         "o": [
-          "stationary charge",
-          "uniformly moving charge",
-          "accelerating charge",
-          "static electric field"
-        ],
-        "a": "C",
-        "e": "Accelerating charge produces EM waves."
-      },
-      {
-        "q": "EM waves were first demonstrated experimentally by:",
-        "o": [
-          "Maxwell",
-          "Hertz",
-          "Faraday",
-          "Marconi"
-        ],
-        "a": "B",
-        "e": "Hertz demonstrated EM waves experimentally."
-      },
-      {
-        "q": "Frequency of EM waves emitted by a source equals:",
-        "o": [
-          "twice the source frequency",
-          "frequency of the source",
-          "half the source frequency",
-          "independent of source"
-        ],
-        "a": "B",
-        "e": "Frequency equals source frequency."
-      },
-      {
-        "q": "Oscillating electric dipole radiates EM waves with frequency:",
-        "o": [
-          "same as dipole oscillation",
-          "twice",
-          "half",
-          "zero"
+          "Realisation me record when paid",
+          "Ignore",
+          "P&L me",
+          "None"
         ],
         "a": "A",
-        "e": "Same as oscillation frequency."
+        "e": "Realisation me."
       },
       {
-        "q": "X-rays are produced by:",
+        "q": "Partner asset take over kare toh?",
         "o": [
-          "deceleration of fast electrons",
-          "α-decay",
-          "nuclear fission",
-          "vibrating molecules"
+          "Realisation A/c credit",
+          "Partner capital debit",
+          "Cash debit",
+          "None"
         ],
         "a": "A",
-        "e": "Fast electron deceleration on metal target."
+        "e": "Realisation credit."
       },
       {
-        "q": "γ-rays are produced by:",
+        "q": "Partner liability take over kare toh?",
         "o": [
-          "nuclear transitions",
-          "electron transitions",
-          "molecular vibration",
-          "electron collision"
+          "Realisation A/c debit",
+          "Partner capital credit",
+          "Cash credit",
+          "None"
         ],
         "a": "A",
-        "e": "Nuclear de-excitation → γ-rays."
+        "e": "Realisation debit."
       },
       {
-        "q": "Speed of EM waves in vacuum is:",
+        "q": "Realisation A/c ka balance kahan close hota hai?",
         "o": [
-          "3 × 10⁸ m/s",
-          "3 × 10⁶ m/s",
-          "3 × 10¹⁰ m/s",
-          "3 × 10⁴ m/s"
+          "Partners capital",
+          "Cash",
+          "P&L",
+          "None"
         ],
         "a": "A",
-        "e": "c = 3 × 10⁸ m/s."
+        "e": "Partners capital."
       },
       {
-        "q": "Speed of EM waves in a medium of refractive index n is:",
+        "q": "Insolvent partner ka deficiency kaun bear karta hai?",
         "o": [
-          "nc",
-          "c/n",
-          "c n²",
-          "c + n"
-        ],
-        "a": "B",
-        "e": "v = c/n."
-      },
-      {
-        "q": "When EM wave enters a medium from vacuum, frequency:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "C",
-        "e": "Frequency is constant across media."
-      },
-      {
-        "q": "When EM wave enters a medium from vacuum, wavelength:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "B",
-        "e": "λ' = λ/n → decreases."
-      },
-      {
-        "q": "Refractive index of a medium in terms of EM wave speeds:",
-        "o": [
-          "n = v/c",
-          "n = c/v",
-          "n = cv",
-          "n = c²/v"
-        ],
-        "a": "B",
-        "e": "n = c/v."
-      },
-      {
-        "q": "Speed of light in vacuum is independent of:",
-        "o": [
-          "wavelength",
-          "frequency",
-          "amplitude",
-          "all of these"
-        ],
-        "a": "D",
-        "e": "Speed is constant c for all EM waves in vacuum."
-      },
-      {
-        "q": "Speed of radio waves in vacuum:",
-        "o": [
-          "3 × 10⁸ m/s",
-          "3 × 10⁴ m/s",
-          "3 × 10¹² m/s",
-          "depends on frequency"
+          "All partners in PSR",
+          "Only solvent",
+          "Only insolvent",
+          "None"
         ],
         "a": "A",
-        "e": "Same as c."
+        "e": "All partners in PSR."
       },
       {
-        "q": "Speed of X-rays in vacuum:",
+        "q": "Dissolution me cash A/c kab prepare hota hai?",
         "o": [
-          "3 × 10⁸ m/s",
-          "3 × 10⁶ m/s",
-          "depends on energy",
-          "3 × 10¹⁰ m/s"
+          "Last",
+          "First",
+          "Never",
+          "None"
         ],
         "a": "A",
-        "e": "Same as c."
+        "e": "Last."
       },
       {
-        "q": "Speed of γ-rays in vacuum:",
+        "q": "Dissolution me Realisation A/c kab prepare hota hai?",
         "o": [
-          "3 × 10⁸ m/s",
-          "3 × 10⁴ m/s",
-          "depends on wavelength",
-          "zero"
+          "First",
+          "Last",
+          "Never",
+          "None"
         ],
         "a": "A",
-        "e": "Same as c."
+        "e": "First."
       },
       {
-        "q": "Speed of EM waves in vacuum:",
+        "q": "Dissolution me partners capital A/c kab prepare hota hai?",
         "o": [
-          "depends on wavelength",
-          "depends on frequency",
-          "is constant",
-          "depends on amplitude"
-        ],
-        "a": "C",
-        "e": "Constant = c in vacuum."
-      },
-      {
-        "q": "Maxwell theoretically predicted:",
-        "o": [
-          "radioactivity",
-          "EM waves",
-          "photoelectric effect",
-          "nuclear fission"
-        ],
-        "a": "B",
-        "e": "Maxwell predicted EM waves."
-      },
-      {
-        "q": "EM waves are produced by:",
-        "o": [
-          "constant current",
-          "oscillating dipole",
-          "static charge",
-          "magnet at rest"
-        ],
-        "a": "B",
-        "e": "Oscillating dipole radiates EM waves."
-      },
-      {
-        "q": "General EM wave equation is of the form:",
-        "o": [
-          "E = E₀ sin(kx − ωt)",
-          "E = E₀ x",
-          "E = E₀ e^(−x)",
-          "E = E₀ (kx)"
+          "After Realisation",
+          "First",
+          "Last",
+          "None"
         ],
         "a": "A",
-        "e": "Sinusoidal travelling wave."
+        "e": "After Realisation."
       },
       {
-        "q": "Wave number k is related to wavelength by:",
+        "q": "Realisation profit/loss kis ratio me share hota hai?",
         "o": [
-          "k = 2π/λ",
-          "k = λ/2π",
-          "k = 2πλ",
-          "k = 1/λ"
+          "Profit sharing ratio",
+          "Capital ratio",
+          "Equal",
+          "None"
         ],
         "a": "A",
-        "e": "k = 2π/λ."
+        "e": "PSR."
       },
       {
-        "q": "Angular frequency ω is related to frequency ν by:",
+        "q": "Realisation expenses kaun bear karta hai?",
         "o": [
-          "ω = 2πν",
-          "ω = ν/2π",
-          "ω = 2π/ν",
-          "ω = ν"
+          "Firm",
+          "Partners in PSR",
+          "Only one partner",
+          "None"
         ],
         "a": "A",
-        "e": "ω = 2πν."
+        "e": "Firm."
       },
       {
-        "q": "Phase velocity of EM wave is:",
+        "q": "Partner ne expenses pay kiye toh?",
         "o": [
-          "ω/k",
-          "k/ω",
-          "ωk",
-          "1/(ωk)"
+          "Partner capital credit",
+          "Realisation credit",
+          "Cash credit",
+          "None"
         ],
         "a": "A",
-        "e": "v = ω/k = c."
+        "e": "Partner capital credit."
       },
       {
-        "q": "EM waves carry:",
+        "q": "Assets sale par Realisation A/c me?",
         "o": [
-          "only energy",
-          "only momentum",
-          "both energy and momentum",
-          "neither"
-        ],
-        "a": "C",
-        "e": "EM waves carry energy and momentum."
-      },
-      {
-        "q": "EM waves also carry:",
-        "o": [
-          "charge",
-          "mass",
-          "angular momentum",
-          "magnetic monopoles"
-        ],
-        "a": "C",
-        "e": "EM waves carry angular momentum (circular polarisation)."
-      },
-      {
-        "q": "EM waves are deflected by:",
-        "o": [
-          "electric field only",
-          "magnetic field only",
-          "both electric and magnetic fields",
-          "neither electric nor magnetic field"
-        ],
-        "a": "D",
-        "e": "EM waves are uncharged → not deflected."
-      },
-      {
-        "q": "EM waves can travel through:",
-        "o": [
-          "only medium",
-          "only vacuum",
-          "both vacuum and medium",
-          "only conductors"
-        ],
-        "a": "C",
-        "e": "Can travel through both; no medium needed."
-      },
-      {
-        "q": "Do EM waves require a medium to propagate?",
-        "o": [
-          "Yes",
-          "No",
-          "Only in vacuum",
-          "Only in air"
-        ],
-        "a": "B",
-        "e": "EM waves don't need a medium."
-      },
-      {
-        "q": "EM waves in vacuum travel at:",
-        "o": [
-          "same speed as sound",
-          "speed of light",
-          "speed greater than light",
-          "zero speed"
-        ],
-        "a": "B",
-        "e": "At speed of light c."
-      },
-      {
-        "q": "EM waves speed can be reduced by:",
-        "o": [
-          "increasing frequency",
-          "passing through a medium",
-          "increasing amplitude",
-          "changing polarisation"
-        ],
-        "a": "B",
-        "e": "In medium v = c/n < c."
-      },
-      {
-        "q": "EM waves propagate in vacuum with speed:",
-        "o": [
-          "c",
-          "c/2",
-          "2c",
-          "∞"
+          "Credit",
+          "Debit",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "At c."
+        "e": "Credit."
       },
       {
-        "q": "Which of the following is an EM wave?",
+        "q": "Liabilities payment par Realisation A/c me?",
         "o": [
-          "Sound wave",
-          "X-ray",
-          "Water wave",
-          "Seismic wave"
-        ],
-        "a": "B",
-        "e": "X-ray is an EM wave."
-      },
-      {
-        "q": "Which of the following is not an EM wave?",
-        "o": [
-          "Radio wave",
-          "Microwave",
-          "Ultrasound",
-          "X-ray"
-        ],
-        "a": "C",
-        "e": "Ultrasound is a mechanical (sound) wave."
-      },
-      {
-        "q": "Ratio of energy to momentum carried by EM wave is:",
-        "o": [
-          "c",
-          "1/c",
-          "c²",
-          "1"
+          "Debit",
+          "Credit",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "E/p = c."
+        "e": "Debit."
       },
       {
-        "q": "Pressure exerted by sunlight on Earth's surface is:",
+        "q": "Dissolution me Realisation A/c kis nature ka hai?",
         "o": [
-          "significant",
-          "negligible",
-          "infinite",
-          "zero"
-        ],
-        "a": "B",
-        "e": "Radiation pressure is very small."
-      },
-      {
-        "q": "The quantity ∇×B⃗ = μ₀J + μ₀ε₀ ∂E/∂t is:",
-        "o": [
-          "Gauss's law",
-          "Ampere-Maxwell law",
-          "Faraday's law",
-          "Coulomb's law"
-        ],
-        "a": "B",
-        "e": "Ampere-Maxwell law."
-      },
-      {
-        "q": "Displacement current has same unit as:",
-        "o": [
-          "charge",
-          "conduction current (ampere)",
-          "electric field",
-          "magnetic field"
-        ],
-        "a": "B",
-        "e": "Same as conduction current → ampere."
-      },
-      {
-        "q": "In an EM wave, the electric field and magnetic field have ratio (rms):",
-        "o": [
-          "E/B = c",
-          "E/B = 1/c",
-          "E/B = c²",
-          "E/B = 1"
+          "Nominal",
+          "Real",
+          "Personal",
+          "None"
         ],
         "a": "A",
-        "e": "E/B = c."
+        "e": "Nominal."
       },
       {
-        "q": "The smallest frequency EM wave is:",
+        "q": "Partner ka debit capital dissolution me?",
         "o": [
-          "γ-ray",
-          "X-ray",
-          "Radio wave",
-          "UV"
-        ],
-        "a": "C",
-        "e": "Radio waves have smallest frequency."
-      },
-      {
-        "q": "The energy of an EM wave in vacuum is divided equally between:",
-        "o": [
-          "E and B fields",
-          "charge and current",
-          "mass and momentum",
-          "positive and negative"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
         ],
         "a": "A",
-        "e": "Equal energy in E and B fields."
+        "e": "Asset."
       },
       {
-        "q": "In vacuum, an EM wave's intensity is:",
+        "q": "Partner ka credit capital dissolution me?",
         "o": [
-          "directly proportional to E₀²",
-          "inversely proportional to E₀²",
-          "independent of E₀",
-          "proportional to E₀"
+          "Liability",
+          "Asset",
+          "Income",
+          "Expense"
         ],
         "a": "A",
-        "e": "I = ½ε₀E₀²c."
+        "e": "Liability."
       },
       {
-        "q": "A plane EM wave has E along y-axis, B along z-axis. Direction of propagation is:",
+        "q": "Partner goodwill take over kare toh?",
         "o": [
-          "+x",
-          "−x",
-          "+y",
-          "+z"
+          "Realisation A/c credit",
+          "Partner capital debit",
+          "Cash debit",
+          "None"
         ],
         "a": "A",
-        "e": "E × B → y × z = x → +x direction."
+        "e": "Realisation credit."
       },
       {
-        "q": "Radiowaves are reflected by:",
+        "q": "Partner investments take over kare toh?",
         "o": [
-          "glass",
-          "ionosphere",
-          "wood",
-          "water"
-        ],
-        "a": "B",
-        "e": "Ionosphere reflects radio waves."
-      },
-      {
-        "q": "The frequency range of microwaves is about:",
-        "o": [
-          "10⁹ to 10¹² Hz",
-          "10¹⁴ to 10¹⁵ Hz",
-          "10⁴ to 10⁶ Hz",
-          "10¹⁶ to 10¹⁸ Hz"
+          "Realisation A/c credit",
+          "Partner capital debit",
+          "Cash debit",
+          "None"
         ],
         "a": "A",
-        "e": "Microwaves: ~10⁹–10¹² Hz."
-      },
-      {
-        "q": "The energy of an EM wave in vacuum is divided equally between:",
-        "o": [
-          "E and B fields",
-          "charge and current",
-          "mass and momentum",
-          "positive and negative"
-        ],
-        "a": "A",
-        "e": "Equal energy in E and B fields."
-      },
-      {
-        "q": "A plane EM wave has E along y-axis, B along z-axis. Direction of propagation is:",
-        "o": [
-          "+x",
-          "−x",
-          "+y",
-          "+z"
-        ],
-        "a": "A",
-        "e": "E × B → y × z = x → +x direction."
-      },
-      {
-        "q": "The frequency range of microwaves is about:",
-        "o": [
-          "10⁹ to 10¹² Hz",
-          "10¹⁴ to 10¹⁵ Hz",
-          "10⁴ to 10⁶ Hz",
-          "10¹⁶ to 10¹⁸ Hz"
-        ],
-        "a": "A",
-        "e": "Microwaves: ~10⁹–10¹² Hz."
+        "e": "Realisation credit."
       }
     ]
   },
   "ch9": {
-    "title": "Ch 9 – Ray Optics & Optical Instruments",
+    "title": "Ch 9 – Accounting for Share Capital",
     "questions": [
       {
-        "q": "Snell's law of refraction is:",
+        "q": "A company is a:",
         "o": [
-          "n₁ sin i = n₂ sin r",
-          "n₁ cos i = n₂ cos r",
-          "n₁ tan i = n₂ tan r",
-          "n₁ sin r = n₂ sin i"
-        ],
-        "a": "A",
-        "e": "Snell's law: n₁ sin i = n₂ sin r."
-      },
-      {
-        "q": "Absolute refractive index of a medium is:",
-        "o": [
-          "c/v",
-          "v/c",
-          "cv",
-          "c²/v"
-        ],
-        "a": "A",
-        "e": "n = c/v."
-      },
-      {
-        "q": "Relative refractive index n₂₁ is:",
-        "o": [
-          "n₂/n₁",
-          "n₁/n₂",
-          "n₁n₂",
-          "√(n₁n₂)"
-        ],
-        "a": "A",
-        "e": "n₂₁ = n₂/n₁."
-      },
-      {
-        "q": "Critical angle C is related to refractive index by:",
-        "o": [
-          "sin C = 1/n",
-          "sin C = n",
-          "cos C = 1/n",
-          "tan C = 1/n"
-        ],
-        "a": "A",
-        "e": "sin C = 1/n."
-      },
-      {
-        "q": "Total internal reflection occurs when:",
-        "o": [
-          "light goes from denser to rarer and angle > critical angle",
-          "light goes rarer to denser",
-          "angle < critical angle",
-          "angle = 0"
-        ],
-        "a": "A",
-        "e": "TIR: denser→rarer, i > C."
-      },
-      {
-        "q": "Apparent depth of an object in water is:",
-        "o": [
-          "real depth × n",
-          "real depth / n",
-          "real depth + n",
-          "real depth × n²"
+          "Natural person",
+          "Artificial person",
+          "Partnership firm",
+          "None"
         ],
         "a": "B",
-        "e": "Apparent depth = real depth/n."
+        "e": "Artificial person."
       },
       {
-        "q": "Normal shift due to a glass slab of thickness t is:",
-        "o": [
-          "t(1 − 1/n)",
-          "t(1 + 1/n)",
-          "t/n",
-          "tn"
-        ],
-        "a": "A",
-        "e": "Shift = t(1 − 1/n)."
-      },
-      {
-        "q": "Lateral displacement through a parallel glass slab depends on:",
-        "o": [
-          "t, i, r",
-          "only t",
-          "only i",
-          "only r"
-        ],
-        "a": "A",
-        "e": "d = t sin(i−r)/cos r."
-      },
-      {
-        "q": "Speed of light in a medium of refractive index n is:",
-        "o": [
-          "nc",
-          "c/n",
-          "c n²",
-          "c + n"
-        ],
-        "a": "B",
-        "e": "v = c/n."
-      },
-      {
-        "q": "Wavelength of light in medium of RI n is:",
-        "o": [
-          "λn",
-          "λ/n",
-          "λ n²",
-          "λ"
-        ],
-        "a": "B",
-        "e": "λ' = λ/n."
-      },
-      {
-        "q": "Frequency of light when entering a medium:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains unchanged",
-          "becomes zero"
-        ],
-        "a": "C",
-        "e": "Frequency constant across media."
-      },
-      {
-        "q": "Lens maker's formula is:",
-        "o": [
-          "1/f = (n−1)(1/R₁ − 1/R₂)",
-          "1/f = (n+1)(1/R₁ + 1/R₂)",
-          "f = (n−1)(R₁ − R₂)",
-          "1/f = n/(R₁R₂)"
-        ],
-        "a": "A",
-        "e": "1/f = (n−1)(1/R₁ − 1/R₂)."
-      },
-      {
-        "q": "Lens formula is:",
-        "o": [
-          "1/f = 1/v − 1/u",
-          "1/f = 1/v + 1/u",
-          "1/f = 1/u − 1/v",
-          "f = uv"
-        ],
-        "a": "A",
-        "e": "1/f = 1/v − 1/u."
-      },
-      {
-        "q": "Mirror formula is:",
-        "o": [
-          "1/f = 1/v + 1/u",
-          "1/f = 1/v − 1/u",
-          "1/f = 1/u − 1/v",
-          "f = uv"
-        ],
-        "a": "A",
-        "e": "1/f = 1/v + 1/u."
-      },
-      {
-        "q": "Magnification of a spherical mirror is:",
-        "o": [
-          "m = −v/u",
-          "m = v/u",
-          "m = −u/v",
-          "m = uv"
-        ],
-        "a": "A",
-        "e": "m = −v/u."
-      },
-      {
-        "q": "Magnification of a lens is:",
-        "o": [
-          "m = −v/u",
-          "m = v/u",
-          "m = −u/v",
-          "m = uv"
-        ],
-        "a": "B",
-        "e": "m = v/u."
-      },
-      {
-        "q": "Power of a lens is:",
-        "o": [
-          "P = f",
-          "P = 1/f (m)",
-          "P = f²",
-          "P = f/2"
-        ],
-        "a": "B",
-        "e": "P = 1/f."
-      },
-      {
-        "q": "1 dioptre is the power of a lens of focal length:",
-        "o": [
-          "1 m",
-          "1 cm",
-          "1 mm",
-          "100 m"
-        ],
-        "a": "A",
-        "e": "1 D = 1 m⁻¹."
-      },
-      {
-        "q": "Two thin lenses in contact have combined power:",
-        "o": [
-          "P₁ + P₂",
-          "P₁ − P₂",
-          "P₁P₂",
-          "P₁/P₂"
-        ],
-        "a": "A",
-        "e": "P = P₁ + P₂."
-      },
-      {
-        "q": "Two thin lenses separated by distance d: 1/F =",
-        "o": [
-          "1/f₁ + 1/f₂ − d/(f₁f₂)",
-          "1/f₁ + 1/f₂",
-          "f₁+f₂",
-          "f₁f₂"
-        ],
-        "a": "A",
-        "e": "1/F = 1/f₁ + 1/f₂ − d/(f₁f₂)."
-      },
-      {
-        "q": "Displacement method for focal length: f =",
-        "o": [
-          "(D² − d²)/(4D)",
-          "(D² + d²)/(4D)",
-          "(D − d)/2",
-          "D/2"
-        ],
-        "a": "A",
-        "e": "f = (D² − d²)/(4D)."
-      },
-      {
-        "q": "For a concave mirror, object at F produces image at:",
-        "o": [
-          "F",
-          "centre of curvature",
-          "infinity",
-          "pole"
-        ],
-        "a": "C",
-        "e": "Image at infinity."
-      },
-      {
-        "q": "Convex mirror always forms image that is:",
-        "o": [
-          "real, inverted",
-          "virtual, erect, diminished",
-          "real, erect",
-          "virtual, inverted"
-        ],
-        "a": "B",
-        "e": "Virtual, erect, diminished."
-      },
-      {
-        "q": "Plane mirror forms image that is:",
-        "o": [
-          "real, inverted",
-          "virtual, erect, same size",
-          "real, erect",
-          "virtual, inverted"
-        ],
-        "a": "B",
-        "e": "Virtual, erect, same size, laterally inverted."
-      },
-      {
-        "q": "Two plane mirrors inclined at angle θ. If 360/θ is even, number of images:",
-        "o": [
-          "360/θ",
-          "360/θ − 1",
-          "360/θ + 1",
-          "(360/θ)²"
-        ],
-        "a": "B",
-        "e": "n = 360/θ − 1 (when even)."
-      },
-      {
-        "q": "Focal length of a spherical mirror is:",
-        "o": [
-          "R",
-          "R/2",
-          "2R",
-          "R/4"
-        ],
-        "a": "B",
-        "e": "f = R/2."
-      },
-      {
-        "q": "New Cartesian sign convention: distances to the right of pole are:",
-        "o": [
-          "positive",
-          "negative",
-          "zero",
-          "undefined"
-        ],
-        "a": "A",
-        "e": "Right → positive."
-      },
-      {
-        "q": "A convex lens is:",
-        "o": [
-          "converging",
-          "diverging",
-          "neither",
-          "both"
-        ],
-        "a": "A",
-        "e": "Convex → converging."
-      },
-      {
-        "q": "A concave lens is:",
-        "o": [
-          "converging",
-          "diverging",
-          "neither",
-          "both"
-        ],
-        "a": "B",
-        "e": "Concave → diverging."
-      },
-      {
-        "q": "When n_lens = n_medium, the lens:",
-        "o": [
-          "behaves as convex",
-          "behaves as concave",
-          "behaves as if it doesn't exist",
-          "doubles in power"
-        ],
-        "a": "C",
-        "e": "No refraction → lens disappears."
-      },
-      {
-        "q": "When n_lens < n_medium, a convex lens behaves as:",
-        "o": [
-          "converging",
-          "diverging",
-          "plane glass",
-          "mirror"
-        ],
-        "a": "B",
-        "e": "Convex in denser medium → diverging."
-      },
-      {
-        "q": "When n_lens > n_medium, a convex lens:",
-        "o": [
-          "remains converging",
-          "becomes diverging",
-          "disappears",
-          "doubles power"
-        ],
-        "a": "A",
-        "e": "Remains converging."
-      },
-      {
-        "q": "Focal length of a lens in medium of RI n_m: f_m =",
-        "o": [
-          "f_air × n_rel",
-          "f_air / n_rel",
-          "f_air",
-          "f_air × n_m"
-        ],
-        "a": "A",
-        "e": "f_m = f_air × n_rel."
-      },
-      {
-        "q": "In a prism, relation between A, δ, i, e is:",
-        "o": [
-          "A + δ = i + e",
-          "A − δ = i + e",
-          "A + δ = i − e",
-          "A × δ = i × e"
-        ],
-        "a": "A",
-        "e": "A + δ = i + e."
-      },
-      {
-        "q": "At minimum deviation, angle of incidence equals:",
-        "o": [
-          "angle of refraction",
-          "angle of emergence",
-          "A",
-          "A/2"
-        ],
-        "a": "B",
-        "e": "i = e."
-      },
-      {
-        "q": "At minimum deviation, r₁ = r₂ =",
-        "o": [
-          "A",
-          "A/2",
-          "2A",
-          "δ"
-        ],
-        "a": "B",
-        "e": "r = A/2."
-      },
-      {
-        "q": "Prism formula at minimum deviation:",
-        "o": [
-          "n = sin((A+δm)/2)/sin(A/2)",
-          "n = sin(A/2)/sin((A+δm)/2)",
-          "n = sin(A)/sin(δm)",
-          "n = sin(δm)/sin(A)"
-        ],
-        "a": "A",
-        "e": "n = sin((A+δm)/2)/sin(A/2)."
-      },
-      {
-        "q": "Deviation by a thin prism is:",
-        "o": [
-          "δ = (n−1)A",
-          "δ = (n+1)A",
-          "δ = nA",
-          "δ = n/A"
-        ],
-        "a": "A",
-        "e": "δ = (n−1)A."
-      },
-      {
-        "q": "Angular dispersion is:",
-        "o": [
-          "(n_v − n_r)A",
-          "(n_v + n_r)A",
-          "(n_v − n_r)/A",
-          "n_v n_r A"
-        ],
-        "a": "A",
-        "e": "Angular dispersion = (n_v − n_r)A."
-      },
-      {
-        "q": "Dispersive power ω of a prism material is:",
-        "o": [
-          "(n_v − n_r)/(n_y − 1)",
-          "(n_v + n_r)/(n_y − 1)",
-          "(n_v − n_r)(n_y − 1)",
-          "(n_y − 1)/(n_v − n_r)"
-        ],
-        "a": "A",
-        "e": "ω = (n_v − n_r)/(n_y − 1)."
-      },
-      {
-        "q": "Cauchy's dispersion equation is:",
-        "o": [
-          "n = A + B/λ²",
-          "n = A/λ² + B",
-          "n = Aλ + B",
-          "n = A/λ + B"
-        ],
-        "a": "A",
-        "e": "n = A + B/λ²."
-      },
-      {
-        "q": "Chromatic aberration in a lens arises because:",
-        "o": [
-          "lens has different focal lengths for different colours",
-          "lens is too thick",
-          "lens is dirty",
-          "lens is curved"
-        ],
-        "a": "A",
-        "e": "Different colours → different focal lengths."
-      },
-      {
-        "q": "Condition for achromatic combination of two lenses in contact:",
-        "o": [
-          "ω₁/f₁ + ω₂/f₂ = 0",
-          "ω₁ + ω₂ = 0",
-          "f₁ + f₂ = 0",
-          "ω₁/f₁ − ω₂/f₂ = 0"
-        ],
-        "a": "A",
-        "e": "ω₁/f₁ + ω₂/f₂ = 0."
-      },
-      {
-        "q": "Spherical aberration is due to:",
-        "o": [
-          "marginal vs paraxial rays focus at different points",
-          "different colours focus differently",
-          "lens has scratches",
-          "lens is thin"
-        ],
-        "a": "A",
-        "e": "Marginal rays focus differently."
-      },
-      {
-        "q": "Hypermetropia means near point is:",
-        "o": [
-          "less than 25 cm",
-          "more than 25 cm",
-          "zero",
-          "infinite"
-        ],
-        "a": "B",
-        "e": "Near point > 25 cm."
-      },
-      {
-        "q": "Simple microscope magnification at near point:",
-        "o": [
-          "M = 1 + D/f",
-          "M = D/f",
-          "M = f/D",
-          "M = D − f"
-        ],
-        "a": "A",
-        "e": "M = 1 + D/f."
-      },
-      {
-        "q": "Simple microscope magnification when image at infinity:",
-        "o": [
-          "M = D/f",
-          "M = 1 + D/f",
-          "M = f/D",
-          "M = 1"
-        ],
-        "a": "A",
-        "e": "M = D/f."
-      },
-      {
-        "q": "Compound microscope magnification is:",
-        "o": [
-          "m = m_o × m_e",
-          "m = m_o + m_e",
-          "m = m_o − m_e",
-          "m = m_o/m_e"
-        ],
-        "a": "A",
-        "e": "m = m_o × m_e."
-      },
-      {
-        "q": "Tube length of compound microscope is:",
-        "o": [
-          "L = v_o + |u_e|",
-          "L = f_o + f_e",
-          "L = f_o − f_e",
-          "L = 2(f_o + f_e)"
-        ],
-        "a": "A",
-        "e": "L = v_o + |u_e|."
-      },
-      {
-        "q": "Magnifying power of astronomical telescope in normal adjustment:",
-        "o": [
-          "M = f_o/f_e",
-          "M = f_e/f_o",
-          "M = f_o f_e",
-          "M = f_o + f_e"
-        ],
-        "a": "A",
-        "e": "M = f_o/f_e."
-      },
-      {
-        "q": "Length of astronomical telescope in normal adjustment:",
-        "o": [
-          "L = f_o + f_e",
-          "L = f_o − f_e",
-          "L = f_o f_e",
-          "L = f_o/f_e"
-        ],
-        "a": "A",
-        "e": "L = f_o + f_e."
-      },
-      {
-        "q": "For astronomical telescope focused at near point, M =",
-        "o": [
-          "(f_o/f_e)(1 + f_e/D)",
-          "f_o/f_e",
-          "(f_o/f_e)(1 − f_e/D)",
-          "f_o/(f_e + D)"
-        ],
-        "a": "A",
-        "e": "M = (f_o/f_e)(1 + f_e/D)."
-      },
-      {
-        "q": "Resolving power of a telescope =",
-        "o": [
-          "D/1.22λ",
-          "1.22λ/D",
-          "Dλ",
-          "1/(1.22Dλ)"
-        ],
-        "a": "A",
-        "e": "RP = D/1.22λ."
-      },
-      {
-        "q": "Terrestrial telescope has an extra:",
-        "o": [
-          "erecting lens",
-          "concave mirror",
-          "prism",
-          "concave lens only"
-        ],
-        "a": "A",
-        "e": "Erecting lens for erect final image."
-      },
-      {
-        "q": "Galilean telescope uses as eyepiece:",
-        "o": [
-          "convex lens",
-          "concave lens",
-          "convex mirror",
-          "prism"
-        ],
-        "a": "B",
-        "e": "Concave eyepiece."
-      },
-      {
-        "q": "Resolving power of a microscope =",
-        "o": [
-          "2n sinθ/λ",
-          "λ/(2n sinθ)",
-          "n sinθ/λ",
-          "2λ/(n sinθ)"
-        ],
-        "a": "A",
-        "e": "RP = 2n sinθ/λ."
-      },
-      {
-        "q": "Focal length of human eye lens is about:",
-        "o": [
-          "2 cm",
-          "0.2 cm",
-          "20 cm",
-          "200 cm"
-        ],
-        "a": "A",
-        "e": "≈ 2 cm."
-      },
-      {
-        "q": "Least distance of distinct vision for normal eye:",
-        "o": [
-          "25 cm",
-          "2.5 cm",
-          "250 cm",
-          "infinity"
-        ],
-        "a": "A",
-        "e": "D = 25 cm."
-      },
-      {
-        "q": "Myopia is corrected by:",
-        "o": [
-          "convex lens",
-          "concave lens",
-          "cylindrical lens",
-          "bifocal lens"
-        ],
-        "a": "B",
-        "e": "Concave lens."
-      },
-      {
-        "q": "Hypermetropia is corrected by:",
-        "o": [
-          "convex lens",
-          "concave lens",
-          "cylindrical lens",
-          "plane glass"
-        ],
-        "a": "A",
-        "e": "Convex lens."
-      },
-      {
-        "q": "Presbyopia is corrected by:",
-        "o": [
-          "bifocal lens",
-          "concave lens",
-          "convex lens only",
-          "cylindrical lens"
-        ],
-        "a": "A",
-        "e": "Bifocal lens."
-      },
-      {
-        "q": "Astigmatism is corrected by:",
-        "o": [
-          "cylindrical lens",
-          "concave lens",
-          "convex lens",
-          "bifocal"
-        ],
-        "a": "A",
-        "e": "Cylindrical lens."
-      },
-      {
-        "q": "In myopia, the image forms:",
-        "o": [
-          "in front of retina",
-          "behind retina",
-          "on retina",
-          "at infinity"
-        ],
-        "a": "A",
-        "e": "Image before retina."
-      },
-      {
-        "q": "In hypermetropia, the image forms:",
-        "o": [
-          "in front of retina",
-          "behind retina",
-          "on retina",
-          "at infinity"
-        ],
-        "a": "B",
-        "e": "Image beyond retina."
-      },
-      {
-        "q": "Power of lens to correct myopia with far point distance d (m):",
-        "o": [
-          "P = −1/d",
-          "P = +1/d",
-          "P = −d",
-          "P = +d"
-        ],
-        "a": "A",
-        "e": "P = −1/d."
-      },
-      {
-        "q": "Refraction at a spherical surface: n₂/v − n₁/u =",
-        "o": [
-          "(n₂ − n₁)/R",
-          "(n₂ + n₁)/R",
-          "(n₁ − n₂)/R",
-          "(n₂ − n₁)R"
-        ],
-        "a": "A",
-        "e": "n₂/v − n₁/u = (n₂ − n₁)/R."
-      },
-      {
-        "q": "Lens maker's formula is derived from:",
-        "o": [
-          "refraction at two spherical surfaces",
-          "reflection at one surface",
-          "diffraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Two refractions."
-      },
-      {
-        "q": "A thin lens approximation assumes:",
-        "o": [
-          "thickness is negligible",
-          "lens has zero RI",
-          "lens is spherical mirror",
-          "lens is concave"
-        ],
-        "a": "A",
-        "e": "Negligible thickness."
-      },
-      {
-        "q": "In a convex lens ray diagram, a ray through optical centre:",
-        "o": [
-          "goes undeviated",
-          "reflects back",
-          "focuses at F",
-          "parallels principal axis"
-        ],
-        "a": "A",
-        "e": "Undeviated."
-      },
-      {
-        "q": "In a concave lens ray diagram, a parallel ray:",
-        "o": [
-          "appears to come from F",
-          "passes through F",
-          "reflects back",
-          "goes undeviated"
-        ],
-        "a": "A",
-        "e": "Appears from F."
-      },
-      {
-        "q": "In a concave mirror, a parallel ray to principal axis:",
-        "o": [
-          "passes through F",
-          "appears from F",
-          "goes undeviated",
-          "reflects at 90°"
-        ],
-        "a": "A",
-        "e": "Reflects through F."
-      },
-      {
-        "q": "In a concave mirror, a ray through F:",
-        "o": [
-          "reflects parallel to principal axis",
-          "reflects through F",
-          "goes undeviated",
-          "reflects through centre"
-        ],
-        "a": "A",
-        "e": "Reflects parallel."
-      },
-      {
-        "q": "Concave mirror is used in:",
-        "o": [
-          "headlights and shaving mirrors",
-          "rear-view mirrors",
-          "peepholes",
-          "myopia correction"
-        ],
-        "a": "A",
-        "e": "Headlights, shaving mirrors."
-      },
-      {
-        "q": "Convex mirror is used as:",
-        "o": [
-          "rear-view mirror in vehicles",
-          "headlights",
-          "solar cooker",
-          "magnifying glass"
-        ],
-        "a": "A",
-        "e": "Rear-view mirror."
-      },
-      {
-        "q": "Convex lens is used in:",
-        "o": [
-          "magnifying glass and camera",
-          "rear-view mirror",
-          "correcting myopia",
-          "peephole"
-        ],
-        "a": "A",
-        "e": "Magnifying glass, camera."
-      },
-      {
-        "q": "Concave lens is used in:",
-        "o": [
-          "correcting myopia",
-          "magnifying glass",
-          "camera",
-          "projector"
-        ],
-        "a": "A",
-        "e": "Myopia correction."
-      },
-      {
-        "q": "Optical fibre works on principle of:",
-        "o": [
-          "total internal reflection",
-          "refraction",
-          "diffraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "TIR."
-      },
-      {
-        "q": "In an optical fibre, the core has:",
-        "o": [
-          "higher RI than cladding",
-          "lower RI than cladding",
-          "same RI as cladding",
-          "zero RI"
-        ],
-        "a": "A",
-        "e": "Core RI > cladding RI."
-      },
-      {
-        "q": "Optical fibres are used in:",
-        "o": [
-          "communication and endoscopy",
-          "cooking",
-          "radar",
-          "night vision only"
-        ],
-        "a": "A",
-        "e": "Communication, endoscopy."
-      },
-      {
-        "q": "Mirage is due to:",
-        "o": [
-          "refraction and TIR in layered air",
-          "dispersion only",
-          "diffraction",
-          "scattering"
-        ],
-        "a": "A",
-        "e": "Refraction + TIR."
-      },
-      {
-        "q": "Rainbow is formed due to:",
-        "o": [
-          "refraction + dispersion + TIR",
-          "only refraction",
-          "only reflection",
-          "only scattering"
-        ],
-        "a": "A",
-        "e": "All three."
-      },
-      {
-        "q": "Primary rainbow involves:",
-        "o": [
-          "one internal reflection",
-          "two internal reflections",
-          "no internal reflection",
-          "three"
-        ],
-        "a": "A",
-        "e": "One TIR."
-      },
-      {
-        "q": "Secondary rainbow involves:",
-        "o": [
-          "two internal reflections",
-          "one internal reflection",
-          "no internal reflection",
-          "three"
-        ],
-        "a": "A",
-        "e": "Two TIRs."
-      },
-      {
-        "q": "Tyndall effect is:",
-        "o": [
-          "scattering of light by colloidal particles",
-          "diffraction by slit",
-          "interference in thin film",
-          "polarisation by reflection"
-        ],
-        "a": "A",
-        "e": "Colloidal scattering."
-      },
-      {
-        "q": "Blue colour of sky is due to:",
-        "o": [
-          "scattering of shorter wavelengths by air molecules",
-          "refraction",
-          "reflection",
-          "dispersion"
-        ],
-        "a": "A",
-        "e": "Blue scatters more."
-      },
-      {
-        "q": "Red colour of sun at sunrise/sunset is due to:",
-        "o": [
-          "longer path causes more scattering of blue",
-          "sun emits more red",
-          "TIR in atmosphere",
-          "dispersion by clouds"
-        ],
-        "a": "A",
-        "e": "Long path → blue scattered away."
-      },
-      {
-        "q": "Critical angle of water (n = 4/3) is about:",
-        "o": [
-          "48.6°",
-          "42°",
-          "24°",
-          "60°"
-        ],
-        "a": "A",
-        "e": "≈ 48.6°."
-      },
-      {
-        "q": "Sparkling of diamond is due to:",
-        "o": [
-          "total internal reflection due to high RI",
-          "high transparency",
-          "low RI",
-          "dispersion only"
-        ],
-        "a": "A",
-        "e": "High RI → TIR."
-      },
-      {
-        "q": "Refractive index of a medium with increasing wavelength:",
-        "o": [
-          "decreases",
-          "increases",
-          "remains constant",
-          "fluctuates"
-        ],
-        "a": "A",
-        "e": "n = A + B/λ² → decreases with λ."
-      },
-      {
-        "q": "Order of RI in visible spectrum (increasing):",
-        "o": [
-          "red < orange < yellow < green < blue < violet",
-          "violet < blue < green < yellow < orange < red",
-          "same for all",
-          "random"
-        ],
-        "a": "A",
-        "e": "Red to violet → RI increases."
-      },
-      {
-        "q": "Dispersion of light occurs because:",
-        "o": [
-          "RI depends on wavelength",
-          "light has different speeds in vacuum",
-          "prism is coloured",
-          "light has amplitude"
-        ],
-        "a": "A",
-        "e": "n depends on λ."
-      },
-      {
-        "q": "A spectrometer is used to measure:",
-        "o": [
-          "angles of prism and deviations",
-          "current in a circuit",
-          "temperature",
-          "wavelength of sound"
-        ],
-        "a": "A",
-        "e": "Prism angles, deviations."
-      },
-      {
-        "q": "Resolving power of a microscope depends on:",
-        "o": [
-          "RI of medium and semi-angle of cone",
-          "only focal length",
-          "only magnification",
-          "only colour"
-        ],
-        "a": "A",
-        "e": "RP = 2n sinθ/λ."
-      },
-      {
-        "q": "Numerical aperture of a microscope is:",
-        "o": [
-          "n sinθ",
-          "n cosθ",
-          "n tanθ",
-          "n/θ"
-        ],
-        "a": "A",
-        "e": "NA = n sinθ."
-      },
-      {
-        "q": "A camera lens is usually a:",
-        "o": [
-          "convex lens or combination",
-          "concave lens only",
-          "cylindrical lens",
-          "prism"
-        ],
-        "a": "A",
-        "e": "Convex lens."
-      },
-      {
-        "q": "A slide projector uses a:",
-        "o": [
-          "convex lens to form real magnified image",
-          "concave lens",
-          "cylindrical lens",
-          "plane mirror only"
-        ],
-        "a": "A",
-        "e": "Convex lens."
-      },
-      {
-        "q": "A concave mirror can produce magnification:",
-        "o": [
-          "greater than 1, less than 1, or equal to 1",
-          "only greater than 1",
-          "only less than 1",
-          "only equal to 1"
-        ],
-        "a": "A",
-        "e": "Variable magnification."
-      },
-      {
-        "q": "A convex mirror's magnification is always:",
-        "o": [
-          "less than 1",
-          "greater than 1",
-          "equal to 1",
-          "negative and > 1"
-        ],
-        "a": "A",
-        "e": "m < 1 always."
-      },
-      {
-        "q": "A convex lens forms real image of same size at 40 cm. Focal length:",
-        "o": [
-          "10 cm",
-          "20 cm",
-          "40 cm",
-          "80 cm"
-        ],
-        "a": "B",
-        "e": "At 2F → f = 20 cm."
-      },
-      {
-        "q": "Object at 30 cm from convex lens (f = 20 cm). Image distance:",
-        "o": [
-          "30 cm",
-          "40 cm",
-          "60 cm",
-          "20 cm"
-        ],
-        "a": "C",
-        "e": "v = 60 cm."
-      },
-      {
-        "q": "Object at 10 cm from convex lens (f = 20 cm). Image distance:",
-        "o": [
-          "−20 cm",
-          "+20 cm",
-          "−10 cm",
-          "+10 cm"
-        ],
-        "a": "A",
-        "e": "v = −20 cm (virtual)."
-      },
-      {
-        "q": "Magnification for object at 30 cm, image at 60 cm (convex lens):",
-        "o": [
-          "+2",
-          "−2",
-          "+0.5",
-          "−0.5"
-        ],
-        "a": "B",
-        "e": "m = v/u = 60/(−30) = −2."
-      },
-      {
-        "q": "Object at 2F of convex lens → image at:",
-        "o": [
-          "F",
-          "2F",
-          "3F",
-          "infinity"
-        ],
-        "a": "B",
-        "e": "Image at 2F, same size."
-      },
-      {
-        "q": "Object beyond 2F of convex lens → image:",
-        "o": [
-          "real, inverted, diminished between F and 2F",
-          "real, inverted, magnified beyond 2F",
-          "virtual, erect",
-          "image at infinity"
-        ],
-        "a": "A",
-        "e": "Between F and 2F, real, diminished."
-      },
-      {
-        "q": "Object between F and 2F of convex lens → image:",
-        "o": [
-          "real, inverted, magnified beyond 2F",
-          "real, inverted, diminished",
-          "virtual, erect",
-          "image at F"
-        ],
-        "a": "A",
-        "e": "Beyond 2F, real, magnified."
-      },
-      {
-        "q": "Object at F of convex lens → image at:",
-        "o": [
-          "F",
-          "2F",
-          "infinity",
-          "pole"
-        ],
-        "a": "C",
-        "e": "Image at infinity."
-      },
-      {
-        "q": "Object between F and optical centre of convex lens → image:",
-        "o": [
-          "real, inverted",
-          "virtual, erect, magnified",
-          "virtual, diminished",
-          "real, magnified"
-        ],
-        "a": "B",
-        "e": "Virtual, erect, magnified."
-      },
-      {
-        "q": "Concave lens always forms image that is:",
-        "o": [
-          "real, inverted",
-          "virtual, erect, diminished",
-          "real, erect",
-          "virtual, magnified"
-        ],
-        "a": "B",
-        "e": "Virtual, erect, diminished."
-      },
-      {
-        "q": "Concave mirror radius 30 cm. Focal length:",
-        "o": [
-          "30 cm",
-          "15 cm",
-          "60 cm",
-          "−15 cm"
-        ],
-        "a": "D",
-        "e": "f = R/2 = −15 cm."
-      },
-      {
-        "q": "Convex mirror radius 30 cm. Focal length:",
-        "o": [
-          "+15 cm",
-          "−15 cm",
-          "+30 cm",
-          "−30 cm"
-        ],
-        "a": "A",
-        "e": "f = +15 cm."
-      },
-      {
-        "q": "Object at 15 cm from concave mirror (f = 10 cm). Image distance:",
-        "o": [
-          "15 cm",
-          "30 cm",
-          "45 cm",
-          "60 cm"
-        ],
-        "a": "B",
-        "e": "v = −30 cm (real)."
-      },
-      {
-        "q": "Object at infinity for concave mirror → image at:",
-        "o": [
-          "F",
-          "2F",
-          "infinity",
-          "pole"
-        ],
-        "a": "A",
-        "e": "Image at F."
-      },
-      {
-        "q": "Magnification for object at F of concave mirror:",
-        "o": [
-          "1",
-          "0",
-          "infinite",
-          "−1"
-        ],
-        "a": "C",
-        "e": "Image at infinity."
-      },
-      {
-        "q": "Concave mirror f = 20 cm gives image same size as object when u =",
-        "o": [
-          "20 cm",
-          "40 cm",
-          "10 cm",
-          "infinity"
-        ],
-        "a": "B",
-        "e": "u = 2f = 40 cm."
-      },
-      {
-        "q": "A plane mirror is rotated by θ. Reflected ray rotates by:",
-        "o": [
-          "θ",
-          "2θ",
-          "θ/2",
-          "4θ"
-        ],
-        "a": "B",
-        "e": "2θ."
-      },
-      {
-        "q": "Deviation by plane mirror:",
-        "o": [
-          "180° − 2i",
-          "180° + 2i",
-          "2i",
-          "i"
-        ],
-        "a": "A",
-        "e": "δ = 180° − 2i."
-      },
-      {
-        "q": "At normal incidence on plane mirror, deviation is:",
-        "o": [
-          "0°",
-          "90°",
-          "180°",
-          "360°"
-        ],
-        "a": "C",
-        "e": "δ = 180°."
-      },
-      {
-        "q": "Two plane mirrors at 60°. Number of images:",
-        "o": [
-          "4",
-          "5",
-          "6",
-          "3"
-        ],
-        "a": "B",
-        "e": "n = 360/60 − 1 = 5."
-      },
-      {
-        "q": "Two plane mirrors at 90°. Number of images:",
+        "q": "The minimum number of members in a public company is:",
         "o": [
           "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "a": "B",
-        "e": "n = 4−1 = 3."
-      },
-      {
-        "q": "Glass slab thickness 3 cm, RI 1.5. Normal shift:",
-        "o": [
-          "1 cm",
-          "1.5 cm",
-          "2 cm",
-          "3 cm"
-        ],
-        "a": "A",
-        "e": "t(1−1/n) = 1 cm."
-      },
-      {
-        "q": "Object appears at 4 cm when real depth is 6 cm. RI =",
-        "o": [
-          "1.5",
-          "1.33",
-          "1.6",
-          "1.2"
-        ],
-        "a": "A",
-        "e": "n = 6/4 = 1.5."
-      },
-      {
-        "q": "A coin in a beaker of water appears raised due to:",
-        "o": [
-          "refraction",
-          "reflection",
-          "diffraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Apparent shift by refraction."
-      },
-      {
-        "q": "In a rectangular glass slab, emergent ray is:",
-        "o": [
-          "parallel to incident ray",
-          "at 90° to incident ray",
-          "opposite to incident ray",
-          "converging toward normal"
-        ],
-        "a": "A",
-        "e": "Parallel."
-      },
-      {
-        "q": "Powers +3D and −1D in contact → resultant power:",
-        "o": [
-          "+4D",
-          "+2D",
-          "−4D",
-          "−2D"
-        ],
-        "a": "B",
-        "e": "P = +2 D."
-      },
-      {
-        "q": "Resultant focal length of lenses +3D and −1D:",
-        "o": [
-          "0.5 m",
-          "2 m",
-          "1 m",
-          "0.33 m"
-        ],
-        "a": "A",
-        "e": "f = 1/2 = 0.5 m."
-      },
-      {
-        "q": "Convex lenses 10 cm and 15 cm in contact → combined f:",
-        "o": [
-          "6 cm",
-          "5 cm",
-          "25 cm",
-          "150 cm"
-        ],
-        "a": "A",
-        "e": "F = 6 cm."
-      },
-      {
-        "q": "Convex lens f=20 cm cut along principal axis → each half f =",
-        "o": [
-          "20 cm",
-          "10 cm",
-          "40 cm",
-          "80 cm"
-        ],
-        "a": "A",
-        "e": "f unchanged = 20 cm."
-      },
-      {
-        "q": "Biconvex lens R₁ = R₂ = R. 1/f =",
-        "o": [
-          "(n−1)(2/R)",
-          "(n−1)(1/R)",
-          "(n−1)R",
-          "(n−1)/R²"
-        ],
-        "a": "A",
-        "e": "1/f = (n−1)(2/R)."
-      },
-      {
-        "q": "Plano-convex lens R₁ = R, R₂ = ∞. 1/f =",
-        "o": [
-          "(n−1)/R",
-          "(n−1)(2/R)",
-          "(n−1)R",
-          "1/(nR)"
-        ],
-        "a": "A",
-        "e": "1/f = (n−1)/R."
-      },
-      {
-        "q": "Biconvex R = 20 cm, n = 1.5. Focal length:",
-        "o": [
-          "20 cm",
-          "10 cm",
-          "30 cm",
-          "40 cm"
-        ],
-        "a": "A",
-        "e": "f = 20 cm."
-      },
-      {
-        "q": "Lens f=50 cm in air immersed in water (n_w = 4/3, n_lens = 1.5). New f:",
-        "o": [
-          "200 cm",
-          "100 cm",
-          "50 cm",
-          "400 cm"
-        ],
-        "a": "A",
-        "e": "f_water = 200 cm."
-      },
-      {
-        "q": "Focal lengths f₁=20, f₂=−30 in contact. Resultant F =",
-        "o": [
-          "60 cm",
-          "−60 cm",
-          "10 cm",
-          "30 cm"
-        ],
-        "a": "A",
-        "e": "1/F = 1/20 − 1/30 = 1/60 → F = 60."
-      },
-      {
-        "q": "Achromatic doublet combines:",
-        "o": [
-          "crown glass convex + flint glass concave",
-          "two convex lenses",
-          "two concave lenses",
-          "glass + water"
-        ],
-        "a": "A",
-        "e": "Crown convex + flint concave."
-      },
-      {
-        "q": "Power of lens with f = 25 cm:",
-        "o": [
-          "+4 D",
-          "−4 D",
-          "+25 D",
-          "+2.5 D"
-        ],
-        "a": "A",
-        "e": "P = +4 D."
-      },
-      {
-        "q": "Power of lens with f = −50 cm:",
-        "o": [
-          "+2 D",
-          "−2 D",
-          "+50 D",
-          "−50 D"
-        ],
-        "a": "B",
-        "e": "P = −2 D."
-      },
-      {
-        "q": "Magnifying glass of 10 D has focal length:",
-        "o": [
-          "10 cm",
-          "1 cm",
-          "100 cm",
-          "20 cm"
-        ],
-        "a": "A",
-        "e": "f = 10 cm."
-      },
-      {
-        "q": "Lens with 4 D has focal length:",
-        "o": [
-          "25 cm",
-          "4 cm",
-          "40 cm",
-          "100 cm"
-        ],
-        "a": "A",
-        "e": "f = 25 cm."
-      },
-      {
-        "q": "Simple microscope (D=25, f=5). M at near point:",
-        "o": [
-          "6",
-          "5",
-          "1",
-          "25"
-        ],
-        "a": "A",
-        "e": "M = 1+D/f = 6."
-      },
-      {
-        "q": "Simple microscope (f=5, D=25). M at infinity:",
-        "o": [
-          "5",
-          "6",
-          "25",
-          "1"
-        ],
-        "a": "A",
-        "e": "M = D/f = 5."
-      },
-      {
-        "q": "m_o = 10, m_e = 5 → total m =",
-        "o": [
-          "15",
+          "7",
           "50",
-          "5",
-          "2"
+          "100"
         ],
         "a": "B",
-        "e": "m = 50."
+        "e": "7."
       },
       {
-        "q": "Compound microscope: objective has small f because:",
+        "q": "The minimum number of members in a private company is:",
         "o": [
-          "high magnification",
-          "erect image",
-          "reduce chromatic aberration",
-          "virtual image"
+          "2",
+          "7",
+          "50",
+          "100"
         ],
         "a": "A",
-        "e": "Small f_o → high magnification."
+        "e": "2."
       },
       {
-        "q": "Telescope f_o = 100 cm, f_e = 5 cm. M =",
+        "q": "The maximum number of members in a private company is:",
         "o": [
-          "20",
-          "105",
-          "95",
-          "500"
-        ],
-        "a": "A",
-        "e": "M = 20."
-      },
-      {
-        "q": "Telescope f_o = 100, f_e = 5. Length =",
-        "o": [
-          "20 cm",
-          "95 cm",
-          "105 cm",
-          "500 cm"
+          "50",
+          "100",
+          "200",
+          "No limit"
         ],
         "a": "C",
-        "e": "L = 105 cm."
+        "e": "200."
       },
       {
-        "q": "Resolving power of telescope with large aperture is:",
+        "q": "The minimum paid-up capital of a public company is:",
         "o": [
-          "high",
-          "low",
-          "zero",
-          "infinite"
-        ],
-        "a": "A",
-        "e": "RP ∝ D."
-      },
-      {
-        "q": "Galilean telescope final image:",
-        "o": [
-          "real, inverted",
-          "virtual, erect",
-          "real, erect",
-          "virtual, inverted"
+          "₹1 lakh",
+          "₹5 lakh",
+          "₹10 lakh",
+          "₹50 lakh"
         ],
         "a": "B",
-        "e": "Virtual, erect."
+        "e": "₹5 lakh."
       },
       {
-        "q": "Terrestrial telescope's extra lens used to:",
+        "q": "The minimum paid-up capital of a private company is:",
         "o": [
-          "erect the image",
-          "magnify",
-          "reduce aberration",
-          "increase RP"
+          "₹1 lakh",
+          "₹5 lakh",
+          "₹10 lakh",
+          "₹50 lakh"
         ],
         "a": "A",
-        "e": "Erecting lens."
+        "e": "₹1 lakh."
       },
       {
-        "q": "Focal length of eye lens changes due to:",
+        "q": "A company is incorporated under:",
         "o": [
-          "ciliary muscles",
-          "retina",
-          "cornea",
-          "iris"
-        ],
-        "a": "A",
-        "e": "Ciliary muscles."
-      },
-      {
-        "q": "A convex lens of focal length 30 cm and a concave lens of focal length 20 cm are placed in contact. The nature of the combination is:",
-        "o": [
-          "Converging",
-          "Diverging",
-          "Plane glass",
-          "Cannot be determined"
+          "Indian Partnership Act",
+          "Companies Act, 2013",
+          "Contract Act",
+          "None"
         ],
         "a": "B",
-        "e": "P = 1/30 − 1/20 = −1/60 → F = −60 cm (diverging)."
+        "e": "Companies Act, 2013."
       },
       {
-        "q": "An object is placed 40 cm from a concave mirror of focal length 15 cm. Magnification:",
+        "q": "The liability of shareholders of a company is:",
         "o": [
-          "−0.6",
-          "+0.6",
-          "−1.5",
-          "+1.5"
+          "Limited",
+          "Unlimited",
+          "Proportional",
+          "Zero"
         ],
         "a": "A",
-        "e": "1/v = 1/f − 1/u = −1/15 + 1/40 → v = −24 cm → m = −v/u = −(−24)/(−40) = −0.6."
+        "e": "Limited."
       },
       {
-        "q": "The angle of minimum deviation for an equilateral prism of refractive index √2 is:",
+        "q": "A company has a separate legal entity?",
         "o": [
-          "30°",
-          "45°",
-          "60°",
-          "90°"
+          "Yes",
+          "No",
+          "Partially",
+          "None"
         ],
         "a": "A",
-        "e": "For A = 60°, n = √2 → δm = 30°."
+        "e": "Yes."
+      },
+      {
+        "q": "A company can sue and be sued in its own name?",
+        "o": [
+          "Yes",
+          "No",
+          "Partially",
+          "None"
+        ],
+        "a": "A",
+        "e": "Yes."
+      },
+      {
+        "q": "The capital mentioned in the Memorandum of Association is called:",
+        "o": [
+          "Authorised capital",
+          "Issued capital",
+          "Subscribed capital",
+          "Paid-up capital"
+        ],
+        "a": "A",
+        "e": "Authorised capital."
+      },
+      {
+        "q": "The capital actually offered to the public is called:",
+        "o": [
+          "Authorised capital",
+          "Issued capital",
+          "Subscribed capital",
+          "Paid-up capital"
+        ],
+        "a": "B",
+        "e": "Issued capital."
+      },
+      {
+        "q": "The capital for which applications are received is called:",
+        "o": [
+          "Authorised capital",
+          "Issued capital",
+          "Subscribed capital",
+          "Paid-up capital"
+        ],
+        "a": "C",
+        "e": "Subscribed capital."
+      },
+      {
+        "q": "The capital actually paid by shareholders is called:",
+        "o": [
+          "Authorised capital",
+          "Issued capital",
+          "Subscribed capital",
+          "Paid-up capital"
+        ],
+        "a": "D",
+        "e": "Paid-up capital."
+      },
+      {
+        "q": "When shares are issued at face value, it is called:",
+        "o": [
+          "At par",
+          "At premium",
+          "At discount",
+          "None"
+        ],
+        "a": "A",
+        "e": "At par."
+      },
+      {
+        "q": "When shares are issued above face value, it is called:",
+        "o": [
+          "At par",
+          "At premium",
+          "At discount",
+          "None"
+        ],
+        "a": "B",
+        "e": "At premium."
+      },
+      {
+        "q": "When shares are issued below face value, it is called:",
+        "o": [
+          "At par",
+          "At premium",
+          "At discount",
+          "None"
+        ],
+        "a": "C",
+        "e": "At discount."
+      },
+      {
+        "q": "A company can issue shares at discount after:",
+        "o": [
+          "1 year of incorporation",
+          "2 years of incorporation",
+          "3 years of incorporation",
+          "No such rule"
+        ],
+        "a": "A",
+        "e": "After 1 year."
+      },
+      {
+        "q": "Premium on issue of shares is credited to:",
+        "o": [
+          "Share Capital A/c",
+          "Securities Premium A/c",
+          "P&L A/c",
+          "General Reserve"
+        ],
+        "a": "B",
+        "e": "Securities Premium A/c."
+      },
+      {
+        "q": "Securities premium can be used for:",
+        "o": [
+          "Issue of bonus shares",
+          "Payment of dividend",
+          "Payment of loan",
+          "All of these"
+        ],
+        "a": "A",
+        "e": "Issue of bonus shares."
+      },
+      {
+        "q": "Discount on issue of shares is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Expense",
+          "Income"
+        ],
+        "a": "A",
+        "e": "Asset (fictitious)."
+      },
+      {
+        "q": "Calls-in-arrear is shown as:",
+        "o": [
+          "Deduction from called-up capital",
+          "Addition to capital",
+          "Liability",
+          "Asset"
+        ],
+        "a": "A",
+        "e": "Deduction from called-up capital."
+      },
+      {
+        "q": "Calls-in-advance is shown as:",
+        "o": [
+          "Deduction from called-up capital",
+          "Liability",
+          "Asset",
+          "Income"
+        ],
+        "a": "B",
+        "e": "Liability."
+      },
+      {
+        "q": "When shares are forfeited, the Share Capital A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "When shares are forfeited, the Share Forfeiture A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "B",
+        "e": "Credited."
+      },
+      {
+        "q": "Balance of Share Forfeiture A/c after re-issue is transferred to:",
+        "o": [
+          "Share Capital A/c",
+          "Capital Reserve A/c",
+          "P&L A/c",
+          "General Reserve"
+        ],
+        "a": "B",
+        "e": "Capital Reserve A/c."
+      },
+      {
+        "q": "Discount allowed on re-issue of forfeited shares is debited to:",
+        "o": [
+          "Share Capital A/c",
+          "Share Forfeiture A/c",
+          "P&L A/c",
+          "General Reserve"
+        ],
+        "a": "B",
+        "e": "Share Forfeiture A/c."
+      },
+      {
+        "q": "Forfeiture of shares reduces:",
+        "o": [
+          "Authorised capital",
+          "Paid-up capital",
+          "Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Paid-up capital."
+      },
+      {
+        "q": "Shares can be issued at discount under Section:",
+        "o": [
+          "78",
+          "79",
+          "53",
+          "52"
+        ],
+        "a": "C",
+        "e": "Section 53."
+      },
+      {
+        "q": "Shares can be issued at premium under Section:",
+        "o": [
+          "78",
+          "79",
+          "53",
+          "52"
+        ],
+        "a": "B",
+        "e": "Section 79."
+      },
+      {
+        "q": "Sweat equity shares are issued to:",
+        "o": [
+          "Employees",
+          "Directors",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Employees and directors."
+      },
+      {
+        "q": "Right shares are issued to:",
+        "o": [
+          "Existing shareholders",
+          "Directors",
+          "Promoters",
+          "None"
+        ],
+        "a": "A",
+        "e": "Existing shareholders."
+      },
+      {
+        "q": "Bonus shares are issued out of:",
+        "o": [
+          "Capital",
+          "Reserves & Surplus",
+          "Loan",
+          "None"
+        ],
+        "a": "B",
+        "e": "Reserves & Surplus."
+      },
+      {
+        "q": "Preference shareholders get dividend at:",
+        "o": [
+          "Fixed rate",
+          "Floating rate",
+          "Market rate",
+          "None"
+        ],
+        "a": "A",
+        "e": "Fixed rate."
+      },
+      {
+        "q": "Equity shareholders get dividend at:",
+        "o": [
+          "Fixed rate",
+          "Floating rate",
+          "Market rate",
+          "None"
+        ],
+        "a": "B",
+        "e": "Floating rate."
+      },
+      {
+        "q": "Preference shareholders have priority in:",
+        "o": [
+          "Dividend",
+          "Repayment of capital",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Both."
+      },
+      {
+        "q": "Equity shareholders have voting rights?",
+        "o": [
+          "Yes",
+          "No",
+          "Partially",
+          "None"
+        ],
+        "a": "A",
+        "e": "Yes."
+      },
+      {
+        "q": "Preference shareholders have voting rights?",
+        "o": [
+          "Yes",
+          "No",
+          "Partially",
+          "None"
+        ],
+        "a": "B",
+        "e": "No (normally)."
+      },
+      {
+        "q": "Cumulative preference shares have right to:",
+        "o": [
+          "Arrears of dividend",
+          "Voting",
+          "Capital",
+          "None"
+        ],
+        "a": "A",
+        "e": "Arrears of dividend."
+      },
+      {
+        "q": "Non-cumulative preference shares have right to:",
+        "o": [
+          "Arrears of dividend",
+          "No arrears",
+          "Voting",
+          "None"
+        ],
+        "a": "B",
+        "e": "No arrears."
+      },
+      {
+        "q": "Redeemable preference shares can be:",
+        "o": [
+          "Redeemed after a fixed period",
+          "Never redeemed",
+          "Converted",
+          "None"
+        ],
+        "a": "A",
+        "e": "Redeemed after fixed period."
+      },
+      {
+        "q": "Irredeemable preference shares are:",
+        "o": [
+          "Redeemed after a period",
+          "Not redeemed",
+          "Converted",
+          "None"
+        ],
+        "a": "B",
+        "e": "Not redeemed."
+      },
+      {
+        "q": "A company signs its documents through:",
+        "o": [
+          "Seal",
+          "Stamp",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Seal and stamp."
+      },
+      {
+        "q": "The common seal of a company is its:",
+        "o": [
+          "Signature",
+          "Address",
+          "Capital",
+          "None"
+        ],
+        "a": "A",
+        "e": "Signature."
+      },
+      {
+        "q": "The first stage of company formation is:",
+        "o": [
+          "Promotion",
+          "Incorporation",
+          "Commencement",
+          "None"
+        ],
+        "a": "A",
+        "e": "Promotion."
+      },
+      {
+        "q": "The document that contains the object of a company is:",
+        "o": [
+          "Prospectus",
+          "Memorandum of Association",
+          "Articles of Association",
+          "None"
+        ],
+        "a": "B",
+        "e": "Memorandum of Association."
+      },
+      {
+        "q": "The document that contains rules and regulations is:",
+        "o": [
+          "Prospectus",
+          "Memorandum of Association",
+          "Articles of Association",
+          "None"
+        ],
+        "a": "C",
+        "e": "Articles of Association."
+      },
+      {
+        "q": "The document inviting the public to subscribe for shares is:",
+        "o": [
+          "Prospectus",
+          "Memorandum",
+          "Articles",
+          "None"
+        ],
+        "a": "A",
+        "e": "Prospectus."
+      },
+      {
+        "q": "The nominal value of a share is its:",
+        "o": [
+          "Face value",
+          "Market value",
+          "Book value",
+          "None"
+        ],
+        "a": "A",
+        "e": "Face value."
+      },
+      {
+        "q": "The market value of a share is its:",
+        "o": [
+          "Face value",
+          "Value in market",
+          "Book value",
+          "None"
+        ],
+        "a": "B",
+        "e": "Value in market."
       }
     ]
   },
   "ch10": {
-    "title": "Ch 10 – Wave Optics",
+    "title": "Ch 10 – Accounting for Issue of Debentures",
     "questions": [
       {
-        "q": "Wavefront is defined as:",
+        "q": "Debentures are issued to raise:",
         "o": [
-          "surface of constant phase",
-          "surface of constant amplitude",
-          "surface of constant frequency",
-          "surface of constant intensity"
+          "Long-term funds",
+          "Short-term funds",
+          "Working capital",
+          "None"
         ],
         "a": "A",
-        "e": "Wavefront = locus of points having same phase."
+        "e": "Long-term funds."
       },
       {
-        "q": "Wavefront from a point source at finite distance is:",
+        "q": "Debenture holders are:",
         "o": [
-          "plane",
-          "spherical",
-          "cylindrical",
-          "elliptical"
+          "Owners",
+          "Creditors",
+          "Directors",
+          "Customers"
         ],
         "a": "B",
-        "e": "Point source at finite distance → spherical wavefront."
+        "e": "Creditors."
       },
       {
-        "q": "Wavefront from a point source at infinity is:",
+        "q": "Debentures carry:",
         "o": [
-          "spherical",
-          "plane",
-          "cylindrical",
-          "elliptical"
+          "Variable interest",
+          "Fixed interest",
+          "No interest",
+          "Profit share"
         ],
         "a": "B",
-        "e": "Source at infinity → plane wavefront."
+        "e": "Fixed interest."
       },
       {
-        "q": "Wavefront from a line source is:",
+        "q": "Interest on debentures is:",
         "o": [
-          "spherical",
-          "plane",
-          "cylindrical",
-          "elliptical"
+          "Appropriation of profit",
+          "Charge against profit",
+          "Dividend",
+          "Reserve"
+        ],
+        "a": "B",
+        "e": "Charge against profit."
+      },
+      {
+        "q": "Debentures are usually:",
+        "o": [
+          "Secured",
+          "Unsecured",
+          "Partly secured",
+          "None"
+        ],
+        "a": "A",
+        "e": "Secured."
+      },
+      {
+        "q": "Debentures can be redeemed at:",
+        "o": [
+          "Par",
+          "Premium",
+          "Both (a) and (b)",
+          "Discount"
         ],
         "a": "C",
-        "e": "Line source → cylindrical wavefront."
+        "e": "Par or premium."
       },
       {
-        "q": "A ray of light is always:",
+        "q": "Premium on redemption of debentures is a:",
         "o": [
-          "parallel to wavefront",
-          "perpendicular to wavefront",
-          "at 45° to wavefront",
-          "curved on wavefront"
+          "Asset",
+          "Liability",
+          "Expense",
+          "Income"
         ],
         "a": "B",
-        "e": "Ray ⊥ wavefront."
+        "e": "Liability."
       },
       {
-        "q": "Huygens' principle states that:",
+        "q": "Discount on issue of debentures is a:",
         "o": [
-          "every point on wavefront acts as secondary source of wavelets",
-          "light is a particle",
-          "light is a wave only in vacuum",
-          "wavefront is always spherical"
+          "Asset",
+          "Liability",
+          "Expense",
+          "Income"
         ],
         "a": "A",
-        "e": "Every point on wavefront → secondary wavelets."
+        "e": "Asset (fictitious)."
       },
       {
-        "q": "The envelope of secondary wavelets gives:",
+        "q": "Debenture holders have voting rights?",
         "o": [
-          "new position of wavefront",
-          "ray direction",
-          "frequency",
-          "wavelength"
+          "Yes",
+          "No",
+          "Partially",
+          "None"
+        ],
+        "a": "B",
+        "e": "No."
+      },
+      {
+        "q": "Debentures can be converted into shares?",
+        "o": [
+          "Yes",
+          "No",
+          "Always",
+          "Never"
         ],
         "a": "A",
-        "e": "Forward envelope = new wavefront."
+        "e": "Yes (convertible debentures)."
       },
       {
-        "q": "Huygens' principle is used to explain:",
+        "q": "Debentures which can be converted into shares are called:",
         "o": [
-          "reflection and refraction",
-          "photoelectric effect",
-          "Compton effect",
-          "radioactive decay"
+          "Convertible debentures",
+          "Non-convertible debentures",
+          "Redeemable debentures",
+          "Irredeemable"
         ],
         "a": "A",
-        "e": "Explains reflection, refraction, diffraction."
+        "e": "Convertible debentures."
       },
       {
-        "q": "During refraction, the frequency of light:",
+        "q": "Debentures which cannot be converted into shares are called:",
         "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
+          "Convertible debentures",
+          "Non-convertible debentures",
+          "Redeemable debentures",
+          "Irredeemable"
+        ],
+        "a": "B",
+        "e": "Non-convertible debentures."
+      },
+      {
+        "q": "Debentures which can be redeemed after a fixed period are:",
+        "o": [
+          "Redeemable debentures",
+          "Irredeemable debentures",
+          "Convertible",
+          "None"
+        ],
+        "a": "A",
+        "e": "Redeemable debentures."
+      },
+      {
+        "q": "Debentures which cannot be redeemed during the life of the company are:",
+        "o": [
+          "Redeemable debentures",
+          "Irredeemable debentures",
+          "Convertible",
+          "None"
+        ],
+        "a": "B",
+        "e": "Irredeemable debentures."
+      },
+      {
+        "q": "Debentures registered in the name of the holder are:",
+        "o": [
+          "Registered debentures",
+          "Bearer debentures",
+          "Secured debentures",
+          "None"
+        ],
+        "a": "A",
+        "e": "Registered debentures."
+      },
+      {
+        "q": "Debentures transferable by delivery are:",
+        "o": [
+          "Registered debentures",
+          "Bearer debentures",
+          "Secured debentures",
+          "None"
+        ],
+        "a": "B",
+        "e": "Bearer debentures."
+      },
+      {
+        "q": "Debentures secured by mortgage of assets are:",
+        "o": [
+          "Mortgage debentures",
+          "Unsecured debentures",
+          "Bearer debentures",
+          "None"
+        ],
+        "a": "A",
+        "e": "Mortgage debentures."
+      },
+      {
+        "q": "Debentures without any security are:",
+        "o": [
+          "Mortgage debentures",
+          "Unsecured debentures",
+          "Bearer debentures",
+          "None"
+        ],
+        "a": "B",
+        "e": "Unsecured debentures."
+      },
+      {
+        "q": "Zero coupon bonds carry:",
+        "o": [
+          "Zero interest",
+          "Fixed interest",
+          "Variable interest",
+          "None"
+        ],
+        "a": "A",
+        "e": "Zero interest."
+      },
+      {
+        "q": "Debentures issued as collateral security are shown as:",
+        "o": [
+          "Liability",
+          "Asset",
+          "Suspense",
+          "None"
         ],
         "a": "C",
-        "e": "Frequency constant across media."
+        "e": "Debentures Suspense A/c."
       },
       {
-        "q": "Speed of light in denser medium compared to vacuum is:",
+        "q": "On issue of debentures, Debenture Application A/c is:",
         "o": [
-          "greater",
-          "same",
-          "less",
-          "infinite"
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "B",
+        "e": "Credited."
+      },
+      {
+        "q": "On allotment of debentures, Debenture Application A/c is:",
+        "o": [
+          "Debited",
+          "Credited",
+          "Not affected",
+          "Closed"
+        ],
+        "a": "A",
+        "e": "Debited."
+      },
+      {
+        "q": "Premium on issue of debentures is credited to:",
+        "o": [
+          "Debenture A/c",
+          "Securities Premium A/c",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Securities Premium A/c."
+      },
+      {
+        "q": "Loss on issue of debentures is debited to:",
+        "o": [
+          "Debenture A/c",
+          "Loss on Issue A/c",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Loss on Issue A/c."
+      },
+      {
+        "q": "Loss on issue of debentures is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Expense",
+          "Income"
+        ],
+        "a": "A",
+        "e": "Asset (fictitious)."
+      },
+      {
+        "q": "Interest on debentures is paid to:",
+        "o": [
+          "Shareholders",
+          "Debenture holders",
+          "Directors",
+          "None"
+        ],
+        "a": "B",
+        "e": "Debenture holders."
+      },
+      {
+        "q": "Interest on debentures is calculated on:",
+        "o": [
+          "Face value",
+          "Issue price",
+          "Market value",
+          "None"
+        ],
+        "a": "A",
+        "e": "Face value."
+      },
+      {
+        "q": "Debentures are shown in Balance Sheet under:",
+        "o": [
+          "Share Capital",
+          "Long-term Borrowings",
+          "Current Liabilities",
+          "Reserve"
+        ],
+        "a": "B",
+        "e": "Long-term Borrowings."
+      },
+      {
+        "q": "Premium on redemption of debentures is shown as:",
+        "o": [
+          "Liability",
+          "Asset",
+          "Expense",
+          "Income"
+        ],
+        "a": "A",
+        "e": "Liability."
+      },
+      {
+        "q": "Debentures issued at par means:",
+        "o": [
+          "Issued at face value",
+          "Issued above face value",
+          "Issued below face value",
+          "None"
+        ],
+        "a": "A",
+        "e": "At face value."
+      },
+      {
+        "q": "Debentures issued at premium means:",
+        "o": [
+          "Issued at face value",
+          "Issued above face value",
+          "Issued below face value",
+          "None"
+        ],
+        "a": "B",
+        "e": "Above face value."
+      },
+      {
+        "q": "Debentures issued at discount means:",
+        "o": [
+          "Issued at face value",
+          "Issued above face value",
+          "Issued below face value",
+          "None"
         ],
         "a": "C",
-        "e": "v = c/n < c in denser medium."
+        "e": "Below face value."
       },
       {
-        "q": "Wavelength of light in denser medium compared to vacuum:",
+        "q": "Debenture holders are paid:",
         "o": [
-          "greater",
-          "same",
-          "less",
-          "infinite"
+          "Dividend",
+          "Interest",
+          "Commission",
+          "Profit"
+        ],
+        "a": "B",
+        "e": "Interest."
+      },
+      {
+        "q": "Debentures represent:",
+        "o": [
+          "Owned capital",
+          "Borrowed capital",
+          "Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Borrowed capital."
+      },
+      {
+        "q": "Debentures are an example of:",
+        "o": [
+          "Equity",
+          "Debt",
+          "Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Debt."
+      },
+      {
+        "q": "Debenture interest is paid:",
+        "o": [
+          "Only if profit",
+          "Even if loss",
+          "Only at year end",
+          "None"
+        ],
+        "a": "B",
+        "e": "Even if loss."
+      },
+      {
+        "q": "Debentures can be issued:",
+        "o": [
+          "For cash",
+          "For consideration other than cash",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "λ' = λ/n < λ."
+        "e": "Both."
       },
       {
-        "q": "Two coherent sources must have:",
+        "q": "Debentures issued for consideration other than cash are recorded at:",
         "o": [
-          "constant phase difference",
-          "same amplitude",
-          "same wavelength only",
-          "same intensity"
+          "Face value",
+          "Market value",
+          "Issue price",
+          "None"
         ],
         "a": "A",
-        "e": "Coherent → constant phase difference."
+        "e": "Face value."
       },
       {
-        "q": "Coherent sources are obtained by:",
+        "q": "When debentures are issued as collateral security, no interest is paid on them?",
         "o": [
-          "two independent lamps",
-          "splitting a single source",
-          "one lamp and one laser",
-          "using lenses"
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
         ],
         "a": "B",
-        "e": "Splitting single source → coherent."
+        "e": "Interest may be paid."
       },
       {
-        "q": "Interference of light confirms:",
+        "q": "Debenture holders do not have control over management?",
         "o": [
-          "particle nature",
-          "wave nature",
-          "dual nature",
-          "none"
-        ],
-        "a": "B",
-        "e": "Interference → wave nature of light."
-      },
-      {
-        "q": "Condition for constructive interference is path difference =",
-        "o": [
-          "nλ",
-          "(2n+1)λ/2",
-          "nλ/2",
-          "(2n+1)λ"
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
         ],
         "a": "A",
-        "e": "Constructive: Δ = nλ."
+        "e": "Yes."
       },
       {
-        "q": "Condition for destructive interference is path difference =",
+        "q": "Debentures are transferred by:",
         "o": [
-          "nλ",
-          "(2n+1)λ/2",
-          "nλ/2",
-          "(2n+1)λ"
-        ],
-        "a": "B",
-        "e": "Destructive: Δ = (2n+1)λ/2."
-      },
-      {
-        "q": "Phase difference δ and path difference Δ are related by:",
-        "o": [
-          "δ = (2π/λ)Δ",
-          "δ = (λ/2π)Δ",
-          "δ = 2πλΔ",
-          "δ = Δ/λ"
-        ],
-        "a": "A",
-        "e": "δ = (2π/λ)Δ."
-      },
-      {
-        "q": "In Young's double slit experiment, fringe width β =",
-        "o": [
-          "λD/d",
-          "λd/D",
-          "Dd/λ",
-          "λDd"
-        ],
-        "a": "A",
-        "e": "β = λD/d."
-      },
-      {
-        "q": "Fringe width is directly proportional to:",
-        "o": [
-          "wavelength",
-          "distance between slits",
-          "slit width",
-          "intensity"
-        ],
-        "a": "A",
-        "e": "β ∝ λ."
-      },
-      {
-        "q": "Fringe width is inversely proportional to:",
-        "o": [
-          "distance between screen and slits",
-          "slit separation",
-          "wavelength",
-          "intensity"
-        ],
-        "a": "B",
-        "e": "β ∝ 1/d."
-      },
-      {
-        "q": "If monochromatic red light is replaced by blue light in YDSE, fringe width:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes infinite"
-        ],
-        "a": "B",
-        "e": "β ∝ λ → blue has smaller λ → smaller β."
-      },
-      {
-        "q": "If the entire YDSE apparatus is immersed in water, fringe width:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "B",
-        "e": "β ∝ λ/n → smaller in water."
-      },
-      {
-        "q": "If white light is used in YDSE, the central fringe is:",
-        "o": [
-          "red",
-          "white",
-          "blue",
-          "dark"
-        ],
-        "a": "B",
-        "e": "All wavelengths → central white fringe."
-      },
-      {
-        "q": "If one slit in YDSE is covered with opaque plate, the fringes:",
-        "o": [
-          "disappear",
-          "remain bright",
-          "become sharper",
-          "change colour"
-        ],
-        "a": "A",
-        "e": "No interference → no fringes."
-      },
-      {
-        "q": "In YDSE, if path difference is λ, then fringe is:",
-        "o": [
-          "bright",
-          "dark",
-          "partially bright",
-          "partially dark"
-        ],
-        "a": "A",
-        "e": "Constructive → bright fringe."
-      },
-      {
-        "q": "In YDSE, the intensity at a point where path difference = λ/2:",
-        "o": [
-          "maximum",
-          "minimum (zero)",
-          "average",
-          "same as central"
-        ],
-        "a": "B",
-        "e": "Destructive → zero intensity."
-      },
-      {
-        "q": "Ratio of maximum to minimum intensity when amplitudes are 3:1:",
-        "o": [
-          "4:1",
-          "9:1",
-          "16:4",
-          "3:1"
-        ],
-        "a": "A",
-        "e": "I ∝ a² → (4/2)² = 4:1."
-      },
-      {
-        "q": "Width of central maximum in single slit diffraction is:",
-        "o": [
-          "2λD/a",
-          "λD/a",
-          "λD/2a",
-          "λD/a²"
-        ],
-        "a": "A",
-        "e": "Central max width = 2λD/a."
-      },
-      {
-        "q": "In single slit diffraction, condition for minima is:",
-        "o": [
-          "a sinθ = nλ",
-          "a sinθ = (2n+1)λ/2",
-          "a sinθ = λ/2",
-          "a cosθ = nλ"
-        ],
-        "a": "A",
-        "e": "Minima: a sinθ = nλ (n ≠ 0)."
-      },
-      {
-        "q": "Width of central maximum decreases when:",
-        "o": [
-          "wavelength increases",
-          "slit width increases",
-          "screen distance increases",
-          "intensity increases"
-        ],
-        "a": "B",
-        "e": "W_c ∝ 1/a → larger slit → smaller central max."
-      },
-      {
-        "q": "Diffraction is due to:",
-        "o": [
-          "bending of waves around obstacles",
-          "reflection",
-          "refraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Bending of waves around edges."
-      },
-      {
-        "q": "Diffraction confirms:",
-        "o": [
-          "particle nature",
-          "wave nature",
-          "dual nature",
-          "none"
-        ],
-        "a": "B",
-        "e": "Diffraction → wave nature."
-      },
-      {
-        "q": "Width of central maximum in diffraction is proportional to:",
-        "o": [
-          "λ",
-          "λ²",
-          "λ/2",
-          "1/λ"
-        ],
-        "a": "A",
-        "e": "W ∝ λ."
-      },
-      {
-        "q": "A diffraction grating is used to:",
-        "o": [
-          "disperse light into spectrum",
-          "focus light",
-          "polarise light",
-          "reflect light"
-        ],
-        "a": "A",
-        "e": "Grating disperses light into its spectrum."
-      },
-      {
-        "q": "Number of orders possible with grating: n_max =",
-        "o": [
-          "d/λ",
-          "λ/d",
-          "d·λ",
-          "d²/λ"
-        ],
-        "a": "A",
-        "e": "n_max = d/λ."
-      },
-      {
-        "q": "Resolving power of grating is:",
-        "o": [
-          "nN",
-          "1/nN",
-          "N/n",
-          "n/N"
-        ],
-        "a": "A",
-        "e": "RP = nN (order × number of slits)."
-      },
-      {
-        "q": "In YDSE, the distance between consecutive bright fringes is called:",
-        "o": [
-          "fringe width",
-          "coherence length",
-          "path difference",
-          "phase difference"
-        ],
-        "a": "A",
-        "e": "Fringe width = β."
-      },
-      {
-        "q": "In YDSE, d = 0.1 mm, D = 1 m, λ = 500 nm. Fringe width:",
-        "o": [
-          "5 mm",
-          "0.5 mm",
-          "0.05 mm",
-          "50 mm"
-        ],
-        "a": "A",
-        "e": "β = 500×10⁻⁹ × 1 / (0.1×10⁻³) = 5×10⁻³ m = 5 mm."
-      },
-      {
-        "q": "In YDSE, fringe width is 2 mm. If D is doubled, β becomes:",
-        "o": [
-          "1 mm",
-          "2 mm",
-          "4 mm",
-          "8 mm"
+          "Transfer deed",
+          "Delivery",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "β ∝ D → doubled → 4 mm."
+        "e": "Transfer deed or delivery."
       },
       {
-        "q": "In YDSE, d = 1 mm, D = 1 m, β = 0.5 mm. λ =",
+        "q": "Registered debentures are transferred by:",
         "o": [
-          "500 nm",
-          "5000 nm",
-          "50 nm",
-          "5 nm"
+          "Transfer deed",
+          "Delivery",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "λ = βd/D = 0.5×10⁻³ × 10⁻³ / 1 = 5×10⁻⁷ = 500 nm."
+        "e": "Transfer deed."
       },
       {
-        "q": "A thin film appears coloured in reflected light due to:",
+        "q": "Bearer debentures are transferred by:",
         "o": [
-          "interference",
-          "diffraction",
-          "refraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Interference in thin film."
-      },
-      {
-        "q": "Condition for bright fringe in thin film (reflected light):",
-        "o": [
-          "2μt cos r = (2n+1)λ/2",
-          "2μt cos r = nλ",
-          "2μt cos r = 0",
-          "2μt cos r = λ/4"
-        ],
-        "a": "A",
-        "e": "Due to phase shift π on reflection → condition for max reflected."
-      },
-      {
-        "q": "Newton's rings are formed due to:",
-        "o": [
-          "interference in thin air film",
-          "diffraction",
-          "polarisation",
-          "refraction"
-        ],
-        "a": "A",
-        "e": "Interference in wedge-shaped air film."
-      },
-      {
-        "q": "Newton's rings in reflected light have:",
-        "o": [
-          "bright centre",
-          "dark centre",
-          "coloured centre",
-          "white centre"
+          "Transfer deed",
+          "Delivery",
+          "Both",
+          "None"
         ],
         "a": "B",
-        "e": "Dark centre due to phase shift π."
+        "e": "Delivery."
       },
       {
-        "q": "In Newton's rings, the radius of n-th dark ring is proportional to:",
+        "q": "Debenture holders are entitled to:",
         "o": [
-          "√n",
-          "n",
-          "n²",
-          "1/n"
+          "Fixed interest",
+          "Profit share",
+          "Voting",
+          "Management"
         ],
         "a": "A",
-        "e": "r_n ∝ √(nλR)."
+        "e": "Fixed interest."
       },
       {
-        "q": "Newton's rings can be used to determine:",
+        "q": "Debentures can be issued at:",
         "o": [
-          "wavelength of light",
-          "speed of light",
-          "RI of solid",
-          "amplitude"
-        ],
-        "a": "A",
-        "e": "λ = r_n²/(nR)."
-      },
-      {
-        "q": "Polarisation of light proves that:",
-        "o": [
-          "light is transverse wave",
-          "light is longitudinal wave",
-          "light is particle",
-          "light is both"
-        ],
-        "a": "A",
-        "e": "Polarisation → transverse nature."
-      },
-      {
-        "q": "Unpolarised light has electric field:",
-        "o": [
-          "in one direction",
-          "in all directions perpendicular to propagation",
-          "parallel to propagation",
-          "zero"
-        ],
-        "a": "B",
-        "e": "E oscillates in all planes perpendicular to direction."
-      },
-      {
-        "q": "A polaroid is used to:",
-        "o": [
-          "polarise light",
-          "disperse light",
-          "amplify light",
-          "diffract light"
-        ],
-        "a": "A",
-        "e": "Polaroid polarizes light."
-      },
-      {
-        "q": "Malus' law states that intensity of polarised light passing through analyzer is:",
-        "o": [
-          "I₀ cos²θ",
-          "I₀ sin²θ",
-          "I₀ cosθ",
-          "I₀ sinθ"
-        ],
-        "a": "A",
-        "e": "I = I₀ cos²θ."
-      },
-      {
-        "q": "When analyzer is perpendicular to polariser, intensity is:",
-        "o": [
-          "maximum",
-          "zero",
-          "half",
-          "I₀/4"
-        ],
-        "a": "B",
-        "e": "cos²90° = 0."
-      },
-      {
-        "q": "When analyzer is parallel to polariser, intensity is:",
-        "o": [
-          "zero",
-          "maximum",
-          "half",
-          "I₀/4"
-        ],
-        "a": "B",
-        "e": "cos²0° = 1 → max."
-      },
-      {
-        "q": "Brewster's law relates:",
-        "o": [
-          "polarizing angle and refractive index",
-          "intensity and amplitude",
-          "wavelength and frequency",
-          "phase and path"
-        ],
-        "a": "A",
-        "e": "tan i_p = n."
-      },
-      {
-        "q": "At polarizing angle, the reflected ray is:",
-        "o": [
-          "unpolarized",
-          "completely polarized",
-          "partially polarized",
-          "not present"
-        ],
-        "a": "B",
-        "e": "Reflected light completely polarized (⊥ plane of incidence)."
-      },
-      {
-        "q": "At polarizing angle, the angle between reflected and refracted rays is:",
-        "o": [
-          "0°",
-          "90°",
-          "45°",
-          "180°"
-        ],
-        "a": "B",
-        "e": "Reflected ⊥ refracted."
-      },
-      {
-        "q": "If polarizing angle is 60°, refractive index is:",
-        "o": [
-          "√3",
-          "1/√3",
-          "2",
-          "1"
-        ],
-        "a": "A",
-        "e": "n = tan60° = √3."
-      },
-      {
-        "q": "If refractive index is √3, polarizing angle is:",
-        "o": [
-          "30°",
-          "45°",
-          "60°",
-          "90°"
-        ],
-        "a": "C",
-        "e": "tan i_p = √3 → i_p = 60°."
-      },
-      {
-        "q": "Polarisation by scattering occurs in:",
-        "o": [
-          "sky light",
-          "tube light",
-          "laser",
-          "LED"
-        ],
-        "a": "A",
-        "e": "Scattered sky light is partially polarised."
-      },
-      {
-        "q": "At 90° from the sun, scattered skylight is:",
-        "o": [
-          "unpolarized",
-          "partially polarized",
-          "completely polarized",
-          "no polarization"
-        ],
-        "a": "B",
-        "e": "Partially polarized."
-      },
-      {
-        "q": "Polarisation of light can be produced by:",
-        "o": [
-          "reflection",
-          "refraction",
-          "double refraction",
-          "all of these"
+          "Par",
+          "Premium",
+          "Discount",
+          "All of these"
         ],
         "a": "D",
-        "e": "All processes produce polarized light."
+        "e": "All of these."
       },
       {
-        "q": "A Nicol prism works on the principle of:",
+        "q": "Debenture interest is a:",
         "o": [
-          "double refraction",
-          "diffraction",
-          "interference",
-          "reflection"
+          "Charge against profit",
+          "Appropriation",
+          "Dividend",
+          "Reserve"
         ],
         "a": "A",
-        "e": "Nicol prism uses double refraction in calcite."
+        "e": "Charge against profit."
       },
       {
-        "q": "Double refraction produces:",
+        "q": "Debentures are shown under which head?",
         "o": [
-          "ordinary and extraordinary rays",
-          "only ordinary ray",
-          "only extraordinary ray",
-          "no polarization"
-        ],
-        "a": "A",
-        "e": "Two rays (o-ray and e-ray) → polarized."
-      },
-      {
-        "q": "In double refraction, o-ray and e-ray are:",
-        "o": [
-          "parallel",
-          "mutually perpendicular polarized",
-          "in phase",
-          "same amplitude"
+          "Shareholders Funds",
+          "Non-current Liabilities",
+          "Current Liabilities",
+          "None"
         ],
         "a": "B",
-        "e": "o-ray and e-ray are polarized ⊥ to each other."
+        "e": "Non-current liabilities."
       },
       {
-        "q": "Huygens wave theory explains:",
+        "q": "Interest on debentures is debited to:",
         "o": [
-          "polarization",
-          "photoelectric effect",
-          "Compton effect",
-          "blackbody radiation"
+          "P&L A/c",
+          "Trading A/c",
+          "P&L Appropriation A/c",
+          "Balance Sheet"
         ],
         "a": "A",
-        "e": "Huygens wave theory explains polarization."
+        "e": "P&L A/c."
       },
       {
-        "q": "Huygens wave theory fails to explain:",
+        "q": "Debenture discount is written off:",
         "o": [
-          "polarization",
-          "interference",
-          "photoelectric effect",
-          "diffraction"
+          "Immediately",
+          "Over the period of debentures",
+          "Never",
+          "None"
+        ],
+        "a": "B",
+        "e": "Over the period."
+      },
+      {
+        "q": "Securities Premium Reserve can be used to write off:",
+        "o": [
+          "Debenture discount",
+          "Preliminary expenses",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "Photoelectric effect needs particle (quantum) theory."
-      },
-      {
-        "q": "Interference of light depends on:",
-        "o": [
-          "coherence",
-          "intensity",
-          "amplitude",
-          "frequency only"
-        ],
-        "a": "A",
-        "e": "Coherence is essential."
-      },
-      {
-        "q": "Two sources are coherent if they emit:",
-        "o": [
-          "same frequency, same phase",
-          "different frequencies",
-          "same amplitude",
-          "same intensity"
-        ],
-        "a": "A",
-        "e": "Same frequency with constant phase difference."
-      },
-      {
-        "q": "In YDSE, if white light is used, the fringes will be:",
-        "o": [
-          "white and dark only",
-          "coloured with white centre",
-          "all red",
-          "all blue"
-        ],
-        "a": "B",
-        "e": "Central white, other coloured."
-      },
-      {
-        "q": "In YDSE, the central fringe is:",
-        "o": [
-          "dark",
-          "bright white",
-          "coloured",
-          "absent"
-        ],
-        "a": "B",
-        "e": "Central bright (zero path difference)."
-      },
-      {
-        "q": "If the distance between slits in YDSE is halved, fringe width:",
-        "o": [
-          "halves",
-          "doubles",
-          "same",
-          "becomes zero"
-        ],
-        "a": "B",
-        "e": "β ∝ 1/d → halved d → doubled β."
-      },
-      {
-        "q": "If wavelength of light in YDSE is doubled, fringe width:",
-        "o": [
-          "halves",
-          "doubles",
-          "same",
-          "four times"
-        ],
-        "a": "B",
-        "e": "β ∝ λ → doubled."
-      },
-      {
-        "q": "In a diffraction pattern, central maximum is:",
-        "o": [
-          "narrowest",
-          "widest and brightest",
-          "same as other maxima",
-          "dark"
-        ],
-        "a": "B",
-        "e": "Central maximum is widest and brightest."
-      },
-      {
-        "q": "Width of secondary maxima in diffraction is:",
-        "o": [
-          "same as central",
-          "half of central",
-          "twice central",
-          "equal to zero"
-        ],
-        "a": "B",
-        "e": "Secondary maxima width = half of central."
-      },
-      {
-        "q": "Diffraction pattern is wider for:",
-        "o": [
-          "longer wavelength",
-          "shorter wavelength",
-          "higher intensity",
-          "lower intensity"
-        ],
-        "a": "A",
-        "e": "Wider pattern for longer λ."
-      },
-      {
-        "q": "Diffraction becomes more pronounced when:",
-        "o": [
-          "obstacle size is comparable to wavelength",
-          "obstacle size is much larger",
-          "wavelength is very small",
-          "obstacle size is much smaller"
-        ],
-        "a": "A",
-        "e": "Diffraction significant when obstacle ~ λ."
-      },
-      {
-        "q": "The size of central maximum in single slit diffraction depends on:",
-        "o": [
-          "λ, D, a",
-          "λ only",
-          "a only",
-          "intensity"
-        ],
-        "a": "A",
-        "e": "W = 2λD/a."
-      },
-      {
-        "q": "Fresnel and Fraunhofer diffraction differ by:",
-        "o": [
-          "distance of source/screen",
-          "wavelength used",
-          "polarization",
-          "intensity"
-        ],
-        "a": "A",
-        "e": "Fresnel → near-field; Fraunhofer → far-field."
-      },
-      {
-        "q": "Optical path length =",
-        "o": [
-          "μ × geometric path",
-          "geometric path / μ",
-          "μ / geometric path",
-          "μ² × path"
-        ],
-        "a": "A",
-        "e": "Optical path = μ × l."
-      },
-      {
-        "q": "Optical path difference in YDSE is:",
-        "o": [
-          "d sinθ",
-          "d cosθ",
-          "d tanθ",
-          "d/sinθ"
-        ],
-        "a": "A",
-        "e": "Δ = d sinθ."
-      },
-      {
-        "q": "In YDSE, angular fringe width =",
-        "o": [
-          "λ/d",
-          "λD/d",
-          "d/λ",
-          "λd"
-        ],
-        "a": "A",
-        "e": "θ = λ/d."
-      },
-      {
-        "q": "Michelson interferometer is used to measure:",
-        "o": [
-          "wavelength of light",
-          "mass of electron",
-          "magnetic field",
-          "charge"
-        ],
-        "a": "A",
-        "e": "Measures λ of light accurately."
-      },
-      {
-        "q": "Shifting of fringes in Michelson interferometer is caused by:",
-        "o": [
-          "change in path difference",
-          "change in frequency",
-          "change in amplitude",
-          "change in wavelength"
-        ],
-        "a": "A",
-        "e": "Motion of mirror changes path difference."
-      },
-      {
-        "q": "Optical path of a glass slab of thickness t and RI n compared to air is:",
-        "o": [
-          "nt",
-          "t/n",
-          "nt²",
-          "t"
-        ],
-        "a": "A",
-        "e": "Optical path = nt."
-      },
-      {
-        "q": "In interference, energy is:",
-        "o": [
-          "created",
-          "destroyed",
-          "redistributed",
-          "zero"
-        ],
-        "a": "C",
-        "e": "Energy redistributed (conserved)."
-      },
-      {
-        "q": "In interference, total energy is:",
-        "o": [
-          "conserved",
-          "increased",
-          "decreased",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Energy conserved — just redistributed."
-      },
-      {
-        "q": "Antireflection coating on lenses is based on:",
-        "o": [
-          "destructive interference",
-          "constructive interference",
-          "diffraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Destructive interference reduces reflection."
-      },
-      {
-        "q": "Antireflection coating has thickness approximately:",
-        "o": [
-          "λ/2",
-          "λ/4",
-          "λ",
-          "2λ"
-        ],
-        "a": "B",
-        "e": "Thickness ≈ λ/4 in coating."
-      },
-      {
-        "q": "Colours seen in oil films on water are due to:",
-        "o": [
-          "interference",
-          "diffraction",
-          "reflection",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Interference in thin film."
-      },
-      {
-        "q": "Interference is not observed with two independent sources because:",
-        "o": [
-          "they are not coherent",
-          "they are too bright",
-          "they use too much energy",
-          "they are unpolarized"
-        ],
-        "a": "A",
-        "e": "Independent sources → random phase → not coherent."
-      },
-      {
-        "q": "A laser beam is coherent because:",
-        "o": [
-          "all atoms emit in phase",
-          "it has high intensity",
-          "it is monochromatic",
-          "it is narrow"
-        ],
-        "a": "A",
-        "e": "Stimulated emission → all photons in phase."
-      },
-      {
-        "q": "Spatial coherence refers to:",
-        "o": [
-          "constant phase across the beam cross-section",
-          "constant frequency",
-          "constant amplitude",
-          "constant wavelength"
-        ],
-        "a": "A",
-        "e": "Spatial coherence = phase constant across wavefront."
-      },
-      {
-        "q": "Temporal coherence refers to:",
-        "o": [
-          "constant phase over time",
-          "constant amplitude",
-          "constant frequency",
-          "constant wavelength"
-        ],
-        "a": "A",
-        "e": "Temporal coherence = phase constant over time."
-      },
-      {
-        "q": "Coherence length is related to:",
-        "o": [
-          "spectral width",
-          "intensity",
-          "amplitude",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Coherence length ∝ 1/Δλ."
-      },
-      {
-        "q": "In Young's double slit, if one slit is closed:",
-        "o": [
-          "fringes disappear",
-          "fringes become sharper",
-          "fringes become wider",
-          "central bright becomes dark"
-        ],
-        "a": "A",
-        "e": "Interference → no fringes with single slit."
-      },
-      {
-        "q": "Fresnel biprism is used to:",
-        "o": [
-          "obtain two coherent sources",
-          "polarize light",
-          "diffract light",
-          "reflect light"
-        ],
-        "a": "A",
-        "e": "Biprism produces two virtual coherent sources."
-      },
-      {
-        "q": "Lloyd's mirror produces:",
-        "o": [
-          "interference of direct and reflected light",
-          "diffraction",
-          "polarisation",
-          "refraction"
-        ],
-        "a": "A",
-        "e": "Direct + reflected light interfere."
-      },
-      {
-        "q": "In Lloyd's mirror, the central fringe is:",
-        "o": [
-          "bright",
-          "dark",
-          "white",
-          "coloured"
-        ],
-        "a": "B",
-        "e": "Dark due to phase shift π on reflection."
-      },
-      {
-        "q": "In Young's double slit experiment, the fringe width β is measured when the source slit S is replaced by a wider slit. The fringes:",
-        "o": [
-          "disappear due to loss of coherence",
-          "become brighter and sharper",
-          "become wider",
-          "shift sideways"
-        ],
-        "a": "A",
-        "e": "Wider slit → loss of spatial coherence → fringes disappear."
-      },
-      {
-        "q": "In Young's double-slit experiment, the central bright fringe is obtained because the path difference is:",
-        "o": [
-          "zero",
-          "λ/2",
-          "λ",
-          "2λ"
-        ],
-        "a": "A",
-        "e": "Central fringe → zero path difference → constructive."
-      },
-      {
-        "q": "In a diffraction experiment with a single slit, the first minimum occurs at angle θ where:",
-        "o": [
-          "a sinθ = λ",
-          "a sinθ = λ/2",
-          "a sinθ = 2λ",
-          "a cosθ = λ"
-        ],
-        "a": "A",
-        "e": "First minimum: a sinθ = λ."
+        "e": "Both."
       }
     ]
   },
   "ch11": {
-    "title": "Ch 11 – Dual Nature of Radiation & Matter",
+    "title": "Ch 11 – Accounting for Redemption of Debentures",
     "questions": [
       {
-        "q": "Photoelectric effect was discovered by:",
+        "q": "Redemption of debentures means:",
         "o": [
-          "Hertz",
-          "Einstein",
-          "Millikan",
-          "Planck"
-        ],
-        "a": "A",
-        "e": "Hertz discovered photoelectric effect (1887)."
-      },
-      {
-        "q": "Photoelectric effect was explained by:",
-        "o": [
-          "Hertz",
-          "Einstein",
-          "Millikan",
-          "Newton"
+          "Issue of debentures",
+          "Repayment of debentures",
+          "Conversion of debentures",
+          "None"
         ],
         "a": "B",
-        "e": "Einstein's photoelectric equation explained it."
+        "e": "Repayment of debentures."
       },
       {
-        "q": "Einstein's photoelectric equation is:",
+        "q": "Redemption of debentures can be done out of:",
         "o": [
-          "K_max = hν − φ₀",
-          "K_max = hν + φ₀",
-          "K_max = hν",
-          "K_max = φ₀ − hν"
-        ],
-        "a": "A",
-        "e": "K_max = hν − φ₀."
-      },
-      {
-        "q": "Photoelectric emission occurs only if incident frequency is:",
-        "o": [
-          "less than threshold",
-          "greater than threshold",
-          "equal to threshold",
-          "any frequency"
-        ],
-        "a": "B",
-        "e": "ν > ν₀ (threshold frequency)."
-      },
-      {
-        "q": "Threshold frequency depends on:",
-        "o": [
-          "intensity of light",
-          "nature of metal",
-          "wavelength of light",
-          "angle of incidence"
-        ],
-        "a": "B",
-        "e": "Depends on metal's work function."
-      },
-      {
-        "q": "Work function is the minimum energy to:",
-        "o": [
-          "remove an electron from metal surface",
-          "accelerate an electron",
-          "ionise hydrogen",
-          "heat a metal"
-        ],
-        "a": "A",
-        "e": "Minimum energy to just eject electron."
-      },
-      {
-        "q": "Stopping potential is related to maximum kinetic energy by:",
-        "o": [
-          "eV₀ = K_max",
-          "eV₀ = 2K_max",
-          "V₀ = K_max",
-          "eV₀ = K_max/2"
-        ],
-        "a": "A",
-        "e": "eV₀ = K_max."
-      },
-      {
-        "q": "Stopping potential depends on:",
-        "o": [
-          "intensity",
-          "frequency",
-          "distance of source",
-          "area of cathode"
-        ],
-        "a": "B",
-        "e": "V₀ ∝ frequency of incident light."
-      },
-      {
-        "q": "Stopping potential is independent of:",
-        "o": [
-          "frequency",
-          "intensity",
-          "wavelength",
-          "metal's work function"
-        ],
-        "a": "B",
-        "e": "Independent of intensity."
-      },
-      {
-        "q": "Saturation photocurrent is proportional to:",
-        "o": [
-          "frequency",
-          "intensity of incident light",
-          "wavelength",
-          "stopping potential"
-        ],
-        "a": "B",
-        "e": "I_sat ∝ intensity (for ν > ν₀)."
-      },
-      {
-        "q": "Photoelectric current increases with:",
-        "o": [
-          "increased intensity of light",
-          "increased frequency",
-          "increased wavelength",
-          "increased stopping potential"
-        ],
-        "a": "A",
-        "e": "More intensity → more photons → more electrons."
-      },
-      {
-        "q": "Slope of K_max vs frequency graph is:",
-        "o": [
-          "h",
-          "φ₀",
-          "e",
-          "h/e"
-        ],
-        "a": "A",
-        "e": "Slope = h (Planck's constant)."
-      },
-      {
-        "q": "Intercept on frequency axis of K_max vs ν graph is:",
-        "o": [
-          "h",
-          "φ₀",
-          "ν₀ (threshold frequency)",
-          "e"
+          "Profit",
+          "Capital",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "ν-intercept = threshold frequency."
+        "e": "Profit or capital."
       },
       {
-        "q": "Intercept on K_max axis of K_max vs ν graph is:",
+        "q": "Debenture Redemption Reserve is created out of:",
         "o": [
-          "h",
-          "−φ₀",
-          "φ₀",
-          "0"
+          "Capital",
+          "Profits",
+          "Reserves",
+          "None"
         ],
         "a": "B",
-        "e": "Extrapolated intercept = −φ₀."
+        "e": "Profits."
       },
       {
-        "q": "The slope of V₀ vs ν graph is:",
+        "q": "DRR must be at least ___% of debentures outstanding:",
         "o": [
-          "h/e",
-          "e/h",
-          "h",
-          "φ₀"
-        ],
-        "a": "A",
-        "e": "Slope = h/e."
-      },
-      {
-        "q": "Work function in eV when φ₀ = 3.2 × 10⁻¹⁹ J is:",
-        "o": [
-          "1 eV",
-          "2 eV",
-          "3 eV",
-          "4 eV"
+          "10%",
+          "25%",
+          "50%",
+          "100%"
         ],
         "a": "B",
-        "e": "φ₀/e = 3.2×10⁻¹⁹/1.6×10⁻¹⁹ = 2 eV."
+        "e": "25%."
       },
       {
-        "q": "1 eV equals:",
+        "q": "DRR is transferred to General Reserve after:",
         "o": [
-          "1.6 × 10⁻¹⁹ J",
-          "1.6 × 10⁻¹⁶ J",
-          "1.6 × 10⁻²¹ J",
-          "1.6 × 10⁻²⁵ J"
+          "Issue of debentures",
+          "Redemption of debentures",
+          "Conversion",
+          "None"
         ],
-        "a": "A",
-        "e": "1 eV = 1.6 × 10⁻¹⁹ J."
+        "a": "B",
+        "e": "Redemption."
       },
       {
-        "q": "Threshold wavelength is:",
+        "q": "Debentures can be redeemed at:",
         "o": [
-          "λ₀ = hc/φ₀",
-          "λ₀ = hc × φ₀",
-          "λ₀ = φ₀/hc",
-          "λ₀ = h/φ₀"
-        ],
-        "a": "A",
-        "e": "λ₀ = hc/φ₀."
-      },
-      {
-        "q": "Photon is a:",
-        "o": [
-          "quantum of energy",
-          "quantum of mass",
-          "quantum of charge",
-          "quantum of momentum only"
-        ],
-        "a": "A",
-        "e": "Photon = quantum of EM radiation."
-      },
-      {
-        "q": "Energy of photon of frequency ν is:",
-        "o": [
-          "hν",
-          "h/ν",
-          "hν²",
-          "h²ν"
-        ],
-        "a": "A",
-        "e": "E = hν."
-      },
-      {
-        "q": "Energy of photon of wavelength λ is:",
-        "o": [
-          "hc/λ",
-          "hλ/c",
-          "h/cλ",
-          "hcλ"
-        ],
-        "a": "A",
-        "e": "E = hc/λ."
-      },
-      {
-        "q": "Momentum of photon of wavelength λ is:",
-        "o": [
-          "h/λ",
-          "hλ",
-          "hc/λ",
-          "λ/h"
-        ],
-        "a": "A",
-        "e": "p = h/λ."
-      },
-      {
-        "q": "Rest mass of photon is:",
-        "o": [
-          "zero",
-          "hν/c²",
-          "hν/c",
-          "h/λ"
-        ],
-        "a": "A",
-        "e": "Rest mass of photon = 0."
-      },
-      {
-        "q": "Effective (kinetic) mass of photon of frequency ν is:",
-        "o": [
-          "hν/c²",
-          "hν/c",
-          "hν",
-          "c²/hν"
-        ],
-        "a": "A",
-        "e": "m = E/c² = hν/c²."
-      },
-      {
-        "q": "Angular momentum of photon is:",
-        "o": [
-          "h/2π",
-          "h",
-          "2πh",
-          "h/π"
-        ],
-        "a": "A",
-        "e": "Photon spin angular momentum = h/2π."
-      },
-      {
-        "q": "Photon is:",
-        "o": [
-          "positively charged",
-          "negatively charged",
-          "neutral",
-          "depends on frequency"
+          "Par",
+          "Premium",
+          "Both (a) and (b)",
+          "Discount"
         ],
         "a": "C",
-        "e": "Photon is uncharged."
+        "e": "Par or premium."
       },
       {
-        "q": "Speed of all photons in vacuum is:",
+        "q": "Debentures cannot be redeemed at:",
         "o": [
-          "3 × 10⁸ m/s",
-          "varies with energy",
-          "varies with frequency",
-          "zero"
-        ],
-        "a": "A",
-        "e": "All photons travel at c in vacuum."
-      },
-      {
-        "q": "Number of photons emitted per second from 100 W source of 500 nm light is about:",
-        "o": [
-          "2.5 × 10²⁰",
-          "2.5 × 10¹⁸",
-          "2.5 × 10²²",
-          "2.5 × 10¹⁶"
-        ],
-        "a": "A",
-        "e": "n = Pλ/hc = 100×500×10⁻⁹/(6.63×10⁻³⁴×3×10⁸) ≈ 2.5×10²⁰."
-      },
-      {
-        "q": "A 100 W bulb emits light of 600 nm. Number of photons emitted per second:",
-        "o": [
-          "~3 × 10²⁰",
-          "~3 × 10²⁰×10⁶",
-          "~3 × 10¹⁹",
-          "~3 × 10²¹"
-        ],
-        "a": "A",
-        "e": "n = Pλ/hc ≈ 3 × 10²⁰."
-      },
-      {
-        "q": "Intensity of light depends on:",
-        "o": [
-          "number of photons per second",
-          "frequency only",
-          "amplitude only",
-          "wavelength only"
-        ],
-        "a": "A",
-        "e": "Intensity ∝ photon flux."
-      },
-      {
-        "q": "Photoelectric emission is instantaneous because:",
-        "o": [
-          "photon transfers energy in single event",
-          "electrons are fast",
-          "metal heats up quickly",
-          "cathode is warm"
-        ],
-        "a": "A",
-        "e": "One photon transfers energy to one electron instantly."
-      },
-      {
-        "q": "In photoelectric effect, one photon ejects:",
-        "o": [
-          "one electron",
-          "two electrons",
-          "zero electrons",
-          "all electrons"
-        ],
-        "a": "A",
-        "e": "1 photon : 1 electron."
-      },
-      {
-        "q": "If frequency of incident light is doubled but intensity is halved, K_max:",
-        "o": [
-          "same",
-          "decreases",
-          "increases",
-          "depends on metal"
+          "Par",
+          "Premium",
+          "Discount",
+          "None"
         ],
         "a": "C",
-        "e": "K_max = hν − φ₀; ν doubled → K_max increases (intensity doesn't affect K_max)."
+        "e": "Discount."
       },
       {
-        "q": "If intensity doubled but frequency unchanged, K_max:",
+        "q": "Redemption of debentures by lump sum payment means:",
         "o": [
-          "doubles",
-          "halves",
-          "unchanged",
-          "zero"
+          "Payment in instalments",
+          "Payment in one lump sum",
+          "Payment by instalments",
+          "None"
+        ],
+        "a": "B",
+        "e": "One lump sum."
+      },
+      {
+        "q": "Redemption by draw of lots means:",
+        "o": [
+          "Payment in lump sum",
+          "Payment by instalments",
+          "Payment by selection",
+          "None"
         ],
         "a": "C",
-        "e": "K_max independent of intensity."
+        "e": "By selection."
       },
       {
-        "q": "If intensity doubled but frequency unchanged, photocurrent:",
+        "q": "Redemption by purchase in open market means:",
         "o": [
-          "doubles",
-          "halves",
-          "unchanged",
-          "zero"
+          "Buying debentures from market",
+          "Selling debentures",
+          "Converting debentures",
+          "None"
         ],
         "a": "A",
-        "e": "Photocurrent ∝ intensity."
+        "e": "Buying from market."
       },
       {
-        "q": "The unit of Planck's constant is:",
+        "q": "Redemption by conversion means:",
         "o": [
-          "J·s",
-          "J/s",
-          "J·m",
-          "N·s/m"
+          "Converting into shares",
+          "Converting into cash",
+          "Converting into loan",
+          "None"
         ],
         "a": "A",
-        "e": "h → J·s."
+        "e": "Converting into shares."
       },
       {
-        "q": "Value of Planck's constant is:",
+        "q": "Sinking fund is created for:",
         "o": [
-          "6.626 × 10⁻³⁴ J·s",
-          "6.626 × 10⁻²⁸ J·s",
-          "6.626 × 10⁻⁴⁰ J·s",
-          "6.626 × 10⁻¹⁹ J·s"
-        ],
-        "a": "A",
-        "e": "h = 6.626 × 10⁻³⁴ J·s."
-      },
-      {
-        "q": "de Broglie wavelength of a particle is given by:",
-        "o": [
-          "λ = h/mv",
-          "λ = mv/h",
-          "λ = hmv",
-          "λ = h/v"
-        ],
-        "a": "A",
-        "e": "λ = h/(mv)."
-      },
-      {
-        "q": "de Broglie relation is:",
-        "o": [
-          "λ = h/p",
-          "λ = hp",
-          "λ = p/h",
-          "λ = h²/p"
-        ],
-        "a": "A",
-        "e": "λ = h/p."
-      },
-      {
-        "q": "de Broglie wavelength of an electron accelerated through potential V is:",
-        "o": [
-          "λ = h/√(2meV)",
-          "λ = √(2meV)/h",
-          "λ = h/meV",
-          "λ = √(h/meV)"
-        ],
-        "a": "A",
-        "e": "λ = h/√(2meV)."
-      },
-      {
-        "q": "de Broglie wavelength of a particle of kinetic energy K is:",
-        "o": [
-          "λ = h/√(2mK)",
-          "λ = h/√(mK)",
-          "λ = √(2mK)/h",
-          "λ = √(h/2mK)"
-        ],
-        "a": "A",
-        "e": "λ = h/√(2mK)."
-      },
-      {
-        "q": "de Broglie wavelength of a particle in terms of temperature T (thermal):",
-        "o": [
-          "λ = h/√(3mkT)",
-          "λ = h/√(mkT)",
-          "λ = √(3mkT)/h",
-          "λ = h/3mkT"
-        ],
-        "a": "A",
-        "e": "λ = h/√(3mkT)."
-      },
-      {
-        "q": "de Broglie wavelength of a macroscopic object is:",
-        "o": [
-          "observable",
-          "negligible",
-          "infinite",
-          "zero"
+          "Issue of debentures",
+          "Redemption of debentures",
+          "Payment of dividend",
+          "None"
         ],
         "a": "B",
-        "e": "For large mass, λ ≈ 10⁻³⁴ m → undetectable."
+        "e": "Redemption of debentures."
       },
       {
-        "q": "For same kinetic energy, de Broglie wavelength of proton compared to electron is:",
+        "q": "Sinking fund investment is a:",
         "o": [
-          "larger",
-          "smaller",
-          "same",
-          "zero"
+          "Liability",
+          "Asset",
+          "Income",
+          "Expense"
         ],
         "a": "B",
-        "e": "λ ∝ 1/√m → proton (heavier) has smaller λ."
+        "e": "Asset."
       },
       {
-        "q": "For same momentum, de Broglie wavelength of proton compared to electron is:",
+        "q": "Interest on sinking fund investment is credited to:",
         "o": [
-          "larger",
-          "smaller",
-          "same",
-          "zero"
+          "P&L A/c",
+          "Sinking Fund A/c",
+          "General Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Sinking Fund A/c."
+      },
+      {
+        "q": "Profit on sale of sinking fund investment is credited to:",
+        "o": [
+          "P&L A/c",
+          "Sinking Fund A/c",
+          "General Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Sinking Fund A/c."
+      },
+      {
+        "q": "Loss on sale of sinking fund investment is debited to:",
+        "o": [
+          "P&L A/c",
+          "Sinking Fund A/c",
+          "General Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Sinking Fund A/c."
+      },
+      {
+        "q": "At the time of redemption, Sinking Fund A/c is transferred to:",
+        "o": [
+          "General Reserve",
+          "Debenture A/c",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "General Reserve."
+      },
+      {
+        "q": "Debenture Redemption Reserve is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
+        ],
+        "a": "B",
+        "e": "Liability (Reserve & Surplus)."
+      },
+      {
+        "q": "Premium on redemption of debentures is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Expense",
+          "Income"
+        ],
+        "a": "B",
+        "e": "Liability."
+      },
+      {
+        "q": "Redemption of debentures out of capital means:",
+        "o": [
+          "Using profits",
+          "Using capital",
+          "Using reserves",
+          "None"
+        ],
+        "a": "B",
+        "e": "Using capital."
+      },
+      {
+        "q": "Redemption of debentures out of profit means:",
+        "o": [
+          "Using capital",
+          "Using profits",
+          "Using reserves",
+          "None"
+        ],
+        "a": "B",
+        "e": "Using profits."
+      },
+      {
+        "q": "When debentures are redeemed out of profits, DRR is created:",
+        "o": [
+          "Before redemption",
+          "After redemption",
+          "Never",
+          "None"
+        ],
+        "a": "A",
+        "e": "Before redemption."
+      },
+      {
+        "q": "When debentures are redeemed out of capital, DRR is:",
+        "o": [
+          "Created",
+          "Not created",
+          "Created after",
+          "None"
+        ],
+        "a": "B",
+        "e": "Not created."
+      },
+      {
+        "q": "For redemption of debentures, a company must maintain:",
+        "o": [
+          "DRR",
+          "DRR Investment",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "λ = h/p → same p → same λ."
+        "e": "Both DRR and DRR Investment."
       },
       {
-        "q": "Ratio of de Broglie wavelengths of α-particle and proton with same K.E.:",
+        "q": "DRR Investment can be made in:",
         "o": [
-          "1:1",
-          "1:2",
-          "2:1",
-          "1:4"
-        ],
-        "a": "B",
-        "e": "λ ∝ 1/√m → α/proton = 1/2."
-      },
-      {
-        "q": "Ratio of de Broglie wavelengths of electron and proton with same K.E.:",
-        "o": [
-          "√(m_p/m_e)",
-          "√(m_e/m_p)",
-          "m_p/m_e",
-          "1"
-        ],
-        "a": "A",
-        "e": "λ ∝ 1/√m → λ_e/λ_p = √(m_p/m_e) ≈ 42.8."
-      },
-      {
-        "q": "Ratio of de Broglie wavelengths of proton and electron with same accelerating potential:",
-        "o": [
-          "√(m_p/m_e)",
-          "√(m_e/m_p)",
-          "1",
-          "42.8"
-        ],
-        "a": "B",
-        "e": "λ ∝ 1/√m → proton/electron = √(m_e/m_p) ≈ 1/42.8."
-      },
-      {
-        "q": "de Broglie wavelength of an electron at 100 V accelerating potential is about:",
-        "o": [
-          "1.23 Å",
-          "1.23 nm",
-          "1.23 pm",
-          "1.23 µm"
-        ],
-        "a": "A",
-        "e": "λ = 12.27/√V Å = 12.27/10 ≈ 1.23 Å."
-      },
-      {
-        "q": "The relation λ = 12.27/√V Å is for:",
-        "o": [
-          "protons",
-          "electrons",
-          "neutrons",
-          "α-particles"
-        ],
-        "a": "B",
-        "e": "For electrons λ = 12.27/√V Å."
-      },
-      {
-        "q": "de Broglie hypothesis was experimentally verified by:",
-        "o": [
-          "Davisson-Germer experiment",
-          "Millikan oil drop",
-          "Rutherford scattering",
-          "Thomson experiment"
-        ],
-        "a": "A",
-        "e": "Davisson-Germer verified de Broglie waves (electron diffraction)."
-      },
-      {
-        "q": "G.P. Thomson's experiment also confirmed:",
-        "o": [
-          "wave nature of electrons",
-          "particle nature of electrons",
-          "charge of electron",
-          "mass of electron"
-        ],
-        "a": "A",
-        "e": "Electron diffraction → wave nature."
-      },
-      {
-        "q": "For electron diffraction, wavelength is comparable to:",
-        "o": [
-          "atomic spacing in crystals",
-          "size of nucleus",
-          "size of electron",
-          "size of atom"
-        ],
-        "a": "A",
-        "e": "Electron λ ≈ lattice spacing → diffraction."
-      },
-      {
-        "q": "Heisenberg uncertainty principle states:",
-        "o": [
-          "Δx·Δp ≥ ħ/2",
-          "Δx·Δp ≥ h",
-          "Δx·Δp ≥ 0",
-          "Δx·ΔE ≥ h"
-        ],
-        "a": "A",
-        "e": "Δx·Δp ≥ ħ/2 (ħ = h/2π)."
-      },
-      {
-        "q": "Heisenberg uncertainty principle is a consequence of:",
-        "o": [
-          "wave nature of matter",
-          "particle nature of matter",
-          "charge quantization",
-          "wave-particle duality only for light"
-        ],
-        "a": "A",
-        "e": "Due to wave nature of particles."
-      },
-      {
-        "q": "Uncertainty principle formula is:",
-        "o": [
-          "Δx·Δp ≥ h/4π",
-          "Δx·Δp ≥ h",
-          "Δx·Δp = h",
-          "Δx·Δp ≤ h/4π"
-        ],
-        "a": "A",
-        "e": "Δx·Δp ≥ h/4π."
-      },
-      {
-        "q": "Uncertainty in position of a particle with uncertain momentum Δp is:",
-        "o": [
-          "Δx ≥ h/(4πΔp)",
-          "Δx ≤ h/(4πΔp)",
-          "Δx = h/(4πΔp)",
-          "Δx = 4πΔp/h"
-        ],
-        "a": "A",
-        "e": "Δx ≥ h/(4πΔp)."
-      },
-      {
-        "q": "Uncertainty principle is significant for:",
-        "o": [
-          "macroscopic objects",
-          "microscopic particles",
-          "both equally",
-          "none"
-        ],
-        "a": "B",
-        "e": "Significant only for microscopic particles."
-      },
-      {
-        "q": "Photoelectric effect can be explained by:",
-        "o": [
-          "wave theory of light",
-          "quantum (particle) theory",
-          "both wave and particle",
-          "neither"
-        ],
-        "a": "B",
-        "e": "Needs photon concept."
-      },
-      {
-        "q": "Work function of a metal is 2 eV. Threshold frequency is about:",
-        "o": [
-          "4.8 × 10¹⁴ Hz",
-          "5 × 10¹⁴ Hz",
-          "2 × 10¹⁴ Hz",
-          "1.6 × 10¹⁴ Hz"
-        ],
-        "a": "A",
-        "e": "ν₀ = φ₀/h = 2×1.6×10⁻¹⁹/6.63×10⁻³⁴ ≈ 4.8×10¹⁴ Hz."
-      },
-      {
-        "q": "Work function of platinum is about:",
-        "o": [
-          "6.3 eV",
-          "2.75 eV",
-          "2.3 eV",
-          "4.7 eV"
-        ],
-        "a": "A",
-        "e": "Platinum φ₀ ≈ 6.3 eV."
-      },
-      {
-        "q": "Work function of cesium is about:",
-        "o": [
-          "2.14 eV",
-          "5 eV",
-          "6.3 eV",
-          "0.5 eV"
-        ],
-        "a": "A",
-        "e": "Cesium: φ₀ ≈ 2.14 eV (lowest → used in photocells)."
-      },
-      {
-        "q": "Alkali metals are used in photocells because:",
-        "o": [
-          "low work function",
-          "high work function",
-          "good conductivity",
-          "high melting point"
-        ],
-        "a": "A",
-        "e": "Low φ₀ → photoelectric effect with visible light."
-      },
-      {
-        "q": "Incident light of 400 nm on metal φ₀ = 2 eV. K_max ≈",
-        "o": [
-          "1.1 eV",
-          "0.5 eV",
-          "2 eV",
-          "0 eV"
-        ],
-        "a": "A",
-        "e": "E = hc/λ = 3.1 eV; K_max = 3.1−2 = 1.1 eV."
-      },
-      {
-        "q": "A metal has threshold wavelength 6000 Å. Its work function is about:",
-        "o": [
-          "2.07 eV",
-          "3 eV",
-          "1.5 eV",
-          "4.5 eV"
-        ],
-        "a": "A",
-        "e": "φ₀ = hc/λ₀ = 1240/600 nm ≈ 2.07 eV."
-      },
-      {
-        "q": "If wavelength of light is doubled, energy of each photon:",
-        "o": [
-          "doubled",
-          "halved",
-          "quadrupled",
-          "unchanged"
-        ],
-        "a": "B",
-        "e": "E = hc/λ → halved."
-      },
-      {
-        "q": "If frequency of light is doubled, momentum of photon:",
-        "o": [
-          "doubled",
-          "halved",
-          "quadrupled",
-          "unchanged"
-        ],
-        "a": "A",
-        "e": "p = hν/c → doubled."
-      },
-      {
-        "q": "Photoelectric current is measured by:",
-        "o": [
-          "ammeter",
-          "galvanometer",
-          "voltmeter",
-          "ohmmeter"
-        ],
-        "a": "B",
-        "e": "Galvanometer measures small current (μA)."
-      },
-      {
-        "q": "In a photocell, cathode is made of:",
-        "o": [
-          "alkali metal",
-          "copper",
-          "iron",
-          "gold"
-        ],
-        "a": "A",
-        "e": "Alkali metal (low φ₀) for easy emission."
-      },
-      {
-        "q": "In a photocell, anode is:",
-        "o": [
-          "collector of electrons",
-          "emitter of electrons",
-          "made of alkali metal",
-          "made of platinum"
-        ],
-        "a": "A",
-        "e": "Anode collects photoelectrons."
-      },
-      {
-        "q": "Photocells are used in:",
-        "o": [
-          "burglar alarms and light meters",
-          "radio broadcasting",
-          "cooking",
-          "refrigeration"
-        ],
-        "a": "A",
-        "e": "Photocells in alarms, light meters, automatic doors."
-      },
-      {
-        "q": "A photon's energy in terms of wavelength in Å: E (eV) ≈",
-        "o": [
-          "12400/λ(Å)",
-          "1240/λ(Å)",
-          "12.4/λ(Å)",
-          "0.124/λ(Å)"
-        ],
-        "a": "A",
-        "e": "E(eV) = 12400/λ(Å)."
-      },
-      {
-        "q": "Photon of 12400 Å has energy:",
-        "o": [
-          "1 eV",
-          "10 eV",
-          "0.1 eV",
-          "100 eV"
-        ],
-        "a": "A",
-        "e": "E = 12400/12400 = 1 eV."
-      },
-      {
-        "q": "Number of photons emitted in 1 s by 1 mW source of 12400 Å:",
-        "o": [
-          "~10¹⁵",
-          "~10¹⁷",
-          "~10¹⁹",
-          "~10²¹"
-        ],
-        "a": "A",
-        "e": "E/photon = 1 eV = 1.6×10⁻¹⁹ J; n = 10⁻³/1.6×10⁻¹⁹ ≈ 6×10¹⁵."
-      },
-      {
-        "q": "Compton effect proves:",
-        "o": [
-          "particle nature of light",
-          "wave nature of light",
-          "wave nature of electrons",
-          "particle nature of electrons"
-        ],
-        "a": "A",
-        "e": "Compton scattering → particle nature of photons."
-      },
-      {
-        "q": "In Compton scattering, X-ray photon collides with:",
-        "o": [
-          "electron",
-          "proton",
-          "neutron",
-          "nucleus"
-        ],
-        "a": "A",
-        "e": "Photon collides with free electron."
-      },
-      {
-        "q": "Compton wavelength is:",
-        "o": [
-          "h/(m_e c)",
-          "h/(2m_e c)",
-          "hc/m_e",
-          "h m_e c"
-        ],
-        "a": "A",
-        "e": "λ_C = h/(m_e c) ≈ 2.43 pm."
-      },
-      {
-        "q": "Photoelectric effect is a proof of:",
-        "o": [
-          "particle nature of light",
-          "wave nature of light",
-          "both",
-          "neither"
-        ],
-        "a": "A",
-        "e": "Instantaneous emission → particle nature."
-      },
-      {
-        "q": "Interference is a proof of:",
-        "o": [
-          "particle nature",
-          "wave nature",
-          "both equally",
-          "neither"
-        ],
-        "a": "B",
-        "e": "Interference → wave nature."
-      },
-      {
-        "q": "de Broglie wavelength of a ball of mass 100 g moving at 10 m/s is:",
-        "o": [
-          "~6.6 × 10⁻³⁴ m",
-          "~6.6 × 10⁻³¹ m",
-          "~6.6 × 10⁻³⁵ m",
-          "~6.6 × 10⁻¹⁹ m"
-        ],
-        "a": "A",
-        "e": "λ = h/mv = 6.63×10⁻³⁴/(0.1×10) ≈ 6.6×10⁻³⁴ m."
-      },
-      {
-        "q": "de Broglie wavelength of an electron with velocity 2.2 × 10⁶ m/s is about:",
-        "o": [
-          "3.3 Å",
-          "3.3 nm",
-          "33 Å",
-          "0.33 Å"
-        ],
-        "a": "A",
-        "e": "λ = h/(mv) = 6.63×10⁻³⁴/(9.1×10⁻³¹ × 2.2×10⁶) ≈ 3.3×10⁻¹⁰ m = 3.3 Å."
-      },
-      {
-        "q": "The wave nature of matter is significant for:",
-        "o": [
-          "small mass particles",
-          "large mass objects",
-          "both",
-          "none"
-        ],
-        "a": "A",
-        "e": "λ = h/(mv) — significant only for tiny particles."
-      },
-      {
-        "q": "Heisenberg uncertainty principle involves:",
-        "o": [
-          "position and momentum",
-          "energy and charge",
-          "mass and charge",
-          "velocity and charge"
-        ],
-        "a": "A",
-        "e": "Δx·Δp ≥ ħ/2."
-      },
-      {
-        "q": "If position is measured precisely (Δx → 0), then momentum uncertainty Δp:",
-        "o": [
-          "becomes zero",
-          "becomes infinite",
-          "becomes constant",
-          "remains same"
-        ],
-        "a": "B",
-        "e": "Δp ≥ ħ/(2Δx) → ∞."
-      },
-      {
-        "q": "The product of uncertainties in position and momentum is:",
-        "o": [
-          "≥ ħ/2",
-          "= 0",
-          "≤ ħ/2",
-          "< ħ/2"
-        ],
-        "a": "A",
-        "e": "≥ ħ/2 (ħ = h/2π)."
-      },
-      {
-        "q": "Electron microscope uses electron waves because:",
-        "o": [
-          "electron λ is much smaller than light λ",
-          "electrons are faster",
-          "electrons are cheaper",
-          "light is not available"
-        ],
-        "a": "A",
-        "e": "Smaller wavelength → higher resolution."
-      },
-      {
-        "q": "Resolving power of electron microscope is high because:",
-        "o": [
-          "high accelerating voltage gives short λ",
-          "electron is charged",
-          "electron is heavier",
-          "light is coloured"
-        ],
-        "a": "A",
-        "e": "Higher V → shorter λ → better resolution."
-      },
-      {
-        "q": "For same accelerating potential, de Broglie wavelength of electron is:",
-        "o": [
-          "larger than proton",
-          "smaller than proton",
-          "same as proton",
-          "zero"
-        ],
-        "a": "A",
-        "e": "λ ∝ 1/√m → lighter → larger λ."
-      },
-      {
-        "q": "de Broglie wave is associated with:",
-        "o": [
-          "only electrons",
-          "only light",
-          "all moving material particles",
-          "only protons"
-        ],
-        "a": "C",
-        "e": "All moving matter has de Broglie wavelength."
-      },
-      {
-        "q": "Which of the following has the longest de Broglie wavelength?",
-        "o": [
-          "Electron",
-          "Proton",
-          "Neutron",
-          "α-particle"
-        ],
-        "a": "A",
-        "e": "λ ∝ 1/√m → electron lightest → longest λ."
-      },
-      {
-        "q": "Which of the following has the shortest de Broglie wavelength?",
-        "o": [
-          "Electron",
-          "Proton",
-          "Neutron",
-          "α-particle"
+          "Shares",
+          "Debentures",
+          "Fixed deposits",
+          "Any of these"
         ],
         "a": "D",
-        "e": "α-particle is heaviest → shortest λ."
+        "e": "Any of these."
       },
       {
-        "q": "de Broglie wavelength of a particle at rest is:",
+        "q": "DRR Investment is shown as:",
         "o": [
-          "0",
-          "infinite",
-          "h/m",
-          "h/2"
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
+        ],
+        "a": "A",
+        "e": "Asset."
+      },
+      {
+        "q": "At redemption, DRR Investment is:",
+        "o": [
+          "Sold",
+          "Kept",
+          "Increased",
+          "None"
+        ],
+        "a": "A",
+        "e": "Sold."
+      },
+      {
+        "q": "At redemption, DRR is transferred to:",
+        "o": [
+          "General Reserve",
+          "P&L A/c",
+          "Debenture A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "General Reserve."
+      },
+      {
+        "q": "Loss on issue of debentures is written off from:",
+        "o": [
+          "Securities Premium",
+          "DRR",
+          "P&L A/c",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Premium on redemption of debentures is provided at the time of:",
+        "o": [
+          "Issue",
+          "Redemption",
+          "Both",
+          "None"
+        ],
+        "a": "A",
+        "e": "Issue."
+      },
+      {
+        "q": "Premium on redemption of debentures is a:",
+        "o": [
+          "Liability",
+          "Asset",
+          "Income",
+          "Expense"
+        ],
+        "a": "A",
+        "e": "Liability."
+      },
+      {
+        "q": "Debentures can be redeemed out of:",
+        "o": [
+          "Fresh issue",
+          "Sale of assets",
+          "Profits",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Redemption of debentures is a:",
+        "o": [
+          "Cash inflow",
+          "Cash outflow",
+          "Non-cash",
+          "None"
         ],
         "a": "B",
-        "e": "p = 0 → λ = ∞."
+        "e": "Cash outflow."
       },
       {
-        "q": "Thermal neutron wavelength at room temperature is of order:",
+        "q": "Issue of debentures for redemption is a:",
         "o": [
-          "~1 Å",
-          "~1 nm",
-          "~1 pm",
-          "~1 fm"
+          "Cash inflow",
+          "Cash outflow",
+          "Non-cash",
+          "None"
         ],
         "a": "A",
-        "e": "Thermal neutrons λ ≈ 1 Å."
+        "e": "Cash inflow."
       },
       {
-        "q": "Photoelectric effect is a one-to-one interaction because:",
+        "q": "Debenture holders get:",
         "o": [
-          "one photon knocks out one electron",
-          "one electron absorbs multiple photons",
-          "multiple photons knock one electron",
-          "electron emits photon"
-        ],
-        "a": "A",
-        "e": "Single photon transfers energy to single electron."
-      },
-      {
-        "q": "The classical wave theory fails to explain:",
-        "o": [
-          "photoelectric effect instantaneous emission",
-          "interference",
-          "diffraction",
-          "polarisation"
-        ],
-        "a": "A",
-        "e": "Classical wave theory predicts a delay — not observed."
-      },
-      {
-        "q": "Millikan's experiment confirmed:",
-        "o": [
-          "Einstein's photoelectric equation",
-          "Thomson's model",
-          "Rutherford's model",
-          "Bohr's model"
-        ],
-        "a": "A",
-        "e": "Millikan verified Einstein's equation and measured h."
-      },
-      {
-        "q": "If K_max = 0, incident frequency equals:",
-        "o": [
-          "threshold frequency",
-          "zero",
-          "2ν₀",
-          "infinite"
-        ],
-        "a": "A",
-        "e": "At ν = ν₀, K_max = 0."
-      },
-      {
-        "q": "Threshold frequency of a metal and its work function are related by:",
-        "o": [
-          "φ₀ = hν₀",
-          "φ₀ = h/ν₀",
-          "φ₀ = ν₀/h",
-          "φ₀ = hν₀²"
-        ],
-        "a": "A",
-        "e": "φ₀ = hν₀."
-      },
-      {
-        "q": "The stopping potential depends only on:",
-        "o": [
-          "frequency and work function",
-          "intensity",
-          "wavelength of light only",
-          "area of cathode"
-        ],
-        "a": "A",
-        "e": "eV₀ = hν − φ₀."
-      },
-      {
-        "q": "A photon of 10 eV collides with hydrogen atom in ground state. It:",
-        "o": [
-          "is absorbed",
-          "is not absorbed (no matching transition)",
-          "is scattered elastically",
-          "ionises the atom"
+          "Dividend",
+          "Interest",
+          "Profit",
+          "Bonus"
         ],
         "a": "B",
-        "e": "Ground state needs 10.2 eV for n=1→2; 10 eV doesn't match → not absorbed."
+        "e": "Interest."
+      },
+      {
+        "q": "Interest on debentures is paid:",
+        "o": [
+          "Before redemption",
+          "After redemption",
+          "At issue",
+          "None"
+        ],
+        "a": "A",
+        "e": "Before redemption."
+      },
+      {
+        "q": "Redemption of debentures can be done by:",
+        "o": [
+          "Lump sum",
+          "Draw of lots",
+          "Purchase in market",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Interest on debentures is a:",
+        "o": [
+          "Charge against profit",
+          "Appropriation",
+          "Dividend",
+          "Reserve"
+        ],
+        "a": "A",
+        "e": "Charge against profit."
+      },
+      {
+        "q": "Redemption of debentures reduces:",
+        "o": [
+          "Assets",
+          "Liabilities",
+          "Capital",
+          "Reserves"
+        ],
+        "a": "B",
+        "e": "Liabilities."
+      },
+      {
+        "q": "DRR is created out of:",
+        "o": [
+          "Capital",
+          "Profits",
+          "Reserves",
+          "None"
+        ],
+        "a": "B",
+        "e": "Profits."
+      },
+      {
+        "q": "DRR is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
+        ],
+        "a": "B",
+        "e": "Liability."
+      },
+      {
+        "q": "DRR Investment is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Income",
+          "Expense"
+        ],
+        "a": "A",
+        "e": "Asset."
+      },
+      {
+        "q": "Debentures are redeemed at:",
+        "o": [
+          "Par",
+          "Premium",
+          "Both (a) and (b)",
+          "Discount"
+        ],
+        "a": "C",
+        "e": "Par or premium."
+      },
+      {
+        "q": "Redemption by draw of lots is also called:",
+        "o": [
+          "Lottery method",
+          "Draw method",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Both."
+      },
+      {
+        "q": "DRR is transferred to General Reserve after:",
+        "o": [
+          "Issue",
+          "Redemption",
+          "Conversion",
+          "None"
+        ],
+        "a": "B",
+        "e": "Redemption."
+      },
+      {
+        "q": "DRR Investment is sold at the time of:",
+        "o": [
+          "Issue",
+          "Redemption",
+          "Conversion",
+          "None"
+        ],
+        "a": "B",
+        "e": "Redemption."
+      },
+      {
+        "q": "Premium on redemption of debentures is payable at:",
+        "o": [
+          "Issue",
+          "Redemption",
+          "Both",
+          "None"
+        ],
+        "a": "B",
+        "e": "Redemption."
+      },
+      {
+        "q": "Redemption of debentures is a:",
+        "o": [
+          "Current liability",
+          "Non-current liability",
+          "Asset",
+          "None"
+        ],
+        "a": "A",
+        "e": "Current liability (if due)."
+      },
+      {
+        "q": "Debentures to be redeemed within 12 months are shown as:",
+        "o": [
+          "Long-term",
+          "Current liability",
+          "Asset",
+          "None"
+        ],
+        "a": "B",
+        "e": "Current liability."
+      },
+      {
+        "q": "DRR is created out of divisible profits?",
+        "o": [
+          "Yes",
+          "No",
+          "Sometimes",
+          "Never"
+        ],
+        "a": "A",
+        "e": "Yes."
       }
     ]
   },
   "ch12": {
-    "title": "Ch 12 – Atoms",
+    "title": "Ch 12 – Financial Statements of a Company",
     "questions": [
       {
-        "q": "Rutherford's α-particle scattering experiment led to the discovery of:",
+        "q": "Financial statements include:",
         "o": [
-          "nucleus",
-          "electron",
-          "proton",
-          "neutron"
-        ],
-        "a": "A",
-        "e": "Rutherford discovered the nucleus."
-      },
-      {
-        "q": "In Rutherford's model, most of the atom's mass is concentrated in:",
-        "o": [
-          "electrons",
-          "nucleus",
-          "orbitals",
-          "empty space"
-        ],
-        "a": "B",
-        "e": "Nucleus has almost entire mass."
-      },
-      {
-        "q": "Size of nucleus compared to atom is:",
-        "o": [
-          "same",
-          "much smaller",
-          "much larger",
-          "slightly smaller"
-        ],
-        "a": "B",
-        "e": "Nucleus (~10⁻¹⁵ m) much smaller than atom (~10⁻¹⁰ m)."
-      },
-      {
-        "q": "Radius of atom is of order:",
-        "o": [
-          "10⁻¹⁰ m",
-          "10⁻¹⁵ m",
-          "10⁻⁶ m",
-          "10⁻² m"
-        ],
-        "a": "A",
-        "e": "~10⁻¹⁰ m (1 Å)."
-      },
-      {
-        "q": "Radius of nucleus is of order:",
-        "o": [
-          "10⁻¹⁰ m",
-          "10⁻¹⁵ m",
-          "10⁻⁶ m",
-          "10⁻² m"
-        ],
-        "a": "B",
-        "e": "~10⁻¹⁵ m (1 fm)."
-      },
-      {
-        "q": "Rutherford's model failed to explain:",
-        "o": [
-          "stability of atom",
-          "positive charge in nucleus",
-          "α-scattering",
-          "existence of electron"
-        ],
-        "a": "A",
-        "e": "Classical theory predicts electron spiralling into nucleus."
-      },
-      {
-        "q": "Rutherford's model could not explain:",
-        "o": [
-          "line spectrum of hydrogen",
-          "α-particle deflection",
-          "existence of nucleus",
-          "mass of atom"
-        ],
-        "a": "A",
-        "e": "Line spectrum needs Bohr's quantised orbits."
-      },
-      {
-        "q": "In α-scattering, most α-particles pass undeviated because:",
-        "o": [
-          "nucleus is small",
-          "nucleus is large",
-          "electrons repel them",
-          "atom is solid"
-        ],
-        "a": "A",
-        "e": "Most space is empty → less deflection."
-      },
-      {
-        "q": "Impact parameter is the:",
-        "o": [
-          "distance from nucleus at which α-particle would be aimed",
-          "total path length",
-          "mass of particle",
-          "angle of scattering"
-        ],
-        "a": "A",
-        "e": "Perpendicular distance of initial velocity line from nucleus."
-      },
-      {
-        "q": "α-particles are:",
-        "o": [
-          "helium nuclei",
-          "hydrogen nuclei",
-          "electrons",
-          "photons"
-        ],
-        "a": "A",
-        "e": "α = ⁴He nucleus."
-      },
-      {
-        "q": "Bohr model was proposed for:",
-        "o": [
-          "hydrogen atom only",
-          "all atoms",
-          "multi-electron atoms",
-          "nuclei"
-        ],
-        "a": "A",
-        "e": "Bohr model works for hydrogen and hydrogen-like ions."
-      },
-      {
-        "q": "Bohr's first postulate states electrons revolve in:",
-        "o": [
-          "stable circular orbits without radiating energy",
-          "spiraling orbits",
-          "elliptical orbits",
-          "random paths"
-        ],
-        "a": "A",
-        "e": "Electrons revolve in non-radiating orbits."
-      },
-      {
-        "q": "Bohr's second postulate: angular momentum is quantized as:",
-        "o": [
-          "L = nh/2π",
-          "L = nh",
-          "L = h/2πn",
-          "L = n²h/2π"
-        ],
-        "a": "A",
-        "e": "L = mvr = nh/2π."
-      },
-      {
-        "q": "Bohr's third postulate: radiation emitted when electron:",
-        "o": [
-          "jumps from higher to lower orbit",
-          "moves in same orbit",
-          "spirals inward",
-          "leaves atom"
-        ],
-        "a": "A",
-        "e": "Emission when electron jumps from n₂ → n₁."
-      },
-      {
-        "q": "Energy of radiation in Bohr model is:",
-        "o": [
-          "hν = E₂ − E₁",
-          "hν = E₁ + E₂",
-          "hν = E₁ × E₂",
-          "hν = 0"
-        ],
-        "a": "A",
-        "e": "hν = E₂ − E₁."
-      },
-      {
-        "q": "For hydrogen atom, energy in nth orbit is:",
-        "o": [
-          "E_n = −13.6/n² eV",
-          "E_n = −13.6 n² eV",
-          "E_n = 13.6/n eV",
-          "E_n = −13.6/n eV"
-        ],
-        "a": "A",
-        "e": "E_n = −13.6/n² eV."
-      },
-      {
-        "q": "Energy in ground state of hydrogen (n=1) is:",
-        "o": [
-          "−13.6 eV",
-          "0 eV",
-          "+13.6 eV",
-          "−3.4 eV"
-        ],
-        "a": "A",
-        "e": "E₁ = −13.6 eV."
-      },
-      {
-        "q": "Energy in n=3 orbit of hydrogen:",
-        "o": [
-          "−1.51 eV",
-          "−3.4 eV",
-          "−0.85 eV",
-          "−13.6 eV"
-        ],
-        "a": "A",
-        "e": "−13.6/9 ≈ −1.51 eV."
-      },
-      {
-        "q": "Energy in n=4 orbit of hydrogen:",
-        "o": [
-          "−0.85 eV",
-          "−1.51 eV",
-          "−3.4 eV",
-          "−13.6 eV"
-        ],
-        "a": "A",
-        "e": "−13.6/16 = −0.85 eV."
-      },
-      {
-        "q": "Ionization energy of hydrogen atom is:",
-        "o": [
-          "13.6 eV",
-          "3.4 eV",
-          "1.51 eV",
-          "10.2 eV"
-        ],
-        "a": "A",
-        "e": "Energy to remove electron from n=1 → 13.6 eV."
-      },
-      {
-        "q": "Ionization potential of hydrogen is:",
-        "o": [
-          "13.6 V",
-          "3.4 V",
-          "1 V",
-          "10.2 V"
-        ],
-        "a": "A",
-        "e": "13.6 V."
-      },
-      {
-        "q": "Excitation energy from n=1 to n=2 in H:",
-        "o": [
-          "10.2 eV",
-          "13.6 eV",
-          "3.4 eV",
-          "0.85 eV"
-        ],
-        "a": "A",
-        "e": "E₂ − E₁ = −3.4 − (−13.6) = 10.2 eV."
-      },
-      {
-        "q": "Excitation energy from n=1 to n=3:",
-        "o": [
-          "12.09 eV",
-          "10.2 eV",
-          "13.6 eV",
-          "0.85 eV"
-        ],
-        "a": "A",
-        "e": "13.6 − 1.51 = 12.09 eV."
-      },
-      {
-        "q": "Radius of nth Bohr orbit for hydrogen is:",
-        "o": [
-          "r_n = 0.53 n² Å",
-          "r_n = 0.53 n Å",
-          "r_n = 0.53/n Å",
-          "r_n = 0.53/n² Å"
-        ],
-        "a": "A",
-        "e": "r_n = 0.529 n² Å."
-      },
-      {
-        "q": "Radius of first Bohr orbit of hydrogen is:",
-        "o": [
-          "0.53 Å",
-          "1.06 Å",
-          "0.26 Å",
-          "2.12 Å"
-        ],
-        "a": "A",
-        "e": "r₁ = 0.53 Å."
-      },
-      {
-        "q": "Radius of n=3 orbit of hydrogen:",
-        "o": [
-          "4.77 Å",
-          "1.59 Å",
-          "0.53 Å",
-          "2.12 Å"
-        ],
-        "a": "A",
-        "e": "0.53 × 9 ≈ 4.77 Å."
-      },
-      {
-        "q": "Velocity of electron in nth orbit of hydrogen:",
-        "o": [
-          "v_n = (2.2 × 10⁶)/n m/s",
-          "v_n = 2.2 × 10⁶ × n m/s",
-          "v_n = 2.2 × 10⁶/n² m/s",
-          "v_n = c/n"
-        ],
-        "a": "A",
-        "e": "v_n ∝ 1/n → v₁ = 2.2 × 10⁶ m/s."
-      },
-      {
-        "q": "Velocity of electron in first Bohr orbit is about:",
-        "o": [
-          "2.2 × 10⁶ m/s",
-          "c/137",
-          "Both A and B",
-          "3 × 10⁸ m/s"
+          "Balance Sheet",
+          "Statement of Profit & Loss",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "v₁ ≈ 2.2 × 10⁶ m/s = c/137."
+        "e": "Both."
       },
       {
-        "q": "v/c for electron in first Bohr orbit:",
+        "q": "Balance Sheet is a:",
         "o": [
-          "1/137",
-          "1/100",
-          "1/10",
-          "1"
-        ],
-        "a": "A",
-        "e": "Fine structure constant ≈ 1/137."
-      },
-      {
-        "q": "Time period of electron in nth Bohr orbit:",
-        "o": [
-          "T_n ∝ n³",
-          "T_n ∝ n",
-          "T_n ∝ 1/n³",
-          "T_n ∝ n²"
-        ],
-        "a": "A",
-        "e": "T_n ∝ n³."
-      },
-      {
-        "q": "Frequency of revolution of electron in nth orbit:",
-        "o": [
-          "f_n ∝ 1/n³",
-          "f_n ∝ n³",
-          "f_n ∝ n",
-          "f_n ∝ 1/n"
-        ],
-        "a": "A",
-        "e": "f_n ∝ 1/n³."
-      },
-      {
-        "q": "Kinetic energy of electron in nth orbit of H:",
-        "o": [
-          "K = +13.6/n² eV",
-          "K = −13.6/n² eV",
-          "K = +27.2/n² eV",
-          "K = −27.2/n² eV"
-        ],
-        "a": "A",
-        "e": "K = +13.6/n² eV."
-      },
-      {
-        "q": "Potential energy of electron in nth orbit of H:",
-        "o": [
-          "U = −27.2/n² eV",
-          "U = −13.6/n² eV",
-          "U = +27.2/n² eV",
-          "U = +13.6/n² eV"
-        ],
-        "a": "A",
-        "e": "U = −27.2/n² eV."
-      },
-      {
-        "q": "Total energy of electron in nth orbit of H:",
-        "o": [
-          "E = −13.6/n² eV",
-          "E = +13.6/n² eV",
-          "E = −27.2/n² eV",
-          "E = 0"
-        ],
-        "a": "A",
-        "e": "E = −13.6/n² eV."
-      },
-      {
-        "q": "Relation between K, U and E for electron in orbit:",
-        "o": [
-          "E = −K, K = −U/2",
-          "E = K, K = U",
-          "E = U, K = 0",
-          "E = 2K = U"
-        ],
-        "a": "A",
-        "e": "E = −K, K = −U/2."
-      },
-      {
-        "q": "Binding energy of electron in nth orbit of H:",
-        "o": [
-          "13.6/n² eV",
-          "27.2/n² eV",
-          "13.6/n eV",
-          "n² × 13.6 eV"
-        ],
-        "a": "A",
-        "e": "BE = |E| = 13.6/n² eV."
-      },
-      {
-        "q": "Angular momentum of electron in nth orbit:",
-        "o": [
-          "mvr = nh/2π",
-          "mvr = nh",
-          "mvr = h/2π",
-          "mvr = n²h/2π"
-        ],
-        "a": "A",
-        "e": "mvr = nh/2π."
-      },
-      {
-        "q": "For hydrogen atom, total energy is negative because:",
-        "o": [
-          "electron is bound to nucleus",
-          "electron is free",
-          "energy is quantized",
-          "angular momentum is quantized"
-        ],
-        "a": "A",
-        "e": "Negative energy → bound system."
-      },
-      {
-        "q": "de Broglie wavelength of electron in nth Bohr orbit:",
-        "o": [
-          "λ = 2πr_n/n",
-          "λ = 2πr_n × n",
-          "λ = 2πr_n",
-          "λ = πr_n/n"
-        ],
-        "a": "A",
-        "e": "Orbit circumference = nλ → λ = 2πr_n/n."
-      },
-      {
-        "q": "Bohr's quantisation condition is equivalent to:",
-        "o": [
-          "standing wave pattern around nucleus",
-          "free wave propagation",
-          "particle collision",
-          "electron emission"
-        ],
-        "a": "A",
-        "e": "2πr = nλ (standing wave)."
-      },
-      {
-        "q": "For hydrogen-like ion with atomic number Z, energy in nth orbit:",
-        "o": [
-          "E_n = −13.6 Z²/n² eV",
-          "E_n = −13.6 Z/n² eV",
-          "E_n = −13.6/n² eV",
-          "E_n = −13.6 Z²/n eV"
-        ],
-        "a": "A",
-        "e": "E_n = −13.6 Z²/n² eV."
-      },
-      {
-        "q": "Radius of nth orbit of hydrogen-like ion:",
-        "o": [
-          "r_n = 0.53 n²/(Z) Å",
-          "r_n = 0.53 n² Z Å",
-          "r_n = 0.53 n/(Z) Å",
-          "r_n = 0.53 Z/n² Å"
-        ],
-        "a": "A",
-        "e": "r_n = 0.53 n²/(Z) Å."
-      },
-      {
-        "q": "For He⁺ (Z=2), ground state energy is:",
-        "o": [
-          "−54.4 eV",
-          "−13.6 eV",
-          "−27.2 eV",
-          "−6.8 eV"
-        ],
-        "a": "A",
-        "e": "−13.6 × 4 = −54.4 eV."
-      },
-      {
-        "q": "For Li²⁺ (Z=3), ground state energy is:",
-        "o": [
-          "−122.4 eV",
-          "−54.4 eV",
-          "−13.6 eV",
-          "−27.2 eV"
-        ],
-        "a": "A",
-        "e": "−13.6 × 9 = −122.4 eV."
-      },
-      {
-        "q": "For He⁺, first Bohr radius is:",
-        "o": [
-          "0.265 Å",
-          "0.53 Å",
-          "1.06 Å",
-          "2.12 Å"
-        ],
-        "a": "A",
-        "e": "0.53/2 ≈ 0.265 Å."
-      },
-      {
-        "q": "Rydberg formula for hydrogen spectral lines:",
-        "o": [
-          "1/λ = R(1/n₁² − 1/n₂²)",
-          "1/λ = R(1/n₂² − 1/n₁²)",
-          "1/λ = R(n₁² − n₂²)",
-          "1/λ = R n₁n₂"
-        ],
-        "a": "A",
-        "e": "1/λ = R(1/n₁² − 1/n₂²) for n₂ > n₁."
-      },
-      {
-        "q": "Value of Rydberg constant R is about:",
-        "o": [
-          "1.097 × 10⁷ m⁻¹",
-          "1.097 × 10⁻⁷ m⁻¹",
-          "3.29 × 10¹⁵ Hz",
-          "1.6 × 10⁻¹⁹ J"
-        ],
-        "a": "A",
-        "e": "R ≈ 1.097 × 10⁷ m⁻¹."
-      },
-      {
-        "q": "Rydberg constant in terms of energy is:",
-        "o": [
-          "13.6 eV",
-          "27.2 eV",
-          "3.4 eV",
-          "1.51 eV"
-        ],
-        "a": "A",
-        "e": "R × hc = 13.6 eV."
-      },
-      {
-        "q": "Spectral series of hydrogen in which n₁ = 1 is:",
-        "o": [
-          "Lyman",
-          "Balmer",
-          "Paschen",
-          "Brackett"
-        ],
-        "a": "A",
-        "e": "Lyman series → n₁ = 1, UV region."
-      },
-      {
-        "q": "Spectral series of hydrogen in which n₁ = 2 is:",
-        "o": [
-          "Lyman",
-          "Balmer",
-          "Paschen",
-          "Brackett"
+          "Account",
+          "Statement",
+          "Nominal A/c",
+          "None"
         ],
         "a": "B",
-        "e": "Balmer series → n₁ = 2, visible region."
+        "e": "Statement."
       },
       {
-        "q": "Spectral series in which n₁ = 3 is:",
+        "q": "Balance Sheet shows:",
         "o": [
-          "Lyman",
-          "Balmer",
-          "Paschen",
-          "Brackett"
+          "Financial position",
+          "Profit",
+          "Loss",
+          "None"
+        ],
+        "a": "A",
+        "e": "Financial position."
+      },
+      {
+        "q": "Statement of Profit & Loss shows:",
+        "o": [
+          "Financial position",
+          "Profit or loss",
+          "Assets",
+          "Liabilities"
+        ],
+        "a": "B",
+        "e": "Profit or loss."
+      },
+      {
+        "q": "As per Companies Act, 2013, Balance Sheet is prepared in:",
+        "o": [
+          "Horizontal form",
+          "Vertical form",
+          "Both",
+          "None"
+        ],
+        "a": "B",
+        "e": "Vertical form."
+      },
+      {
+        "q": "Balance Sheet as per Companies Act, 2013 is divided into:",
+        "o": [
+          "2 parts",
+          "3 parts",
+          "4 parts",
+          "5 parts"
+        ],
+        "a": "D",
+        "e": "5 parts."
+      },
+      {
+        "q": "The five parts of Balance Sheet are:",
+        "o": [
+          "Assets & Liabilities",
+          "Equity & Liabilities",
+          "Equity, Liabilities, Assets",
+          "None"
         ],
         "a": "C",
-        "e": "Paschen → n₁ = 3, IR region."
+        "e": "Equity & Liabilities, Assets."
       },
       {
-        "q": "Spectral series in which n₁ = 4 is:",
+        "q": "Contingent liability is shown in:",
         "o": [
-          "Paschen",
-          "Brackett",
-          "Pfund",
-          "Humphreys"
+          "Balance Sheet",
+          "Notes to Accounts",
+          "P&L A/c",
+          "None"
         ],
         "a": "B",
-        "e": "Brackett → n₁ = 4, IR region."
+        "e": "Notes to Accounts."
       },
       {
-        "q": "Spectral series in which n₁ = 5 is:",
+        "q": "Current assets include:",
         "o": [
-          "Brackett",
-          "Pfund",
-          "Humphreys",
-          "Balmer"
+          "Stock",
+          "Debtors",
+          "Cash",
+          "All of these"
         ],
-        "a": "B",
-        "e": "Pfund → n₁ = 5, IR region."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Spectral series in which n₁ = 6 is:",
+        "q": "Non-current assets include:",
         "o": [
-          "Pfund",
-          "Humphreys",
-          "Brackett",
-          "Paschen"
+          "Fixed assets",
+          "Investments",
+          "Long-term loans",
+          "All of these"
         ],
-        "a": "B",
-        "e": "Humphreys → n₁ = 6, far IR."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Lyman series lies in which region?",
+        "q": "Current liabilities include:",
         "o": [
-          "Ultraviolet",
-          "Visible",
-          "Infrared",
-          "Microwave"
+          "Creditors",
+          "Bills payable",
+          "Outstanding expenses",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Lyman series → UV."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Balmer series lies in which region?",
+        "q": "Non-current liabilities include:",
         "o": [
-          "Ultraviolet",
-          "Visible",
-          "Infrared",
-          "Microwave"
-        ],
-        "a": "B",
-        "e": "Balmer series → visible."
-      },
-      {
-        "q": "Paschen series lies in which region?",
-        "o": [
-          "UV",
-          "Visible",
-          "Infrared",
-          "Gamma"
+          "Long-term loans",
+          "Debentures",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "Paschen series → IR."
+        "e": "Both."
       },
       {
-        "q": "First line of Lyman series is called:",
+        "q": "Shareholders' funds include:",
         "o": [
-          "Lyman-α",
-          "Lyman-β",
-          "Lyman-γ",
-          "Ly-∞"
+          "Share capital",
+          "Reserves & Surplus",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Both."
+      },
+      {
+        "q": "Share capital is shown under:",
+        "o": [
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Lyman-α (n=2→1)."
+        "e": "Equity & Liabilities."
       },
       {
-        "q": "Wavelength of Lyman-α is about:",
+        "q": "Reserves & Surplus are shown under:",
         "o": [
-          "1216 Å",
-          "6563 Å",
-          "4861 Å",
-          "912 Å"
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "Lyman-α ≈ 1216 Å (UV)."
+        "e": "Equity & Liabilities."
       },
       {
-        "q": "First line of Balmer series is called:",
+        "q": "Long-term borrowings are shown under:",
         "o": [
-          "H-α",
-          "H-β",
-          "H-γ",
-          "H-δ"
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "H-α (n=3→2) at 6563 Å."
+        "e": "Equity & Liabilities."
       },
       {
-        "q": "Wavelength of H-α line of Balmer series is:",
+        "q": "Trade payables are shown under:",
         "o": [
-          "6563 Å",
-          "4861 Å",
-          "4340 Å",
-          "4102 Å"
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
         ],
         "a": "A",
-        "e": "H-α ≈ 6563 Å (red)."
+        "e": "Equity & Liabilities."
       },
       {
-        "q": "H-β line of Balmer series lies in:",
+        "q": "Fixed assets are shown under:",
         "o": [
-          "Blue-green region",
-          "Red region",
-          "UV region",
-          "IR region"
-        ],
-        "a": "A",
-        "e": "H-β at 4861 Å (blue-green)."
-      },
-      {
-        "q": "Which Balmer line is closest to visible blue?",
-        "o": [
-          "H-β",
-          "H-α",
-          "H-γ",
-          "H-δ"
-        ],
-        "a": "A",
-        "e": "H-β (4861 Å) blue-green."
-      },
-      {
-        "q": "The series limit of Lyman series is:",
-        "o": [
-          "912 Å",
-          "1216 Å",
-          "6563 Å",
-          "3646 Å"
-        ],
-        "a": "A",
-        "e": "n₂=∞ → 912 Å."
-      },
-      {
-        "q": "The series limit of Balmer series is:",
-        "o": [
-          "3646 Å",
-          "6563 Å",
-          "912 Å",
-          "4861 Å"
-        ],
-        "a": "A",
-        "e": "n₂=∞ → ~3646 Å."
-      },
-      {
-        "q": "Number of spectral lines possible when electron jumps from n=4 to n=1:",
-        "o": [
-          "6",
-          "4",
-          "3",
-          "10"
-        ],
-        "a": "A",
-        "e": "n(n−1)/2 = 4×3/2 = 6."
-      },
-      {
-        "q": "Number of spectral lines when electron jumps from n=5 to n=1:",
-        "o": [
-          "10",
-          "5",
-          "3",
-          "4"
-        ],
-        "a": "A",
-        "e": "5×4/2 = 10."
-      },
-      {
-        "q": "Number of lines in Balmer series from n=5 (visible lines):",
-        "o": [
-          "3",
-          "4",
-          "5",
-          "2"
-        ],
-        "a": "A",
-        "e": "Transitions 5→2, 4→2, 3→2 = 3 lines."
-      },
-      {
-        "q": "Which series of hydrogen is completely in UV region?",
-        "o": [
-          "Lyman",
-          "Balmer",
-          "Paschen",
-          "Pfund"
-        ],
-        "a": "A",
-        "e": "Lyman → all lines in UV."
-      },
-      {
-        "q": "Longest wavelength line of Lyman series is:",
-        "o": [
-          "Lyman-α",
-          "Lyman-β",
-          "Lyman limit",
-          "Ly-γ"
-        ],
-        "a": "A",
-        "e": "n=2→1 (smallest energy gap)."
-      },
-      {
-        "q": "Shortest wavelength line of Lyman series is:",
-        "o": [
-          "Lyman limit",
-          "Lyman-α",
-          "Lyman-β",
-          "Ly-γ"
-        ],
-        "a": "A",
-        "e": "Series limit (n=∞→1)."
-      },
-      {
-        "q": "Energy difference between n=1 and n=2 of hydrogen:",
-        "o": [
-          "10.2 eV",
-          "13.6 eV",
-          "3.4 eV",
-          "0.85 eV"
-        ],
-        "a": "A",
-        "e": "10.2 eV."
-      },
-      {
-        "q": "Energy difference between n=2 and n=3 of hydrogen:",
-        "o": [
-          "1.89 eV",
-          "10.2 eV",
-          "3.4 eV",
-          "0.85 eV"
-        ],
-        "a": "A",
-        "e": "−1.51 − (−3.4) = 1.89 eV (H-α)."
-      },
-      {
-        "q": "Energy of H-α photon is about:",
-        "o": [
-          "1.89 eV",
-          "10.2 eV",
-          "13.6 eV",
-          "3.4 eV"
-        ],
-        "a": "A",
-        "e": "H-α (3→2) ≈ 1.89 eV."
-      },
-      {
-        "q": "Which transition produces longest wavelength in Balmer?",
-        "o": [
-          "3→2",
-          "4→2",
-          "5→2",
-          "∞→2"
-        ],
-        "a": "A",
-        "e": "Smallest energy gap → longest λ."
-      },
-      {
-        "q": "Which transition produces shortest wavelength in Balmer?",
-        "o": [
-          "∞→2",
-          "3→2",
-          "4→2",
-          "5→2"
-        ],
-        "a": "A",
-        "e": "Series limit."
-      },
-      {
-        "q": "Hydrogen atom can emit a photon of energy:",
-        "o": [
-          "10.2 eV",
-          "5 eV",
-          "8 eV",
-          "15 eV"
-        ],
-        "a": "A",
-        "e": "10.2 eV matches n=2→1 transition."
-      },
-      {
-        "q": "The ionization energy of He⁺ is:",
-        "o": [
-          "54.4 eV",
-          "13.6 eV",
-          "27.2 eV",
-          "6.8 eV"
-        ],
-        "a": "A",
-        "e": "Z² × 13.6 = 54.4 eV."
-      },
-      {
-        "q": "The ionization energy of Li²⁺ is:",
-        "o": [
-          "122.4 eV",
-          "54.4 eV",
-          "13.6 eV",
-          "27.2 eV"
-        ],
-        "a": "A",
-        "e": "Z² × 13.6 = 122.4 eV."
-      },
-      {
-        "q": "Wavelength emitted by hydrogen during n=2→1 transition:",
-        "o": [
-          "1216 Å",
-          "6563 Å",
-          "912 Å",
-          "4861 Å"
-        ],
-        "a": "A",
-        "e": "Lyman-α ≈ 1216 Å."
-      },
-      {
-        "q": "A hydrogen atom in ground state absorbs 10.2 eV photon. The electron moves to:",
-        "o": [
-          "n=2",
-          "n=3",
-          "n=4",
-          "n=∞"
-        ],
-        "a": "A",
-        "e": "10.2 eV → n=2."
-      },
-      {
-        "q": "A hydrogen atom in n=2 absorbs 1.89 eV photon. Electron moves to:",
-        "o": [
-          "n=3",
-          "n=4",
-          "n=2",
-          "n=∞"
-        ],
-        "a": "A",
-        "e": "n=2→3 needs 1.89 eV."
-      },
-      {
-        "q": "The wavelength of first line of Balmer series (H-α) in Å:",
-        "o": [
-          "6563",
-          "4861",
-          "4340",
-          "4102"
-        ],
-        "a": "A",
-        "e": "6563 Å."
-      },
-      {
-        "q": "Number of possible spectral lines when electrons are in n=3:",
-        "o": [
-          "3",
-          "4",
-          "5",
-          "6"
-        ],
-        "a": "A",
-        "e": "3(3−1)/2 = 3."
-      },
-      {
-        "q": "For electron in n=1 orbit, speed is:",
-        "o": [
-          "Maximum",
-          "Minimum",
-          "Zero",
-          "Same as n=2"
-        ],
-        "a": "A",
-        "e": "v ∝ 1/n → max at n=1."
-      },
-      {
-        "q": "For electron in higher n, kinetic energy:",
-        "o": [
-          "Decreases",
-          "Increases",
-          "Same",
-          "Zero"
-        ],
-        "a": "A",
-        "e": "K = 13.6/n² eV → decreases."
-      },
-      {
-        "q": "For electron in higher n, potential energy:",
-        "o": [
-          "Increases (less negative)",
-          "Decreases (more negative)",
-          "Same",
-          "Zero"
-        ],
-        "a": "A",
-        "e": "U = −27.2/n² eV → approaches 0."
-      },
-      {
-        "q": "When electron jumps from n=2 to n=1, energy is:",
-        "o": [
-          "Emitted",
-          "Absorbed",
-          "No change",
-          "Doubled"
-        ],
-        "a": "A",
-        "e": "Emission (E₂ > E₁, so energy is released)."
-      },
-      {
-        "q": "When electron jumps from n=1 to n=2, energy is:",
-        "o": [
-          "Absorbed",
-          "Emitted",
-          "No change",
-          "Zero"
-        ],
-        "a": "A",
-        "e": "Absorption."
-      },
-      {
-        "q": "Bohr model could not explain:",
-        "o": [
-          "fine structure of hydrogen spectrum",
-          "hydrogen spectrum",
-          "ionization energy",
-          "Bohr radius"
-        ],
-        "a": "A",
-        "e": "Could not explain fine structure and Zeeman effect."
-      },
-      {
-        "q": "Sommerfeld extended Bohr model to include:",
-        "o": [
-          "elliptical orbits",
-          "spherical orbits",
-          "random orbits",
-          "magnetic orbits"
-        ],
-        "a": "A",
-        "e": "Sommerfeld introduced elliptical orbits."
-      },
-      {
-        "q": "Zeeman effect refers to splitting of spectral lines in:",
-        "o": [
-          "magnetic field",
-          "electric field",
-          "both",
-          "neither"
-        ],
-        "a": "A",
-        "e": "Zeeman effect → magnetic field."
-      },
-      {
-        "q": "Stark effect refers to splitting of spectral lines in:",
-        "o": [
-          "electric field",
-          "magnetic field",
-          "gravitational field",
-          "both"
-        ],
-        "a": "A",
-        "e": "Stark effect → electric field."
-      },
-      {
-        "q": "Fine structure of hydrogen spectrum is explained by:",
-        "o": [
-          "relativistic corrections and spin",
-          "Newton's theory",
-          "Rutherford's model",
-          "Thomson's model"
-        ],
-        "a": "A",
-        "e": "Fine structure needs relativistic + spin corrections."
-      },
-      {
-        "q": "The Bohr magneton is:",
-        "o": [
-          "eh/4πm",
-          "eh/2πm",
-          "eh/m",
-          "h/em"
-        ],
-        "a": "A",
-        "e": "μ_B = eh/4πm."
-      },
-      {
-        "q": "The value of Bohr magneton is about:",
-        "o": [
-          "9.27 × 10⁻²⁴ J/T",
-          "9.27 × 10⁻²⁷ J/T",
-          "1.6 × 10⁻¹⁹ J/T",
-          "6.6 × 10⁻³⁴ J/T"
-        ],
-        "a": "A",
-        "e": "μ_B ≈ 9.27 × 10⁻²⁴ J/T."
-      },
-      {
-        "q": "Which of the following atoms are hydrogen-like?",
-        "o": [
-          "He⁺, Li²⁺, Be³⁺",
-          "H₂, O₂, N₂",
-          "Na, K, Li",
-          "He, Ne, Ar"
-        ],
-        "a": "A",
-        "e": "Single-electron ions → hydrogen-like."
-      },
-      {
-        "q": "The energy required to ionise a hydrogen atom from its first excited state (n=2) is:",
-        "o": [
-          "3.4 eV",
-          "13.6 eV",
-          "10.2 eV",
-          "1.51 eV"
-        ],
-        "a": "A",
-        "e": "From n=2, electron needs 3.4 eV to escape."
-      },
-      {
-        "q": "A photon of energy 12.09 eV is absorbed by a hydrogen atom in ground state. The electron moves to:",
-        "o": [
-          "n=2",
-          "n=3",
-          "n=4",
-          "n=∞"
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
         ],
         "a": "B",
-        "e": "E₃ − E₁ = 12.09 eV → n=3."
+        "e": "Assets."
       },
       {
-        "q": "The wavelength of the series limit of the Lyman series is:",
+        "q": "Current assets are shown under:",
         "o": [
-          "912 Å",
-          "1216 Å",
-          "6563 Å",
-          "3646 Å"
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Assets."
+      },
+      {
+        "q": "Preliminary expenses are shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Deducted from Securities Premium",
+          "None"
+        ],
+        "a": "C",
+        "e": "Deducted from Securities Premium."
+      },
+      {
+        "q": "Preliminary expenses can be written off from:",
+        "o": [
+          "Securities Premium",
+          "P&L A/c",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Both."
+      },
+      {
+        "q": "Balance Sheet is prepared as per Schedule:",
+        "o": [
+          "I",
+          "II",
+          "III",
+          "IV"
+        ],
+        "a": "C",
+        "e": "Schedule III."
+      },
+      {
+        "q": "Statement of Profit & Loss is prepared as per Schedule:",
+        "o": [
+          "I",
+          "II",
+          "III",
+          "IV"
+        ],
+        "a": "B",
+        "e": "Schedule II."
+      },
+      {
+        "q": "As per Schedule III, financial statements are prepared in:",
+        "o": [
+          "Horizontal form",
+          "Vertical form",
+          "Both",
+          "None"
+        ],
+        "a": "B",
+        "e": "Vertical form."
+      },
+      {
+        "q": "The final accounts of a company are prepared under Section:",
+        "o": [
+          "128",
+          "129",
+          "130",
+          "131"
+        ],
+        "a": "B",
+        "e": "Section 129."
+      },
+      {
+        "q": "Which of the following is not a financial statement?",
+        "o": [
+          "Balance Sheet",
+          "Profit & Loss A/c",
+          "Cash Flow Statement",
+          "Ledger"
+        ],
+        "a": "D",
+        "e": "Ledger."
+      },
+      {
+        "q": "Financial statements are prepared from:",
+        "o": [
+          "Ledger balances",
+          "Trial balance",
+          "Both (a) and (b)",
+          "None"
+        ],
+        "a": "C",
+        "e": "Both."
+      },
+      {
+        "q": "Financial statements are helpful to:",
+        "o": [
+          "Shareholders",
+          "Creditors",
+          "Investors",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Financial statements are based on:",
+        "o": [
+          "Historical cost",
+          "Market value",
+          "Revaluation",
+          "None"
         ],
         "a": "A",
-        "e": "Lyman limit = 912 Å."
+        "e": "Historical cost."
+      },
+      {
+        "q": "A limitation of financial statements is:",
+        "o": [
+          "Window dressing",
+          "Historical cost",
+          "Personal judgement",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Window dressing means:",
+        "o": [
+          "Manipulating accounts",
+          "Window cleaning",
+          "Decoration",
+          "None"
+        ],
+        "a": "A",
+        "e": "Manipulating accounts."
+      },
+      {
+        "q": "Profit & Loss A/c (debit balance) is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Negative item in Reserve & Surplus",
+          "None"
+        ],
+        "a": "C",
+        "e": "Negative item."
+      },
+      {
+        "q": "Dividend paid is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Deduction from Reserves",
+          "None"
+        ],
+        "a": "C",
+        "e": "Deduction from Reserves."
+      },
+      {
+        "q": "Dividend proposed is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Liability."
+      },
+      {
+        "q": "Provision for tax is shown as:",
+        "o": [
+          "Asset",
+          "Liability",
+          "Reserve",
+          "None"
+        ],
+        "a": "B",
+        "e": "Liability."
+      },
+      {
+        "q": "Debentures are shown under:",
+        "o": [
+          "Share Capital",
+          "Long-term Borrowings",
+          "Current Liabilities",
+          "None"
+        ],
+        "a": "B",
+        "e": "Long-term Borrowings."
+      },
+      {
+        "q": "Trade creditors are shown under:",
+        "o": [
+          "Long-term Borrowings",
+          "Trade Payables",
+          "Current Liabilities",
+          "None"
+        ],
+        "a": "B",
+        "e": "Trade Payables."
+      },
+      {
+        "q": "Bank overdraft is shown under:",
+        "o": [
+          "Long-term Borrowings",
+          "Short-term Borrowings",
+          "Trade Payables",
+          "None"
+        ],
+        "a": "B",
+        "e": "Short-term Borrowings."
+      },
+      {
+        "q": "Cash and cash equivalents are shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "A",
+        "e": "Current Assets."
+      },
+      {
+        "q": "Sundry debtors are shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "A",
+        "e": "Current Assets."
+      },
+      {
+        "q": "Inventory is shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "A",
+        "e": "Current Assets."
+      },
+      {
+        "q": "Goodwill is shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "B",
+        "e": "Non-current Assets."
+      },
+      {
+        "q": "Patents are shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "B",
+        "e": "Non-current Assets."
+      },
+      {
+        "q": "Machine is shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "B",
+        "e": "Non-current Assets."
+      },
+      {
+        "q": "Investments are shown under:",
+        "o": [
+          "Current Assets",
+          "Non-current Assets",
+          "Equity",
+          "None"
+        ],
+        "a": "B",
+        "e": "Non-current Assets."
+      },
+      {
+        "q": "Securities premium is shown under:",
+        "o": [
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "Equity & Liabilities."
+      },
+      {
+        "q": "General reserve is shown under:",
+        "o": [
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "Equity & Liabilities."
+      },
+      {
+        "q": "Bank loan is shown under:",
+        "o": [
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "Equity & Liabilities."
+      },
+      {
+        "q": "Outstanding expenses are shown under:",
+        "o": [
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "A",
+        "e": "Equity & Liabilities."
+      },
+      {
+        "q": "Prepaid expenses are shown under:",
+        "o": [
+          "Equity & Liabilities",
+          "Assets",
+          "P&L A/c",
+          "None"
+        ],
+        "a": "B",
+        "e": "Assets."
       }
     ]
   },
   "ch13": {
-    "title": "Ch 13 – Nuclei",
+    "title": "Ch 13 – Financial Analysis",
     "questions": [
       {
-        "q": "Radius of nucleus is given by:",
+        "q": "Financial analysis means:",
         "o": [
-          "R = R₀ A^(1/3)",
-          "R = R₀ A^(1/2)",
-          "R = R₀ A",
-          "R = R₀/A"
+          "Analysis of financial statements",
+          "Preparation of statements",
+          "Auditing",
+          "None"
         ],
         "a": "A",
-        "e": "R = R₀ A^(1/3), R₀ ≈ 1.2 fm."
+        "e": "Analysis of financial statements."
       },
       {
-        "q": "Value of R₀ in nuclear radius formula:",
+        "q": "Financial analysis is useful for:",
         "o": [
-          "1.2 fm",
-          "1.2 Å",
-          "1.2 pm",
-          "1.2 nm"
+          "Management",
+          "Investors",
+          "Creditors",
+          "All of these"
+        ],
+        "a": "D",
+        "e": "All of these."
+      },
+      {
+        "q": "Financial analysis helps in:",
+        "o": [
+          "Decision making",
+          "Profit distribution",
+          "Tax payment",
+          "None"
         ],
         "a": "A",
-        "e": "R₀ ≈ 1.2 fm."
+        "e": "Decision making."
       },
       {
-        "q": "Nuclear radius of ²⁷Al (A = 27):",
+        "q": "Horizontal analysis is also called:",
         "o": [
-          "~3.6 fm",
-          "~1.2 fm",
-          "~27 fm",
-          "~10 fm"
+          "Static analysis",
+          "Dynamic analysis",
+          "Vertical analysis",
+          "None"
+        ],
+        "a": "B",
+        "e": "Dynamic analysis."
+      },
+      {
+        "q": "Vertical analysis is also called:",
+        "o": [
+          "Static analysis",
+          "Dynamic analysis",
+          "Trend analysis",
+          "None"
         ],
         "a": "A",
-        "e": "R = 1.2 × 27^(1/3) = 1.2 × 3 = 3.6 fm."
+        "e": "Static analysis."
       },
       {
-        "q": "Nuclear volume is proportional to:",
+        "q": "When financial statements of two or more years are compared, it is:",
         "o": [
-          "A",
-          "A²",
-          "A^(1/3)",
-          "A^(2/3)"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Inter-firm",
+          "None"
         ],
         "a": "A",
-        "e": "V ∝ R³ ∝ A."
+        "e": "Horizontal analysis."
       },
       {
-        "q": "Nuclear density is:",
+        "q": "When components of one year's financial statement are compared, it is:",
         "o": [
-          "independent of mass number",
-          "proportional to A",
-          "inversely proportional to A",
-          "proportional to A²"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Inter-firm",
+          "None"
+        ],
+        "a": "B",
+        "e": "Vertical analysis."
+      },
+      {
+        "q": "When two or more firms are compared, it is:",
+        "o": [
+          "Intra-firm analysis",
+          "Inter-firm analysis",
+          "Vertical analysis",
+          "None"
+        ],
+        "a": "B",
+        "e": "Inter-firm analysis."
+      },
+      {
+        "q": "When different years of same firm are compared, it is:",
+        "o": [
+          "Intra-firm analysis",
+          "Inter-firm analysis",
+          "Vertical analysis",
+          "None"
         ],
         "a": "A",
-        "e": "ρ = mass/volume ≈ constant."
+        "e": "Intra-firm analysis."
       },
       {
-        "q": "Nuclear density is of order:",
+        "q": "Intra-firm analysis is also called:",
         "o": [
-          "2.3 × 10¹⁷ kg/m³",
-          "2.3 × 10³ kg/m³",
-          "2.3 × 10⁷ kg/m³",
-          "2.3 × 10²⁷ kg/m³"
-        ],
-        "a": "A",
-        "e": "≈ 2.3 × 10¹⁷ kg/m³."
-      },
-      {
-        "q": "Nuclear force is:",
-        "o": [
-          "short range",
-          "long range",
-          "infinite range",
-          "depends on charge"
-        ],
-        "a": "A",
-        "e": "Nuclear force acts only over ~few fm."
-      },
-      {
-        "q": "Range of nuclear force is about:",
-        "o": [
-          "10⁻¹⁵ m",
-          "10⁻¹⁰ m",
-          "10⁻⁶ m",
-          "10⁻²⁰ m"
-        ],
-        "a": "A",
-        "e": "~1 fm (10⁻¹⁵ m)."
-      },
-      {
-        "q": "Nuclear force is:",
-        "o": [
-          "charge independent",
-          "charge dependent",
-          "Coulomb type",
-          "gravitational type"
-        ],
-        "a": "A",
-        "e": "Same between p-p, n-n, p-n (charge-independent)."
-      },
-      {
-        "q": "Nuclear force is:",
-        "o": [
-          "strongest force in nature",
-          "weakest force",
-          "same as Coulomb force",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Strongest short-range force."
-      },
-      {
-        "q": "Nuclear force is:",
-        "o": [
-          "attractive at very short range, repulsive at extremely short range",
-          "always attractive",
-          "always repulsive",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Attractive at ~1 fm; repulsive core at <0.5 fm."
-      },
-      {
-        "q": "Nuclear force is:",
-        "o": [
-          "spin dependent",
-          "spin independent",
-          "depends on mass",
-          "depends on gravity"
-        ],
-        "a": "A",
-        "e": "Nuclear force depends on spin orientation."
-      },
-      {
-        "q": "Nuclear forces are mediated by:",
-        "o": [
-          "mesons (pions)",
-          "photons",
-          "gluons only",
-          "gravitons"
-        ],
-        "a": "A",
-        "e": "Yukawa's meson exchange theory."
-      },
-      {
-        "q": "Mass defect Δm is defined as:",
-        "o": [
-          "Δm = [Zm_p + (A−Z)m_n] − M_nucleus",
-          "Δm = M_nucleus − [Zm_p + (A−Z)m_n]",
-          "Δm = Zm_p + (A−Z)m_n",
-          "Δm = M_nucleus"
-        ],
-        "a": "A",
-        "e": "Difference between mass of nucleons and mass of nucleus."
-      },
-      {
-        "q": "Binding energy is related to mass defect by:",
-        "o": [
-          "BE = Δm·c²",
-          "BE = Δm/c²",
-          "BE = Δm·c",
-          "BE = Δm²c²"
-        ],
-        "a": "A",
-        "e": "BE = Δm × c²."
-      },
-      {
-        "q": "Binding energy per nucleon curve peaks at:",
-        "o": [
-          "A ≈ 56 (Fe)",
-          "A ≈ 4 (He)",
-          "A ≈ 235 (U)",
-          "A ≈ 1 (H)"
-        ],
-        "a": "A",
-        "e": "BE/A max ≈ 8.8 MeV at A ≈ 56."
-      },
-      {
-        "q": "Max binding energy per nucleon is about:",
-        "o": [
-          "8.8 MeV",
-          "2.2 MeV",
-          "13.6 MeV",
-          "20 MeV"
-        ],
-        "a": "A",
-        "e": "~8.8 MeV for Fe-56."
-      },
-      {
-        "q": "Binding energy per nucleon for ⁴He is about:",
-        "o": [
-          "7.1 MeV",
-          "8.8 MeV",
-          "2.2 MeV",
-          "28 MeV"
-        ],
-        "a": "A",
-        "e": "≈ 7.07 MeV."
-      },
-      {
-        "q": "Binding energy of ⁴He is about:",
-        "o": [
-          "28.3 MeV",
-          "7.1 MeV",
-          "8.8 MeV",
-          "13.6 MeV"
-        ],
-        "a": "A",
-        "e": "BE = 4 × 7.07 ≈ 28.3 MeV."
-      },
-      {
-        "q": "The sharp peak of He in BE/A curve indicates:",
-        "o": [
-          "α-particle is unusually stable",
-          "α-particle is unstable",
-          "He is radioactive",
-          "He has no binding"
-        ],
-        "a": "A",
-        "e": "α-particle's high stability."
-      },
-      {
-        "q": "Nuclear fission is the splitting of:",
-        "o": [
-          "heavy nucleus into lighter nuclei",
-          "light nuclei into heavy nucleus",
-          "electron into photon",
-          "atom into ions"
-        ],
-        "a": "A",
-        "e": "Heavy nucleus splits into medium nuclei."
-      },
-      {
-        "q": "Nuclear fusion is the combining of:",
-        "o": [
-          "light nuclei into heavier nucleus",
-          "heavy nucleus into lighter",
-          "electron with proton",
-          "atom with photon"
-        ],
-        "a": "A",
-        "e": "Light nuclei fuse into heavier."
-      },
-      {
-        "q": "Nuclear fission produces:",
-        "o": [
-          "energy and neutrons",
-          "only protons",
-          "only electrons",
-          "no energy"
-        ],
-        "a": "A",
-        "e": "Releases energy + neutrons."
-      },
-      {
-        "q": "Typical fission energy per U-235 nucleus:",
-        "o": [
-          "~200 MeV",
-          "~931 MeV",
-          "~8.8 MeV",
-          "~1 eV"
-        ],
-        "a": "A",
-        "e": "≈ 200 MeV per fission."
-      },
-      {
-        "q": "Nuclear fusion in the Sun produces:",
-        "o": [
-          "He from H",
-          "U from Th",
-          "H from He",
-          "C from U"
-        ],
-        "a": "A",
-        "e": "4H → He + energy."
-      },
-      {
-        "q": "The energy source of stars is:",
-        "o": [
-          "nuclear fusion",
-          "nuclear fission",
-          "chemical reaction",
-          "gravitational collapse only"
-        ],
-        "a": "A",
-        "e": "Fusion of hydrogen into helium."
-      },
-      {
-        "q": "For fusion, temperature required is of order:",
-        "o": [
-          "10⁷ K",
-          "10² K",
-          "10¹⁵ K",
-          "10⁴ K"
-        ],
-        "a": "A",
-        "e": "≈ 10⁷ K (needed to overcome Coulomb barrier)."
-      },
-      {
-        "q": "Thermonuclear fusion occurs at:",
-        "o": [
-          "high temperature",
-          "low temperature",
-          "room temperature",
-          "absolute zero"
-        ],
-        "a": "A",
-        "e": "High temperature → fusion."
-      },
-      {
-        "q": "Which is a controlled fusion device?",
-        "o": [
-          "Tokamak",
-          "Cyclotron",
-          "Cloud chamber",
-          "Geiger counter"
-        ],
-        "a": "A",
-        "e": "Tokamak → controlled fusion."
-      },
-      {
-        "q": "Nuclear reactor uses:",
-        "o": [
-          "controlled fission",
-          "controlled fusion",
-          "uncontrolled fission",
-          "radioactive decay"
-        ],
-        "a": "A",
-        "e": "Controlled fission chain reaction."
-      },
-      {
-        "q": "Moderator in nuclear reactor:",
-        "o": [
-          "slows down neutrons",
-          "speeds up neutrons",
-          "absorbs neutrons",
-          "emits neutrons"
-        ],
-        "a": "A",
-        "e": "Moderator slows fast neutrons to thermal."
-      },
-      {
-        "q": "Common moderators used in reactors:",
-        "o": [
-          "graphite, heavy water, light water",
-          "iron, copper, aluminium",
-          "lead, steel",
-          "plastic only"
-        ],
-        "a": "A",
-        "e": "Graphite, D₂O, H₂O."
-      },
-      {
-        "q": "Control rods in reactor are made of:",
-        "o": [
-          "cadmium or boron",
-          "uranium",
-          "graphite",
-          "lead"
-        ],
-        "a": "A",
-        "e": "Cd/B absorbs neutrons to control reaction."
-      },
-      {
-        "q": "Fuel in most nuclear reactors:",
-        "o": [
-          "²³⁵U",
-          "²³⁸U",
-          "²³²Th",
-          "⁴He"
-        ],
-        "a": "A",
-        "e": "U-235 is fissile fuel."
-      },
-      {
-        "q": "U-235 must be enriched to about:",
-        "o": [
-          "2–4%",
-          "0.7%",
-          "50%",
-          "90%"
-        ],
-        "a": "A",
-        "e": "Reactor grade: ~2–4% U-235."
-      },
-      {
-        "q": "Chain reaction is possible because fission produces:",
-        "o": [
-          "more neutrons",
-          "more protons",
-          "more electrons",
-          "more photons"
-        ],
-        "a": "A",
-        "e": "Released neutrons trigger further fissions."
-      },
-      {
-        "q": "Critical mass is:",
-        "o": [
-          "minimum mass of fissile material for chain reaction",
-          "maximum safe mass",
-          "mass of one nucleus",
-          "mass of moderator"
-        ],
-        "a": "A",
-        "e": "Minimum fissile mass to sustain chain reaction."
-      },
-      {
-        "q": "In a nuclear reactor, coolant is used to:",
-        "o": [
-          "remove heat from core",
-          "slow neutrons",
-          "absorb neutrons",
-          "enrich fuel"
-        ],
-        "a": "A",
-        "e": "Transfers heat for steam generation."
-      },
-      {
-        "q": "Radioactivity is the spontaneous emission of:",
-        "o": [
-          "α, β, γ radiations",
-          "only α",
-          "only β",
-          "only γ"
-        ],
-        "a": "A",
-        "e": "Spontaneous emission of α/β/γ."
-      },
-      {
-        "q": "Radioactivity is a:",
-        "o": [
-          "nuclear phenomenon",
-          "chemical phenomenon",
-          "electrical phenomenon",
-          "thermal phenomenon"
-        ],
-        "a": "A",
-        "e": "Depends on nucleus, not electron cloud."
-      },
-      {
-        "q": "Radioactivity is independent of:",
-        "o": [
-          "temperature and pressure",
-          "nature of nucleus",
-          "mass number",
-          "radioactive material"
-        ],
-        "a": "A",
-        "e": "Independent of T, P and chemical state."
-      },
-      {
-        "q": "α-particle is:",
-        "o": [
-          "⁴₂He nucleus",
-          "electron",
-          "proton",
-          "neutron"
-        ],
-        "a": "A",
-        "e": "α = He-4 nucleus."
-      },
-      {
-        "q": "Charge on α-particle is:",
-        "o": [
-          "+2e",
-          "+e",
-          "−e",
-          "0"
-        ],
-        "a": "A",
-        "e": "α → +2e charge."
-      },
-      {
-        "q": "Mass of α-particle is:",
-        "o": [
-          "4 u",
-          "1 u",
-          "2 u",
-          "0"
-        ],
-        "a": "A",
-        "e": "≈ 4 u."
-      },
-      {
-        "q": "β-particle is:",
-        "o": [
-          "fast electron",
-          "⁴He nucleus",
-          "proton",
-          "photon"
-        ],
-        "a": "A",
-        "e": "β⁻ = electron; β⁺ = positron."
-      },
-      {
-        "q": "β⁻ decay involves emission of:",
-        "o": [
-          "electron and antineutrino",
-          "positron and neutrino",
-          "proton",
-          "γ-ray"
-        ],
-        "a": "A",
-        "e": "β⁻ → e⁻ + ν̄."
-      },
-      {
-        "q": "In α-decay, mass number and atomic number change as:",
-        "o": [
-          "A→A−4, Z→Z−2",
-          "A→A−2, Z→Z−1",
-          "A→A−4, Z→Z+2",
-          "A→A, Z→Z−1"
-        ],
-        "a": "A",
-        "e": "α emission: A−4, Z−2."
-      },
-      {
-        "q": "In β⁻ decay:",
-        "o": [
-          "A→A, Z→Z+1",
-          "A→A−4, Z→Z−2",
-          "A→A, Z→Z−1",
-          "A→A+1, Z→Z+1"
-        ],
-        "a": "A",
-        "e": "β⁻ decay: n → p + e⁻ + ν̄; A same, Z increases by 1."
-      },
-      {
-        "q": "In γ-decay:",
-        "o": [
-          "A and Z unchanged",
-          "A−4, Z−2",
-          "A, Z+1",
-          "A, Z−1"
-        ],
-        "a": "A",
-        "e": "γ emission → only energy released; no change in A, Z."
-      },
-      {
-        "q": "γ-rays are:",
-        "o": [
-          "high-energy photons",
-          "electrons",
-          "protons",
-          "helium nuclei"
-        ],
-        "a": "A",
-        "e": "γ = high-energy EM photons."
-      },
-      {
-        "q": "Penetrating power order (highest to lowest):",
-        "o": [
-          "γ > β > α",
-          "α > β > γ",
-          "β > γ > α",
-          "γ > α > β"
-        ],
-        "a": "A",
-        "e": "γ most penetrating."
-      },
-      {
-        "q": "Ionising power order (highest to lowest):",
-        "o": [
-          "α > β > γ",
-          "γ > β > α",
-          "β > α > γ",
-          "γ > α > β"
-        ],
-        "a": "A",
-        "e": "α most ionising."
-      },
-      {
-        "q": "Which radiation is deflected least in a magnetic field?",
-        "o": [
-          "α",
-          "β",
-          "γ",
-          "same for all"
+          "Time series analysis",
+          "Trend analysis",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "C",
-        "e": "γ (neutral) → undeflected."
+        "e": "Time series/trend analysis."
       },
       {
-        "q": "Which radiation has maximum velocity?",
+        "q": "Which of the following is a limitation of financial analysis?",
         "o": [
-          "γ",
-          "α",
-          "β",
-          "same"
+          "Qualitative aspects ignored",
+          "Historical data",
+          "Window dressing",
+          "All of these"
         ],
-        "a": "A",
-        "e": "γ travels at c."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "α-particles emitted from a radioactive source have:",
+        "q": "Which of the following is an objective of financial analysis?",
         "o": [
-          "discrete energies",
-          "continuous spectrum",
-          "no energy",
-          "zero velocity"
+          "Profitability assessment",
+          "Solvency assessment",
+          "Liquidity assessment",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Discrete energies."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "β-spectrum is:",
+        "q": "Financial analysis is done by:",
         "o": [
-          "continuous",
-          "discrete",
-          "line spectrum",
-          "no spectrum"
+          "Internal parties",
+          "External parties",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Continuous (due to neutrino sharing energy)."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "The existence of neutrino was proposed by:",
+        "q": "Management uses financial analysis for:",
         "o": [
-          "Pauli",
-          "Bohr",
-          "Rutherford",
-          "Einstein"
+          "Decision making",
+          "Tax payment",
+          "Audit",
+          "None"
         ],
         "a": "A",
-        "e": "Pauli to explain continuous β-spectrum."
+        "e": "Decision making."
       },
       {
-        "q": "Decay law: N = N₀e^(−λt), where λ is:",
+        "q": "Investors use financial analysis for:",
         "o": [
-          "decay constant",
-          "half life",
-          "mean life",
-          "activity"
+          "Investment decisions",
+          "Tax payment",
+          "Audit",
+          "None"
         ],
         "a": "A",
-        "e": "λ = decay constant."
+        "e": "Investment decisions."
       },
       {
-        "q": "Activity A =",
+        "q": "Creditors use financial analysis for:",
         "o": [
-          "λN",
-          "N/λ",
-          "λ/N",
-          "λN²"
+          "Credit decisions",
+          "Tax payment",
+          "Audit",
+          "None"
         ],
         "a": "A",
-        "e": "A = λN."
+        "e": "Credit decisions."
       },
       {
-        "q": "Unit of activity in SI:",
+        "q": "Financial analysis is based on:",
         "o": [
-          "becquerel (Bq)",
-          "curie (Ci)",
-          "roentgen",
-          "rad"
+          "Financial statements",
+          "Cash only",
+          "Ledger only",
+          "None"
         ],
         "a": "A",
-        "e": "1 Bq = 1 decay/second."
+        "e": "Financial statements."
       },
       {
-        "q": "1 curie equals:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "3.7 × 10¹⁰ Bq",
-          "3.7 × 10⁶ Bq",
-          "3.7 × 10³ Bq",
-          "3.7 × 10¹⁴ Bq"
+          "Comparative study",
+          "Trend analysis",
+          "Forecasting",
+          "All of these"
         ],
-        "a": "A",
-        "e": "1 Ci = 3.7 × 10¹⁰ Bq."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Half-life T₁/₂ is related to λ by:",
+        "q": "Which of the following is not a tool of financial analysis?",
         "o": [
-          "T₁/₂ = ln2/λ = 0.693/λ",
-          "T₁/₂ = λ/0.693",
-          "T₁/₂ = 1/λ",
-          "T₁/₂ = λ²"
+          "Ratio analysis",
+          "Comparative statements",
+          "Cash flow statement",
+          "Trial balance"
         ],
-        "a": "A",
-        "e": "T₁/₂ = 0.693/λ."
+        "a": "D",
+        "e": "Trial balance."
       },
       {
-        "q": "Mean life τ is related to λ by:",
+        "q": "Financial analysis is done to:",
         "o": [
-          "τ = 1/λ",
-          "τ = λ",
-          "τ = 1/λ²",
-          "τ = λ²"
+          "Understand profitability",
+          "Understand financial position",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "τ = 1/λ."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Relation between mean life and half-life:",
+        "q": "Financial analysis helps in assessing:",
         "o": [
-          "τ = T₁/₂/0.693",
-          "τ = 0.693 T₁/₂",
-          "τ = T₁/₂",
-          "τ = 2T₁/₂"
+          "Weakness of firm",
+          "Strength of firm",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "τ ≈ T₁/₂/0.693 = 1.44 T₁/₂."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "After 3 half-lives, fraction of nuclei remaining:",
+        "q": "Financial analysis is useful for:",
         "o": [
-          "1/8",
-          "1/3",
-          "1/2",
-          "1/6"
+          "Government",
+          "Researchers",
+          "Employees",
+          "All of these"
         ],
-        "a": "A",
-        "e": "(1/2)³ = 1/8."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "After 4 half-lives, fraction remaining:",
+        "q": "Financial analysis can be done on:",
         "o": [
-          "1/16",
-          "1/8",
-          "1/4",
-          "1/2"
+          "Historical data",
+          "Future data",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "A",
-        "e": "(1/2)⁴ = 1/16."
+        "e": "Historical data."
       },
       {
-        "q": "Fraction decayed after 2 half-lives:",
+        "q": "Which of the following is not an objective of financial analysis?",
         "o": [
-          "3/4",
-          "1/4",
-          "1/2",
-          "1/8"
+          "Profitability",
+          "Solvency",
+          "Liquidity",
+          "Tax evasion"
         ],
-        "a": "A",
-        "e": "1 − 1/4 = 3/4."
+        "a": "D",
+        "e": "Tax evasion."
       },
       {
-        "q": "A radioactive sample has half-life 10 days. After 40 days, fraction remaining:",
+        "q": "Financial analysis is based on:",
         "o": [
-          "1/16",
-          "1/8",
-          "1/4",
-          "1/2"
+          "Quantitative data",
+          "Qualitative data",
+          "Both",
+          "None"
         ],
         "a": "A",
-        "e": "4 half-lives → 1/16."
+        "e": "Quantitative data."
       },
       {
-        "q": "A sample has activity 1000 Bq. After 3 half-lives, activity:",
+        "q": "A limitation of financial analysis is:",
         "o": [
-          "125 Bq",
-          "250 Bq",
-          "500 Bq",
-          "1000 Bq"
+          "Ignores qualitative aspects",
+          "Ignores price level changes",
+          "Uses historical data",
+          "All of these"
         ],
-        "a": "A",
-        "e": "1000/8 = 125 Bq."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Number of nuclei decayed in one mean life:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "63.2%",
-          "50%",
-          "36.8%",
-          "100%"
+          "Planning",
+          "Budgeting",
+          "Forecasting",
+          "All of these"
         ],
-        "a": "A",
-        "e": "N = N₀/e ≈ 36.8% remain → 63.2% decayed."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Number of nuclei remaining after one mean life:",
+        "q": "Horizontal analysis is also known as:",
         "o": [
-          "1/e of original",
-          "1/2 of original",
-          "1/4 of original",
-          "1/10 of original"
+          "Dynamic analysis",
+          "Static analysis",
+          "Vertical analysis",
+          "None"
         ],
         "a": "A",
-        "e": "N = N₀/e."
+        "e": "Dynamic analysis."
       },
       {
-        "q": "Radioactive decay is a:",
+        "q": "Vertical analysis is also known as:",
         "o": [
-          "random (statistical) process",
-          "deterministic process",
-          "reversible process",
-          "chemical process"
+          "Static analysis",
+          "Dynamic analysis",
+          "Trend analysis",
+          "None"
         ],
         "a": "A",
-        "e": "Decay is statistical for a given sample."
+        "e": "Static analysis."
       },
       {
-        "q": "Half-life of a radioactive isotope is independent of:",
+        "q": "Inter-firm analysis is also known as:",
         "o": [
-          "amount of sample",
-          "nature of isotope",
-          "temperature",
-          "pressure"
+          "Cross-sectional analysis",
+          "Time series analysis",
+          "Trend analysis",
+          "None"
         ],
         "a": "A",
-        "e": "Independent of quantity, T, P."
+        "e": "Cross-sectional analysis."
       },
       {
-        "q": "A radioactive sample has half-life 5 min. How long to go from 8g to 1g?",
+        "q": "Intra-firm analysis is also known as:",
         "o": [
-          "15 min",
-          "10 min",
-          "20 min",
-          "5 min"
+          "Time series analysis",
+          "Cross-sectional analysis",
+          "Static analysis",
+          "None"
         ],
         "a": "A",
-        "e": "3 half-lives: 8→4→2→1 = 15 min."
+        "e": "Time series analysis."
       },
       {
-        "q": "The isotope used for carbon dating is:",
+        "q": "Financial analysis is an important tool for:",
         "o": [
-          "¹⁴C",
-          "¹²C",
-          "²³⁵U",
-          "⁴He"
+          "Decision making",
+          "Management",
+          "Investors",
+          "All of these"
         ],
-        "a": "A",
-        "e": "C-14 (half life ≈ 5730 yr)."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Half-life of C-14 is about:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "5730 years",
-          "1000 years",
-          "100 years",
-          "1 million years"
+          "Comparing performance",
+          "Identifying trends",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "≈ 5730 years."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Age of a fossil with 25% C-14 remaining:",
+        "q": "Which of the following is not a party interested in financial analysis?",
         "o": [
-          "~11460 years",
-          "~5730 years",
-          "~25000 years",
-          "~1000 years"
+          "Shareholders",
+          "Creditors",
+          "Government",
+          "None of these"
         ],
-        "a": "A",
-        "e": "2 half-lives → 11460 yr."
+        "a": "D",
+        "e": "All are interested."
       },
       {
-        "q": "Isotopes have:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "same Z, different A",
-          "same A, different Z",
-          "same Z and A",
-          "different Z and A"
+          "Profit planning",
+          "Cost control",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Same Z, different A."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Isobars have:",
+        "q": "Financial analysis is done using:",
         "o": [
-          "same A, different Z",
-          "same Z, different A",
-          "same Z and A",
-          "same neutrons"
+          "Balance Sheet",
+          "Profit & Loss A/c",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Same A, different Z."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Isotones have:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "same number of neutrons",
-          "same number of protons",
-          "same A",
-          "same Z"
+          "Identifying strengths",
+          "Identifying weaknesses",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Same N = A−Z."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Which of the following are isotopes?",
+        "q": "Financial analysis is useful for:",
         "o": [
-          "¹H, ²H, ³H",
-          "¹⁴C, ¹⁴N",
-          "¹⁴C, ¹⁴O",
-          "⁴He, ⁷Li"
+          "Lenders",
+          "Suppliers",
+          "Customers",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Hydrogen isotopes: H, D, T."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "A nuclear reaction ²⁷₁₃Al + ⁴₂He → ³⁰₁₅P + X. X is:",
+        "q": "Which of the following is not a method of financial analysis?",
         "o": [
-          "¹₀n",
-          "¹₁p",
-          "⁰₁e",
-          "⁴₂He"
+          "Comparative analysis",
+          "Common size analysis",
+          "Trend analysis",
+          "Trial balance analysis"
         ],
-        "a": "A",
-        "e": "Neutron: A=1, Z=0."
+        "a": "D",
+        "e": "Trial balance analysis."
       },
       {
-        "q": "In nuclear reaction, which quantities are conserved?",
+        "q": "Financial analysis is done to:",
         "o": [
-          "Mass-energy, charge, momentum",
-          "only mass",
-          "only charge",
-          "only momentum"
+          "Assess profitability",
+          "Assess solvency",
+          "Assess liquidity",
+          "All of these"
         ],
-        "a": "A",
-        "e": "All three conserved."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Q-value of nuclear reaction is:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "energy released or absorbed",
-          "charge of nucleus",
-          "mass of nucleus",
-          "half life"
+          "Dividend decisions",
+          "Financing decisions",
+          "Investment decisions",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Q = Δm·c²."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "If Q > 0, the reaction is:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "exothermic (energy released)",
-          "endothermic",
-          "neutral",
-          "chemical"
+          "Identifying problem areas",
+          "Suggesting remedies",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Q > 0 → energy released."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "If Q < 0, the reaction is:",
+        "q": "Financial analysis is based on:",
         "o": [
-          "endothermic (energy absorbed)",
-          "exothermic",
-          "neutral",
-          "chemical"
+          "Published accounts",
+          "Internal records",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Q < 0 → energy absorbed."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Which of the following is a nuclear reaction?",
+        "q": "Financial analysis is useful for:",
         "o": [
-          "Artificial transmutation",
-          "Combustion of coal",
-          "Electrolysis of water",
-          "Rusting of iron"
+          "Trade unions",
+          "Researchers",
+          "Tax authorities",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Transmutation changes nucleus."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Artificial transmutation was first performed by:",
+        "q": "Financial analysis is done by:",
         "o": [
-          "Rutherford",
-          "Bohr",
-          "Einstein",
-          "Curie"
+          "Management",
+          "Shareholders",
+          "Creditors",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Rutherford (1919)."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "The reaction ¹⁴N + α → ¹⁷O + p was performed by:",
+        "q": "Financial analysis helps in:",
         "o": [
-          "Rutherford",
-          "Chadwick",
-          "Curie",
-          "Fermi"
+          "Making comparisons",
+          "Detecting trends",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Rutherford's artificial transmutation."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Neutron was discovered by:",
+        "q": "Financial analysis is helpful in:",
         "o": [
-          "Chadwick",
-          "Rutherford",
-          "Thomson",
-          "Goldstein"
+          "Decision making",
+          "Planning",
+          "Controlling",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Chadwick (1932)."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "The reaction for neutron discovery: ⁹Be + α → ¹²C + ?",
+        "q": "Financial analysis is a:",
         "o": [
-          "n (neutron)",
-          "p (proton)",
-          "e (electron)",
-          "γ (gamma)"
+          "Tool for decision making",
+          "Tool for auditing",
+          "Tool for taxation",
+          "None"
         ],
         "a": "A",
-        "e": "⁹Be + ⁴He → ¹²C + ¹n."
+        "e": "Tool for decision making."
       },
       {
-        "q": "Nuclear fission of U-235 is triggered by:",
+        "q": "Financial analysis is an:",
         "o": [
-          "slow neutron",
-          "fast neutron",
-          "proton",
-          "electron"
+          "Internal analysis",
+          "External analysis",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Thermal (slow) neutrons."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "U-238 fissions readily with:",
+        "q": "Financial analysis provides information about:",
         "o": [
-          "fast neutrons",
-          "slow neutrons",
-          "thermal neutrons",
-          "protons"
+          "Profitability",
+          "Liquidity",
+          "Solvency",
+          "All of these"
         ],
-        "a": "A",
-        "e": "U-238 requires fast neutrons."
-      },
-      {
-        "q": "In fission of U-235, average neutrons released per fission:",
-        "o": [
-          "2–3",
-          "1",
-          "5",
-          "10"
-        ],
-        "a": "A",
-        "e": "About 2.5 neutrons per fission."
-      },
-      {
-        "q": "Fission fragments are:",
-        "o": [
-          "radioactive",
-          "stable",
-          "always identical",
-          "protons"
-        ],
-        "a": "A",
-        "e": "Fission fragments are radioactive."
-      },
-      {
-        "q": "The energy released in fusion is due to:",
-        "o": [
-          "mass defect in fusion",
-          "ionization",
-          "excitation",
-          "electron transitions"
-        ],
-        "a": "A",
-        "e": "Mass defect converted to energy."
-      },
-      {
-        "q": "Energy released in the fusion 4¹H → ⁴He:",
-        "o": [
-          "~26.7 MeV",
-          "~931 MeV",
-          "~200 MeV",
-          "~13.6 eV"
-        ],
-        "a": "A",
-        "e": "≈ 26.7 MeV."
-      },
-      {
-        "q": "In the Sun, the proton-proton chain reaction produces:",
-        "o": [
-          "⁴He and energy",
-          "²³⁵U",
-          "¹⁴C",
-          "⁶⁰Co"
-        ],
-        "a": "A",
-        "e": "pp chain → He + energy."
-      },
-      {
-        "q": "Energy released per nucleon in fusion (H → He):",
-        "o": [
-          "~7 MeV",
-          "~931 MeV",
-          "~200 MeV",
-          "~1 eV"
-        ],
-        "a": "A",
-        "e": "≈ 26.7/4 ≈ 6.7 MeV per nucleon."
-      },
-      {
-        "q": "The mass density of nuclear matter is independent of:",
-        "o": [
-          "mass number",
-          "charge",
-          "temperature",
-          "pressure"
-        ],
-        "a": "A",
-        "e": "Nuclear density ≈ constant ~2.3 × 10¹⁷ kg/m³."
+        "a": "D",
+        "e": "All of these."
       }
     ]
   },
   "ch14": {
-    "title": "Ch 14 – Semiconductor Electronics",
+    "title": "Ch 14 – Tools & Techniques of Financial Analysis",
     "questions": [
       {
-        "q": "Energy band gap in conductors is:",
+        "q": "Comparative financial statements show:",
         "o": [
-          "zero or overlapping",
-          "~1 eV",
-          "~5 eV",
-          "> 5 eV"
+          "Absolute figures",
+          "Percentage changes",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Conduction band overlaps valence band in conductors."
-      },
-      {
-        "q": "Energy band gap in insulators is:",
-        "o": [
-          "> 5 eV",
-          "~1 eV",
-          "zero",
-          "0.1 eV"
-        ],
-        "a": "A",
-        "e": "Insulators: Eg > 5 eV (diamond ~6 eV)."
-      },
-      {
-        "q": "Energy band gap in semiconductors is:",
-        "o": [
-          "~1 eV",
-          "~10 eV",
-          "zero",
-          "0.01 eV"
-        ],
-        "a": "A",
-        "e": "Semiconductors: Eg ≈ 1 eV (Si 1.1 eV, Ge 0.7 eV)."
-      },
-      {
-        "q": "Band gap of silicon is about:",
-        "o": [
-          "1.1 eV",
-          "0.7 eV",
-          "1.43 eV",
-          "3 eV"
-        ],
-        "a": "A",
-        "e": "Si: Eg ≈ 1.1 eV."
-      },
-      {
-        "q": "Band gap of germanium is about:",
-        "o": [
-          "0.7 eV",
-          "1.1 eV",
-          "1.43 eV",
-          "3 eV"
-        ],
-        "a": "A",
-        "e": "Ge: Eg ≈ 0.7 eV."
-      },
-      {
-        "q": "Band gap of GaAs is about:",
-        "o": [
-          "1.43 eV",
-          "1.1 eV",
-          "0.7 eV",
-          "3 eV"
-        ],
-        "a": "A",
-        "e": "GaAs: Eg ≈ 1.43 eV."
-      },
-      {
-        "q": "In an intrinsic semiconductor, number of electrons equals:",
-        "o": [
-          "number of holes",
-          "twice the holes",
-          "half the holes",
-          "zero holes"
-        ],
-        "a": "A",
-        "e": "n_e = n_h in intrinsic."
-      },
-      {
-        "q": "Intrinsic semiconductor at 0 K behaves as:",
-        "o": [
-          "insulator",
-          "conductor",
-          "superconductor",
-          "semiconductor"
-        ],
-        "a": "A",
-        "e": "No free carriers at 0 K → insulator."
-      },
-      {
-        "q": "Doping means:",
-        "o": [
-          "adding impurities to pure semiconductor",
-          "removing impurities",
-          "melting semiconductor",
-          "freezing semiconductor"
-        ],
-        "a": "A",
-        "e": "Adding controlled impurities → extrinsic."
-      },
-      {
-        "q": "Pentavalent impurity for n-type:",
-        "o": [
-          "P, As, Sb, Bi",
-          "B, Al, Ga, In",
-          "C, Si, Ge",
-          "Na, K, Li"
-        ],
-        "a": "A",
-        "e": "Pentavalent → donor → n-type."
-      },
-      {
-        "q": "Trivalent impurity for p-type:",
-        "o": [
-          "B, Al, Ga, In",
-          "P, As, Sb",
-          "C, Si, Ge",
-          "Na, K, Li"
-        ],
-        "a": "A",
-        "e": "Trivalent → acceptor → p-type."
-      },
-      {
-        "q": "In n-type semiconductor, majority carriers are:",
-        "o": [
-          "electrons",
-          "holes",
-          "both equal",
-          "protons"
-        ],
-        "a": "A",
-        "e": "n-type → electrons majority."
-      },
-      {
-        "q": "In p-type semiconductor, majority carriers are:",
-        "o": [
-          "holes",
-          "electrons",
-          "both equal",
-          "neutrons"
-        ],
-        "a": "A",
-        "e": "p-type → holes majority."
-      },
-      {
-        "q": "Fermi level in n-type semiconductor is:",
-        "o": [
-          "close to conduction band",
-          "close to valence band",
-          "in the middle",
-          "outside band"
-        ],
-        "a": "A",
-        "e": "n-type: E_F near conduction band."
-      },
-      {
-        "q": "Fermi level in p-type semiconductor is:",
-        "o": [
-          "close to valence band",
-          "close to conduction band",
-          "in the middle",
-          "outside"
-        ],
-        "a": "A",
-        "e": "p-type: E_F near valence band."
-      },
-      {
-        "q": "Number of free electrons in an intrinsic semiconductor per unit volume is:",
-        "o": [
-          "n_i",
-          "2n_i",
-          "n_i²",
-          "0"
-        ],
-        "a": "A",
-        "e": "Equal to holes = n_i."
-      },
-      {
-        "q": "Mass action law: n_e × n_h =",
-        "o": [
-          "n_i²",
-          "n_i",
-          "2n_i",
-          "0"
-        ],
-        "a": "A",
-        "e": "n_e·n_h = n_i²."
-      },
-      {
-        "q": "In extrinsic semiconductor, conductivity is:",
-        "o": [
-          "higher than intrinsic",
-          "lower than intrinsic",
-          "same as intrinsic",
-          "zero"
-        ],
-        "a": "A",
-        "e": "Doping increases conductivity."
-      },
-      {
-        "q": "p-n junction is formed by:",
-        "o": [
-          "joining p-type and n-type semiconductors",
-          "melting p-type and n-type",
-          "cutting a semiconductor",
-          "doping only one side"
-        ],
-        "a": "A",
-        "e": "Joining p and n semiconductors."
-      },
-      {
-        "q": "Depletion region in a p-n junction has:",
-        "o": [
-          "no mobile charge carriers",
-          "many free electrons",
-          "many holes",
-          "excess protons"
-        ],
-        "a": "A",
-        "e": "Depletion region lacks mobile carriers."
-      },
-      {
-        "q": "Barrier potential of a silicon p-n junction is about:",
-        "o": [
-          "0.7 V",
-          "0.3 V",
-          "1.1 V",
-          "5 V"
-        ],
-        "a": "A",
-        "e": "Si: ~0.7 V."
-      },
-      {
-        "q": "Barrier potential of a germanium p-n junction is about:",
-        "o": [
-          "0.3 V",
-          "0.7 V",
-          "1.1 V",
-          "5 V"
-        ],
-        "a": "A",
-        "e": "Ge: ~0.3 V."
-      },
-      {
-        "q": "Width of depletion layer in a p-n junction:",
-        "o": [
-          "~10⁻⁶ m",
-          "~10⁻¹⁰ m",
-          "~10⁻² m",
-          "~1 m"
-        ],
-        "a": "A",
-        "e": "≈ 1 μm."
-      },
-      {
-        "q": "In forward bias, the p-n junction offers:",
-        "o": [
-          "low resistance",
-          "high resistance",
-          "infinite resistance",
-          "zero resistance"
-        ],
-        "a": "A",
-        "e": "Forward → low resistance → current flows."
-      },
-      {
-        "q": "In reverse bias, the p-n junction offers:",
-        "o": [
-          "high resistance",
-          "low resistance",
-          "zero resistance",
-          "negative resistance"
-        ],
-        "a": "A",
-        "e": "Reverse → high resistance → negligible current."
-      },
-      {
-        "q": "In forward bias, the width of depletion region:",
-        "o": [
-          "decreases",
-          "increases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "A",
-        "e": "Forward bias narrows depletion region."
-      },
-      {
-        "q": "In reverse bias, the width of depletion region:",
-        "o": [
-          "increases",
-          "decreases",
-          "remains same",
-          "becomes zero"
-        ],
-        "a": "A",
-        "e": "Reverse bias widens depletion region."
-      },
-      {
-        "q": "Forward current in a diode is due to:",
-        "o": [
-          "majority carriers",
-          "minority carriers",
-          "both equally",
-          "only protons"
-        ],
-        "a": "A",
-        "e": "Forward current → majority carriers."
-      },
-      {
-        "q": "Reverse saturation current is due to:",
-        "o": [
-          "minority carriers",
-          "majority carriers",
-          "both",
-          "electrons only"
-        ],
-        "a": "A",
-        "e": "Reverse current → minority carriers."
-      },
-      {
-        "q": "Reverse current in a diode depends on:",
-        "o": [
-          "temperature",
-          "forward voltage",
-          "size of diode",
-          "colour"
-        ],
-        "a": "A",
-        "e": "Reverse current strongly depends on temperature."
-      },
-      {
-        "q": "A diode is used as:",
-        "o": [
-          "rectifier",
-          "amplifier",
-          "oscillator",
-          "transformer"
-        ],
-        "a": "A",
-        "e": "Diode → rectifier."
-      },
-      {
-        "q": "Half-wave rectifier uses:",
-        "o": [
-          "one diode",
-          "two diodes",
-          "four diodes",
-          "no diode"
-        ],
-        "a": "A",
-        "e": "Half-wave: 1 diode."
-      },
-      {
-        "q": "Full-wave rectifier (center-tap) uses:",
-        "o": [
-          "two diodes",
-          "one diode",
-          "four diodes",
-          "six diodes"
-        ],
-        "a": "A",
-        "e": "Center-tap full wave: 2 diodes."
-      },
-      {
-        "q": "Bridge rectifier uses:",
-        "o": [
-          "four diodes",
-          "two diodes",
-          "one diode",
-          "three diodes"
-        ],
-        "a": "A",
-        "e": "Bridge: 4 diodes."
-      },
-      {
-        "q": "In half-wave rectifier, output frequency = input frequency ×",
-        "o": [
-          "1",
-          "2",
-          "1/2",
-          "4"
-        ],
-        "a": "A",
-        "e": "Half-wave output freq = input freq."
-      },
-      {
-        "q": "In full-wave rectifier, output frequency = input frequency ×",
-        "o": [
-          "2",
-          "1",
-          "1/2",
-          "4"
-        ],
-        "a": "A",
-        "e": "Full-wave output freq = 2 × input freq."
-      },
-      {
-        "q": "Ripple factor of half-wave rectifier is:",
-        "o": [
-          "1.21",
-          "0.48",
-          "0.5",
-          "2"
-        ],
-        "a": "A",
-        "e": "Half-wave ripple factor ≈ 1.21."
-      },
-      {
-        "q": "Ripple factor of full-wave rectifier is:",
-        "o": [
-          "0.48",
-          "1.21",
-          "0.5",
-          "2"
-        ],
-        "a": "A",
-        "e": "Full-wave ripple factor ≈ 0.48."
-      },
-      {
-        "q": "Rectification efficiency of half-wave rectifier is about:",
-        "o": [
-          "40.6%",
-          "81.2%",
-          "100%",
-          "50%"
-        ],
-        "a": "A",
-        "e": "Half-wave max efficiency ≈ 40.6%."
-      },
-      {
-        "q": "Rectification efficiency of full-wave rectifier is about:",
-        "o": [
-          "81.2%",
-          "40.6%",
-          "100%",
-          "50%"
-        ],
-        "a": "A",
-        "e": "Full-wave max efficiency ≈ 81.2%."
-      },
-      {
-        "q": "A filter in a rectifier circuit is used to:",
-        "o": [
-          "reduce ripple",
-          "increase ripple",
-          "rectify",
-          "amplify"
-        ],
-        "a": "A",
-        "e": "Filter smooths rectified output."
-      },
-      {
-        "q": "Capacitor filter in a rectifier:",
-        "o": [
-          "smooths output voltage",
-          "amplifies",
-          "rectifies",
-          "oscillates"
-        ],
-        "a": "A",
-        "e": "Capacitor filter smooths DC."
-      },
-      {
-        "q": "Zener diode is always used in:",
-        "o": [
-          "reverse bias",
-          "forward bias",
-          "zero bias",
-          "AC bias"
-        ],
-        "a": "A",
-        "e": "Zener operates in reverse breakdown."
-      },
-      {
-        "q": "Zener breakdown occurs at:",
-        "o": [
-          "a sharp reverse voltage",
-          "forward voltage",
-          "zero voltage",
-          "negative current"
-        ],
-        "a": "A",
-        "e": "Sharp breakdown voltage V_Z."
-      },
-      {
-        "q": "In Zener breakdown, current increases sharply with:",
-        "o": [
-          "almost constant voltage",
-          "increasing voltage",
-          "zero voltage",
-          "no change"
-        ],
-        "a": "A",
-        "e": "Voltage constant at V_Z."
-      },
-      {
-        "q": "Zener diode is used as:",
-        "o": [
-          "voltage regulator",
-          "rectifier",
-          "amplifier",
-          "oscillator"
-        ],
-        "a": "A",
-        "e": "Zener → voltage regulator."
-      },
-      {
-        "q": "Avalanche breakdown occurs in:",
-        "o": [
-          "lightly doped diodes at high reverse voltage",
-          "heavily doped diodes at low reverse voltage",
-          "forward biased diodes",
-          "only LEDs"
-        ],
-        "a": "A",
-        "e": "Avalanche → lightly doped, high V; Zener → heavily doped, low V."
-      },
-      {
-        "q": "LED stands for:",
-        "o": [
-          "Light Emitting Diode",
-          "Light Energy Diode",
-          "Linear Emission Diode",
-          "Low Energy Diode"
-        ],
-        "a": "A",
-        "e": "Light Emitting Diode."
-      },
-      {
-        "q": "LED is always used in:",
-        "o": [
-          "forward bias",
-          "reverse bias",
-          "zero bias",
-          "AC only"
-        ],
-        "a": "A",
-        "e": "LEDs operate in forward bias."
-      },
-      {
-        "q": "LED is made of:",
-        "o": [
-          "direct band gap semiconductors",
-          "indirect band gap semiconductors",
-          "metals",
-          "insulators"
-        ],
-        "a": "A",
-        "e": "Direct band gap (GaAs, GaP) for light emission."
-      },
-      {
-        "q": "Colour of LED depends on:",
-        "o": [
-          "band gap of material",
-          "temperature",
-          "current only",
-          "size"
-        ],
-        "a": "A",
-        "e": "Eg determines λ of emitted light."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Photodiode is used in:",
+        "q": "Comparative Balance Sheet shows:",
         "o": [
-          "reverse bias",
-          "forward bias",
-          "zero bias",
-          "AC only"
+          "Assets and liabilities",
+          "Profit and loss",
+          "Cash flow",
+          "None"
         ],
         "a": "A",
-        "e": "Photodiode operates in reverse bias."
+        "e": "Assets & liabilities."
       },
       {
-        "q": "In a photodiode, reverse current increases with:",
+        "q": "Comparative Income Statement shows:",
         "o": [
-          "intensity of light",
-          "forward voltage",
-          "resistance",
-          "temperature only"
+          "Revenue and expenses",
+          "Assets",
+          "Liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "More light → more carriers → more reverse current."
+        "e": "Revenue & expenses."
       },
       {
-        "q": "Solar cell is based on:",
+        "q": "Common size statements express items as:",
         "o": [
-          "photovoltaic effect",
-          "photoelectric emission",
-          "thermoelectric effect",
-          "piezoelectric effect"
+          "Percentage of base",
+          "Absolute figures",
+          "Ratio",
+          "None"
         ],
         "a": "A",
-        "e": "Solar cell → photovoltaic effect."
+        "e": "Percentage of base."
       },
       {
-        "q": "Solar cell is a:",
+        "q": "Common size Balance Sheet expresses items as percentage of:",
         "o": [
-          "p-n junction without external bias",
-          "reverse biased diode",
-          "transistor",
-          "Zener diode"
+          "Total assets",
+          "Total liabilities",
+          "Total equity",
+          "None"
         ],
         "a": "A",
-        "e": "Solar cell = p-n junction operating without external bias."
+        "e": "Total assets."
       },
       {
-        "q": "Solar cell generates emf when:",
+        "q": "Common size Income Statement expresses items as percentage of:",
         "o": [
-          "solar radiation falls on p-n junction",
-          "reverse biased",
-          "forward biased",
-          "heated"
+          "Net sales",
+          "Net profit",
+          "Gross profit",
+          "None"
         ],
         "a": "A",
-        "e": "Photovoltaic generation."
+        "e": "Net sales."
       },
       {
-        "q": "Solar cell is made of:",
+        "q": "Trend analysis shows:",
         "o": [
-          "Si or GaAs",
-          "Ge or Cu",
-          "Al or Fe",
-          "C or B"
+          "Trend of items over years",
+          "Current position",
+          "Solvency",
+          "None"
         ],
         "a": "A",
-        "e": "Si (Eg 1.1 eV) and GaAs (Eg 1.43 eV) are ideal."
+        "e": "Trend over years."
       },
       {
-        "q": "Which of the following is not a semiconductor device?",
+        "q": "Trend percentage is calculated as:",
         "o": [
-          "Transformer",
-          "Diode",
-          "Transistor",
-          "LED"
+          "(Current year / Base year) × 100",
+          "(Base year / Current year) × 100",
+          "Current − Base",
+          "None"
         ],
         "a": "A",
-        "e": "Transformer is electromagnetic device."
+        "e": "(Current/Base) × 100."
       },
       {
-        "q": "A transistor has how many terminals?",
+        "q": "Base year is the year:",
         "o": [
-          "3",
-          "2",
-          "4",
-          "1"
+          "With which comparison is made",
+          "Current year",
+          "Next year",
+          "None"
         ],
         "a": "A",
-        "e": "Emitter, Base, Collector."
+        "e": "Comparison year."
       },
       {
-        "q": "A transistor has how many junctions?",
+        "q": "Comparative statement is also known as:",
         "o": [
-          "2",
-          "1",
-          "3",
-          "4"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Trend analysis",
+          "None"
         ],
         "a": "A",
-        "e": "Two p-n junctions."
+        "e": "Horizontal analysis."
       },
       {
-        "q": "In a transistor, emitter is:",
+        "q": "Common size statement is also known as:",
         "o": [
-          "heavily doped",
-          "lightly doped",
-          "moderately doped",
-          "undoped"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Trend analysis",
+          "None"
         ],
-        "a": "A",
-        "e": "Emitter heavily doped to inject carriers."
+        "a": "B",
+        "e": "Vertical analysis."
       },
       {
-        "q": "In a transistor, base is:",
+        "q": "Comparative statement shows:",
         "o": [
-          "thin and lightly doped",
-          "thick and heavily doped",
-          "thick and lightly doped",
-          "thin and heavily doped"
+          "Changes in items",
+          "Percentage changes",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Base is thin and lightly doped."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "In a transistor, collector is:",
+        "q": "Common size statement shows:",
         "o": [
-          "moderately doped and larger in size",
-          "thin and lightly doped",
-          "heavily doped",
-          "small in size"
+          "Absolute figures",
+          "Percentage figures",
+          "Ratio",
+          "None"
         ],
-        "a": "A",
-        "e": "Collector is moderately doped, larger to dissipate heat."
+        "a": "B",
+        "e": "Percentage figures."
       },
       {
-        "q": "Transistor works as an amplifier in:",
+        "q": "Trend analysis is useful for:",
         "o": [
-          "active region",
-          "saturation region",
-          "cut-off region",
-          "breakdown region"
+          "Forecasting",
+          "Comparison",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Active region → amplification."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "In a transistor amplifier, input is applied at:",
+        "q": "Comparative statement helps in:",
         "o": [
-          "base-emitter junction (forward bias)",
-          "collector-base junction (reverse bias)",
-          "emitter-collector",
-          "base-collector"
+          "Identifying changes",
+          "Identifying trends",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Input at forward-biased BE junction; output at reverse-biased CB."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Emitter current I_E equals:",
+        "q": "Common size statement helps in:",
         "o": [
-          "I_B + I_C",
-          "I_B − I_C",
-          "I_C − I_B",
-          "I_B × I_C"
+          "Comparing firms of different sizes",
+          "Comparing same firm",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "I_E = I_B + I_C."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Relation: α =",
+        "q": "Trend analysis shows:",
         "o": [
-          "I_C/I_E",
-          "I_E/I_C",
-          "I_C/I_B",
-          "I_B/I_C"
+          "Upward trend",
+          "Downward trend",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "α = I_C/I_E (current gain in CB)."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Relation: β =",
+        "q": "Comparative statement is prepared for:",
         "o": [
-          "I_C/I_B",
-          "I_B/I_C",
-          "I_C/I_E",
-          "I_E/I_C"
+          "2 or more years",
+          "1 year",
+          "5 years",
+          "None"
         ],
         "a": "A",
-        "e": "β = I_C/I_B (current gain in CE)."
+        "e": "2 or more years."
       },
       {
-        "q": "Relation between α and β:",
+        "q": "Common size statement is prepared for:",
         "o": [
-          "β = α/(1−α)",
-          "β = α/(1+α)",
-          "β = α",
-          "β = 1−α"
+          "1 year",
+          "2 years",
+          "5 years",
+          "None"
         ],
         "a": "A",
-        "e": "β = α/(1−α)."
+        "e": "1 year (for vertical analysis)."
       },
       {
-        "q": "Relation between β and γ (current gain CC):",
+        "q": "Trend analysis is prepared for:",
         "o": [
-          "γ = 1+β",
-          "γ = 1−β",
-          "γ = β",
-          "γ = β/(1+β)"
+          "1 year",
+          "2 or more years",
+          "5 years only",
+          "None"
         ],
-        "a": "A",
-        "e": "γ = 1+β."
+        "a": "B",
+        "e": "2 or more years."
       },
       {
-        "q": "Transistor configurations: CB has:",
+        "q": "Which of the following is a tool of financial analysis?",
         "o": [
-          "current gain < 1",
-          "current gain > 1",
-          "voltage gain < 1",
-          "power gain > 100"
+          "Comparative statement",
+          "Common size statement",
+          "Trend analysis",
+          "All of these"
         ],
-        "a": "A",
-        "e": "CB current gain α < 1; voltage gain high."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Which configuration is best for voltage amplification?",
+        "q": "Comparative statement shows:",
         "o": [
-          "Common emitter",
-          "Common base",
-          "Common collector",
-          "Any"
+          "Increase or decrease in items",
+          "Only increase",
+          "Only decrease",
+          "None"
         ],
         "a": "A",
-        "e": "CE has high voltage and power gain."
+        "e": "Increase or decrease."
       },
       {
-        "q": "Which configuration is best for impedance matching?",
+        "q": "Common size statement is also called:",
         "o": [
-          "Common collector",
-          "Common emitter",
-          "Common base",
-          "Any"
+          "100% statement",
+          "50% statement",
+          "Ratio statement",
+          "None"
         ],
         "a": "A",
-        "e": "CC (emitter follower) → impedance matching."
+        "e": "100% statement."
       },
       {
-        "q": "Which configuration has highest power gain?",
+        "q": "Trend percentage can be calculated for:",
         "o": [
-          "Common emitter",
-          "Common base",
-          "Common collector",
-          "all equal"
+          "Balance Sheet items",
+          "P&L items",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "CE has highest power gain."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Transistor as a switch works between:",
+        "q": "Comparative statement helps in:",
         "o": [
-          "cut-off and saturation",
-          "active and saturation",
-          "cut-off and active",
-          "only active"
+          "Decision making",
+          "Forecasting",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Switch → cut-off (OFF) and saturation (ON)."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "In cut-off region, transistor behaves as:",
+        "q": "Common size statement helps in:",
         "o": [
-          "open switch",
-          "closed switch",
-          "amplifier",
-          "resistor"
+          "Comparison of firms",
+          "Comparison of years",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Cut-off → open switch (no current)."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "In saturation region, transistor behaves as:",
+        "q": "Trend analysis helps in:",
         "o": [
-          "closed switch",
-          "open switch",
-          "amplifier",
-          "resistor"
+          "Predicting future",
+          "Analysing past",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Saturation → closed switch."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Which logic gate has output always HIGH except when all inputs HIGH?",
+        "q": "Comparative statement is also known as:",
         "o": [
-          "NAND",
-          "AND",
-          "OR",
-          "NOR"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Static analysis",
+          "None"
         ],
         "a": "A",
-        "e": "NAND = NOT(AND)."
+        "e": "Horizontal analysis."
       },
       {
-        "q": "Which logic gate has output always LOW except when all inputs LOW?",
+        "q": "Common size statement is also known as:",
         "o": [
-          "NOR",
-          "OR",
-          "AND",
-          "NAND"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Static analysis",
+          "None"
         ],
-        "a": "A",
-        "e": "NOR = NOT(OR)."
+        "a": "B",
+        "e": "Vertical analysis."
       },
       {
-        "q": "Boolean expression for OR gate:",
+        "q": "Trend analysis is also known as:",
         "o": [
-          "Y = A + B",
-          "Y = A·B",
-          "Y = (A·B)'",
-          "Y = (A+B)'"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Dynamic analysis",
+          "None"
         ],
-        "a": "A",
-        "e": "OR: Y = A + B."
+        "a": "C",
+        "e": "Dynamic analysis."
       },
       {
-        "q": "Boolean expression for AND gate:",
+        "q": "Which of the following is not a technique of financial analysis?",
         "o": [
-          "Y = A·B",
-          "Y = A + B",
-          "Y = (A·B)'",
-          "Y = (A+B)'"
+          "Comparative statement",
+          "Common size statement",
+          "Trend analysis",
+          "Ratio analysis"
         ],
-        "a": "A",
-        "e": "AND: Y = A·B."
+        "a": "D",
+        "e": "Ratio analysis is separate."
       },
       {
-        "q": "Boolean expression for NOT gate:",
+        "q": "Comparative statement helps in:",
         "o": [
-          "Y = A'",
-          "Y = A",
-          "Y = A·A",
-          "Y = A + A"
+          "Financial position",
+          "Financial performance",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "NOT: Y = Ā."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Boolean expression for XOR gate:",
+        "q": "Common size statement helps in:",
         "o": [
-          "Y = A⊕B = AB' + A'B",
-          "Y = AB",
-          "Y = A+B",
-          "Y = A·B'"
+          "Financial position",
+          "Financial performance",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "XOR = A·B' + A'·B."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Boolean expression for XNOR gate:",
+        "q": "Trend analysis helps in:",
         "o": [
-          "Y = (A⊕B)' = AB + A'B'",
-          "Y = AB",
-          "Y = A+B",
-          "Y = AB'"
+          "Financial position",
+          "Financial performance",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "XNOR = AB + A'B'."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "NOR gate is formed by:",
+        "q": "Comparative statement shows:",
         "o": [
-          "OR followed by NOT",
-          "AND followed by NOT",
-          "NOT followed by OR",
-          "NOT followed by AND"
+          "Changes in items",
+          "Percentage changes",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "NOR = OR + NOT."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "NAND gate is formed by:",
+        "q": "Common size statement shows:",
         "o": [
-          "AND followed by NOT",
-          "OR followed by NOT",
-          "NOT + AND",
-          "NOT + OR"
+          "Percentage of base",
+          "Absolute figures",
+          "Ratio",
+          "None"
         ],
         "a": "A",
-        "e": "NAND = AND + NOT."
+        "e": "Percentage of base."
       },
       {
-        "q": "Which gate is called universal gate?",
+        "q": "Trend analysis shows:",
         "o": [
-          "NAND",
-          "AND",
-          "OR",
-          "XOR"
+          "Trend over years",
+          "Current position",
+          "Solvency",
+          "None"
         ],
         "a": "A",
-        "e": "NAND is universal; also NOR."
+        "e": "Trend over years."
       },
       {
-        "q": "Number of NAND gates needed for NOT gate:",
+        "q": "Comparative statement is useful for:",
         "o": [
-          "1",
-          "2",
-          "3",
-          "4"
+          "Management",
+          "Investors",
+          "Creditors",
+          "All of these"
         ],
-        "a": "A",
-        "e": "1 NAND with both inputs tied = NOT."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Number of NAND gates needed for OR gate:",
+        "q": "Common size statement is useful for:",
         "o": [
-          "3",
-          "1",
-          "2",
-          "4"
+          "Management",
+          "Investors",
+          "Creditors",
+          "All of these"
         ],
-        "a": "A",
-        "e": "3 NAND gates → OR."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Truth table of AND: (0,0),(0,1),(1,0),(1,1) →",
+        "q": "Trend analysis is useful for:",
         "o": [
-          "0,0,0,1",
-          "0,1,1,1",
-          "0,1,1,0",
-          "1,1,1,1"
+          "Management",
+          "Investors",
+          "Creditors",
+          "All of these"
         ],
-        "a": "A",
-        "e": "AND output HIGH only when both inputs HIGH."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Truth table of OR:",
+        "q": "Which of the following is not a type of comparative statement?",
         "o": [
-          "0,1,1,1",
-          "0,0,0,1",
-          "0,1,1,0",
-          "1,1,1,1"
+          "Comparative Balance Sheet",
+          "Comparative Income Statement",
+          "Common size statement",
+          "None"
         ],
-        "a": "A",
-        "e": "OR output HIGH if any input HIGH."
+        "a": "C",
+        "e": "Common size statement."
       },
       {
-        "q": "Truth table of NOT:",
+        "q": "Comparative Balance Sheet shows:",
         "o": [
-          "1,0",
-          "0,1",
-          "0,0",
-          "1,1"
+          "Changes in assets and liabilities",
+          "Changes in revenue",
+          "Changes in expenses",
+          "None"
         ],
         "a": "A",
-        "e": "NOT inverts input."
+        "e": "Assets and liabilities."
       },
       {
-        "q": "Truth table of XOR:",
+        "q": "Comparative Income Statement shows:",
         "o": [
-          "0,1,1,0",
-          "0,0,0,1",
-          "0,1,1,1",
-          "1,1,1,1"
+          "Changes in revenue and expenses",
+          "Changes in assets",
+          "Changes in liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "XOR → output HIGH when inputs differ."
+        "e": "Revenue and expenses."
       },
       {
-        "q": "Truth table of XNOR:",
+        "q": "Common size Balance Sheet expresses items as percentage of:",
         "o": [
-          "1,0,0,1",
-          "0,1,1,0",
-          "0,0,0,1",
-          "1,1,1,1"
+          "Total assets",
+          "Total liabilities",
+          "Total equity",
+          "None"
         ],
         "a": "A",
-        "e": "XNOR → output HIGH when inputs same."
+        "e": "Total assets."
       },
       {
-        "q": "Half adder can be made using:",
+        "q": "Common size Income Statement expresses items as percentage of:",
         "o": [
-          "XOR and AND gates",
-          "XOR only",
-          "OR only",
-          "NOT only"
+          "Net sales",
+          "Net profit",
+          "Gross profit",
+          "None"
         ],
         "a": "A",
-        "e": "Sum = XOR; Carry = AND."
+        "e": "Net sales."
       },
       {
-        "q": "In a half adder, sum =",
+        "q": "Trend percentage is calculated as:",
         "o": [
-          "A⊕B",
-          "A·B",
-          "A+B",
-          "A'B"
+          "(Current year / Base year) × 100",
+          "(Base year / Current year) × 100",
+          "Current − Base",
+          "None"
         ],
         "a": "A",
-        "e": "Sum = XOR of A and B."
+        "e": "(Current/Base) × 100."
       },
       {
-        "q": "In a half adder, carry =",
+        "q": "Base year is the year:",
         "o": [
-          "A·B",
-          "A⊕B",
-          "A+B",
-          "A'B"
+          "With which comparison is made",
+          "Current year",
+          "Next year",
+          "None"
         ],
         "a": "A",
-        "e": "Carry = AND of A and B."
+        "e": "Comparison year."
       },
       {
-        "q": "Logic gate with two inputs A = 0, B = 1. AND output:",
+        "q": "Which of the following is a tool of financial analysis?",
         "o": [
-          "0",
-          "1",
-          "A",
-          "B"
+          "Comparative statement",
+          "Common size statement",
+          "Trend analysis",
+          "All of these"
         ],
-        "a": "A",
-        "e": "AND: 0·1 = 0."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Logic gate with A = 1, B = 0. OR output:",
+        "q": "Comparative statement is also known as:",
         "o": [
-          "1",
-          "0",
-          "A",
-          "B"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Trend analysis",
+          "None"
         ],
         "a": "A",
-        "e": "OR: 1+0 = 1."
+        "e": "Horizontal analysis."
       },
       {
-        "q": "NAND gate with A = 0, B = 0. Output:",
+        "q": "Common size statement is also known as:",
         "o": [
-          "1",
-          "0",
-          "A",
-          "B"
+          "Horizontal analysis",
+          "Vertical analysis",
+          "Trend analysis",
+          "None"
         ],
-        "a": "A",
-        "e": "NAND: (0·0)' = 0' = 1."
+        "a": "B",
+        "e": "Vertical analysis."
       }
     ]
   },
   "ch15": {
-    "title": "Ch 15 – Communication Systems",
+    "title": "Ch 15 – Accounting Ratios",
     "questions": [
       {
-        "q": "Communication system consists of:",
+        "q": "Current Ratio = ?",
         "o": [
-          "transmitter, channel, receiver",
-          "only transmitter",
-          "only receiver",
-          "only channel"
+          "Current Assets / Current Liabilities",
+          "Current Liabilities / Current Assets",
+          "Fixed Assets / Current Liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "Three basic blocks: transmitter → channel → receiver."
+        "e": "CA / CL."
       },
       {
-        "q": "Transducer converts:",
+        "q": "Liquid Ratio = ?",
         "o": [
-          "one form of energy into another",
-          "digital to analog only",
-          "analog to digital only",
-          "voltage to current"
+          "Liquid Assets / Current Liabilities",
+          "Current Assets / Current Liabilities",
+          "Fixed Assets / Current Liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "Transducer changes one form of energy to another."
+        "e": "LA / CL."
       },
       {
-        "q": "A microphone is a:",
+        "q": "Debt-Equity Ratio = ?",
         "o": [
-          "transducer",
-          "amplifier",
-          "modulator",
-          "antenna"
+          "Debt / Equity",
+          "Equity / Debt",
+          "Debt / Total Assets",
+          "None"
         ],
         "a": "A",
-        "e": "Microphone converts sound → electrical signal."
+        "e": "Debt / Equity."
       },
       {
-        "q": "A loudspeaker is a:",
+        "q": "Proprietary Ratio = ?",
         "o": [
-          "transducer",
-          "amplifier",
-          "modulator",
-          "antenna"
+          "Shareholders' Funds / Total Assets",
+          "Total Assets / Shareholders' Funds",
+          "Debt / Equity",
+          "None"
         ],
         "a": "A",
-        "e": "Loudspeaker converts electrical → sound."
+        "e": "SHF / Total Assets."
       },
       {
-        "q": "The information signal is also called:",
+        "q": "Gross Profit Ratio = ?",
         "o": [
-          "baseband signal",
-          "carrier signal",
-          "modulated signal",
-          "noise"
+          "(Gross Profit / Net Sales) × 100",
+          "(Net Profit / Net Sales) × 100",
+          "(Operating Profit / Net Sales) × 100",
+          "None"
         ],
         "a": "A",
-        "e": "Original message signal = baseband signal."
+        "e": "(GP/NS) × 100."
       },
       {
-        "q": "Bandwidth of a signal is:",
+        "q": "Net Profit Ratio = ?",
         "o": [
-          "range of frequencies present in signal",
-          "amplitude of signal",
-          "power of signal",
-          "speed of signal"
+          "(Net Profit / Net Sales) × 100",
+          "(Gross Profit / Net Sales) × 100",
+          "(Operating Profit / Net Sales) × 100",
+          "None"
         ],
         "a": "A",
-        "e": "Frequency range of the signal."
+        "e": "(NP/NS) × 100."
       },
       {
-        "q": "Bandwidth of a baseband signal for speech is about:",
+        "q": "Operating Ratio = ?",
         "o": [
-          "2.8 kHz",
-          "20 Hz",
-          "20 kHz",
-          "1 MHz"
+          "(Operating Cost / Net Sales) × 100",
+          "(Operating Profit / Net Sales) × 100",
+          "(Gross Profit / Net Sales) × 100",
+          "None"
         ],
         "a": "A",
-        "e": "Speech: 300 Hz–3 kHz → BW ≈ 2.8 kHz."
+        "e": "(OC/NS) × 100."
       },
       {
-        "q": "Audible frequency range for humans:",
+        "q": "Operating Profit Ratio = ?",
         "o": [
-          "20 Hz – 20 kHz",
-          "20 kHz – 200 kHz",
-          "0 – 20 Hz",
-          "1 MHz – 1 GHz"
+          "(Operating Profit / Net Sales) × 100",
+          "(Operating Cost / Net Sales) × 100",
+          "(Net Profit / Net Sales) × 100",
+          "None"
         ],
         "a": "A",
-        "e": "Audible: 20 Hz to 20 kHz."
+        "e": "(OP/NS) × 100."
       },
       {
-        "q": "Bandwidth of music signal:",
+        "q": "Return on Investment = ?",
         "o": [
-          "20 Hz – 20 kHz",
-          "300 Hz – 3 kHz",
-          "30 MHz – 300 MHz",
-          "1 MHz – 10 MHz"
+          "(PBIT / Capital Employed) × 100",
+          "(PAT / Capital Employed) × 100",
+          "(GP / Capital Employed) × 100",
+          "None"
         ],
         "a": "A",
-        "e": "Music: full audible range ~20 kHz."
+        "e": "(PBIT/CE) × 100."
       },
       {
-        "q": "Bandwidth of video signal:",
+        "q": "Earning Per Share = ?",
         "o": [
-          "~4.2 MHz",
-          "2.8 kHz",
-          "20 kHz",
-          "300 MHz"
+          "Net Profit after tax / Number of equity shares",
+          "Net Profit before tax / Number of equity shares",
+          "Gross Profit / Number of equity shares",
+          "None"
         ],
         "a": "A",
-        "e": "Video: ~4.2 MHz."
+        "e": "NPAT / No. of equity shares."
       },
       {
-        "q": "Bandwidth of TV signal:",
+        "q": "Dividend Per Share = ?",
         "o": [
-          "~6 MHz",
-          "~4.2 MHz",
-          "~2.8 kHz",
-          "~300 MHz"
+          "Dividend paid / Number of equity shares",
+          "Net Profit / Number of equity shares",
+          "Gross Profit / Number of equity shares",
+          "None"
         ],
         "a": "A",
-        "e": "TV signal bandwidth ≈ 6 MHz."
+        "e": "Dividend / No. of equity shares."
       },
       {
-        "q": "Ground wave propagation is used for:",
+        "q": "Price Earning Ratio = ?",
         "o": [
-          "AM radio (medium wave)",
-          "TV",
-          "FM radio",
-          "satellite"
+          "Market Price per Share / Earning per Share",
+          "Earning per Share / Market Price per Share",
+          "Market Price / Net Profit",
+          "None"
         ],
         "a": "A",
-        "e": "Ground wave → AM broadcast (MW)."
+        "e": "MPS / EPS."
       },
       {
-        "q": "Ground wave propagation frequency range:",
+        "q": "Inventory Turnover Ratio = ?",
         "o": [
-          "~500 kHz – 2 MHz",
-          "~30 MHz – 300 MHz",
-          "~1 GHz – 10 GHz",
-          "~30 Hz – 300 Hz"
+          "Cost of Goods Sold / Average Inventory",
+          "Average Inventory / Cost of Goods Sold",
+          "Sales / Average Inventory",
+          "None"
         ],
         "a": "A",
-        "e": "Ground wave: 500 kHz–2 MHz."
+        "e": "COGS / Avg Inventory."
       },
       {
-        "q": "Sky wave propagation uses:",
+        "q": "Trade Receivable Turnover Ratio = ?",
         "o": [
-          "ionospheric reflection",
-          "ground reflection",
-          "satellite relay",
-          "fibre"
+          "Net Credit Sales / Average Trade Receivables",
+          "Average Trade Receivables / Net Credit Sales",
+          "Sales / Debtors",
+          "None"
         ],
         "a": "A",
-        "e": "Sky wave reflects from ionosphere."
+        "e": "NCS / Avg Trade Receivables."
       },
       {
-        "q": "Sky wave propagation frequency range:",
+        "q": "Trade Payable Turnover Ratio = ?",
         "o": [
-          "~3 MHz – 30 MHz",
-          "~500 kHz – 2 MHz",
-          "~30 GHz – 300 GHz",
-          "~30 Hz – 300 Hz"
+          "Net Credit Purchases / Average Trade Payables",
+          "Average Trade Payables / Net Credit Purchases",
+          "Purchases / Creditors",
+          "None"
         ],
         "a": "A",
-        "e": "Sky waves: HF (3–30 MHz)."
+        "e": "NCP / Avg Trade Payables."
       },
       {
-        "q": "Critical frequency in sky wave propagation:",
+        "q": "Working Capital Turnover Ratio = ?",
         "o": [
-          "highest frequency reflected by ionosphere at normal incidence",
-          "lowest frequency for reflection",
-          "frequency of ground wave",
-          "frequency of satellite"
+          "Net Sales / Working Capital",
+          "Working Capital / Net Sales",
+          "Sales / Capital",
+          "None"
         ],
         "a": "A",
-        "e": "f_c = 9√N_max."
+        "e": "NS / WC."
       },
       {
-        "q": "Maximum usable frequency (MUF) is:",
+        "q": "Fixed Assets Turnover Ratio = ?",
         "o": [
-          "f_c/cosθ",
-          "f_c × cosθ",
-          "f_c × θ",
-          "f_c/cos²θ"
+          "Net Sales / Fixed Assets",
+          "Fixed Assets / Net Sales",
+          "Sales / Capital",
+          "None"
         ],
         "a": "A",
-        "e": "MUF = f_c / cosθ."
+        "e": "NS / FA."
       },
       {
-        "q": "Space wave propagation is used for:",
+        "q": "Current Assets Turnover Ratio = ?",
         "o": [
-          "VHF, UHF and satellite communication",
-          "AM broadcast",
-          "long wave",
-          "sky wave"
+          "Net Sales / Current Assets",
+          "Current Assets / Net Sales",
+          "Sales / Capital",
+          "None"
         ],
         "a": "A",
-        "e": "Space wave: VHF, UHF, microwave."
+        "e": "NS / CA."
       },
       {
-        "q": "Space wave propagation frequency range:",
+        "q": "Ideal Current Ratio is:",
         "o": [
-          "above 30 MHz",
-          "below 30 kHz",
-          "30 Hz – 300 Hz",
-          "500 kHz – 2 MHz"
+          "1:1",
+          "2:1",
+          "3:1",
+          "4:1"
         ],
-        "a": "A",
-        "e": "Space wave: > 30 MHz."
-      },
-      {
-        "q": "Line-of-sight communication requires:",
-        "o": [
-          "direct wave path between transmitter and receiver",
-          "ground reflection",
-          "ionospheric reflection",
-          "fibre cable"
-        ],
-        "a": "A",
-        "e": "No obstruction between TX and RX."
+        "a": "B",
+        "e": "2:1."
       },
       {
-        "q": "Maximum range of space wave depends on:",
+        "q": "Ideal Liquid Ratio is:",
         "o": [
-          "height of antenna",
-          "frequency only",
-          "power only",
-          "receiver type"
+          "1:1",
+          "2:1",
+          "3:1",
+          "4:1"
         ],
         "a": "A",
-        "e": "d = √(2Rh_t) + √(2Rh_r)."
+        "e": "1:1."
       },
       {
-        "q": "Communication satellites are usually:",
+        "q": "Current Ratio is a:",
         "o": [
-          "geostationary",
-          "polar",
-          "low earth orbit only",
-          "sun-synchronous"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
         "a": "A",
-        "e": "Geostationary → 24 h period, appears fixed."
+        "e": "Liquidity ratio."
       },
       {
-        "q": "Time period of a geostationary satellite is:",
+        "q": "Liquid Ratio is a:",
         "o": [
-          "24 hours",
-          "12 hours",
-          "90 minutes",
-          "48 hours"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
         "a": "A",
-        "e": "24 h."
+        "e": "Liquidity ratio."
       },
       {
-        "q": "Height of geostationary satellite above Earth's surface:",
+        "q": "Debt-Equity Ratio is a:",
         "o": [
-          "36000 km",
-          "3600 km",
-          "360 km",
-          "36 km"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "≈ 36000 km."
+        "a": "B",
+        "e": "Solvency ratio."
       },
       {
-        "q": "A geostationary satellite orbits above:",
+        "q": "Proprietary Ratio is a:",
         "o": [
-          "equator",
-          "poles",
-          "tropic of cancer",
-          "tropic of capricorn"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Equatorial orbit."
+        "a": "B",
+        "e": "Solvency ratio."
       },
       {
-        "q": "Number of geostationary satellites required for global coverage:",
+        "q": "Gross Profit Ratio is a:",
         "o": [
-          "3",
-          "1",
-          "2",
-          "5"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "3 satellites 120° apart cover most of Earth."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Satellite communication uses:",
+        "q": "Net Profit Ratio is a:",
         "o": [
-          "microwave frequencies",
-          "audible frequencies",
-          "radio only",
-          "ultraviolet"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Microwaves (GHz) for satellite links."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Uplink in satellite communication:",
+        "q": "Operating Ratio is a:",
         "o": [
-          "Earth → satellite",
-          "satellite → Earth",
-          "satellite → satellite",
-          "Earth → Earth"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Earth station → satellite (uplink)."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Downlink in satellite communication:",
+        "q": "Return on Investment is a:",
         "o": [
-          "satellite → Earth",
-          "Earth → satellite",
-          "satellite → satellite",
-          "Earth → Earth"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Satellite → Earth station."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Optical fibre communication uses:",
+        "q": "Earning Per Share is a:",
         "o": [
-          "infrared or visible light",
-          "microwaves",
-          "radio waves",
-          "sound waves"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Carrier is light (IR/visible)."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Optical fibre works on:",
+        "q": "Dividend Per Share is a:",
         "o": [
-          "total internal reflection",
-          "refraction",
-          "diffraction",
-          "reflection"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "TIR at core-cladding boundary."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Optical fibre core has:",
+        "q": "Price Earning Ratio is a:",
         "o": [
-          "higher refractive index than cladding",
-          "lower RI than cladding",
-          "same RI as cladding",
-          "zero RI"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Core RI > cladding RI."
+        "a": "D",
+        "e": "Profitability ratio."
       },
       {
-        "q": "Optical fibre advantages include:",
+        "q": "Inventory Turnover Ratio is a:",
         "o": [
-          "large bandwidth and low loss",
-          "high loss",
-          "low bandwidth",
-          "only short distance"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "High bandwidth, low attenuation, EMI-free."
+        "a": "C",
+        "e": "Activity ratio."
       },
       {
-        "q": "Attenuation in optical fibre is measured in:",
+        "q": "Trade Receivable Turnover Ratio is a:",
         "o": [
-          "dB/km",
-          "dB/m",
-          "dB",
-          "dBm"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "dB/km."
+        "a": "C",
+        "e": "Activity ratio."
       },
       {
-        "q": "Modulation is needed because:",
+        "q": "Trade Payable Turnover Ratio is a:",
         "o": [
-          "low-frequency signals cannot be transmitted efficiently over long distances",
-          "all signals need to be digitized",
-          "it increases noise",
-          "signals are already strong"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Modulation mixes signal with high-freq carrier."
+        "a": "C",
+        "e": "Activity ratio."
       },
       {
-        "q": "Modulation helps in:",
+        "q": "Working Capital Turnover Ratio is a:",
         "o": [
-          "reducing antenna size and efficient transmission",
-          "increasing noise",
-          "reducing bandwidth",
-          "blocking signal"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Small antenna, efficient transmission."
+        "a": "C",
+        "e": "Activity ratio."
       },
       {
-        "q": "Types of modulation:",
+        "q": "Fixed Assets Turnover Ratio is a:",
         "o": [
-          "AM, FM, PM",
-          "AM and FM only",
-          "FM and PM only",
-          "analog and digital only"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "Amplitude, frequency, phase modulation."
+        "a": "C",
+        "e": "Activity ratio."
       },
       {
-        "q": "In amplitude modulation (AM):",
+        "q": "Current Assets Turnover Ratio is a:",
         "o": [
-          "amplitude of carrier varies with signal",
-          "frequency of carrier varies",
-          "phase of carrier varies",
-          "carrier is switched off"
+          "Liquidity ratio",
+          "Solvency ratio",
+          "Activity ratio",
+          "Profitability ratio"
         ],
-        "a": "A",
-        "e": "AM → amplitude varies."
+        "a": "C",
+        "e": "Activity ratio."
       },
       {
-        "q": "In frequency modulation (FM):",
+        "q": "Current Assets include:",
         "o": [
-          "frequency of carrier varies with signal",
-          "amplitude of carrier varies",
-          "phase of carrier varies",
-          "carrier is off"
+          "Stock",
+          "Debtors",
+          "Cash",
+          "All of these"
         ],
-        "a": "A",
-        "e": "FM → frequency varies."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "In phase modulation (PM):",
+        "q": "Current Liabilities include:",
         "o": [
-          "phase of carrier varies with signal",
-          "amplitude varies",
-          "frequency varies",
-          "carrier constant"
+          "Creditors",
+          "Bills payable",
+          "Outstanding expenses",
+          "All of these"
         ],
-        "a": "A",
-        "e": "PM → phase varies."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Modulation index of AM is:",
+        "q": "Liquid Assets include:",
         "o": [
-          "μ = A_m/A_c",
-          "μ = A_c/A_m",
-          "μ = A_m × A_c",
-          "μ = A_m + A_c"
+          "Cash",
+          "Debtors",
+          "Bills receivable",
+          "All of these"
         ],
-        "a": "A",
-        "e": "μ = A_m/A_c (mod amplitude / carrier amplitude)."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "For AM, modulation index range is:",
+        "q": "Working Capital = ?",
         "o": [
-          "0 ≤ μ ≤ 1",
-          "0 ≤ μ ≤ ∞",
-          "μ ≥ 1",
-          "μ < 0"
+          "Current Assets − Current Liabilities",
+          "Fixed Assets − Current Assets",
+          "Capital − Liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "Practical AM: 0 to 1."
+        "e": "CA − CL."
       },
       {
-        "q": "If μ > 1 in AM:",
+        "q": "Debt = ?",
         "o": [
-          "over-modulation → distortion",
-          "signal becomes perfect",
-          "no change",
-          "noise disappears"
+          "Long-term liabilities",
+          "Current liabilities",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "A",
-        "e": "Over-modulation causes distortion."
+        "e": "Long-term liabilities."
       },
       {
-        "q": "Maximum amplitude A_max of AM wave:",
+        "q": "Equity = ?",
         "o": [
-          "A_c + A_m",
-          "A_c − A_m",
-          "A_c × A_m",
-          "A_c/A_m"
+          "Shareholders' funds",
+          "Long-term liabilities",
+          "Current liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "A_max = A_c + A_m."
+        "e": "Shareholders' funds."
       },
       {
-        "q": "Minimum amplitude A_min of AM wave:",
+        "q": "Net Sales = ?",
         "o": [
-          "A_c − A_m",
-          "A_c + A_m",
-          "A_c × A_m",
-          "A_c/A_m"
+          "Sales − Sales returns",
+          "Sales + Sales returns",
+          "Sales − Cost of goods sold",
+          "None"
         ],
         "a": "A",
-        "e": "A_min = A_c − A_m."
+        "e": "Sales − Sales returns."
       },
       {
-        "q": "Modulation index from A_max, A_min:",
+        "q": "Cost of Goods Sold = ?",
         "o": [
-          "μ = (A_max − A_min)/(A_max + A_min)",
-          "μ = (A_max + A_min)/(A_max − A_min)",
-          "μ = A_max/A_min",
-          "μ = A_max·A_min"
+          "Opening stock + Purchases + Direct expenses − Closing stock",
+          "Opening stock + Closing stock",
+          "Sales − Profit",
+          "None"
         ],
         "a": "A",
-        "e": "μ = (A_max − A_min)/(A_max + A_min)."
+        "e": "Formula."
       },
       {
-        "q": "If A_max = 12 V, A_min = 4 V. μ =",
+        "q": "Gross Profit = ?",
         "o": [
-          "0.5",
-          "1",
-          "0.33",
-          "0.75"
+          "Net Sales − Cost of Goods Sold",
+          "Net Sales + Cost of Goods Sold",
+          "Net Profit + Operating expenses",
+          "None"
         ],
         "a": "A",
-        "e": "μ = (12−4)/(12+4) = 8/16 = 0.5."
+        "e": "NS − COGS."
       },
       {
-        "q": "If A_max = 10 V, A_min = 2 V. μ =",
+        "q": "Operating Profit = ?",
         "o": [
-          "0.67",
-          "0.5",
-          "0.33",
-          "1"
+          "Net Profit + Non-operating expenses − Non-operating incomes",
+          "Gross Profit − Operating expenses",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "μ = 8/12 ≈ 0.67."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "AM bandwidth is:",
+        "q": "Net Profit = ?",
         "o": [
-          "2f_m",
-          "f_m",
-          "f_m/2",
-          "4f_m"
+          "Operating Profit + Non-operating incomes − Non-operating expenses",
+          "Gross Profit − Operating expenses",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "A",
-        "e": "BW = 2 × signal frequency."
+        "e": "Formula."
       },
       {
-        "q": "Sidebands in AM:",
+        "q": "Average Inventory = ?",
         "o": [
-          "upper and lower sidebands",
-          "only upper",
-          "only lower",
-          "no sidebands"
+          "(Opening + Closing) / 2",
+          "Opening + Closing",
+          "Opening − Closing",
+          "None"
         ],
         "a": "A",
-        "e": "USB (f_c + f_m) and LSB (f_c − f_m)."
-      },
+        "e": "(Op + Cl)/2."
+      }
+    ]
+  },
+  "ch16": {
+    "title": "Ch 16 – Cash Flow Statement",
+    "questions": [
       {
-        "q": "Carrier frequency in AM is:",
+        "q": "Cash Flow Statement is prepared as per:",
         "o": [
-          "f_c (constant)",
-          "varies",
-          "removed",
-          "doubled"
+          "AS-3",
+          "AS-6",
+          "AS-9",
+          "AS-12"
         ],
         "a": "A",
-        "e": "Carrier frequency remains constant in AM."
+        "e": "AS-3."
       },
       {
-        "q": "Upper sideband frequency in AM:",
+        "q": "Cash Flow Statement shows:",
         "o": [
-          "f_c + f_m",
-          "f_c − f_m",
-          "f_c",
-          "f_m"
+          "Cash inflows and outflows",
+          "Profit and loss",
+          "Assets and liabilities",
+          "None"
         ],
         "a": "A",
-        "e": "USB = f_c + f_m."
+        "e": "Cash inflows and outflows."
       },
       {
-        "q": "Lower sideband frequency in AM:",
+        "q": "Cash Flow Statement is prepared on:",
         "o": [
-          "f_c − f_m",
-          "f_c + f_m",
-          "f_c",
-          "f_m"
+          "Cash basis",
+          "Accrual basis",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "A",
-        "e": "LSB = f_c − f_m."
+        "e": "Cash basis."
       },
       {
-        "q": "AM signal contains:",
+        "q": "Cash Flow Statement is divided into:",
         "o": [
-          "carrier, USB and LSB",
-          "only carrier",
-          "only USB",
-          "only LSB"
+          "2 activities",
+          "3 activities",
+          "4 activities",
+          "5 activities"
         ],
-        "a": "A",
-        "e": "Carrier + two sidebands."
+        "a": "B",
+        "e": "3 activities."
       },
       {
-        "q": "Power in AM wave is:",
+        "q": "The three activities are:",
         "o": [
-          "P_c(1 + μ²/2)",
-          "P_c",
-          "P_c·μ",
-          "P_c/μ"
+          "Operating, Investing, Financing",
+          "Operating, Non-operating, Financing",
+          "Investing, Financing, Others",
+          "None"
         ],
         "a": "A",
-        "e": "P_total = P_c(1 + μ²/2)."
+        "e": "Operating, Investing, Financing."
       },
       {
-        "q": "If μ = 1 in AM, total power equals:",
+        "q": "Operating activities include:",
         "o": [
-          "1.5 P_c",
-          "P_c",
-          "2 P_c",
-          "0.5 P_c"
+          "Cash sales",
+          "Cash purchases",
+          "Payment of wages",
+          "All of these"
         ],
-        "a": "A",
-        "e": "P_total = P_c(1 + 0.5) = 1.5 P_c."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "AM is used in:",
+        "q": "Investing activities include:",
         "o": [
-          "medium wave radio broadcast",
-          "TV video only",
-          "fibre optics",
-          "satellite only"
+          "Purchase of fixed assets",
+          "Sale of fixed assets",
+          "Purchase of investments",
+          "All of these"
         ],
-        "a": "A",
-        "e": "AM radio broadcast."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "FM stands for:",
+        "q": "Financing activities include:",
         "o": [
-          "Frequency Modulation",
-          "Frequency Multiplier",
-          "Fast Modulation",
-          "Fixed Modulation"
+          "Issue of shares",
+          "Issue of debentures",
+          "Payment of dividend",
+          "All of these"
         ],
-        "a": "A",
-        "e": "FM = Frequency Modulation."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "FM frequency range in India:",
+        "q": "Depreciation is a:",
         "o": [
-          "88–108 MHz",
-          "530–1600 kHz",
-          "30–300 MHz",
-          "1–10 GHz"
+          "Cash inflow",
+          "Non-cash item",
+          "Cash outflow",
+          "None"
         ],
-        "a": "A",
-        "e": "FM radio: 88–108 MHz."
+        "a": "B",
+        "e": "Non-cash item."
       },
       {
-        "q": "FM is preferred over AM because:",
+        "q": "Depreciation is added back to:",
         "o": [
-          "less noise",
-          "more noise",
-          "smaller bandwidth",
-          "longer range"
+          "Net profit",
+          "Net loss",
+          "Gross profit",
+          "None"
         ],
         "a": "A",
-        "e": "FM → noise immunity high."
+        "e": "Net profit."
       },
       {
-        "q": "FM bandwidth is:",
+        "q": "Goodwill written off is a:",
         "o": [
-          "~200 kHz",
-          "~10 kHz",
-          "~2 MHz",
-          "~30 MHz"
+          "Cash inflow",
+          "Non-cash item",
+          "Cash outflow",
+          "None"
         ],
-        "a": "A",
-        "e": "FM channel bandwidth ≈ 200 kHz."
+        "a": "B",
+        "e": "Non-cash item."
       },
       {
-        "q": "Frequency deviation in FM:",
+        "q": "Increase in debtors is:",
         "o": [
-          "varies with signal amplitude",
-          "constant",
-          "zero",
-          "varies with signal frequency"
+          "Increase in cash",
+          "Decrease in cash",
+          "No effect",
+          "None"
         ],
-        "a": "A",
-        "e": "Δf ∝ signal amplitude."
+        "a": "B",
+        "e": "Decrease in cash."
       },
       {
-        "q": "Modulation index of FM is:",
+        "q": "Decrease in debtors is:",
         "o": [
-          "Δf/f_m",
-          "f_m/Δf",
-          "Δf × f_m",
-          "Δf + f_m"
+          "Increase in cash",
+          "Decrease in cash",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "β = Δf/f_m."
+        "e": "Increase in cash."
       },
       {
-        "q": "Modulation is done at:",
+        "q": "Increase in creditors is:",
         "o": [
-          "transmitter",
-          "receiver",
-          "channel",
-          "antenna only"
+          "Increase in cash",
+          "Decrease in cash",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "Transmitter performs modulation."
+        "e": "Increase in cash."
       },
       {
-        "q": "Demodulation is done at:",
+        "q": "Decrease in creditors is:",
         "o": [
-          "receiver",
-          "transmitter",
-          "channel",
-          "satellite"
+          "Increase in cash",
+          "Decrease in cash",
+          "No effect",
+          "None"
         ],
-        "a": "A",
-        "e": "Receiver extracts original signal."
+        "a": "B",
+        "e": "Decrease in cash."
       },
       {
-        "q": "Demodulation is also called:",
+        "q": "Increase in stock is:",
         "o": [
-          "detection",
-          "modulation",
-          "amplification",
-          "filtering"
+          "Increase in cash",
+          "Decrease in cash",
+          "No effect",
+          "None"
         ],
-        "a": "A",
-        "e": "Detection = demodulation."
+        "a": "B",
+        "e": "Decrease in cash."
       },
       {
-        "q": "Modem performs:",
+        "q": "Decrease in stock is:",
         "o": [
-          "modulation and demodulation",
-          "only modulation",
-          "only demodulation",
-          "amplification"
+          "Increase in cash",
+          "Decrease in cash",
+          "No effect",
+          "None"
         ],
         "a": "A",
-        "e": "MOdulator + DEModulator."
+        "e": "Increase in cash."
       },
       {
-        "q": "A repeater is used to:",
+        "q": "Issue of shares is a:",
         "o": [
-          "amplify and regenerate signal",
-          "modulate only",
-          "demodulate only",
-          "block signal"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Repeater amplifies/regenerates → extends range."
+        "a": "C",
+        "e": "Financing activity."
       },
       {
-        "q": "Noise in communication refers to:",
+        "q": "Issue of debentures is a:",
         "o": [
-          "unwanted signal",
-          "wanted signal",
-          "modulated signal",
-          "carrier"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Unwanted disturbances."
+        "a": "C",
+        "e": "Financing activity."
       },
       {
-        "q": "Signal-to-noise ratio (SNR) is:",
+        "q": "Payment of dividend is a:",
         "o": [
-          "signal power / noise power",
-          "noise/signal",
-          "signal × noise",
-          "signal + noise"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "SNR = P_s/P_n; higher SNR → better quality."
+        "a": "C",
+        "e": "Financing activity."
       },
       {
-        "q": "Analog signal is:",
+        "q": "Purchase of machinery is a:",
         "o": [
-          "continuous in time and amplitude",
-          "discrete",
-          "binary only",
-          "digital only"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Analog → continuous."
+        "a": "B",
+        "e": "Investing activity."
       },
       {
-        "q": "Digital signal is:",
+        "q": "Sale of machinery is a:",
         "o": [
-          "discrete (0 and 1)",
-          "continuous",
-          "analog only",
-          "sinusoidal"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Digital → discrete levels (binary)."
+        "a": "B",
+        "e": "Investing activity."
       },
       {
-        "q": "Analog-to-digital conversion requires:",
+        "q": "Purchase of investments is a:",
         "o": [
-          "sampling and quantization",
-          "only amplification",
-          "only modulation",
-          "only filtering"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Sampling → quantization → encoding."
+        "a": "B",
+        "e": "Investing activity."
       },
       {
-        "q": "Sampling theorem: sampling frequency ≥",
+        "q": "Sale of investments is a:",
         "o": [
-          "2 × highest signal frequency",
-          "highest signal frequency",
-          "half signal frequency",
-          "10 × signal frequency"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Nyquist: f_s ≥ 2f_max."
+        "a": "B",
+        "e": "Investing activity."
       },
       {
-        "q": "Nyquist rate is:",
+        "q": "Cash sales is a:",
         "o": [
-          "2 × highest frequency",
-          "highest frequency",
-          "4 × highest frequency",
-          "half the frequency"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
         "a": "A",
-        "e": "Nyquist rate = 2f_max."
+        "e": "Operating activity."
       },
       {
-        "q": "Fax stands for:",
+        "q": "Cash purchases is a:",
         "o": [
-          "Facsimile Telegraphy",
-          "Fast Access Transmission",
-          "Full Access Transfer",
-          "File Access Transfer"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
         "a": "A",
-        "e": "FAX = Facsimile."
+        "e": "Operating activity."
       },
       {
-        "q": "FAX transmits:",
+        "q": "Payment of wages is a:",
         "o": [
-          "images of documents",
-          "only sound",
-          "only video",
-          "only text"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
         "a": "A",
-        "e": "Scans document and transmits image."
+        "e": "Operating activity."
       },
       {
-        "q": "Internet is a:",
+        "q": "Income tax paid is a:",
         "o": [
-          "global network of networks",
-          "single computer",
-          "radio station",
-          "satellite only"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
         "a": "A",
-        "e": "Network of interconnected networks."
+        "e": "Operating activity."
       },
       {
-        "q": "WWW was invented by:",
+        "q": "Interest paid on debentures is a:",
         "o": [
-          "Tim Berners-Lee",
-          "John Logie Baird",
-          "Marconi",
-          "Graham Bell"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Tim Berners-Lee (1989)."
+        "a": "C",
+        "e": "Financing activity."
       },
       {
-        "q": "Email stands for:",
+        "q": "Interest received on investments is a:",
         "o": [
-          "Electronic mail",
-          "Extended mail",
-          "Extra mail",
-          "Express mail"
+          "Operating activity",
+          "Investing activity",
+          "Financing activity",
+          "None"
         ],
-        "a": "A",
-        "e": "Electronic mail."
+        "a": "B",
+        "e": "Investing activity."
       },
       {
-        "q": "Remote sensing uses:",
+        "q": "Cash Flow Statement shows:",
         "o": [
-          "satellites to gather information about Earth",
-          "only ground stations",
-          "fibre cables",
-          "microwaves only"
+          "Cash inflows",
+          "Cash outflows",
+          "Net cash flow",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Satellites collect data remotely."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "GPS stands for:",
+        "q": "Cash Flow Statement is useful for:",
         "o": [
-          "Global Positioning System",
-          "Global Power System",
-          "General Positioning System",
-          "Global Phone System"
+          "Management",
+          "Investors",
+          "Creditors",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Global Positioning System."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "GPS uses:",
+        "q": "Cash Flow Statement helps in:",
         "o": [
-          "satellites to determine location",
-          "radio towers only",
-          "fibre optics",
-          "microwave ovens"
+          "Cash planning",
+          "Cash management",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Satellite-based navigation."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Fibre optic communication uses:",
+        "q": "Cash Flow Statement is prepared from:",
         "o": [
-          "light as carrier",
-          "radio waves",
-          "microwaves only",
-          "sound"
+          "Balance Sheet",
+          "Profit & Loss A/c",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Light carrier."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "Infrared remote control uses:",
+        "q": "Cash equivalents include:",
         "o": [
-          "IR radiation",
-          "visible light",
-          "UV",
-          "microwaves"
+          "Cash",
+          "Bank",
+          "Short-term investments",
+          "All of these"
         ],
-        "a": "A",
-        "e": "IR remote."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Bluetooth uses:",
+        "q": "Which of the following is not a cash equivalent?",
         "o": [
-          "UHF radio waves",
-          "infrared",
-          "visible light",
-          "microwaves"
+          "Cash",
+          "Bank",
+          "Investment in shares",
+          "None"
         ],
-        "a": "A",
-        "e": "Bluetooth → 2.4 GHz UHF."
+        "a": "C",
+        "e": "Long-term investment."
       },
       {
-        "q": "Wi-Fi uses:",
+        "q": "Which of the following is a non-cash item?",
         "o": [
-          "radio waves (2.4/5 GHz)",
-          "infrared",
-          "visible light",
-          "microwaves only"
+          "Depreciation",
+          "Goodwill written off",
+          "Provision for doubtful debts",
+          "All of these"
         ],
-        "a": "A",
-        "e": "Wi-Fi: 2.4 GHz / 5 GHz."
+        "a": "D",
+        "e": "All of these."
       },
       {
-        "q": "Mobile communication uses:",
+        "q": "Non-cash items are:",
         "o": [
-          "microwave/UHF radio waves",
-          "sound waves",
-          "UV light",
-          "infrared"
+          "Added back to net profit",
+          "Deducted from net profit",
+          "Ignored",
+          "None"
         ],
         "a": "A",
-        "e": "Mobile → UHF/microwave."
+        "e": "Added back."
       },
       {
-        "q": "Cellular network is based on:",
+        "q": "Operating activities are related to:",
         "o": [
-          "dividing area into cells with base stations",
-          "single large transmitter",
-          "satellite only",
-          "fibre only"
+          "Main business operations",
+          "Purchase of assets",
+          "Issue of shares",
+          "None"
         ],
         "a": "A",
-        "e": "Cells with frequency reuse."
+        "e": "Main business operations."
       },
       {
-        "q": "The unit of bandwidth is:",
+        "q": "Investing activities are related to:",
         "o": [
-          "hertz (Hz)",
-          "watt",
-          "ampere",
-          "volt"
+          "Purchase and sale of assets",
+          "Issue of shares",
+          "Payment of dividend",
+          "None"
         ],
         "a": "A",
-        "e": "Bandwidth in Hz."
+        "e": "Purchase/sale of assets."
       },
       {
-        "q": "The bandwidth of a signal in communication is:",
+        "q": "Financing activities are related to:",
         "o": [
-          "difference between highest and lowest frequency",
-          "sum of frequencies",
-          "product of frequencies",
-          "average frequency"
+          "Capital and borrowings",
+          "Purchase of assets",
+          "Sales",
+          "None"
         ],
         "a": "A",
-        "e": "BW = f_high − f_low."
+        "e": "Capital and borrowings."
       },
       {
-        "q": "Attenuation means:",
+        "q": "Cash Flow Statement is a:",
         "o": [
-          "loss of signal strength during transmission",
-          "amplification",
-          "modulation",
-          "distortion only"
+          "Statement",
+          "Account",
+          "Balance Sheet",
+          "None"
         ],
         "a": "A",
-        "e": "Signal loses strength → attenuation."
+        "e": "Statement."
       },
       {
-        "q": "Amplification means:",
+        "q": "Cash Flow Statement is prepared:",
         "o": [
-          "increasing signal strength",
-          "decreasing signal strength",
-          "filtering",
-          "modulating"
+          "Annually",
+          "Monthly",
+          "Weekly",
+          "None"
         ],
         "a": "A",
-        "e": "Amplifier increases amplitude."
+        "e": "Annually."
       },
       {
-        "q": "Frequency translation/mixing involves:",
+        "q": "Cash Flow Statement shows:",
         "o": [
-          "shifting signal to different frequency",
-          "amplifying only",
-          "filtering only",
-          "modulating only"
+          "Opening cash",
+          "Closing cash",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Mixer shifts frequency band."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "In a radio receiver, tuning is achieved by:",
+        "q": "Cash Flow Statement is based on:",
         "o": [
-          "LC resonant circuit",
-          "battery",
-          "speaker",
-          "antenna only"
+          "Cash basis",
+          "Accrual basis",
+          "Both (a) and (b)",
+          "None"
         ],
         "a": "A",
-        "e": "LC circuit selects carrier frequency."
+        "e": "Cash basis."
       },
       {
-        "q": "A transistor in a receiver is used as:",
+        "q": "Cash Flow Statement is useful for:",
         "o": [
-          "amplifier",
-          "modulator",
-          "antenna",
-          "switch"
+          "Short-term planning",
+          "Long-term planning",
+          "Both (a) and (b)",
+          "None"
         ],
-        "a": "A",
-        "e": "Amplifier in receiver."
+        "a": "C",
+        "e": "Both."
       },
       {
-        "q": "The function of antenna in communication is:",
+        "q": "Cash Flow Statement is prepared as per:",
         "o": [
-          "radiating or receiving EM waves",
-          "generating sound",
-          "amplifying",
-          "modulating"
+          "AS-3 (Revised)",
+          "AS-3 (Original)",
+          "AS-6",
+          "None"
         ],
         "a": "A",
-        "e": "Antenna → EM wave transmitter/receiver."
+        "e": "AS-3 (Revised)."
       },
       {
-        "q": "Antenna length is typically:",
+        "q": "Cash Flow Statement shows:",
         "o": [
-          "λ/4 or λ/2",
-          "λ²",
-          "10λ",
-          "100λ"
+          "Cash position",
+          "Profit position",
+          "Asset position",
+          "None"
         ],
         "a": "A",
-        "e": "Resonant antennas: λ/4 or λ/2."
+        "e": "Cash position."
       },
       {
-        "q": "Ground wave propagation works best at:",
+        "q": "Cash Flow Statement helps in:",
         "o": [
-          "low to medium frequency",
-          "very high frequency",
-          "microwave",
-          "optical"
+          "Cash management",
+          "Profit management",
+          "Asset management",
+          "None"
         ],
         "a": "A",
-        "e": "Ground wave → MF."
+        "e": "Cash management."
       },
       {
-        "q": "Sky wave propagation is NOT useful for:",
+        "q": "Cash Flow Statement shows:",
         "o": [
-          "frequencies above ~30 MHz",
-          "frequencies below 30 MHz",
-          "night-time transmission",
-          "medium wave"
+          "Changes in cash",
+          "Changes in profit",
+          "Changes in capital",
+          "None"
         ],
         "a": "A",
-        "e": "Above 30 MHz → passes through ionosphere."
+        "e": "Changes in cash."
       }
     ]
   }

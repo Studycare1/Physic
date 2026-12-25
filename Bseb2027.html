@@ -63,8 +63,8 @@
   <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl mb-6 border border-blue-200 dark:border-blue-800">
     <h4 class="text-blue-700 dark:text-blue-400 font-bold mb-2">📝 Instructions for Candidates:</h4>
     <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700 dark:text-gray-300">
-      <li>Total Objective Questions: 70 (Answer any 35) | <b>Time: 50 Minutes</b></li>
-      <li>Section-B: 20 Short Answer (any 10) + 6 Long Answer (any 3)</li>
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 50 Minutes</b></li>
+      <li>Section-B: 30 Short Answer (any 15) + 8 Long Answer (any 4)</li>
       <li>No negative marking for wrong answers.</li>
     </ul>
   </div>
@@ -103,7 +103,7 @@
       <div class="flex justify-center flex-wrap gap-6 items-center">
         <div>
           <div class="text-4xl font-black text-primary" id="inline-score">0</div>
-          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Score / 70</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Score / 100</div>
         </div>
         <div class="w-px h-12 bg-gray-300 dark:bg-gray-600 hidden md:block"></div>
         <div>
@@ -129,7 +129,7 @@
   <h2 class="text-2xl font-bold text-center mb-4 text-gray-800 dark:text-gray-100">Test Result</h2>
   <div class="text-center bg-white/70 dark:bg-gray-800/70 p-6 rounded-xl shadow-sm mb-6 border border-white dark:border-gray-700">
     <h3 id="final-score" class="text-4xl font-bold text-primary mb-1">0</h3>
-    <p class="text-gray-600 dark:text-gray-400 mb-4">Total Objective Score (Out of 35)</p>
+    <p class="text-gray-600 dark:text-gray-400 mb-4">Total Objective Score (Out of 50)</p>
     <div class="flex justify-center flex-wrap gap-4 font-bold text-sm md:text-base">
       <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="stat-correct">✅ Correct: 0</span>
       <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="stat-wrong">❌ Wrong: 0</span>
@@ -222,112 +222,154 @@ async function sendTelegramNotification(message) {
     } catch(e) { console.error("Telegram error", e); }
 }
 
-// ============ 70 OBJECTIVE QUESTIONS (Physics 2027) ============
+// ============ 100 OBJECTIVE QUESTIONS (Physics 2027) ============
 const questions = [
-    {id:1, q:"Two capacitors of capacitances C1 and C2 are connected in series across a battery of potential difference V. The potential difference across C1 will be:", o:["C1/(C1+C2) V","C2/(C1+C2) V","(C1+C2)/C1 V","C1C2/(C1+C2) V"], a:"B"},
-    {id:2, q:"Three charges +2q, +q and -q are placed at the vertices of an equilateral triangle of side a. The electrostatic potential energy of the system is:", o:["+(1/4πε0)(2q²/a)","−(1/4πε0)(q²/a)","−(1/4πε0)(3q²/a)","zero"], a:"B"},
-    {id:3, q:"A current of 0.8A flows through a wire. What will be the number of electrons passing per second? (e = 1.6 × 10⁻¹⁹ C)", o:["8 × 10¹⁸","1.6 × 10¹⁹","2.5 × 10¹⁸","5 × 10¹⁸"], a:"D"},
-    {id:4, q:"An infinite non-conducting plane sheet carries uniform surface charge density +σ. If the distance of an observation point from the sheet is doubled, the electric field at that point:", o:["becomes half","becomes one-fourth","becomes double","remains unchanged"], a:"D"},
-    {id:5, q:"The geometrical length of a bar magnet is 12 cm. Its magnetic length is approximately:", o:["12 cm","6 cm","10 cm","14 cm"], a:"C"},
-    {id:6, q:"The energy stored in an inductor of inductance L carrying current I is:", o:["LI²","(1/2)LI²","(1/2)L²I","I²/(2L)"], a:"B"},
-    {id:7, q:"Two charges exert a force F1 on each other in air. When a dielectric medium (K > 1) is placed between them, the force becomes F2. Which relation is correct?", o:["F2 > F1","F1 > F2","F1 = F2","F2 = 0"], a:"B"},
-    {id:8, q:"If the electric field amplitude of an electromagnetic wave is 300 V/m, then the magnetic field amplitude is:", o:["10⁻¹⁰ T","10⁻⁸ T","10⁻⁶ T","10⁻⁴ T"], a:"C"},
-    {id:9, q:"Displacement current is associated with:", o:["only actual motion of free electrons through a conductor","a time-varying electric field","a constant magnetic field only","none of these"], a:"B"},
-    {id:10, q:"The peak value of an alternating voltage is 311V. Its root mean square (rms) value is approximately:", o:["110 V","440 V","311 V","220 V"], a:"D"},
-    {id:11, q:"Two identical conducting spheres carry charges +6 μC and -2 μC are kept at a distance r. They are touched, separated again, and placed at the same distance r. What will be the ratio of final and initial electrostatic forces?", o:["1/2","1/4","3","1/3"], a:"D"},
-    {id:12, q:"The specific resistance of a conductor increases with:", o:["decrease of cross-sectional area","increase of cross-sectional area","increase of temperature","decrease of length"], a:"C"},
-    {id:13, q:"An electron accelerated from rest through a potential difference V attains speed u. If the potential difference is increased to 4V, its speed becomes:", o:["u/2","u","2u","4u"], a:"C"},
-    {id:14, q:"When is the series combination of cells more suitable?", o:["external resistance >> internal resistance","external resistance << internal resistance","external resistance = internal resistance","none of these"], a:"A"},
-    {id:15, q:"Four identical resistors, each of resistance R, are connected first in series and then in parallel. The ratio of the equivalent resistances is:", o:["1 : 4","4 : 1","1 : 16","16 : 1"], a:"D"},
-    {id:16, q:"Domain is made up of which material?", o:["ferromagnetic","paramagnetic","diamagnetic","all of these"], a:"A"},
-    {id:17, q:"A galvanometer is converted into an ammeter by connecting a low resistance in parallel. Its current measuring range:", o:["increases","decreases","remains unchanged","becomes zero"], a:"A"},
-    {id:18, q:"The dimensional formula of magnetic field B is:", o:["[MLT⁻²A⁻¹]","[ML⁰T⁻²A⁻¹]","[MLT⁻¹A⁻¹]","[M¹T²A]"], a:"A"},
-    {id:19, q:"If the current I in a circular coil is doubled and its radius r is halved, the magnetic field at the centre becomes:", o:["double","four-times","half","unchanged"], a:"B"},
-    {id:20, q:"Which of the following is an electromagnetic wave?", o:["alpha rays","beta rays","gamma rays","all of these"], a:"C"},
-    {id:21, q:"Two coherent light waves, each of amplitude A, are superimposed. If the resultant amplitude is √2 A, the phase difference between them is:", o:["0","π/4","π","π/2"], a:"D"},
-    {id:22, q:"Snell's law is related to which optical phenomenon?", o:["diffraction","interference","reflection","refraction"], a:"D"},
-    {id:23, q:"The critical angle for a medium with respect to vacuum is 45°. The refractive index of the medium is:", o:["√2","1/√2","2","2/√2"], a:"A"},
-    {id:24, q:"If the frequency of a light wave is made four times and its amplitude is made three times, then its intensity becomes:", o:["4 times","3 times","12 times","9 times"], a:"D"},
-    {id:25, q:"Which of the following cannot be polarized?", o:["radio waves","infrared rays","sound waves","ultraviolet rays"], a:"C"},
-    {id:26, q:"Light travels a geometrical distance d in a medium of refractive index 'μ'. Its optical path length is:", o:["d/μ","μ/d","d","μd"], a:"D"},
-    {id:27, q:"According to Bohr's model, the angular momentum of an electron in the nth orbit is:", o:["L = n(h/2π)","L = n²(h/2π)","L = nh","L = h/(2πn)"], a:"A"},
-    {id:28, q:"If the decay constant of a radioactive substance is λ = 0.231 per day, then the half-life is approximately:", o:["1 day","2 day","3 day","4 day"], a:"C"},
-    {id:29, q:"Nuclear force is:", o:["short-ranged","non-gravitational and very strong","non-electric and charge independent","all of these"], a:"D"},
-    {id:30, q:"Four materials P, Q, R and S have forbidden energy gaps of 0eV, 0.7eV, 1.1eV and 6eV respectively. In which material will electrical conduction be most difficult at room temperature?", o:["P","Q","R","S"], a:"D"},
-    {id:31, q:"The process of recovering the original message signal from a modulated signal is called:", o:["modulation","demodulation","amplification","attenuation"], a:"B"},
-    {id:32, q:"Taking the radius of Earth as 6400 km, the maximum line-of-sight distance for a 125m high antenna is approximately:", o:["20 km","30 km","40 km","80 km"], a:"C"},
-    {id:33, q:"A thin spherical shell of radius R carries charge Q uniformly. What will be the electric field (E) and electric potential (V) at a point r = R/2 from its centre? (k = 1/4πε₀)", o:["E = 0, V = 0","E = kQ/R², V = kQ/R","E = 0, V = kQ/R","E = kQ/R², V = 0"], a:"C"},
-    {id:34, q:"A dielectric of dielectric constant K = 2 is inserted in half of the area between the plates of a parallel plate capacitor of capacitance C₀, while the remaining half contains air. What will be its new capacitance?", o:["C₀","2C₀","C₀/2","(3/2)C₀"], a:"D"},
-    {id:35, q:"A charged particle moves from point A to point B along the same equipotential surface. Which of the following statement must be true?", o:["electric potential energy must be zero","work done by electrostatic force is zero","electric field is tangential to the surface","all of these"], a:"B"},
-    {id:36, q:"An electric dipole of dipole moment p, initially kept parallel to a uniform electric field E, is rotated through an angle θ. The work done is:", o:["pE cosθ","pE sinθ","pE(1 − cosθ)","pE(1 + cosθ)"], a:"C"},
-    {id:37, q:"The de Broglie wavelength of an electron accelerated through a potential difference of 25V is approximately:", o:["0.0245 nm","0.245 nm","2.45 nm","24.5 nm"], a:"B"},
-    {id:38, q:"The energy of an electron in the second Bohr orbit of hydrogen atom is:", o:["−13.6 eV","−6.8 eV","−3.4 eV","−1.51 eV"], a:"C"},
-    {id:39, q:"For two devices X and Y, the V-I characteristic of X is a straight line passing through the origin, whereas that of Y is a curved line. Under unchanged physical conditions, which statement is correct?", o:["Both X and Y obey Ohm's law","X obeys Ohm's law, whereas Y does not","Y obeys Ohm's law, whereas X does not","neither X nor Y obeys Ohm's law"], a:"B"},
-    {id:40, q:"The law which gives the direction of induced current in electromagnetic induction and is based on conservation of energy is:", o:["Ampere's law","Faraday's law","Lenz's law","Coulomb's law"], a:"C"},
-    {id:41, q:"What is the SI unit of magnetic susceptibility?", o:["tesla","henry","weber","no unit"], a:"D"},
-    {id:42, q:"At the magnetic equator of the Earth, the angle of dip is:", o:["0°","30°","45°","90°"], a:"A"},
-    {id:43, q:"If ρ is the resistivity and σ is the conductivity of a material, then:", o:["ρσ = 1","ρσ = 0","ρ/σ = 1","σ = √ρ"], a:"A"},
-    {id:44, q:"A wire of resistance R is cut into 5 equal parts. All parts are connected in parallel. The equivalent resistance is:", o:["5R","R/5","R/25","R/10"], a:"C"},
-    {id:45, q:"A current of 3A flows through a circuit for 2 minutes. If the cell does 2160J of work, its emf is:", o:["3 V","6 V","9 V","12 V"], a:"B"},
-    {id:46, q:"If the wavelength of a photon is λ, its energy is:", o:["hλ","h/λ","hc/λ","hλ/c"], a:"C"},
-    {id:47, q:"For a given photosensitive surface, a graph is plotted between the stopping potential (V₀) and the frequency (ν) of the incident radiation. The slope of the resulting straight line is:", o:["h","e/h","h/e","he"], a:"C"},
-    {id:48, q:"Two nuclei having the same mass number A but different atomic numbers Z are called:", o:["isobars","isotopes","isotones","isomers"], a:"A"},
-    {id:49, q:"For a He²⁴ nucleus, mp = 1.0073u, mn = 1.0087u and nuclear mass = 4.0015u. If 1u = 931.5 MeV/c², its binding energy is approximately:", o:["7.1 MeV","14.2 MeV","28.4 MeV","56.8 MeV"], a:"C"},
-    {id:50, q:"In Rayleigh scattering, if the wavelength of light is doubled, then the intensity of scattered light becomes:", o:["twice the original value","half the original value","one-fourth of the original value","one-sixteenth of the original value"], a:"D"},
-    {id:51, q:"A person uses spectacles of power +2.5D. Which defect of vision is corrected by this lens?", o:["hypermetropia","myopia","colour blindness","night blindness"], a:"A"},
-    {id:52, q:"A coin placed at the bottom of a vessel filled with water appears raised because of:", o:["refraction of light","reflection of light","diffraction of light","interference of light"], a:"A"},
-    {id:53, q:"In Young's double-slit experiment, if the wavelength of source is doubled while other quantities remain unchanged, the fringe width will be:", o:["half","double","four times","unchanged"], a:"B"},
-    {id:54, q:"If ip is the polarising angle of a medium, its refractive index μ relative to air is:", o:["μ = cos ip","μ = sin ip","μ = tan ip","μ = cosec ip"], a:"C"},
-    {id:55, q:"Two convex lenses of focal lengths 20cm and 30cm are kept in contact. The focal length of the combination is:", o:["12 cm","15 cm","50 cm","25 cm"], a:"A"},
-    {id:56, q:"If R is resistance and C is capacitance, then the unit of RC is:", o:["ampere","second","watt","unitless"], a:"B"},
-    {id:57, q:"When the frequency of an AC source is increased, the capacitive reactance Xc:", o:["increases","decreases","remains constant","first increases and then decreases"], a:"B"},
-    {id:58, q:"A rod of length 0.8m moves with speed 5m/s perpendicular to a magnetic field of 0.25T. The induced electromotive force (emf) is:", o:["0.5 V","4 V","2 V","1 V"], a:"D"},
-    {id:59, q:"Electromagnetic waves are produced by:", o:["an accelerated charge","charges moving at constant speed","static charges","constant electric and magnetic fields"], a:"A"},
-    {id:60, q:"An electromagnetic wave enters into glass from air. Which of the following quantities does not change?", o:["speed","intensity","wavelength","frequency"], a:"D"},
-    {id:61, q:"At the midpoint of an electric dipole consisting of charges +q and -q, which statement is correct?", o:["both potential and electric field are zero","electric field is zero but potential is non-zero","potential is zero but electric field is non-zero","both potential and electric field are infinite"], a:"C"},
-    {id:62, q:"Magnetic susceptibility is negative:", o:["only for diamagnetic materials","only for paramagnetic materials","only for ferromagnetic materials","for paramagnetic and ferromagnetic substances"], a:"A"},
-    {id:63, q:"For a series LCR circuit, the average power consumed is:", o:["P = Vrms Irms cosφ","P = Vrms Irms sinφ","P = Vrms Irms tanφ","P = (Vrms²/Irms) cosφ"], a:"A"},
-    {id:64, q:"The dimensional formula of magnetic flux (φB) is:", o:["[ML²T⁻²A]","[MLT⁻²A⁻¹]","[M²L²T⁻¹A⁻¹]","[ML²T⁻²A⁻¹]"], a:"D"},
-    {id:65, q:"The main role of a diode in a rectifier circuit is to:", o:["control the direction of current","amplify current","increase frequency","increase power"], a:"A"},
-    {id:66, q:"A transistor has β = 80. If the base current is 50 μA, what will be the collector current?", o:["2 mA","4 mA","6 mA","8 mA"], a:"B"},
-    {id:67, q:"Two inputs A and B are applied to an AND gate. The output of the AND gate is then passed through a NOT gate. The final output is equivalent to:", o:["OR gate","NAND gate","NOR gate","NOT gate"], a:"B"},
-    {id:68, q:"The result of the binary addition (1011)₂ + (1101)₂ is:", o:["(11100)₂","(10010)₂","(10110)₂","(11000)₂"], a:"A"},
-    {id:69, q:"A message signal of frequency ωm is superimposed on a carrier wave of frequency ωc to obtain an amplitude-modulated (AM) wave. The frequency of the AM wave will be:", o:["ωm","ωc","(ωc + ωm)/2","(ωc − ωm)/2"], a:"B"},
-    {id:70, q:"For the Boolean function Y = AB̄ + ĀB, under which condition is the output Y = 1?", o:["when A = 0, B = 0","when A = 1, B = 1","when A and B have different values","both (A) and (B)"], a:"C"}
+    {id:1, q:"Receipts & Payments A/c is a -", o:["Personal A/c","Real A/c","Nominal A/c","None of these"], a:"B"},
+    {id:2, q:"Income and Expenditure Account generally indicates -", o:["Surplus / Deficit","Cash Balance","Capital Fund","Net Profit / Loss"], a:"A"},
+    {id:3, q:"Outstanding subscription is a/an -", o:["Income","Asset","Liability","None of these"], a:"B"},
+    {id:4, q:"Subscription received by a club for cricket match is treated as -", o:["Revenue Receipt","Asset","Earned Income","Capital Receipt"], a:"A"},
+    {id:5, q:"Which of the following is not an income?", o:["Subscription","Donation","Sale of ticket","Endowment Fund"], a:"D"},
+    {id:6, q:"Current Account is a -", o:["Personal account","Real account","Nominal account","None of these"], a:"A"},
+    {id:7, q:"Partnership agreement can be -", o:["Oral","Written","Oral or written","None of these"], a:"C"},
+    {id:8, q:"Interest on partner's capital is calculated on -", o:["Capital in the beginning","Capital at the end","Average capital","None of these"], a:"A"},
+    {id:9, q:"In the absence of any agreement, the profits and losses of the firm are shared -", o:["Equally","In capital ratio","In different proportions","None of these"], a:"A"},
+    {id:10, q:"The interest on Partners' Capital A/c is to be credited to -", o:["Profit and Loss A/c","Interest A/c","Partners' Capital A/c","None of these"], a:"C"},
+    {id:11, q:"In a partnership firm, the maximum number of members is -", o:["50","10","15","20"], a:"A"},
+    {id:12, q:"Goodwill is a/an -", o:["Tangible asset","Intangible asset","Current asset","None of these"], a:"B"},
+    {id:13, q:"An asset which is not fictitious but intangible in nature, having realisable value is -", o:["Machinery","Building","Furniture","Goodwill"], a:"D"},
+    {id:14, q:"Super profit means -", o:["Less than normal profit","More than normal profit","Average profit","None of these"], a:"B"},
+    {id:15, q:"The monetary value of reputation of the business is called -", o:["Surplus","Goodwill","Super profit","Abnormal profit"], a:"B"},
+    {id:16, q:"Super profit equals -", o:["Average profit - Normal profit","Total profit / No. of years","Weighted profit / No. of weights","None of these"], a:"A"},
+    {id:17, q:"Gaining ratio is -", o:["New ratio - Old ratio","Old ratio - Sacrificing ratio","New ratio - Sacrificing ratio","Old ratio - New ratio"], a:"A"},
+    {id:18, q:"The result of change in partnership deed is -", o:["Reconstitution of firm","Dissolution of firm","Amalgamation of firm","None of these"], a:"A"},
+    {id:19, q:"Sacrificing ratio is ascertained at the time of -", o:["Death of a partner","Retirement of a partner","Admission of a partner","None of these"], a:"C"},
+    {id:20, q:"Revaluation Account or Profit and loss Adjustment Account is a -", o:["Personal Account","Real Account","Nominal Account","None of these"], a:"C"},
+    {id:21, q:"Recording of an unrecorded asset on the reconstitution of a partnership will be -", o:["A gain to the existing partners","A loss to the existing partners","Neither gain nor loss to the existing partners","None of these"], a:"A"},
+    {id:22, q:"On the admission of a new partner, the decrease in the value of assets is debited to -", o:["Profit and Loss Adjustment Account","Assets Account","Old Partners' Capital Account","None of these"], a:"A"},
+    {id:23, q:"General Reserve at the time of admission of a new partner is transferred to -", o:["Revaluation Account","Old Partners' Capital Account","Profit and Loss Adjustment Account","Realisation Account"], a:"B"},
+    {id:24, q:"What will be the effect on partnership firm upon the admission of a new partner?", o:["Old firm is dissolved","Old firm and old partnership is dissolved","Old partnership is reconstituted","None of these"], a:"C"},
+    {id:25, q:"Goodwill brought in cash by new partner is called -", o:["Assets","Profit","Premium","None of these"], a:"C"},
+    {id:26, q:"Profit or loss on revaluation is borne by -", o:["Old partners","New partners","All partners","None of these"], a:"A"},
+    {id:27, q:"On the retirement of a partner, the capital of the retiring partner will be credited with -", o:["His/her share of goodwill","Goodwill of firm","Share of goodwill of remaining partners","None of these"], a:"A"},
+    {id:28, q:"On the retirement of a partner, the amount of General Reserve is transferred to all partners capital account in -", o:["New profit-sharing ratio","Capital ratio","Old profit-sharing ratio","None of these"], a:"C"},
+    {id:29, q:"A, B and C are partners sharing profits in the ratio of 3:4:3. B retires and A and C share their profits in equal ratio. New ratio of A and C will be -", o:["1:2","2:1","3:1","1:1"], a:"D"},
+    {id:30, q:"A, B and C are partners with profit sharing ratio of 5:3:2. A retires. The gaining ratio is -", o:["3:2","5:3","5:2","None of these"], a:"A"},
+    {id:31, q:"The old profit-sharing ratio among Rajender, Satish and Tejpal were 2:2:1. The new profit-sharing ratio after Satish's retirement is 3:2. The gaining ratio is -", o:["3:2","2:1","1:1","2:3"], a:"C"},
+    {id:32, q:"At what rate of interest will the executors be paid on the amount due from the date of death of the partner?", o:["4% p.a.","5% p.a.","6% p.a.","7% p.a."], a:"C"},
+    {id:33, q:"On the death of a partner, final payments are made through -", o:["Capital Account","Executor's Account","Current Account","Loan Account"], a:"B"},
+    {id:34, q:"In the event of death of a partner, the accumulated profits and losses are shared by the partners in their -", o:["Old profit-sharing ratio","New profit-sharing ratio","Capital ratio","None of these"], a:"A"},
+    {id:35, q:"On dissolution of a firm, Partner's Loan Account is transferred to -", o:["Realisation Account","Partner's Capital Account","Partner's Current Account","None of these"], a:"B"},
+    {id:36, q:"On dissolution of a firm, Bank overdraft is transferred to -", o:["Cash Account","Bank Account","Realisation Account","Partner's Capital Account"], a:"C"},
+    {id:37, q:"Unrecorded assets when taken over by a partner are shown in -", o:["Debit side of Realisation Account","Debit side of Bank Account","Credit side of Realisation Account","Credit side of Bank Account"], a:"C"},
+    {id:38, q:"The accumulated profits and reserves are transferred to -", o:["Realisation Account","Partners' Capital Account","Bank Account","None of these"], a:"B"},
+    {id:39, q:"Profit/loss on Realisation Account is distributed among partners -", o:["In profit sharing ratio","In capital ratio","Equally","None of these"], a:"A"},
+    {id:40, q:"Which of the following is not transferred to Realisation Account?", o:["Creditors","Debtors","Realisation expenses","Cash balance"], a:"D"},
+    {id:41, q:"On the dissolution of a partnership firm, which account is debited when a partner pays the realisation expenses?", o:["Cash Account","Partners' Capital Account","Realisation Account","Profit and Loss Account"], a:"C"},
+    {id:42, q:"Sundry creditors of ₹10,000 were paid at a discount of 5%. By what amount will the Realisation Account be debited?", o:["₹10,000","₹9,500","₹500","₹10,500"], a:"B"},
+    {id:43, q:"On the dissolution of a partnership firm, which account should be prepared at last?", o:["Realisation Account","Partners' Capital Account","Cash Account","Partners' Loan Account"], a:"B"},
+    {id:44, q:"Which of the following is an example of company?", o:["Steel Authority of India Limited","Bata","Reliance","Patna University"], a:"A"},
+    {id:45, q:"A company is incorporated -", o:["By a special Act of Parliament","By Companies Act","By Agreement of Investors","By Members"], a:"B"},
+    {id:46, q:"Who are the real owners of the company?", o:["Equity shareholders","Preference shareholders","Debenture holders","Both (A) and (B)"], a:"A"},
+    {id:47, q:"Which of the following is/are the feature(s) of a company?", o:["Separate legal entity","Limited liability","Perpetual existence","All of these"], a:"D"},
+    {id:48, q:"What is the maximum number of members permitted in a private company?", o:["20","70","50","200"], a:"D"},
+    {id:49, q:"Which of the following is not a feature of a company?", o:["Artificial person","Separate legal entity","Unlimited liability","Created by Law"], a:"C"},
+    {id:50, q:"Total amount of liabilities includes -", o:["Authorised capital","Issued capital","Paid-up capital","Subscribed capital"], a:"D"},
+    {id:51, q:"Dividends are usually paid on -", o:["Authorised capital","Issued capital","Called-up capital","Paid-up capital"], a:"D"},
+    {id:52, q:"Dividends for the shareholders are -", o:["Payable tax amount","Tax-free amount","Interest","None of these"], a:"B"},
+    {id:53, q:"Shares can be issued at -", o:["Par only","Premium only","Discount only","Par / Premium"], a:"D"},
+    {id:54, q:"Shareholders get -", o:["Interest","Dividend","Commission","Profit"], a:"B"},
+    {id:55, q:"Under which section of the Companies Act, 2013, is a company prohibited from issuing shares at a discount?", o:["78","53","52","54"], a:"B"},
+    {id:56, q:"Under which section of the Indian Companies Act, 2013 are shares issued at a premium?", o:["77","78","52","53"], a:"D"},
+    {id:57, q:"Premium on issue of shares is -", o:["Capital gain","Capital loss","Revenue gain","Revenue loss"], a:"A"},
+    {id:58, q:"Right shares are issued to -", o:["Promoters for their services","Debentureholders","Existing shareholders","All of these"], a:"C"},
+    {id:59, q:"Share Application Account is -", o:["Personal Account","Real Account","Nominal Account","None of these"], a:"A"},
+    {id:60, q:"When shares are forfeited, the Share Capital Account is debited with -", o:["Nominal value of shares","Market value of shares","Called-up value of shares","Paid-up value of shares"], a:"C"},
+    {id:61, q:"Discount allowed on re-issue of forfeited shares is debited to -", o:["Share Capital Account","Share Forfeiture Account","Profit & Loss Account","General Reserve Account"], a:"B"},
+    {id:62, q:"Share Forfeiture Account is shown in the Balance Sheet with -", o:["Non-Current Liabilities","General Reserve","Paid-up Capital","None of these"], a:"C"},
+    {id:63, q:"Balance of Share Forfeiture Account is shown in the Balance Sheet under the item -", o:["Current Liabilities and Provisions","Reserves and Surplus","Share Capital Account","Unsecured Loans"], a:"B"},
+    {id:64, q:"Discount on issue of debentures is -", o:["Fixed Asset","Current Asset","Real Asset","Capital Loss"], a:"D"},
+    {id:65, q:"Debenture is a -", o:["Loan Certificate","Cash Certificate","Credit Certificate","None of these"], a:"A"},
+    {id:66, q:"Debenture holders receive -", o:["Dividend","Interest","Profit","None of these"], a:"B"},
+    {id:67, q:"Rate of interest on debentures is -", o:["12% p.a.","20% p.a.","Fixed rate","15% p.a."], a:"C"},
+    {id:68, q:"Which of the following is not an example of cash outflow?", o:["Repayment of Loans","Decrease in Creditors","Issue of Debentures","None of these"], a:"C"},
+    {id:69, q:"Generally debentures are -", o:["Secured","Unsecured","Partly secured","None of these"], a:"A"},
+    {id:70, q:"Debenture holders are the -", o:["Customers of the company","Owners of the company","Creditors of the company","None of these"], a:"C"},
+    {id:71, q:"Debentures can be redeemed out of -", o:["Profit","Capital","Provision","All of these"], a:"D"},
+    {id:72, q:"Premium on redemption of debenture is a -", o:["Personal Account","Real Account","Nominal Account","Suspense Account"], a:"C"},
+    {id:73, q:"Profit on sale of 'Sinking Fund Investment' is transferred to -", o:["Statement of Profit & Loss","General Reserve","Sinking Fund Account","Capital Reserve"], a:"C"},
+    {id:74, q:"Profit on cancellation of own debentures is transferred to -", o:["Statement of Profit & Loss","Surplus in Statement of Profit & Loss","General Reserve Account","Capital Reserve Account"], a:"D"},
+    {id:75, q:"Profit on redemption of debenture is transferred to which account?", o:["Capital Reserve Account","General Reserve Account","Statement of Profit & Loss","Sinking Fund Account"], a:"A"},
+    {id:76, q:"Which of the following is included in fixed Assets?", o:["Stock","Debtors","Car","Cash"], a:"C"},
+    {id:77, q:"Which of the following is not a part of financial statement of a company?", o:["Statement of Profit & Loss","Balance Sheet","Ledger Account","None of these"], a:"C"},
+    {id:78, q:"Preliminary expenses are shown in the Balance Sheet under which of the following head?", o:["Fixed Assets","Reserves and surplus","Loans and Advances","Other Expenditure"], a:"D"},
+    {id:79, q:"Current Assets on the Asset side of Balance Sheet of a company includes -", o:["Sundry Debtors","Cash in hand","Stock","All of these"], a:"D"},
+    {id:80, q:"Which of the following is not the limitation of financial statements?", o:["Lack of accuracy","Based on historical facts","Basis of valuation","Information of profit and loss"], a:"D"},
+    {id:81, q:"Financial statements are -", o:["Anticipated facts","Recorded facts","Estimated facts","None of these"], a:"B"},
+    {id:82, q:"What is a Statement of Profit and Loss also called?", o:["Balance Sheet","Income Statement","Operating Profit","Investment"], a:"B"},
+    {id:83, q:"Balance Sheet provides information about financial position of the enterprise -", o:["At a point of time","Over a period of time","For a period of time","None of these"], a:"A"},
+    {id:84, q:"An annual report is issued by a company to its -", o:["Directors","Auditors","Shareholders","Management"], a:"C"},
+    {id:85, q:"The financial statements of a business enterprise include -", o:["Balance Sheet","Profit and Loss Account","Cash Flow Statement","All of these"], a:"D"},
+    {id:86, q:"What is vertical analysis also known as?", o:["Static Analysis","Dynamic Analysis","Structural Analysis","None of these"], a:"C"},
+    {id:87, q:"Interpretation of financial statement includes -", o:["Criticism and Analysis","Comparison and trend study","Drawing conclusion","All of these"], a:"D"},
+    {id:88, q:"What are comparative statements also known as?", o:["Internal Analysis","Horizontal Analysis","Vertical Analysis","External Analysis"], a:"B"},
+    {id:89, q:"The most commonly used tools for financial analysis are -", o:["Horizontal analysis","Vertical analysis","Ratio analysis","All of these"], a:"D"},
+    {id:90, q:"Which of the following is not a tool of financial statement analysis?", o:["Comparative statements","Financial statements","Common-size statements","Accounting Ratio"], a:"B"},
+    {id:91, q:"What are common-size statements also known as?", o:["Dynamic analysis","Horizontal analysis","Vertical analysis","None of these"], a:"C"},
+    {id:92, q:"Debt-equity ratio measures the relationship between long-term debt and equity. Normally it is considered to be safe if debt-equity ratio is -", o:["1:1","1:2","2:1","3:1"], a:"B"},
+    {id:93, q:"Financial position ratio is generally shown in -", o:["Simple ratio","Percentage","Times","None of these"], a:"A"},
+    {id:94, q:"The ideal current ratio is -", o:["2:1","1:2","3:2","3:4"], a:"A"},
+    {id:95, q:"Operating ratio is -", o:["Profitability ratio","Activity ratio","Solvency ratio","None of these"], a:"A"},
+    {id:96, q:"The ideal liquid ratio is -", o:["2:1","1:1","0.5:1","1:5"], a:"B"},
+    {id:97, q:"Which of the following items is not taken into consideration while computing current ratio?", o:["Creditors","Debtors","Furniture","Bank Overdraft"], a:"C"},
+    {id:98, q:"Cash Flow Statement is related to -", o:["AS - 3","AS - 6","AS - 9","AS - 12"], a:"A"},
+    {id:99, q:"Cash Flow Statement is based upon -", o:["Accrual Basis of Accounting","Cash Basis of Accounting","Both (A) and (B)","None of these"], a:"B"},
+    {id:100, q:"Sale of marketable securities will be shown under -", o:["Operating activities","Financing activities","Investing activities","Cash and cash equivalents"], a:"C"}
 ];
 
-// ============ 20 SHORT ANSWER QUESTIONS ============
+// ============ 30 SHORT ANSWER QUESTIONS ============
 const shortQuestions = [
-    {q:"Q1. A point charge q is placed at a corner of a cube of side b. Obtain the electric flux of the electric field vector through the shaded face.", a:"The flux through the shaded face is q/(24ε₀). Since the charge is at a corner, it is shared by 8 cubes, and the shaded face is one of 3 faces meeting at that corner, so flux = q/(8×3ε₀) = q/(24ε₀)."},
-    {q:"Q2. Two positive point charges 4.0 × 10⁻⁸ C and 1.0 × 10⁻⁸ C are placed 30cm apart. Find the point on the line joining the charges where the resultant electric field is zero.", a:"Let the point be at distance x from 4.0×10⁻⁸ C. Then k(4×10⁻⁸)/x² = k(1×10⁻⁸)/(0.3−x)². Solving gives x = 0.2 m = 20 cm from the larger charge."},
-    {q:"Q3. Explain frequency modulation.", a:"Frequency modulation (FM) is a technique where the frequency of the carrier wave is varied in accordance with the instantaneous amplitude of the modulating signal, while the amplitude of the carrier remains constant."},
-    {q:"Q4. The maximum and minimum amplitude for an amplitude modulated wave are 18V and 6V respectively. Calculate the modulation index.", a:"Modulation index μ = (Amax − Amin)/(Amax + Amin) = (18 − 6)/(18 + 6) = 12/24 = 0.5."},
-    {q:"Q5. What do the current gains α and β of a transistor represent? Write the relation between them.", a:"α = IC/IE (common base current gain), β = IC/IB (common emitter current gain). Relation: β = α/(1−α) and α = β/(1+β)."},
-    {q:"Q6. Why NAND gate is called a universal gate?", a:"NAND gate is called universal because any logic gate (AND, OR, NOT, NOR, XOR, etc.) can be implemented using only NAND gates."},
-    {q:"Q7. Convert the decimal number 47 into binary form.", a:"47 in binary: 47 ÷ 2 = 23 remainder 1, 23 ÷ 2 = 11 remainder 1, 11 ÷ 2 = 5 remainder 1, 5 ÷ 2 = 2 remainder 1, 2 ÷ 2 = 1 remainder 0, 1 ÷ 2 = 0 remainder 1. So 47 = (101111)₂."},
-    {q:"Q8. The mass defect of a nucleus is 0.204 u. Calculate its binding energy. (Take 1 u = 931.5 MeV/c²)", a:"Binding energy = mass defect × 931.5 MeV = 0.204 × 931.5 = 190.026 MeV."},
-    {q:"Q9. The energy difference between the first two energy levels of a hydrogen atom is 10.2 eV. In a hydrogen-like ion, the corresponding energy difference is 40.8 eV. Find the atomic number of the ion.", a:"Energy difference ∝ Z². So Z² = 40.8/10.2 = 4, hence Z = 2. The ion is He⁺."},
-    {q:"Q10. Find the potential difference between the points P and Q shown in the circuit figure.", a:"(Answer depends on the circuit diagram provided in the paper.) Use Kirchhoff's laws or series-parallel reduction to find V_PQ."},
-    {q:"Q11. What is drift velocity? Write its expression.", a:"Drift velocity is the average velocity acquired by free electrons in a conductor in the direction opposite to the applied electric field. Expression: vd = I/(nAe), where I = current, n = number density, A = area, e = charge."},
-    {q:"Q12. Under what condition will the magnifying power of a microscope be maximum?", a:"The magnifying power of a microscope is maximum when the final image is formed at the least distance of distinct vision (D = 25 cm) and the focal lengths of objective and eyepiece are small."},
-    {q:"Q13. Write any two differences between plane polarized light and unpolarized light.", a:"(1) In plane polarized light, vibrations occur in only one plane, while in unpolarized light, vibrations occur in all planes perpendicular to propagation. (2) Polarized light can be produced by polarizers, while unpolarized light is produced by ordinary sources."},
-    {q:"Q14. Define coefficient of mutual induction and write its dimensional formula.", a:"The coefficient of mutual induction (M) is the emf induced in one coil per unit rate of change of current in the other coil. Dimensional formula: [M] = [ML²T⁻²A⁻²]."},
-    {q:"Q15. What is impedance in an AC circuit? Write its expression for a series LCR circuit.", a:"Impedance (Z) is the effective resistance offered by an AC circuit to the flow of alternating current. For series LCR: Z = √(R² + (XL − XC)²), where XL = ωL, XC = 1/(ωC)."},
-    {q:"Q16. Distinguish between a step-up transformer and a step-down transformer.", a:"A step-up transformer increases voltage (Ns > Np) and decreases current, while a step-down transformer decreases voltage (Ns < Np) and increases current."},
-    {q:"Q17. A convex lens of focal length 20cm forms a real image twice the size of the object. Find the distances of the object and the image from the lens.", a:"Magnification m = v/u = −2 (real image). Using 1/f = 1/v − 1/u: 1/20 = 1/(−2u) − 1/u = (−1−2)/(2u) = −3/(2u). So 2u = −60, u = −30 cm (object distance 30 cm). v = −2u = 60 cm (image distance 60 cm)."},
-    {q:"Q18. What are coherent sources of light?", a:"Coherent sources are two sources that emit light waves of the same frequency and constant phase difference. They produce sustained interference patterns."},
-    {q:"Q19. The work function of a metal is 3.0 eV. If two photons, each having energy 2.0 eV, are incident simultaneously on the metal surface, will photoelectrons be emitted? Explain with reason.", a:"No, photoelectrons will not be emitted. Photoelectric emission requires a single photon with energy greater than the work function (3.0 eV). Two photons of 2.0 eV each cannot combine their energies for emission."},
-    {q:"Q20. The magnetic flux linked with a coil changes from Φ₁ to Φ₂ at a constant rate in a time Δt. If the resistance of the coil is R, find the magnitude of the induced current in the coil.", a:"Induced emf ε = −(Φ₂ − Φ₁)/Δt. Induced current I = |ε|/R = |Φ₂ − Φ₁|/(R Δt)."}
+    {q:"Q1. What is Capital Fund?", a:"Capital Fund is the excess of assets over liabilities of a non-profit organisation. It is shown on the liabilities side of the Balance Sheet."},
+    {q:"Q2. What is meant by Income and Expenditure Account?", a:"Income and Expenditure Account is a nominal account prepared by non-profit organisations to ascertain surplus or deficit for a particular period. It records only revenue items."},
+    {q:"Q3. What is meant by Partnership?", a:"Partnership is an association of two or more persons who agree to carry on a business jointly and share profits and losses in an agreed ratio."},
+    {q:"Q4. State any two differences between Fixed Capital and Fluctuating Capital.", a:"(1) Fixed Capital remains constant, Fluctuating Capital changes every year. (2) Fixed Capital is shown separately, Fluctuating Capital is shown in one account."},
+    {q:"Q5. Describe the capitalisation method of valuation of goodwill.", a:"Capitalisation method: Goodwill = Capitalised value of average profit - Actual capital employed. Capitalised value = Average profit × 100 / Normal rate of return."},
+    {q:"Q6. What is the difference between Sacrificing Ratio and Gaining Ratio?", a:"Sacrificing ratio = Old ratio - New ratio (at admission). Gaining ratio = New ratio - Old ratio (at retirement/death)."},
+    {q:"Q7. What is Revaluation Account?", a:"Revaluation Account is a nominal account prepared at the time of admission, retirement, or death of a partner to record changes in the value of assets and liabilities."},
+    {q:"Q8. How would you deal with existing goodwill on admission of a partner?", a:"Existing goodwill is written off among old partners in their old profit-sharing ratio by debiting their capital accounts and crediting Goodwill Account."},
+    {q:"Q9. State the effects of retirement of a partner.", a:"(1) Gaining ratio is calculated. (2) Goodwill is adjusted. (3) Revaluation of assets and liabilities. (4) Amount due to retiring partner is paid."},
+    {q:"Q10. Name two items which are credited to the Capital Account of the deceased partner.", a:"(1) His share of goodwill, (2) His share of accumulated profits and reserves, (3) Interest on capital up to date of death."},
+    {q:"Q11. Under what circumstances, a partnership firm is deemed to be dissolved?", a:"(1) Death of a partner, (2) Insolvency of a partner, (3) Retirement of a partner, (4) Mutual agreement, (5) Court order."},
+    {q:"Q12. Distinguish between Realisation Account and Revaluation Account.", a:"Realisation Account is prepared at dissolution to record sale of assets and payment of liabilities. Revaluation Account is prepared at admission/retirement to record changes in asset values."},
+    {q:"Q13. What is a private company?", a:"A private company is a company which restricts the right to transfer its shares, limits the number of members to 200, and prohibits public subscription of shares."},
+    {q:"Q14. What is a statutory company?", a:"A statutory company is a company created by a special Act of Parliament or State Legislature, such as RBI, LIC, etc."},
+    {q:"Q15. State any four features of equity shares.", a:"(1) Permanent capital, (2) Voting rights, (3) Residual claim on profits, (4) No fixed rate of dividend, (5) Transferable."},
+    {q:"Q16. What are sweat equity shares?", a:"Sweat equity shares are equity shares issued to directors or employees at a discount or for consideration other than cash for providing know-how or intellectual property."},
+    {q:"Q17. What is meant by minimum subscription?", a:"Minimum subscription is the minimum amount which must be subscribed by the public before a company can proceed with allotment of shares. If not received, money must be refunded."},
+    {q:"Q18. What is meant by Pro-rata allotment of shares?", a:"Pro-rata allotment means allotment of shares in proportion to the shares applied for when the issue is oversubscribed."},
+    {q:"Q19. What do you mean by forfeiture of shares?", a:"Forfeiture of shares means cancellation of shares due to non-payment of calls. The amount already paid is forfeited and shares become the property of the company."},
+    {q:"Q20. Name any two types of debentures.", a:"(1) Secured debentures, (2) Unsecured debentures, (3) Redeemable debentures, (4) Irredeemable debentures, (5) Convertible debentures."},
+    {q:"Q21. Distinguish between shares and debentures.", a:"Shares represent ownership capital, debentures represent borrowed capital. Shareholders get dividend, debenture holders get interest. Shares are not repaid, debentures are repaid."},
+    {q:"Q22. Name any two methods for redemption of debentures.", a:"(1) Payment in lump sum, (2) Payment in instalments, (3) Purchase in open market, (4) Conversion into shares, (5) Sinking fund method."},
+    {q:"Q23. State any two objectives of financial statements.", a:"(1) To provide information about financial position, (2) To provide information about profitability, (3) To help in decision making."},
+    {q:"Q24. What do you mean by financial statement analysis?", a:"Financial statement analysis is the process of reviewing and analyzing a company's financial statements to make better economic decisions."},
+    {q:"Q25. What are the tools for financial analysis?", a:"(1) Comparative statements, (2) Common-size statements, (3) Ratio analysis, (4) Cash flow analysis, (5) Trend analysis."},
+    {q:"Q26. What is common-size statement?", a:"Common-size statement is a statement in which items are expressed as a percentage of a common base, such as sales or total assets."},
+    {q:"Q27. If a company had fixed assets ₹4,00,000 and current assets ₹1,00,000, then find out the percentage of current assets to total assets.", a:"Total assets = 4,00,000 + 1,00,000 = 5,00,000. Percentage = (1,00,000/5,00,000) × 100 = 20%."},
+    {q:"Q28. Distinguish between current ratio and quick ratio.", a:"Current ratio = Current Assets / Current Liabilities. Quick ratio = Quick Assets / Current Liabilities. Quick ratio excludes stock and prepaid expenses."},
+    {q:"Q29. What is activity ratio?", a:"Activity ratio measures how efficiently a company uses its assets to generate sales. Examples: stock turnover ratio, debtors turnover ratio."},
+    {q:"Q30. What is meant by cash outflow?", a:"Cash outflow means the movement of cash out of the business, such as payment of expenses, purchase of assets, repayment of loans."}
 ];
 
-// ============ 6 LONG ANSWER QUESTIONS ============
+// ============ 8 LONG ANSWER QUESTIONS ============
 const longQuestions = [
-    {q:"Q21. Explain construction, working and uses of a transformer.", a:"A transformer consists of two coils (primary and secondary) wound on a laminated soft iron core. Working: When AC is applied to the primary, it produces a changing magnetic flux in the core, which induces an emf in the secondary. The voltage ratio Vs/Vp = Ns/Np. Uses: Step-up transformers for power transmission, step-down transformers for domestic use, in electronic devices."},
-    {q:"Q22. What is dispersive power? Find the necessary conditions for obtaining deviation without dispersion by two thin prisms.", a:"Dispersive power (ω) is the ratio of angular dispersion to mean deviation: ω = (μv − μr)/(μ − 1). For deviation without dispersion using two prisms: (μv − μr)A + (μ'v − μ'r)A' = 0 and the combination should produce net deviation. Conditions: The two prisms must have opposite dispersive powers and be arranged in opposite orientations."},
-    {q:"Q23. State Gauss's theorem. Using it, obtain the expression for the electric field due to a uniformly charged thin spherical shell at points outside and inside the shell. Draw the variation of electric field E with distance r from the centre.", a:"Gauss's theorem: The electric flux through any closed surface is equal to 1/ε₀ times the total charge enclosed. For a spherical shell of radius R and charge Q: Outside (r > R): E = Q/(4πε₀r²). Inside (r < R): E = 0. The E vs r graph shows E = 0 for r < R, rises to maximum at r = R, and falls as 1/r² for r > R."},
-    {q:"Q24. Establish the laws of reflection of light on the basis of wave theory.", a:"Using Huygens' principle: A plane wavefront AB incident on a reflecting surface. The secondary wavelets from B reach C in time t, while from A a spherical wavelet of radius vt is formed. The tangent to this wavelet from C gives the reflected wavefront. Geometry shows angle of incidence = angle of reflection, and the incident ray, reflected ray, and normal lie in the same plane."},
-    {q:"Q25. Explain with the help of a labelled diagram the working of a transistor as an oscillator.", a:"A transistor oscillator uses a transistor amplifier with positive feedback. The tank circuit (LC) produces oscillations. The feedback circuit feeds back a portion of output in phase with input. The transistor provides the necessary amplification to sustain oscillations. The frequency of oscillation is f = 1/(2π√(LC))."},
-    {q:"Q26. What is magnetic dipole moment? Derive an expression for torque on a magnetic dipole in a uniform magnetic field.", a:"Magnetic dipole moment (m) is a vector whose magnitude is the product of pole strength and magnetic length, directed from south to north pole. Torque on a magnetic dipole in a uniform magnetic field B: τ = m × B, magnitude τ = mB sinθ, where θ is the angle between m and B. The direction is perpendicular to both m and B."}
+    {q:"Q31. Explain the features of Receipts and Payments Account.", a:"Features: (1) It is a summary of cash book, (2) Records only cash items, (3) Includes both capital and revenue items, (4) Shows opening and closing balances, (5) Prepared by non-profit organisations."},
+    {q:"Q32. What is partnership firm? State its characteristics.", a:"Partnership firm is an association of two or more persons who agree to carry on a business jointly and share profits and losses. Characteristics: (1) Two or more persons, (2) Agreement, (3) Business, (4) Sharing of profits, (5) Unlimited liability."},
+    {q:"Q33. Define goodwill and describe the factors affecting the value of goodwill.", a:"Goodwill is the monetary value of the reputation of a business. Factors: (1) Location, (2) Quality of products, (3) Customer relations, (4) Management quality, (5) Market conditions, (6) Brand name."},
+    {q:"Q34. How is the amount payable to the deceased partner determined?", a:"Amount payable = Capital balance + Share of goodwill + Share of accumulated profits + Interest on capital up to date of death - Drawings - Share of losses."},
+    {q:"Q35. Show the entries made at the time of dissolution of a firm.", a:"(1) Transfer of assets to Realisation A/c, (2) Transfer of liabilities to Realisation A/c, (3) Sale of assets, (4) Payment of liabilities, (5) Realisation expenses, (6) Profit/loss on realisation transferred to partners' capital accounts."},
+    {q:"Q36. Calculate current ratio and liquid ratio from the following information: Cash in hand ₹500, Inventory ₹2,000, Debtors ₹4,000, Bills receivable ₹3,000, Bank Overdraft ₹2,000, Investment in Government Securities ₹2,500, Bills Payable ₹4,000, Creditors ₹3,000.", a:"Current Assets = Cash 500 + Inventory 2,000 + Debtors 4,000 + Bills Receivable 3,000 = 9,500. Current Liabilities = Bank Overdraft 2,000 + Bills Payable 4,000 + Creditors 3,000 = 9,000. Current Ratio = 9,500/9,000 = 1.06:1. Quick Assets = 9,500 - 2,000 = 7,500. Quick Ratio = 7,500/9,000 = 0.83:1."},
+    {q:"Q37. Z Ltd. forfeited 2,000 shares of ₹10 each (fully called up) for the non-payment of the allotment money of ₹6 per share including ₹2 as premium. All these shares were re-issued to Mr. X at ₹9 per share fully paid. Give journal entries.", a:"Journal entries: (1) Share Capital A/c Dr. 20,000; To Share Forfeiture A/c 8,000; To Share Allotment A/c 12,000. (2) Bank A/c Dr. 18,000; Share Forfeiture A/c Dr. 2,000; To Share Capital A/c 20,000. (3) Share Forfeiture A/c Dr. 6,000; To Capital Reserve A/c 6,000."},
+    {q:"Q38. Compute cash flow from operating activities from the following details: Creditors 85,000 (2025) 70,000 (2026); Debtors 1,40,000 (2025) 2,00,000 (2026); Bills Receivable 15,000 (2025) 10,000 (2026); Short-term Loan — (2025) 20,000 (2026); Provision for Bad Debts 7,000 (2025) 10,000 (2026); Bank Overdraft 50,000 (2025) 40,000 (2026). The company incurred a net loss of ₹37,000 during the year.", a:"Cash flow from operating activities: Net Loss = (37,000). Adjustments: Decrease in Creditors = (15,000); Increase in Debtors = (60,000); Decrease in Bills Receivable = 5,000; Increase in Short-term Loan = 20,000; Increase in Provision for Bad Debts = 3,000; Decrease in Bank Overdraft = (10,000). Net cash used in operating activities = (37,000) - 15,000 - 60,000 + 5,000 + 20,000 + 3,000 - 10,000 = (94,000)."}
 ];
 
 const TOTAL = questions.length;
@@ -342,7 +384,7 @@ let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
 let globalAdminData = [];
 let currentModalUserIndex = -1;
 let currentModalFilter = 'all'; 
-let hasNotified36 = false;
+let hasNotified53 = false;
 
 if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark');
@@ -502,7 +544,7 @@ getIPAndLocation().then(getHardwareDetails).then(async () => {
     const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
     if (!res.committed) return;
     const visitorNum = res.snapshot.val();
-    const resultsRef = window.firebaseRef(window.firebaseDB, 'physics_paper2027_results');
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'accountancy_paper2027_results');
     
     await window.firebasePush(resultsRef, {
       name: `User ${visitorNum}`, event: "Website Visit",
@@ -588,10 +630,10 @@ window.selectOption = function(qi, letter) {
   window.updateProgress();
 
   const attempted = userAnswers.filter(a => a !== null).length;
-  if (attempted === 36 && !hasNotified36) {
-      hasNotified36 = true;
-      alert("⚠️ NOTICE: Bihar Board me sirf 35 MCQ hi attempt karne hain! Aapne abhi tak 36 attempt kar liye hain. Kripya dhyan rakhein.");
-      sendTelegramNotification(`⚠️ <b>Alert!</b> ${userName} ne 36 questions attempt kar liye hain.`);
+  if (attempted === 53 && !hasNotified53) {
+      hasNotified53 = true;
+      alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 53 attempt kar liye hain. Kripya dhyan rakhein.");
+      sendTelegramNotification(`⚠️ <b>Alert!</b> ${userName} ne 53 questions attempt kar liye hain.`);
   }
 };
 
@@ -698,7 +740,7 @@ window.submitQuiz = function(force, reason = "Manual") {
   let totalClicks = 0;
   Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
 
-  const resultsRef = window.firebaseRef(window.firebaseDB, 'physics_paper2027_results');
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'accountancy_paper2027_results');
   window.firebasePush(resultsRef, {
     name: userName, event: "Test Submitted",
     score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
@@ -711,7 +753,7 @@ window.submitQuiz = function(force, reason = "Manual") {
     answers: userAnswers, clickHistory
   }).catch(e => console.error("Save error:", e));
 
-  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
 };
 
 window.openAdminPanel = function() {
@@ -723,7 +765,7 @@ window.openAdminPanel = function() {
 window.loadAdminData = function() {
   const tb = document.getElementById('admin-table-body');
   tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
-  const dbRef = window.firebaseRef(window.firebaseDB, 'physics_paper2027_results');
+  const dbRef = window.firebaseRef(window.firebaseDB, 'accountancy_paper2027_results');
   window.firebaseGet(dbRef).then(snapshot => {
     if (!snapshot.exists()) {
       tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return;
@@ -999,7 +1041,7 @@ window.exportToCSV = function() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "physics_paper2027_forensics.csv");
+    link.setAttribute("download", "accountancy_paper2027_forensics.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -6,7 +6,7 @@
   function send(msg, extra){
     try {
       if (window.firebase && firebase.database) {
-        firebase.database().ref('studycare_physics/debug').push({
+        firebase.database().ref('studycare_accountancy/debug').push({
           msg: String(msg),
           extra: String(extra || ''),
           url: location.href,
@@ -430,12 +430,12 @@ const db = firebase.database();
 window._db = db;
 
 // === State ===
-let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subject: 'physics' };
+let state = { view: 'users', selectedUserId: null, selectedAttemptId: null, subject: 'accountancy' };
 const SUBJECTS = {
-  accountancy:       { name: 'Accountancy',       icon: '📊', node: 'studycare_accountancy' },
+  accountancy:       { name: 'Physics',       icon: '📊', node: 'studycare_accountancy' },
   chemistry:         { name: 'Chemistry',         icon: '🧪', node: 'studycare_chemistry' },
-  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_physics' },
-  biology:           { name: 'Biology',           icon: '🧬', node: 'studycare_biology' },
+  physics:           { name: 'Physics',           icon: '⚛️', node: 'studycare_accountancy' },
+  biology:           { name: 'Biology',           icon: '🧬', node: 'biology_rankings' },
   mathematics:       { name: 'Mathematics',       icon: '📐', node: 'studycare_math' },
   economics:         { name: 'Economics',         icon: '💰', node: 'studycare_economics' },
   business_studies:  { name: 'Business Studies',  icon: '💼', node: 'studycare_business_studies' },
@@ -508,18 +508,26 @@ function switchSubject(subj) {
   state.selectedAttemptId = null;
   _usersData = { users: {}, visits: {}, results: {} };
   _usersTab = 'all';
-  // Update all button styles
-  ['physics', 'chemistry', 'accountancy'].forEach(s => {
-    const btn = document.getElementById('subj-' + s);
-    if (!btn) return;
-    btn.style.padding = '10px 20px';
-    btn.style.fontSize = '13px';
-    if (s === subj) {
-      btn.className = 'btn-3d';
+  // Update button styles
+  const accountancyBtn = document.getElementById('subj-accountancy');
+  const chemBtn = document.getElementById('subj-chemistry');
+  if (accountancyBtn && chemBtn) {
+    if (subj === 'accountancy') {
+      accountancyBtn.className = 'btn-3d';
+      accountancyBtn.style.padding = '10px 20px';
+      accountancyBtn.style.fontSize = '13px';
+      chemBtn.className = 'btn-3d btn-3d-secondary';
+      chemBtn.style.padding = '10px 20px';
+      chemBtn.style.fontSize = '13px';
     } else {
-      btn.className = 'btn-3d btn-3d-secondary';
+      accountancyBtn.className = 'btn-3d btn-3d-secondary';
+      accountancyBtn.style.padding = '10px 20px';
+      accountancyBtn.style.fontSize = '13px';
+      chemBtn.className = 'btn-3d';
+      chemBtn.style.padding = '10px 20px';
+      chemBtn.style.fontSize = '13px';
     }
-  });
+  }
   render();
 }
 
@@ -545,10 +553,8 @@ function renderUsers(app) {
         </h1>
         <p class="text-sm md:text-base font-semibold" style="color: var(--text-muted);">Multi-Subject Dashboard</p>
         <div class="flex justify-center gap-2 mt-4">
-          <button id="subj-physics" onclick="switchSubject('physics')" class="btn-3d" style="padding: 10px 20px; font-size: 13px;">⚛️ Physics</button>
+          <button id="subj-accountancy" onclick="switchSubject('accountancy')" class="btn-3d" style="padding: 10px 20px; font-size: 13px;">⚛️ Physics</button>
           <button id="subj-chemistry" onclick="switchSubject('chemistry')" class="btn-3d btn-3d-secondary" style="padding: 10px 20px; font-size: 13px;">🧪 Chemistry</button>
-          <button id="subj-accountancy" onclick="switchSubject('accountancy')" class="btn-3d btn-3d-secondary" style="padding: 10px 20px; font-size: 13px;">💰 Accountancy</button>
-
         </div>
       </div>
 

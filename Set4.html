@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Physics Model Paper 4 (Forensic)</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0ea5e9', primaryDark:'#0284c7', primaryLight:'#e0f2fe',
+        correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f0f9ff'
+      }
+    }
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0ea5e9; --blue-d:#0284c7; --ink:#0f172a;
+    --paper:#f0f9ff; --card:#ffffff;
+    --green:#10b981; --red:#ef4444; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #bae6fd 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #e0f2fe 0%, transparent 55%),
+      linear-gradient(180deg,#f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e0f2fe; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(14,165,233,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    box-shadow: 0 1px 0 #0284c7, 0 2px 0 #0369a1, 0 3px 0 #075985, 0 4px 0 #0c4a6e, 0 10px 20px rgba(14,165,233,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #0c4a6e, 0 2px 0 #0c4a6e, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0ea5e9; background:linear-gradient(180deg,#ffffff 0%, #e0f2fe 100%);
+    box-shadow: 0 1px 0 #bae6fd, 0 2px 0 #7dd3fc, 0 3px 0 #38bdf8, 0 4px 0 #0ea5e9, 0 8px 14px rgba(14,165,233,.18);
+    border:1px solid #bae6fd; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#34d399 0%, #10b981 55%, #059669 100%);
+    box-shadow: 0 1px 0 #059669, 0 2px 0 #047857, 0 3px 0 #065f46, 0 4px 0 #064e3b, 0 10px 20px rgba(16,185,129,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e0f2fe; color:#334155; background:#f8fafc; cursor:pointer; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; box-shadow: 0 6px 16px rgba(14,165,233,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border:1px solid #e0f2fe; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(14,165,233,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle; flex-shrink:0;
+  }
+
+  .qtext{ font-size:1.045rem; line-height:1.85; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #f1f5f9; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#7dd3fc; background:#f0f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#f0f9ff); border:1.6px solid #bae6fd;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0ea5e9; background: linear-gradient(180deg,#f0f9ff, #e0f2fe); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#38bdf8, #0ea5e9 60%, #0284c7); border-color:#0ea5e9; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#ecfdf5, #d1fae5) !important; border-color:#10b981 !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#34d399, #10b981 60%, #059669) !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fef2f2, #fee2e2) !important; border-color:#ef4444 !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f87171, #ef4444 60%, #b91c1c) !important; color:#fff !important; border-color:#ef4444 !important; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #bae6fd; }
+  .badge-correct{ background: linear-gradient(180deg,#34d399, #10b981); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .badge-wrong{ background: linear-gradient(180deg,#f87171, #ef4444); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#f0f9ff); color:#0ea5e9; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #bae6fd;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+  }
+  .timer-warn{ color:#ef4444; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e0f2fe; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#38bdf8,#0ea5e9); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#e0f2fe; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f0f9ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#bae6fd; border-radius:8px; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0ea5e9; background:#e0f2fe; padding:5px 12px; border-radius:999px; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
+        Physics <span style="background:linear-gradient(180deg,#7dd3fc,#0ea5e9 60%,#0284c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Paper 4</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 100 MCQs • 50 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 Class XII</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(14,165,233,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd); border:1px solid #7dd3fc;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>100</b> (Answer any 50) | <b>Time: 50 Mins</b></li>
+            <li>Section-B: Short Answer Questions (Q1-30, 2 marks each)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-500 to-sky-700 flex items-center justify-center text-white font-black shadow-md">AC</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Physics Paper 4 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Class 12</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">50:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 100</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-sky-500 to-sky-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th></tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== ACCOUNTANCY MODEL PAPER 4 — 100 MCQs ==================
+const D=`Income & Expenditure Account records transaction of-|Revenue nature only|Capital nature only|Both revenue and capital nature|None of these|A
+Donations received for special purposes-|Should be credited to income & expenditure A/c|Should be credited to separate account and shown in the balance sheet.|Should be shown on the assets side|None of these|B
+Subscription received by a school for organising annual function is treates as-|Capital Receipt|Revenue Receipt|Assets|Earned Income|B
+Out of the following items, which one is shown in the Receipts and Payments Account ?|Outstanding salary|Depreciation|Life Membership Fees|Accrued subscription|C
+Account is a summary of-|Income & Expenditure A/c|Cash Book|Balance sheet|None of these|B
+Capital fund is calculated-|Income - Expenditure|Assets - Liability|Capital + Liability|None of these|B
+Subscription received in advance during the current year is-|An Income|An Asset|A Liability|None of these|C
+Most transactions in non trading concerns are-|Cash|Credit|Cash and credit both|None of these|A
+If at the time of admission of new partner, some profit & loss account balance appears in the books, it will be transferred to-|Profit and Loss Appropriation A/c|All partners capital A/c|Old partners' capital A/c|Revaluation A/c|C
+Assets and Liabilities are shown at their re-valued values in-|New balance sheet|Revaluation A/c|All partners capital A/c|Realisation A/c|A
+If the Incoming partner brings the amount of goodwill in cash and also a balance exists in goodwill A/c, then this goodwill A/c is written off among the old partners in-|In new profit sharing ratio|In old profit sharing ratio|In sacrifice ratio|In gaining ratio|B
+The amount of goodwill is paid by the new partner-|For payment of capital|For sharing the profit|For purchase of assets|None of these|B
+Gaining Ratio is-|New Ratio - Sacrifice Ratio|Old Ratio - Sacrifice Ratio|New Ratio - Old Ratio|Old Ratio - New Ratio|C
+On reconstitution of the firm, increase in the value of assets will result in-|Gain to existing partners|Loss to existing partners|Neither gain nor loss to existing partners|None of these|A
+Good will is a ................ asset-|Worthless|Tangible|Valueless|Valuable|D
+Which accounts are opened when the capitals are fixed ?|Only capital accounts|Only current accounts|Liability account|Capital and current A/c|D
+In the absence of partnership deed, partners are not entitled to receive-|Salaries|Commission|Interest on capital|All of these|D
+The relation of partners with the firm is that of-|An owner|An agent|An owner and an agent|Manager|C
+Number of partners in an ordinary partnership firm may be-|Maximum two|Maximum ten|Maximum twenty|Maximum fifty|D
+Preparing partnership deed is-|Compulsory|Partly compulsory|Voluntary|None of these|C
+Liability of partner is-|Limited|Unlimited|Determined by partnership Act|None of these|B
+Surrender value of an insurance policy means that value-|Which is received on death of a partner.|Which is received when a policy matures.|Which can be received before the due date of the policy.|None of the above|C
+On retirement of a partner, goodwill will be credited to the capital account of-|Retiring partner|Remaining partners|All partners|None of the above|A
+Partnership act provides that interest on amount of capital balance left by the retiring partner be paid at-|5%|6%|Bank rate|8%|B
+Excess of credit side over the debit side in Revaluation Account is-|Profit|Loss|Receipt|Expense|A
+Subject to the permission allowed, the maximum allowable discount on equity shares is-|5%|10%|12%|20%|B
+Amount of calls in Arrear is-|Added to capital|Deducted from share capital|Shown on the asset side|Shown on the equity and liability side|B
+Forfeiture of shares results in the reduction of-|Paid up capital|Authorised capital|Reserve capital|Fixed Assets|A
+Discount allowed on reissue of forfeited shares is debited to-|Share capital A/c|Share forfeited A/c|Profit & Loss A/c|General Reserve A/c|B
+Company premium on issue of debenture is a-|Capital Gain|Profit|Revenue Receipt|Asset|A
+Discount in issue of Debentures is in the nature of-|Revenue Loss|Capital Loss|Deferred Revenue expenditure|None of these|B
+On Liquidation of a company, principal amount of debentures is returned-|First of all|Last of all|Before equity capital|None of these|C
+Debenture holder receives-|Dividend|Interest|Both dividend and interest|Bonus|B
+According to SEBI guidelines, what percentage of the amount of debentures must be transferred to Debenture Redemption Reserve, before the commencement of redemption of debentures, in case of convertible debentures ?|25%|50%|100%|Zero|D
+Profit on redemption of debentures is transformed to which account ?|Capital Reserve Account|Sinking Fund Account|General Reserve Account|Profit & Loss A/c|A
+Profit on cancellation of own debenture is-|Revenue Profit|Capital Profit|Operating Profit|Trading Profit|B
+Which of the following is correct profit or loss in case of the amount received from the sale of assets is Rs. 50,000, total assets is Rs. 60,000, total liabilities Rs. 20,000 and realisation exp. Rs. 2000 ?|Rs. 8000 loss|Rs. 12,000 loss|Rs. 32,000 profit|None of these|A
+Sundry creditors amounted to Rs. 8000. These were paid at a discount of 5%. Realisation A/c will be debited by-|Rs. 8000|Rs. 7600|Rs. 400|Rs. 8400|A
+On dissolution of a firm, credit balance of partner's capital account is paid to-|Partners|Firm|Wife|None of these|A
+On dissolution of the firm, partner's capital A/c are closed through-|Realisation A/c|Drawings A/c|Bank A/c|Loan A/c|C
+Which of the following is not a source of cash ?|purchase of fixed assets|fund from operations|issue of debentures|sale of fixed assets|A
+The ideal current ratio is|2 : 1|1 : 2|3 : 2|3 : 4|A
+The ideal debt equity ratio is|1 : 1|1 : 2|2 : 1|3:4|C
+Interpretation of financial statement includes|criticism and analysis|comparison and trend study|drawing conclusion|all of these|D
+Dividends for the shareholders are|payable tax amount|tax free amount|interest|none of these|B
+Debenture holder receives|dividend|profit|interest|none of these|C
+Profit of cancellation of 'Own debenture' is transferred to|profit & loss appropriation A/c|debenture redemption A/c|capital reserve A/c|none of these|C
+Debenture is the part of|share capital|loan|owned capital|creditor|B
+Debenture carries interest at|12% p.a.|20%p.a.|fixed rate|6%p.a.|C
+A company issues its shares at premium under which Section of Indian Companies Act,1956 ?|78|79|80|81|B
+Income and Expenditure Account generally indicates -|Surplus / Deficit|Cash Balance|Capital Fund|Net Profit / Loss|A
+Specific donation is -|Capital Receipt|Revenue Receipt|Assets|None of these|A
+Which of the following is not a not-for-profit organization ?|School|Hospital|Club|Partnership Firm|D
+On dissolution, Goodwill Account is transferred to-|In the Capital Account of Partners|On the Credit side of Cash Account|On the debit side of Realization Account|On the credit side of Realization Account|C
+On dissolution of a Firm, Partner's Loan Account is transferred to -|Realization Accounts|Partner's Capital Account|Partner's Current Account|None of these|B
+On dissolution of a firm, Bank overdraft is transferred to -|Cash Account|Bank Account|Realization Account|Partner's capital Account|C
+At the time of firm's dissolution, Balance of General Reserve shown in the Balance Sheet is credited to -|Realization Accounts|Creditor's Account|Partner's Capital Account|Profit & Loss Account|C
+On firm's dissolution, which one of the following account should be prepared at the last ?|Realization Account|Partner's Capital Accounts|Cash or Bank Account|Partner's Loan Account|C
+If the total assets are Rs. 4,05,000 and the total outside liabilities are Rs. 55,000, then the amount of all Partner's capital will be -|Rs. 3,50,000|Rs. 4,00,000|Rs. 3,75,000|None of these|A
+Which of the following is correct profit or loss in case the amount received from the sale of assets is Rs. 40,000 total assets Rs. 50,000 total liabilities Rs. 15,000 and realization expenses Rs. 2,000 ?|Rs. 10,000 Loss|Rs. 7,000 Loss|Rs. 20,000 Profit|Rs. 12,000 Loss|B
+On dissolution of the firm, Partner's Capital Accounts are closed through -|Realization Account|Drawings Account|Bank Account|Loan Account|C
+Expenses on dissolution of firm is called -|Realization Expenses|Legal Expenses|Loss Expenses|None of these|A
+Payment of credit balance of Partner's Capital Accounts at the time of dissolution of a firm is made to -|Partners|Firm|Wife|None of these|A
+At the time of dissolution of firm book value of assets is recorded in which side of the Realization Account ?|Debit side|Credit side|Liabilities side|All of the above|A
+Sundry creditors amounted to Rs. 9,000. They were paid at a discount of 5%. Realization A/c will be debited by -|Rs. 9,000|Rs. 8,550|Rs. 450|Rs. 9,450|A
+Cash Flow Statement in based upon -|Cash basis of accounting|Accrual basis of accounting|(a) and (b) both|None of these|A
+The ideal liquidity ratio is -|2 : 1|1 : 1|5 : 1|4 : 1|B
+Cash Flow Statement is prepared from-|Balance Sheet|Profit and Loss Account|Additional Information|All of these|D
+The ideal current ratio is -|2 : 1|1 : 2|3 : 2|3 : 4|A
+Following are included in cash equivalent -|Treasury Bill|Trade Bill|Bank Deposits of Short Maturity Period|All of the above|D
+Operation Ratio is -|Profitability Ratio|Activity Ratio|Solvency Ratio|None of these|B
+Which of the following is not the source of cash ?|Purchase of Fixed Assets|Funds from Operations|Issue of Debentures|Sale of Fixed Assets|A
+Current Ratio includes -|Stock|Debtors|Cash|All of the above|D
+Cash Sales is-|Operating Activity|Investing Activity|Financing Activity|None of these|A
+Total Assets Rs. 7,70,000; Total Liabilities Rs. 2,60,000; Current Liabilities Rs. 40,000. Total Assets to Debt Ratio is -|3.5 : 1|2.56 : 1|2.8 : 1|None of these|A
+Which of the following items is considered as cash equivalents ?|Bank Overdraft|Bills Receivable (B/R)|Debtors|Short - term investment|D
+Operating Ratio is -|Profitability Ratio|Activity Ratio|Solvency Ratio|None of these|A
+Which of the following is not a cash outflow ?|Increase in Creditors|Increase in Debtors|Increase in Stock|Increase in prepaid expenses|A
+In the absence of any Partnership Agreement, the profits or loss of the firm are divided in -|Equally|In Capital Ratio|In different proportions|None of these|A
+Profit & Loss Appropriation Account is prepared to -|Create Reserve Fund|Find out Net Profit|Find out Divisible Profit|None of these|C
+Which one is not the feature of partnership ?|Agreement|Sharing of profit|Limited Liability|Two or more than two persons|C
+Which accounts are opened when the capitals are fixed ?|Only Capital Accounts|Only Current Accounts|Liability Accounts|Capital and Current Accounts|D
+Interest on advance given to the firm by partners is -|An appropriation|A gain|A charge|None of these|C
+Partnership Agreement is called -|Prospectus|Articles of Association|Principles of Partnership|Partnership Deed|D
+Excess of credit side over the debit side in Revaluation Account is -|Profit|Loss|Receipt|Expenses|A
+A, B and C are partners in a firm. If D is admitted as a new partner -|Old firm is dissolved|Old firm and old partnership are dissolved|Old partnership is reconstituted|None of these|C
+Gaining Ratio -|New Ratio - Old Ratio|Old Ratio - Sacrificing Ratio|New Ratio - Sacrificing Ratio|Old Ratio - New Ratio|A
+The excess of average profits over the normal profits are called -|Super profit|Fixed profit|Abnormal profit|Normal profit|A
+If at the time of admission of new partners, Profit & Loss account balance appears in the books, it will be transferred to -|Profit & Loss Appropriation A/C|All Partner's capital A/C|Old Partner's capital A/C|Revaluation A/C|C
+Share of goodwill brought in cash by the new partner is called -|Assets|Profit|Premium|None of these|C
+A, B and C are sharing profits in the ratio of 1/2 : 1/3 : 1/6. 'C' retired, gaining ratio will be -|2:1|2:3|3:2|1:2|A
+Gaining ratio is calculated :|At the time of admission of a new partner|At the time of retirement of a partner|On the dissolution of a partnership firm|None of these|B
+Goodwill is paid out to the retiring partner in -|Old Profit Sharing Ratio|Capital Ratio|Gaining Ratio|None of these|C
+Rate of Interest on debenture is|12% p.a.|20% p.a.|Fixed Rate|15% p.a.|C
+Consideration Debenture is -|Profit|Dividend|Interest|None of these|C
+Premium on redemption of Debentures A/C is -|Asset|Expenses|Liability|Revenue|C
+Profit on cancellation of own debenture is -|Revenue Profit|Capital Profit|Operating Profit|Trading Profit|B
+Total amount of liabilities side includes -|Authorized capital|Issued capital|Subscribed capital|Paid-up capital|A
+Premium on issue of shares is a -|Capital Gain|Capital Loss|General Profit|General Loss|A
+As per table F the maximum rate of interest on calls in advance is -|8% p.a.|12% p.a.|5% p.a.|None of these|B`;
+
+const questions = D.split('\n').map(r=>{
+  const a = r.split('|');
+  return { q: a[0], o: [a[1], a[2], a[3], a[4]], a: a[5].trim() };
+});
+
+// ================== SECTION-B: SHORT ANSWER QUESTIONS ==================
+const shortAnswerData = [
+  ["Q.1. State any three purposes for which share premium can be utilised?", "Ans. Following are the three purposes for which share premium can be utilised- (i) Issuing fully paid bonus shares to the members. (ii) Writing off the preliminary expenses of Company. (iii) In purchasing its own shares Buy-back."],
+  ["Q.2. From the following information, calculate stock turnover ratio. Sales: Rs. 4,00,000, Average stock: Rs. 55,000, Gross Loss Ratio: 10%", "Ans. Sales = 4,00,000, Gross Loss Ratio = 10%, Average Stock = 55,000. Stock Turnover Ratio = Net sales / Avg. stock = 4,00,000 / 55,000 = 7.28 times."],
+  ["Q.3. Prakash Industries issued Rs. 4,00,000 9% debentures of Rs. 100 each on April 01, 2012 at a premium of 6% redeemable at a premium of 10% on 31st March 2016. The debentures were redeemed on due date. Pass only journal entries for redemption of debenture.", "Ans. Journal Entries (Summary): 1. 9% Debentures A/c Dr. 4,40,000 To Debenture holders A/c 4,40,000 (Being amount due). 2. Debenture holders A/c Dr. 4,40,000 To 9% Debentures A/c 4,00,000 To Premium on redemption of Debentures A/c 40,000 (Being debentures redeemed)."],
+  ["Q.4. Define the term DDL in RDBMS.", "Ans. A DDL is a language used to define data structure and modify data. For example, DDL commands can be used to add, remove or modify tables within in a data base. A data definition language has a pre-defined syntax for describing data."],
+  ["Q.5. Explain primary key & candidate key.", "Ans. Primary key: A primary key is a column or a combination of columns that uniquely identify a record. Candidate key: A candidate key can be any column or a combination of columns that can qualify as unique key in database. There can be multiple candidate keys in one table. Each candidate key can qualify as primary key."],
+  ["Q.6. Explain Table, Record & Attributes in RDBMS.", "Ans. Table: A table is a collection of data elements organised in terms of rows and columns. Records: Record in a table represents set of related data. Attributes: The term 'Attribute' is also used to represent a column. For example, in Employee table, Name is a column that represent names of employee."],
+  ["Q.7. What is chart in MS-Excel? Explain its importance.", "Ans. A chart is a powerful tool that allows you to visually display data in a variety of different chart formats such as Bar, Column, Pie, Line, Area, Doughnut, Scatter, Surface or Radar charts with Excel, it is easy to create a chart. Importance: (i) Visualization (ii) Automation (iii) Customisation (iv) Integration."],
+  ["Q.8. Mention any four provisions of Partnership Act, in the absence of partnership deed.", "Ans. Following are the four provisions of partnership Act, in the absence of partnership deed: (i) Salary and commission. (ii) Sharing of profits. (iii) Interest on Capital. (iv) Interest on Drawing."],
+  ["Q.9. X and Y are partners. X's capital is Rs. 10,000 and Y's capital is Rs. 6,000. Interest is payable @ 6% p.a. on capital. Y is entitled to a salary of Rs. 200 per month. Profit for the current year is Rs. 8,000 before interest and salary to Y. Divide the profit between X and Y.", "Ans. Profit and Loss Appropriation A/c: To Y's salary @ 200 pm = 2400. To Interest on capital: X = 600, Y = 360 (Total 960). To share of profit: X = 2320, Y = 2320 (Total 4640). Total = 8,000. By Net Profit = 8,000."],
+  ["Q.10. What options are available to a company for allotment of debentures in case of over-subscription?", "Ans. In case of over subscription following options available to a company: (i) The excess application money on over applied debentures is refunded to the applicants. (ii) Exces applications may be retained for adjustments towards allotment and call money. In such a case, applicants get pro-rata allotment. (iii) Some applications may be rejected out right and applicants money on such applications is returned."],
+  ["Q.11. Calculate operating ratio from the following data: Sale Rs. 6,40,000, Sales Return Rs. 40,000, Cost of goods sold Rs. 4,60,000, Operating expense Rs. 40,000.", "Ans. Operating Ratio = (Cost of Goods Sold + Operating Expenses) / Net Sales × 100 = (460000 + 40000) / 600000 × 100 = 500000 / 600000 × 100 = 83.33%. Where, Net Sales = Sales - Return = 640000 - 40000 = 600000."],
+  ["Q.12. A company took a loan of Rs. 2,00,000 from a Bank and placed with the Bank debentures for Rs. 2,50,000 as collateral securities. Show how they will appear in the company's Balance Sheet.", "Ans. Balance Sheet: Equity and Liabilities -> Non-Current Liabilities -> Long-term Borrowing: Bank Loan (Debenture of the value of Rs. 2,50,000 deposited as collateral security) = Rs. 2,00,000. Assets -> Current Assets -> Cash and Cash Equivalents (Cash at Bank) = Rs. 2,00,000."],
+  ["Q.13. The Current Assets of a company are Rs. 15,00,000. Its Current ratio is 3 : 1 and Liquid ratio is 1.25 : 1. Calculate the amount of Current Liabilities, Liquid Assets and Inventory.", "Ans. Current Ratio = CA / CL => 3/1 = 1500000 / CL => CL = 500,000. Liquid Ratio = Quick Assets / CL => 1.25 = QA / 500000 => QA = 625,000. Inventory = CA - QA = 1500000 - 625000 = 875,000."],
+  ["Q.14. Explain absolute cell references in Excel.", "Ans. An absolute reference is designed in a formula by the addition of a dollar sign ($). It can precede the column reference, the row reference, or both."],
+  ["Q.15. Define RDBMS.", "Ans. A relational data base management system (RDBMS) is a program that lets you create update, and administer a relational database."],
+  ["Q.16. Explain the functions of SQL command in the following: Alter & Update.", "Ans. The SQL 'ALTER' table command is used to add, delete or modify columns in an existing table. The SQL 'UPDATE' command can update records for single table only."],
+  ["Q.17. Define types of SQL (DML & DCL).", "Ans. DML: Data manipulation language (DML) is used to retrive, store, modify, delete, insert and update data in data base. DCL: A data control language (DCL) is a syntax similar to a computer programming language used to control access to data stored in a database."],
+  ["Q.18. Explain Database design.", "Ans. Data base design is the process of producing a detailed data model of a database. This data model contains all the needed logical and physical design choices and physical storage parameters needed to generate a design in a data definition language which can then be used to create a database. A fully attributed data model contains detailed attributes for each entity. The term data Base design can be used to describe many different parts of the design of an overall database system."],
+  ["Q.19. Explain Schema & Subschema.", "Ans. Schema: A scheme is the design or layout of a data base management system. It will often have a list of units or entities that feature in the database, and describe the relationships between them. A schema often remains unchanged despite the volatile nature of databse. Sub-schema: A sub-schema is the best described as the way that the deata in a DBMS appears when viewed by an application or a user."],
+  ["Q.20. Explain the financial function NPV () in Excel with example.", "Ans. In finance Net present value (NPV) is defined as the sum of the present values of incoming and outgoing cash flows over a period of time."],
+  ["Q.21. Describe the pivot table in Excel, under 'what if analysis tool.", "Ans. By using 'what if analysis tooks in Excel we can use several different sets of value in one or more formulas to explore all the various results."],
+  ["Q.22. Describe the processes of sorting in Excel.", "Ans. Excel provides tool for sorting the given data according to multiple fields. you can sort your data on up to 64 different fields. The field may be Name, address, number, grades or any other field."],
+  ["Q.23. Write appropriate SQL commands to create an Employ table with required columns.", "Ans. The SQL create table statement is used to create table to store data. Integrity constraints like primary key, unique key, foreign key can be defined for columns while creating the employee table. The integrity constraints can be defined at column level or table level. Table Name i.e. column-1, column-2. Data type i.e. char, data, No. etc."],
+  ["Q.24. State four features of Income and Expenditure Account.", "Ans. Following are the Four features of Income and Expenditure A/c: (i) It is a Nominal account. (ii) It is perpared from the Receipts and payments Account and other relevant information. (iii) Items are capital nature are not shown in this account. (iv) It shows income and expenditure of current year only on accrual basis."],
+  ["Q.25. Distinguish between Fixed capital and Fluctuating capital.", "Ans. (1) No of Accounts: Fixed - Two Accounts for each partner. Fluctuating - Only one account. (2) Balance in capital A/c: Fixed - Remains the same year after year. Fluctuating - Keeps on changing. (3) Adjustments: Fixed - Adjustments are made in current Account. Fluctuating - Adjustments are made in capital Account. (4) Nature of balance: Fixed - Capital Account always shows credit balance. Fluctuating - Capital Account may have debit balance or credit balance."],
+  ["Q.26. State two limitations of analysis of Financial Statement.", "Ans. Two Limitation of Financial Analysis- (i) Lack of Preciseness. (ii) Problem of Interpretation."],
+  ["Q.27. State two objectives of ratio analysis.", "Ans. Two objectives of ratio analysis: (i) To measure the profitability of the concern. (ii) To assess the solvency of the business. (iii) Facilitate comparative analysis."],
+  ["Q.28. Give two examples of cash flow from operating activity.", "Ans. Two examples- (i) Cash sale of goods. (ii) Receipt from debtors."],
+  ["Q.29. What do you mean by Fixed Charges and Floating Charges?", "Ans. Fixed charges is made on specific assets of a company, on the other hand. Floating charges is made on General assets of a company."],
+  ["Q.30. What is meant by Analysis of Financial Statement?", "Ans. Analysis is the process of critically examining the accounting information given in financial statements. For this purpose of analysis individual items are studies, their inter-relationship with other related figures is established. According to Finley and Miller, 'Financial analysis consists in separating facts according to some definite plan, arranging them in groups according to certain circumstances and then presenting them in a convenient and easily readable and understandable form.'"]
+];
+const descriptiveQuestions = shortAnswerData.map((r,i)=>({q:r[0], a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let questionFirstSeen = {};
+let timeLeft=50*60; // 50 minutes
+let timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="card p-5 border-l-4 border-l-primary mb-4">
+      <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq.q)}<span class="badge-mark">2 Marks</span></p>
+      <div class="text-sm text-ink bg-sky-50 p-4 rounded-xl overflow-x-auto border border-sky-100"><b class="text-primary">Answer:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_acc4');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'acc_4_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+const titleEl = document.getElementById('main-title');
+if (titleEl) {
+  titleEl.addEventListener('click', () => {
+    window.tc++;
+    if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 2000);
+    titleEl.style.transform = 'scale(0.96)';
+    setTimeout(() => { titleEl.style.transform = 'scale(1)'; }, 120);
+    if (window.tc >= 5) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+  });
+}
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index+1}</span>
+          <div class="qtext flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  ['obj','desc'].forEach(t=>{
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  if(!questionFirstSeen[qi]) questionFirstSeen[qi]=Math.floor((Date.now()-startTime)/1000);
+  const timeSpent=Math.floor((Date.now()-startTime)/1000);
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+};
+
+window.updateProgress=function(){
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${TOTAL})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1) + '%';
+};
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
+    timeLeft--; const h=Math.floor(timeLeft/3600), m=Math.floor((timeLeft%3600)/60), s=timeLeft%60;
+    display.innerText = `${h}:${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+    if(timeLeft<=300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true);
+};
+
+window.submitQuiz=function(force){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  if(scoreDisp){
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText=score;
+    document.getElementById('inline-percentage').innerText=percentage+'%';
+    document.getElementById('inline-correct').innerText=`✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText=`❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText=`⚪ ${skipped} Skipped`;
+  }
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; }
+  setTimeout(()=>{ if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+
+  const resultsRef=window.firebaseRef(window.firebaseDB,'acc_4_results');
+  window.firebasePush(resultsRef,{
+    name:userName,
+    event:"Test Submitted",
+    score,
+    correct,
+    wrong,
+    unattempted:skipped,
+    timeTaken:tTaken,
+    totalClicks,
+    ip:userIP,
+    ipSource,
+    location:userLocation,
+    deviceModel:deviceDetails.model||'Unknown',
+    deviceDetails,
+    behavioralData,
+    timestamp:new Date().toLocaleString(),
+    ts:Date.now(),
+    answers:userAnswers,
+    clickHistory,
+    questionFirstSeen
+  }).catch(e=>console.error(e));
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.exitAdmin=function(){ document.getElementById('admin-screen').classList.add('hidden'); document.getElementById('start-screen').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'acc_4_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._fbKey=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); if (data.length === 0) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
+  let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="admin-row border-b border-slate-100" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.openUserModalFromRow=function(rowEl){ const idx=parseInt(rowEl.dataset.idx,10); if(isNaN(idx)||idx<0) return; window.openUserModal(idx); };
+window.filterAdminData=function(){ const query=(document.getElementById('admin-search').value||'').toLowerCase().trim(); if(!query){ renderAdminTable(globalAdminData); return; } const filtered=globalAdminData.filter(d=>(d.name&&String(d.name).toLowerCase().includes(query))||(d.ip&&String(d.ip).toLowerCase().includes(query))||(d.deviceModel&&String(d.deviceModel).toLowerCase().includes(query))||(d.deviceDetails&&d.deviceDetails.model&&String(d.deviceDetails.model).toLowerCase().includes(query))); renderAdminTable(filtered); };
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : (user.answers ? Object.values(user.answers) : []);
+  let clickHist = user.clickHistory || {};
+  let qFirstSeen = user.questionFirstSeen || {};
+
+  let correctList=[],wrongList=[],doubtList=[],highConfusionCount=0;
+  let questionsData=[];
+
+  if(user.event==='Test Submitted' && answersArr.length > 0){
+    answersArr.slice(0, questions.length).forEach((ans, i) => {
+      const q=questions[i]; if(!q) return;
+      const qNum=i+1;
+      const ch = clickHist[i] || clickHist[String(i)] || [];
+      const doubt = detectDoubt(ch);
+      let status='skipped';
+      if(ans===q.a){ correctList.push(qNum); status='correct'; }
+      else if(ans){ wrongList.push(qNum); status='wrong'; }
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({q,ans,qNum,status,ch,doubt,firstSeen:qFirstSeen[i]??null});
+    });
+  }
+
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
+
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Doubt</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-green-50 p-3 rounded-xl border border-green-200 text-center"><div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div><div class="text-2xl font-black text-green-700">${correctList.length}</div></div>
+      <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div><div class="text-2xl font-black text-red-700">${wrongList.length}</div></div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center"><div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div><div class="text-2xl font-black text-gray-700">${questionsData.length - correctList.length - wrongList.length}</div></div>
+      <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center"><div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div><div class="text-2xl font-black text-primary">${accuracy}%</div></div>
+    </div>`;
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+          <h4 class="font-bold text-yellow-800 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">${doubtList.map(n => `<span class="bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}</div>
+        </div>`;
+    }
+    html+=`
+    <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+          <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='doubt'?'bg-yellow-500 text-white border-yellow-500':'bg-yellow-50 text-yellow-700 border-transparent'}">Doubt (${doubtList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+    </div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  else if(currentModalFilter==='doubt') filteredData=allData.filter(d=>d.doubt.level==='High');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch,doubt,firstSeen}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+
+    const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
+    let clickTraceStr='—';
+    if(ch.length){ clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🔄 ${doubt.changes} changes</span>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">⏱️ ${doubt.timeSpent}s on question</span>
+          ${firstSeen!==null?`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🕐 first seen @ ${firstSeen}s</span>`:''}
+        </div>
+        <div class="text-[11px] text-gray-500"><b>Click Trace:</b> ${clickTraceStr}</div>
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const rc=row.behavioralData?row.behavioralData.rightClicks:0; const ca=row.behavioralData?row.behavioralData.copyAttempts:0; const canvas=row.deviceDetails?row.deviceDetails.canvasHash:'-'; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","accountancy_paper4_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>

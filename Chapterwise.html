@@ -2756,9 +2756,9 @@ tailwind.config = {
     <span>PYQ till 2026</span>
   </h1>
   <div class="hero-stats">
-    <div class="hero-stat"><div class="val">15</div><div class="lbl">Chapters</div></div>
-    <div class="hero-stat"><div class="val">560</div><div class="lbl">PYQ Qs</div></div>
-    <div class="hero-stat"><div class="val">1550</div><div class="lbl">AI Qs</div></div>
+    <div class="hero-stat"><div class="val" id="stat-chapters">16</div><div class="lbl">Chapters</div></div>
+    <div class="hero-stat"><div class="val" id="stat-pyq">393</div><div class="lbl">PYQ Qs</div></div>
+    <div class="hero-stat"><div class="val" id="stat-ai">50</div><div class="lbl">AI Qs</div></div>
   </div>
 
 </div>
@@ -2940,8 +2940,8 @@ tailwind.config = {
 <!-- Confetti canvas -->
 <canvas id="confetti-canvas"></canvas>
 
-<script src="questions.js?v=1798031271"></script>
-<script src="ai_questions.js?v=1798031271"></script>
+<script src="questions.js?v=20261224"></script>
+<script src="ai_questions.js?v=20261224"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -3194,12 +3194,12 @@ document.addEventListener('change', function(e) {
 }, true);
 window._logVisit = function(name) {
   if (!window._db || !navigator.onLine) {
-    window._queueOffline('studycare_physics/visits', { userId: window._userId, name: name || 'Anonymous', device: window._getDeviceInfo(), ts: Date.now(), dateStr: new Date().toLocaleString() });
+    window._queueOffline('studycare_accountancy/visits', { userId: window._userId, name: name || 'Anonymous', device: window._getDeviceInfo(), ts: Date.now(), dateStr: new Date().toLocaleString() });
     return;
   }
   const device = window._getDeviceInfo();
-  window._db.ref('studycare_physics/visits').push({ userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }).catch(() => window._queueOffline('studycare_physics/visits', { userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }));
-  window._db.ref('studycare_physics/users/' + window._userId).update({ name: name || 'Anonymous', device, lastVisit: Date.now() }).catch(() => {});
+  window._db.ref('studycare_accountancy/visits').push({ userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }).catch(() => window._queueOffline('studycare_accountancy/visits', { userId: window._userId, name: name || 'Anonymous', device, ts: Date.now(), dateStr: new Date().toLocaleString() }));
+  window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: name || 'Anonymous', device, lastVisit: Date.now() }).catch(() => {});
 };
 // === Offline Queue ===
 window._queueOffline = function(path, payload) {
@@ -3259,15 +3259,15 @@ window._showSyncToast = function(msg) {
 };
 window._logResult = function(payload) {
   if (!window._db || !navigator.onLine) {
-    window._queueOffline('studycare_physics/results', payload);
+    window._queueOffline('studycare_accountancy/results', payload);
     return;
   }
-  window._db.ref('studycare_physics/results').push(payload)
+  window._db.ref('studycare_accountancy/results').push(payload)
     .then(() => {
-      window._db.ref('studycare_physics/users/' + window._userId).update({ name: payload.name, device: payload.device, lastVisit: Date.now() }).catch(() => {});
+      window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: payload.name, device: payload.device, lastVisit: Date.now() }).catch(() => {});
     })
     .catch(() => {
-      window._queueOffline('studycare_physics/results', payload);
+      window._queueOffline('studycare_accountancy/results', payload);
     });
 };
 window.addEventListener('online', () => { window._flushPendingSync(); });
@@ -3308,8 +3308,8 @@ function renderChaptersList() {
   let html = '';
   for (const key in pyqData) {
     const ch = pyqData[key];
-    const aCount = ch.sectionA ? ch.sectionA.questions.length : 0;
-    const bCount = ch.sectionB ? ch.sectionB.questions.length : 0;
+    const aCount = getSectionCount(ch, 'sectionA');
+    const bCount = getSectionCount(ch, 'sectionB');
     html += `<button class="chapter-btn" onclick="startChapter('${key}')">
       <div class="ch-card-flex">
         <div class="ch-card-text">
@@ -3323,11 +3323,22 @@ function renderChaptersList() {
   listContainer.innerHTML = html;
 }
 
-function getSectionQuestions(tab) {
-  if (tab === 'ai') return (typeof aiData !== 'undefined' && aiData[currentChapter] && aiData[currentChapter].questions) ? aiData[currentChapter].questions : [];
-  const ch = pyqData[currentChapter];
-  return (ch && ch[tab] && ch[tab].questions) ? ch[tab].questions : [];
+function getSectionQuestions(a, b) {
+  var ch, tab;
+  if (b === undefined) {
+    ch = (typeof pyqData !== 'undefined' && currentChapter) ? pyqData[currentChapter] : null;
+    tab = a;
+  } else { ch = a; tab = b; }
+  if (window._customQuiz && tab === 'sectionA') return window._customQuiz.questions || [];
+  if (tab === 'ai') {
+    return (typeof aiData !== 'undefined' && aiData[currentChapter] && aiData[currentChapter].questions) || [];
+  }
+  if (!ch) return [];
+  if (ch[tab] && ch[tab].questions) return ch[tab].questions;
+  if (tab === 'sectionA' && Array.isArray(ch.questions)) return ch.questions;
+  return [];
 }
+function getSectionCount(ch, tab) { return getSectionQuestions(ch, tab).length; }
 
 function getTabLabel(tab) {
   if (tab === 'ai') return 'AI Questions';
@@ -3343,14 +3354,14 @@ function startChapter(ch) {
     document.getElementById('name-input-container').classList.add('hidden');
     document.getElementById('welcome-message').classList.remove('hidden');
     document.getElementById('display-username').innerText = userName;
-    if (window._db) window._db.ref('studycare_physics/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
+    if (window._db) window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
   }
   currentChapter = ch;
   currentTab = 'sectionA';
   const chData = pyqData[ch];
-  const aQ = chData.sectionA ? chData.sectionA.questions : [];
-  const bQ = chData.sectionB ? chData.sectionB.questions : [];
-  const cQ = chData.sectionC ? chData.sectionC.questions : [];
+  const aQ = getSectionQuestions(chData, 'sectionA');
+  const bQ = getSectionQuestions(chData, 'sectionB');
+  const cQ = getSectionQuestions(chData, 'sectionC');
   const aiQ = getSectionQuestions('ai');
   userAnswers = { sectionA: new Array(aQ.length).fill(null), sectionB: new Array(bQ.length).fill(null), sectionC: new Array(cQ.length).fill(null), ai: new Array(aiQ.length).fill(null) };
   timeLeft = { sectionA: aQ.length * SECONDS_PER_QUESTION, sectionB: bQ.length * SECONDS_PER_QUESTION, sectionC: cQ.length * SECONDS_PER_QUESTION, ai: aiQ.length * SECONDS_PER_QUESTION };
@@ -3400,7 +3411,7 @@ function renderQuestions() {
   document.getElementById('tab-sectionC').classList.toggle('active', currentTab === 'sectionC');
   document.getElementById('tab-ai').classList.toggle('active', currentTab === 'ai');
   const container = document.getElementById('all-questions-container');
-  const qs = getSectionQuestions(currentTab);
+  const qs = (window._customQuiz && currentTab === 'sectionA') ? (window._customQuiz.questions || []) : getSectionQuestions(currentTab);
   const answers = userAnswers[currentTab];
   const score = sectionScores[currentTab];
   let html = '';
@@ -3572,14 +3583,13 @@ function promptSubmitSection() {
     const nameInput = document.getElementById('username');
     let entered = nameInput ? nameInput.value.trim() : '';
     if (!entered) {
-      entered = prompt('Please enter your name to save your score:') || '';
-      entered = entered.trim();
+      entered = 'Student';
     }
     if (entered) {
       userName = entered;
       localStorage.setItem('studycare_username', userName);
       if (window._db) {
-        window._db.ref('studycare_physics/users/' + window._userId).update({
+        window._db.ref('studycare_accountancy/users/' + window._userId).update({
           name: userName,
           device: window._getDeviceInfo(),
           lastVisit: Date.now()
@@ -3587,12 +3597,12 @@ function promptSubmitSection() {
       }
     }
   }
-  const qs = getSectionQuestions(currentTab);
+  const qs = (window._customQuiz && currentTab === 'sectionA') ? (window._customQuiz.questions || []) : getSectionQuestions(currentTab);
   const answers = userAnswers[currentTab] || [];
   const left = answers.filter(a => a === null).length;
   let msg = 'Are you sure you want to submit ' + getTabLabel(currentTab) + '?';
   if (left > 0) msg = 'You left ' + left + ' questions unattempted in ' + getTabLabel(currentTab) + '. Submit anyway?';
-  if (confirm(msg)) submitCurrentSection();
+  submitCurrentSection();
 }
 
 function autoSubmitCurrentSection() {
@@ -3618,7 +3628,7 @@ function submitCurrentSection() {
   sectionSubmitted[tab] = true;
   const tabEl = document.getElementById('tab-' + tab);
   if (tabEl) tabEl.classList.add('done');
-  const qs = getSectionQuestions(tab);
+  const qs = (window._customQuiz && tab === 'sectionA') ? (window._customQuiz.questions || []) : getSectionQuestions(tab);
   const answers = userAnswers[tab] || [];
   let score = 0, correct = 0, wrong = 0, skipped = 0;
   const total = qs.length;
@@ -4004,8 +4014,8 @@ function renderChaptersListWithProgress() {
   let html = '';
   for (const key in pyqData) {
     const ch = pyqData[key];
-    const aCount = ch.sectionA ? ch.sectionA.questions.length : 0;
-    const bCount = ch.sectionB ? ch.sectionB.questions.length : 0;
+    const aCount = getSectionCount(ch, 'sectionA');
+    const bCount = getSectionCount(ch, 'sectionB');
     const best = getChapterBest(key);
     let badge = '';
     if (best !== undefined) {
@@ -4104,14 +4114,14 @@ window.startChapter = function(ch) {
     document.getElementById('name-input-container').classList.add('hidden');
     document.getElementById('welcome-message').classList.remove('hidden');
     document.getElementById('display-username').innerText = userName;
-    if (window._db) window._db.ref('studycare_physics/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
+    if (window._db) window._db.ref('studycare_accountancy/users/' + window._userId).update({ name: userName, device: window._getDeviceInfo(), lastVisit: Date.now() });
   }
   currentChapter = ch;
   currentTab = 'sectionA';
   const chData = pyqData[ch];
-  const aQ = chData.sectionA ? chData.sectionA.questions : [];
-  const bQ = chData.sectionB ? chData.sectionB.questions : [];
-  const cQ = chData.sectionC ? chData.sectionC.questions : [];
+  const aQ = getSectionQuestions(chData, 'sectionA');
+  const bQ = getSectionQuestions(chData, 'sectionB');
+  const cQ = getSectionQuestions(chData, 'sectionC');
   const aiQ = getSectionQuestions('ai');
   userAnswers = { sectionA: new Array(aQ.length).fill(null), sectionB: new Array(bQ.length).fill(null), sectionC: new Array(cQ.length).fill(null), ai: new Array(aiQ.length).fill(null) };
   timeLeft = { sectionA: aQ.length * SECONDS_PER_QUESTION, sectionB: bQ.length * SECONDS_PER_QUESTION, sectionC: cQ.length * SECONDS_PER_QUESTION, ai: aiQ.length * SECONDS_PER_QUESTION };
@@ -4301,7 +4311,7 @@ function startRetryWrong() {
 
 // ===== Admin Popup Listener =====
 if (window._db) {
-  window._db.ref('studycare_physics/popup').on('value', snap => {
+  window._db.ref('studycare_accountancy/popup').on('value', snap => {
     const data = snap.val();
     if (!data || !data.active || !data.message) return;
     // Avoid showing same popup twice
@@ -4328,13 +4338,13 @@ function showAdminPopup(msg) {
 
 // ===== Personal Message Listener =====
 if (window._db && window._userId) {
-  window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage').on('value', snap => {
+  window._db.ref('studycare_accountancy/users/' + window._userId + '/personalMessage').on('value', snap => {
     const data = snap.val();
     if (!data || !data.text || data.seen) return;
     // Play beep + vibrate
     playPopupBeep();
     showPersonalMessage(data.text, () => {
-      window._db.ref('studycare_physics/users/' + window._userId + '/personalMessage/seen').set(true);
+      window._db.ref('studycare_accountancy/users/' + window._userId + '/personalMessage/seen').set(true);
     });
   });
 }
@@ -4409,7 +4419,7 @@ function loadUserChat() {
   box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
   if (_userChatListener) _userChatListener.off();
   if (!window._db || !window._userId) return;
-  _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+  _userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
   _userChatListener.on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
@@ -4419,7 +4429,7 @@ function loadUserChat() {
     }
     arr.forEach(m => {
       if (m.from === 'admin' && !m.seenByUser) {
-        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
+        window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
       }
     });
     box.innerHTML = arr.map(m => {
@@ -4458,7 +4468,7 @@ function sendUserReply() {
   if (!text || !window._db || !window._userId) return;
   const payload = { from: 'user', text: text, ts: Date.now(), seenByUser: true, seenByAdmin: false };
   if (_userReplyTo) payload.replyTo = _userReplyTo;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push(payload)
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').push(payload)
     .then(() => { input.value = ''; cancelUserReply(); })
     .catch(err => console.error(err));
 }
@@ -4478,12 +4488,12 @@ function cancelUserReply() {
 }
 function deleteUserMsg(id) {
   if (!confirm('Delete this message?')) return;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove()
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove()
     .catch(err => console.error(err));
 }
 
 if (window._db && window._userId) {
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('value', snap => {
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').on('value', snap => {
     const msgs = snap.val() || {};
     let unread = 0;
     const lastSeen = Number(localStorage.getItem('studycare_chat_last_seen') || 0);
@@ -4588,7 +4598,7 @@ if ('serviceWorker' in navigator) {
 // === Admin message toast (while app open) ===
 if (window._db && window._userId) {
   let _lastSeenTs = Number(localStorage.getItem('studycare_chat_last_seen') || 0);
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('child_added', snap => {
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').on('child_added', snap => {
     const m = snap.val();
     if (!m || m.from !== 'admin') return;
     if (m.ts <= _lastSeenTs) return;
@@ -4610,10 +4620,10 @@ setTimeout(() => {
   if (inp) {
     inp.addEventListener('input', () => {
       if (!window._db || !window._userId) return;
-      window._db.ref('studycare_physics/chats/' + window._userId + '/userTyping').set(true);
+      window._db.ref('studycare_accountancy/chats/' + window._userId + '/userTyping').set(true);
       clearTimeout(_userTypingTimer);
       _userTypingTimer = setTimeout(() => {
-        window._db.ref('studycare_physics/chats/' + window._userId + '/userTyping').set(false);
+        window._db.ref('studycare_accountancy/chats/' + window._userId + '/userTyping').set(false);
       }, 2000);
     });
   }
@@ -4621,7 +4631,7 @@ setTimeout(() => {
 
 // Listen for admin typing
 if (window._db && window._userId) {
-  window._db.ref('studycare_physics/chats/' + window._userId + '/adminTyping').on('value', snap => {
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/adminTyping').on('value', snap => {
     const el = document.getElementById('user-typing');
     if (!el) return;
     el.style.display = snap.val() ? 'block' : 'none';
@@ -4652,7 +4662,7 @@ if ('Notification' in window && Notification.permission === 'default') {
 // Track last seen message to trigger beep
 if (window._db && window._userId) {
   let _lastMsgCount = 0;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').on('value', snap => {
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.values(msgs);
     if (_lastMsgCount > 0 && arr.length > _lastMsgCount) {
@@ -4697,7 +4707,7 @@ function sendUserImage(input) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-      window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push({
+      window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').push({
         from: 'user', text: '[image]', image: dataUrl, ts: Date.now(), seenByUser: true, seenByAdmin: false
       });
     };
@@ -4710,16 +4720,16 @@ function sendUserImage(input) {
 function editUserMsg(id, oldText) {
   const newText = prompt('Edit message:', oldText);
   if (!newText || !newText.trim() || newText === oldText) return;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).update({
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).update({
     text: newText.trim(), edited: true, editedTs: Date.now()
   });
 }
 function deleteUserMsgForAll(id) {
   if (!confirm('Delete for everyone?')) return;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove();
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove();
 }
 function addUserReaction(msgId, emoji) {
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
 }
 
 // Monkey-patch loadUserChat
@@ -4729,7 +4739,7 @@ loadUserChat = function() {
   box.innerHTML = '<div class="text-center py-6" style="color:var(--muted)">Loading...</div>';
   if (_userChatListener) _userChatListener.off();
   if (!window._db || !window._userId) return;
-  _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+  _userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
   _userChatListener.on('value', snap => {
     const msgs = snap.val() || {};
     const arr = Object.entries(msgs).map(([id, m]) => ({ id, ...m })).sort((a,b) => a.ts - b.ts);
@@ -4739,7 +4749,7 @@ loadUserChat = function() {
     }
     arr.forEach(m => {
       if (m.from === 'admin' && !m.seenByUser) {
-        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
+        window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(()=>{});
       }
     });
     let lastDate = '';
@@ -4794,7 +4804,7 @@ function shareWithAdmin() {
   const chTitle = pyqData[currentChapter].title;
   const secTitle = getTabLabel(currentTab);
   const cardText = `📊 Test Result\nChapter: ${chTitle}\nSection: ${secTitle}\nScore: ${score.score}/${score.total} (${score.percentage}%)\n✅ ${score.correct}  ❌ ${score.wrong}  ⚪ ${score.skipped}`;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages').push({
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages').push({
     from: 'user',
     text: cardText,
     isResultCard: true,
@@ -5324,7 +5334,7 @@ function openEmojiPicker(e, msgId) {
 
 function setUserReaction(msgId, emoji) {
   if (!window._db || !window._userId) return;
-  window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji)
+  window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji)
     .then(() => {
       const picker = document.getElementById('emoji-picker');
       if (picker) picker.remove();
@@ -5388,6 +5398,18 @@ function startMockTest() {
     });
   }
   
+  // Fallback: flat ch.questions (Physics data structure)
+  if (pyqAll.length === 0) {
+    for (const chKey in pyqData) {
+      const ch = pyqData[chKey];
+      if (Array.isArray(ch.questions)) {
+        ch.questions.forEach((q, idx) => {
+          pyqAll.push({ ...q, _chKey: chKey, _chTitle: ch.title, _sec: 'sectionA', _idx: idx, _fromAI: false });
+        });
+      }
+    }
+  }
+
   // Gather all AI questions
   const aiAll = [];
   if (typeof aiData !== 'undefined') {
@@ -5878,7 +5900,7 @@ function renderDetailedCustomResult(qs, details, score, correct, wrong, skipped,
 // Admin trigger: Mock Test notification from admin
 // ══════════════════════════════════════════════════════════
 if (window._db && window._userId) {
-  window._db.ref('studycare_physics/users/' + window._userId + '/mockTestTrigger').on('value', snap => {
+  window._db.ref('studycare_accountancy/users/' + window._userId + '/mockTestTrigger').on('value', snap => {
     const data = snap.val();
     if (!data || !data.active) return;
     
@@ -5891,7 +5913,7 @@ if (window._db && window._userId) {
     if (confirm('📝 Admin ne Mock Test bheja hai!\n\n' + (data.message || 'Kya aap abhi Mock Test dena chahte hain?') + '\n\nStart?')) {
       startMockTest();
       // Mark as seen
-      window._db.ref('studycare_physics/users/' + window._userId + '/mockTestTrigger/seen').set(true);
+      window._db.ref('studycare_accountancy/users/' + window._userId + '/mockTestTrigger/seen').set(true);
     }
   });
 }
@@ -5900,7 +5922,7 @@ if (window._db && window._userId) {
 // Global Mock Test Listener (from Admin)
 // ══════════════════════════════════════════════════════════
 if (window._db && window._userId) {
-  window._db.ref('studycare_physics/globalMockTest').on('value', snap => {
+  window._db.ref('studycare_accountancy/globalMockTest').on('value', snap => {
     const data = snap.val();
     if (!data || !data.active) return;
     
@@ -6411,6 +6433,12 @@ window.autoInitDailyQuiz = function() {
       for (const chKey in pyqData) {
         const ch = pyqData[chKey];
         if (!ch) continue;
+        if (Array.isArray(ch.questions)) {
+          ch.questions.forEach((q, idx) => {
+            if (!q || !q.q || !Array.isArray(q.o) || q.o.length === 0) return;
+            allPyq.push({ q: q.q, o: q.o, a: q.a, e: q.e || '', _chKey: chKey, _chTitle: ch.title || chKey, _sec: 'sectionA', _idx: idx });
+          });
+        }
         ['sectionA','sectionB','sectionC'].forEach(sec => {
           if (ch[sec] && Array.isArray(ch[sec].questions)) {
             ch[sec].questions.forEach((q, idx) => {
@@ -6702,12 +6730,14 @@ window.addEventListener('load', function() {
 
       if (!window._customQuizOrigGet) window._customQuizOrigGet = getSectionQuestions;
 
-      window.getSectionQuestions = function(tab) {
+      // Reassign both lexical and window (getSectionQuestions originally `function` declaration → reassignable)
+      var _newGet = function(tab) {
         if (window._customQuiz && tab === 'sectionA') return window._customQuiz.questions;
         if (tab === 'sectionB' || tab === 'sectionC' || tab === 'ai') return [];
         return window._customQuizOrigGet(tab);
       };
-      getSectionQuestions = window.getSectionQuestions;
+      getSectionQuestions = _newGet;
+      window.getSectionQuestions = _newGet;
 
       // lexical variables update (yahi main bug tha)
       currentChapter = '_custom_' + type;
@@ -7480,7 +7510,7 @@ window.aiQuickAction = function(type) {
   window.deleteMsgForEveryone = function(id) {
     if (!confirm('Delete for everyone?\nYe message sabke liye delete ho jayega.')) return;
     if (!window._db) return;
-    window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
+    window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
   };
 
   window.deleteMsgForMe = function(id) {
@@ -7511,7 +7541,7 @@ window.aiQuickAction = function(type) {
     if (_userChatListener) _userChatListener.off();
     if (!window._db || !window._userId) return;
 
-    _userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+    _userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
     _userChatListener.on('value', function(snap) {
       var msgs = snap.val() || {};
       var arr = Object.entries(msgs)
@@ -7530,7 +7560,7 @@ window.aiQuickAction = function(type) {
       // mark admin messages as seen by user
       arr.forEach(function(m) {
         if (m.from === 'admin' && !m.seenByUser) {
-          window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
+          window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
         }
       });
 
@@ -7861,7 +7891,7 @@ window.aiQuickAction = function(type) {
         userName = entered;
         localStorage.setItem('studycare_username', userName);
         if (window._db) {
-          window._db.ref('studycare_physics/users/' + window._userId).update({
+          window._db.ref('studycare_accountancy/users/' + window._userId).update({
             name: userName,
             device: window._getDeviceInfo(),
             lastVisit: Date.now()
@@ -7960,7 +7990,7 @@ window.aiQuickAction = function(type) {
       cancelText: '← Cancel',
       onOk: function() {
         if (!window._db) return;
-        window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
+        window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + id).remove().catch(function(err){ console.error(err); });
       }
     });
   };
@@ -8042,7 +8072,7 @@ window.aiQuickAction = function(type) {
           if (typeof window.setUserReaction === 'function') {
             window.setUserReaction(msgId, emoji);
           } else if (window._db && window._userId) {
-            window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
+            window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + msgId + '/reactions/user').set(emoji);
           }
         };
       });
@@ -8340,7 +8370,7 @@ window.aiQuickAction = function(type) {
     };
     saveLocalGroups(groups);
     if (window._db && navigator.onLine) {
-      window._db.ref('studycare_physics/groups/' + gid).set(groups[gid]).catch(function(){});
+      window._db.ref('studycare_accountancy/groups/' + gid).set(groups[gid]).catch(function(){});
     }
     var mod = document.getElementById('wa-group-create-modal');
     if (mod) mod.remove();
@@ -8364,7 +8394,7 @@ window.aiQuickAction = function(type) {
         saveLocalGroups(groups);
         localStorage.removeItem('studycare_group_msgs_' + gid);
         if (window._db && navigator.onLine) {
-          window._db.ref('studycare_physics/groups/' + gid).remove().catch(function(){});
+          window._db.ref('studycare_accountancy/groups/' + gid).remove().catch(function(){});
         }
         renderGroupsList();
       }
@@ -8526,7 +8556,7 @@ window.aiQuickAction = function(type) {
       msgs.push(msg);
       saveGroupMessages(gid, msgs);
       if (window._db && navigator.onLine) {
-        window._db.ref('studycare_physics/groups/' + gid + '/messages/' + msg.id).set(msg).catch(function(){});
+        window._db.ref('studycare_accountancy/groups/' + gid + '/messages/' + msg.id).set(msg).catch(function(){});
       }
       inp.value = '';
       renderGroupMessages(gid);
@@ -8565,7 +8595,7 @@ window.aiQuickAction = function(type) {
     if (!window._db || !window._userId) return;
     if (window._userChatListener) window._userChatListener.off();
 
-    window._userChatListener = window._db.ref('studycare_physics/chats/' + window._userId + '/messages');
+    window._userChatListener = window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages');
     window._userChatListener.on('value', function(snap) {
       var msgs = snap.val() || {};
       var arr = Object.entries(msgs).map(function(p){ return Object.assign({ id: p[0] }, p[1]); })
@@ -8574,7 +8604,7 @@ window.aiQuickAction = function(type) {
 
       arr.forEach(function(m) {
         if (m.from === 'admin' && !m.seenByUser) {
-          window._db.ref('studycare_physics/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
+          window._db.ref('studycare_accountancy/chats/' + window._userId + '/messages/' + m.id + '/seenByUser').set(true).catch(function(){});
         }
       });
 
@@ -8814,7 +8844,7 @@ window.aiQuickAction = function(type) {
       var inp = document.getElementById('username');
       var val = inp ? inp.value.trim() : '';
       if (!val) { alert('Please enter your name first!'); if (inp) inp.focus(); return; }
-      localStorage.setItem('studycare_physics_username', val);
+      localStorage.setItem('studycare_accountancy_username', val);
       try { if (typeof userName !== 'undefined') userName = val; } catch(e) {}
       window.userName = val;
       var nic = document.getElementById('name-input-container');
@@ -8827,7 +8857,7 @@ window.aiQuickAction = function(type) {
       if (qname) qname.innerText = 'Physics PYQ MCQ — ' + val;
       if (window._db && window._userId) {
         try {
-          window._db.ref('studycare_physics/users/' + window._userId).update({
+          window._db.ref('studycare_accountancy/users/' + window._userId).update({
             name: val,
             device: window._getDeviceInfo ? window._getDeviceInfo() : {},
             lastVisit: Date.now()
@@ -8879,3 +8909,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
+<script>
+// Dynamic hero stats — always sync with pyqData/aiData
+(function() {
+  function updateHeroStats() {
+    if (typeof pyqData === 'undefined') return;
+    var chCount = Object.keys(pyqData).length;
+    var pyqTotal = 0;
+    for (var k in pyqData) {
+      var ch = pyqData[k];
+      if (Array.isArray(ch.questions)) pyqTotal += ch.questions.length;
+      if (ch.sectionA && ch.sectionA.questions) pyqTotal += ch.sectionA.questions.length;
+      if (ch.sectionB && ch.sectionB.questions) pyqTotal += ch.sectionB.questions.length;
+      if (ch.sectionC && ch.sectionC.questions) pyqTotal += ch.sectionC.questions.length;
+    }
+    var aiTotal = 0;
+    if (typeof aiData !== 'undefined') {
+      for (var k2 in aiData) {
+        if (aiData[k2] && Array.isArray(aiData[k2].questions)) aiTotal += aiData[k2].questions.length;
+      }
+    }
+    var elC = document.getElementById('stat-chapters');
+    var elP = document.getElementById('stat-pyq');
+    var elA = document.getElementById('stat-ai');
+    if (elC) elC.textContent = chCount;
+    if (elP) elP.textContent = pyqTotal;
+    if (elA) elA.textContent = aiTotal;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateHeroStats);
+  else updateHeroStats();
+  setTimeout(updateHeroStats, 800);
+  setTimeout(updateHeroStats, 2000);
+})();
+</script>
