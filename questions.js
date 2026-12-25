@@ -1,7564 +1,6149 @@
-// Physics PYQ question bank — BSEB Class 12
-// Simple structure: { title, questions: [...] }
-
+// AUTO-GENERATED from Physics PYQ files
 const pyqData = {
   "ch1": {
-    "title": "Ch 1 – Accounting for Not-for-Profit Organisations",
+    "title": "Ch 1 – Physics PYQ Set 1",
     "questions": [
       {
-        "q": "Which of the following is not a not-for-profit organisation?",
+        "q": "When a soap bubble is charged, then its size",
         "o": [
-          "School",
-          "Hospital",
-          "Club",
-          "Partnership Firm"
+          "increases",
+          "decreases",
+          "remains unchanged",
+          "nothing can be said"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "In a metallic conductor, the current is carried by",
+        "o": [
+          "free electrons",
+          "protons",
+          "free electrons & protons",
+          "bound electrons"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "An ideal ammeter has",
+        "o": [
+          "zero resistance",
+          "infinite resistance",
+          "high resistance",
+          "negative resistance"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Choke coil works on the principle of",
+        "o": [
+          "self induction",
+          "transient current",
+          "mutual induction",
+          "wattless current"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Remote control for televisions uses",
+        "o": [
+          "infrared waves",
+          "ultraviolet waves",
+          "radio waves",
+          "microwaves"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The momentum (p) of photon is",
+        "o": [
+          "λ/h",
+          "h/λ",
+          "hc/λ",
+          "hλ"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Natural light from the sun is",
+        "o": [
+          "polarised",
+          "unpolarised",
+          "partially polarised",
+          "linearly polarised"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Semiconductor is damaged by the strong current due to",
+        "o": [
+          "lack of free electrons",
+          "excess of protons",
+          "excess of electrons",
+          "excess of neutrons"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "World wide web was invented by",
+        "o": [
+          "J.C.R. Licklider",
+          "Tim Berners-Lee",
+          "Alexander Graham Bell",
+          "Samuel F.B. Morse"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If the area of plates of a capacitor is halved, then the capacitance will",
+        "o": [
+          "become double",
+          "become half",
+          "remain same",
+          "become four times"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If a conductor is placed in an external electric field, the field inside the conductor will be",
+        "o": [
+          "zero",
+          "equal to the external field",
+          "twice the external field",
+          "half the external field"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The unit of current density is",
+        "o": [
+          "ampere (A)",
+          "coulomb (C)",
+          "ampere per square metre (A/m²)",
+          "volt per metre (V/m)"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "In an a.c. circuit containing only capacitor, the phase difference between current and voltage is",
+        "o": [
+          "0°",
+          "90°",
+          "180°",
+          "45°"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The wavelength of de Broglie wave associated with any moving particles does not depend on",
+        "o": [
+          "mass",
+          "charge",
+          "velocity",
+          "momentum"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Reverse biased diode is",
+        "o": [
+          "Zener diode",
+          "LED",
+          "Photodiode",
+          "both (A) and (C)"
         ],
         "a": "D",
-        "e": "Partnership firm is profit-making."
+        "e": ""
       },
       {
-        "q": "The main object of non-profit organisation is:",
+        "q": "The capacity of a spherical conductor is 1.0 μF. Its radius will be",
         "o": [
-          "To earn profit",
-          "To serve society",
-          "To prepare P&L A/c",
-          "All the above"
+          "1.11 metre",
+          "10 metre",
+          "9 km",
+          "1.11 cm"
         ],
-        "a": "B",
-        "e": "To serve society."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "Non-profit organisations are established for:",
+        "q": "Which one of the following is not a unit of magnetic field?",
         "o": [
-          "Sole proprietor",
-          "Partners",
-          "Shareholders",
-          "Society"
+          "tesla",
+          "weber/metre²",
+          "newton/ampere-metre",
+          "newton/ampere²"
         ],
         "a": "D",
-        "e": "Established for society."
+        "e": ""
       },
       {
-        "q": "Non-profit organisations provide services in the area of:",
+        "q": "The value of current obtained in a moving coil galvanometer is proportional to",
         "o": [
-          "Education",
-          "Religion",
-          "Welfare",
-          "All of these"
+          "deflecting (θ)",
+          "resistance (R)",
+          "magnetic field (B)",
+          "none of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Two sources of monochromatic light is coherent, when their",
+        "o": [
+          "intensities are equal",
+          "amplitudes are equal",
+          "phase are equal",
+          "none of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The equivalent number of decimal number 27 into binary number system will be",
+        "o": [
+          "(10011)₂",
+          "(10111)₂",
+          "(11001)₂",
+          "(11011)₂"
         ],
         "a": "D",
-        "e": "All of these."
-      },
-      {
-        "q": "Which is not a source of income for NPO?",
-        "o": [
-          "Donation",
-          "Depreciation",
-          "Subscription",
-          "Grants"
-        ],
-        "a": "B",
-        "e": "Depreciation is an expense."
-      },
-      {
-        "q": "Which of the following is a non-profitable organization?",
-        "o": [
-          "Bihar Academic Council",
-          "Tata Steel",
-          "Air India",
-          "Jet Airways"
-        ],
-        "a": "A",
-        "e": "Bihar Academic Council."
-      },
-      {
-        "q": "Which of the following is a capital receipt?",
-        "o": [
-          "Subscription",
-          "Donation",
-          "Building fund",
-          "Interest on fixed deposit"
-        ],
-        "a": "C",
-        "e": "Building fund is capital receipt."
-      },
-      {
-        "q": "The surplus/deficit of NPO is ascertained by:",
-        "o": [
-          "Income & Expenditure A/c",
-          "Receipts & Payments A/c",
-          "Profit & Loss A/c",
-          "Income Statement"
-        ],
-        "a": "A",
-        "e": "Income & Expenditure A/c."
-      },
-      {
-        "q": "Which of the following is a revenue expenditure?",
-        "o": [
-          "Purchase of furniture",
-          "Payment of salaries",
-          "Construction of building",
-          "Purchase of machine"
-        ],
-        "a": "B",
-        "e": "Payment of salaries."
-      },
-      {
-        "q": "Donations received for specific purpose are treated as:",
-        "o": [
-          "Asset",
-          "Liability",
-          "Capital receipt",
-          "Expense"
-        ],
-        "a": "B",
-        "e": "Liability in Balance Sheet."
-      },
-      {
-        "q": "The summary of cash and bank transactions is shown by:",
-        "o": [
-          "Cash A/c",
-          "Bank A/c",
-          "Receipts and Payments A/c",
-          "Bank overdraft"
-        ],
-        "a": "C",
-        "e": "Receipts & Payments A/c."
-      },
-      {
-        "q": "Payment of honorarium to secretary is treated as:",
-        "o": [
-          "Capital expenditure",
-          "Revenue expenditure",
-          "An income",
-          "All of these"
-        ],
-        "a": "B",
-        "e": "Revenue expenditure."
-      },
-      {
-        "q": "Which account shows transactions related to one year?",
-        "o": [
-          "Receipts and Payments A/c",
-          "Income & Expenditure A/c",
-          "Balance Sheet",
-          "None of these"
-        ],
-        "a": "A",
-        "e": "Receipts & Payments A/c."
-      },
-      {
-        "q": "Entrance fee is treated as:",
-        "o": [
-          "Capital Receipt",
-          "Revenue Receipt",
-          "Donation",
-          "Subscription"
-        ],
-        "a": "B",
-        "e": "Revenue receipt."
-      },
-      {
-        "q": "What is used to prepare the opening Balance Sheet?",
-        "o": [
-          "Income and Expenditure A/c",
-          "Receipts & Payments A/c",
-          "Cash A/c",
-          "Capital A/c"
-        ],
-        "a": "B",
-        "e": "Receipts & Payments A/c."
-      },
-      {
-        "q": "Outstanding subscription is shown in:",
-        "o": [
-          "Balance Sheet (Asset)",
-          "Income & Expenditure A/c",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Asset in Balance Sheet."
-      },
-      {
-        "q": "Subscription received by a school for annual function is treated as:",
-        "o": [
-          "Capital Receipt",
-          "Revenue Receipt",
-          "Asset",
-          "Earned Income"
-        ],
-        "a": "B",
-        "e": "Revenue receipt."
-      },
-      {
-        "q": "Subscription received by a club for cricket match is treated as:",
-        "o": [
-          "Revenue Receipt",
-          "Asset",
-          "Earned Income",
-          "Capital Receipt"
-        ],
-        "a": "A",
-        "e": "Revenue receipt."
-      },
-      {
-        "q": "Excess of income over expenditure is known as:",
-        "o": [
-          "Surplus",
-          "Deficit",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Surplus."
-      },
-      {
-        "q": "Which item is shown in Receipts and Payments Account?",
-        "o": [
-          "Outstanding Salary",
-          "Depreciation",
-          "Life Membership Fees",
-          "Accrued subscription"
-        ],
-        "a": "C",
-        "e": "Life Membership Fees."
-      },
-      {
-        "q": "Receipts and Payment Account is a:",
-        "o": [
-          "Statement of affairs",
-          "Cash statement",
-          "Profit and loss statement",
-          "None"
-        ],
-        "a": "B",
-        "e": "Cash statement."
-      },
-      {
-        "q": "Specific donation is:",
-        "o": [
-          "Capital Receipt",
-          "Revenue Receipt",
-          "Asset",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital receipt."
-      },
-      {
-        "q": "Income and Expenditure Account generally indicates:",
-        "o": [
-          "Surplus/Deficit",
-          "Cash Balance",
-          "Capital Fund",
-          "Net Profit/Loss"
-        ],
-        "a": "A",
-        "e": "Surplus/Deficit."
-      },
-      {
-        "q": "Receipts and Payments Account is a:",
-        "o": [
-          "Personal Account",
-          "Real Account",
-          "Nominal Account",
-          "None"
-        ],
-        "a": "B",
-        "e": "Real account."
-      },
-      {
-        "q": "Income and Expenditure Account is a:",
-        "o": [
-          "Personal Account",
-          "Real Account",
-          "Nominal Account",
-          "None"
-        ],
-        "a": "C",
-        "e": "Nominal account."
-      },
-      {
-        "q": "Legacies should be treated as:",
-        "o": [
-          "A Liability",
-          "A Revenue Receipt",
-          "An Income",
-          "None"
-        ],
-        "a": "A",
-        "e": "Liability in Balance Sheet."
-      },
-      {
-        "q": "Lifetime membership fees is treated as:",
-        "o": [
-          "Capital Receipt",
-          "Revenue Receipt",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital receipt."
-      },
-      {
-        "q": "For a non-trading concern, honorarium paid is:",
-        "o": [
-          "An Income",
-          "An Asset",
-          "An Expense",
-          "None"
-        ],
-        "a": "C",
-        "e": "Expense."
-      },
-      {
-        "q": "Entrance fees, unless otherwise stated, is treated as:",
-        "o": [
-          "Capital Receipt",
-          "Revenue Income",
-          "Liability",
-          "None"
-        ],
-        "a": "B",
-        "e": "Revenue income."
-      },
-      {
-        "q": "Not for profit organizations prepare:",
-        "o": [
-          "Trading A/c",
-          "Trading and P&L A/c",
-          "Income and Expenditure A/c",
-          "Revenue A/c"
-        ],
-        "a": "C",
-        "e": "I&E A/c."
-      },
-      {
-        "q": "All receipts of capital nature are shown in:",
-        "o": [
-          "Income and Expenditure A/c",
-          "Balance Sheet",
-          "P&L A/c",
-          "Cash Flow Statement"
-        ],
-        "a": "B",
-        "e": "Balance Sheet."
-      },
-      {
-        "q": "Income and Expenditure Account records:",
-        "o": [
-          "All cash receipts & payments",
-          "All credit receipts & payments",
-          "All cash and credit receipts & payments",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both cash & credit (accrual)."
-      },
-      {
-        "q": "Which statement is correct?",
-        "o": [
-          "No difference between Cash Book & R&P A/c",
-          "R&P A/c prepared after Cash Book",
-          "R&P A/c maintained by non-trading concern; Cash Book by trading concern",
-          "R&P A/c prepared before Cash Book"
-        ],
-        "a": "C",
-        "e": "Non-trading vs trading."
-      },
-      {
-        "q": "Correct sequence is:",
-        "o": [
-          "Cash book → R&P → I&E → Balance Sheet",
-          "R&P → Cash book → I&E → Balance Sheet",
-          "I&E → R&P → Cash book → Balance Sheet",
-          "None"
-        ],
-        "a": "A",
-        "e": "Cash book → R&P → I&E → Balance Sheet."
-      },
-      {
-        "q": "Donation received for a special purpose:",
-        "o": [
-          "Credited to I&E A/c",
-          "Credited to separate account & shown in Balance Sheet",
-          "Shown on assets side",
-          "None"
-        ],
-        "a": "B",
-        "e": "Separate fund in Balance Sheet."
-      },
-      {
-        "q": "In non-trading concerns, excess of income over expenditure is called:",
-        "o": [
-          "Profit",
-          "Surplus",
-          "Both",
-          "Deficit"
-        ],
-        "a": "B",
-        "e": "Surplus."
-      },
-      {
-        "q": "The subscriptions for the current year are recorded in:",
-        "o": [
-          "Balance Sheet",
-          "Receipts and Payments A/c",
-          "Income and Expenditure A/c",
-          "Profit & Loss A/c"
-        ],
-        "a": "C",
-        "e": "I&E A/c."
-      },
-      {
-        "q": "The basis for preparation of Income and Expenditure Account is:",
-        "o": [
-          "Ledger",
-          "Profit and Loss A/c",
-          "Trading A/c",
-          "Receipts and Payments A/c"
-        ],
-        "a": "D",
-        "e": "R&P A/c."
-      },
-      {
-        "q": "Income and Expenditure Account is related to:",
-        "o": [
-          "Previous year",
-          "Current year",
-          "Next year",
-          "None"
-        ],
-        "a": "B",
-        "e": "Current year."
-      },
-      {
-        "q": "Prepaid subscriptions are a/an:",
-        "o": [
-          "Asset",
-          "Liability",
-          "Income",
-          "All"
-        ],
-        "a": "B",
-        "e": "Liability."
-      },
-      {
-        "q": "The surplus of I&E A/c is added to:",
-        "o": [
-          "Profit",
-          "Liability",
-          "Capital Fund",
-          "Asset"
-        ],
-        "a": "C",
-        "e": "Capital Fund."
-      },
-      {
-        "q": "Receipts and Payments A/c is a summary of:",
-        "o": [
-          "Income and Expenditure Account",
-          "Balance Sheet",
-          "Cash Book",
-          "None"
-        ],
-        "a": "C",
-        "e": "Cash Book."
-      },
-      {
-        "q": "Sale of old newspapers is:",
-        "o": [
-          "Capital Receipt",
-          "Revenue Receipt",
-          "Asset",
-          "Profit"
-        ],
-        "a": "B",
-        "e": "Revenue Receipt."
-      },
-      {
-        "q": "The excess of assets over liabilities in non-trading concerns is:",
-        "o": [
-          "Capital Fund",
-          "Capital",
-          "Profit",
-          "Net Profit"
-        ],
-        "a": "A",
-        "e": "Capital Fund."
-      },
-      {
-        "q": "Which of the following is not an income?",
-        "o": [
-          "Subscription",
-          "Donation",
-          "Sale of Ticket",
-          "Endowment Fund"
-        ],
-        "a": "D",
-        "e": "Endowment Fund."
-      },
-      {
-        "q": "Income and Expenditure Account records transactions of:",
-        "o": [
-          "Capital nature only",
-          "Revenue nature only",
-          "Both",
-          "None"
-        ],
-        "a": "B",
-        "e": "Revenue nature only."
-      },
-      {
-        "q": "Outstanding subscriptions are shown in:",
-        "o": [
-          "Assets side",
-          "Liabilities side",
-          "Receipt side",
-          "None"
-        ],
-        "a": "A",
-        "e": "Assets side."
-      },
-      {
-        "q": "Income and Expenditure Account is prepared by:",
-        "o": [
-          "Company",
-          "Partnership Firm",
-          "NGO",
-          "Insurance Company"
-        ],
-        "a": "C",
-        "e": "NGO."
-      },
-      {
-        "q": "Receipts and Payments Account generally indicates:",
-        "o": [
-          "Surplus/Deficit",
-          "Cash balance",
-          "Capital fund",
-          "Net Profit/Loss"
-        ],
-        "a": "B",
-        "e": "Cash balance."
-      },
-      {
-        "q": "Life membership fees are recorded in:",
-        "o": [
-          "Receipts and Payments Account",
-          "Liabilities side of Balance Sheet",
-          "Income and Expenditure Account",
-          "Both (a) and (b)"
-        ],
-        "a": "D",
-        "e": "Both (a) and (b)."
+        "e": ""
       }
     ]
   },
   "ch2": {
-    "title": "Ch 2 – Accounting for Partnership Firms: Fundamentals",
+    "title": "Ch 2 – Physics PYQ Set 2",
     "questions": [
       {
-        "q": "In which year did the Partnership Act come into force?",
+        "q": "Number of electrons present in 8 coulomb negative charge is",
         "o": [
-          "1932",
-          "1956",
-          "1947",
-          "2013"
+          "5 × 10¹⁹",
+          "2.5 × 10¹⁹",
+          "12.8 × 10¹⁹",
+          "1.6 × 10¹⁹"
         ],
         "a": "A",
-        "e": "1932."
+        "e": ""
       },
       {
-        "q": "In Partnership, preparation of Partnership agreement is:",
+        "q": "What is produced by induction coil?",
         "o": [
-          "Compulsory",
-          "Voluntary",
-          "Optional",
-          "None"
+          "High current",
+          "High voltage",
+          "Low current",
+          "Low voltage"
         ],
         "a": "B",
-        "e": "Voluntary."
+        "e": ""
       },
       {
-        "q": "To become a Partner it is essential to be:",
+        "q": "S.I. unit of self-induction is",
         "o": [
-          "Adult",
-          "Minor",
-          "Both",
-          "None"
+          "coulomb (C)",
+          "Volt (V)",
+          "ohm (Ω)",
+          "henry (H)"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The net charge on a charged capacitor is",
+        "o": [
+          "zero",
+          "1 μC",
+          "1 C",
+          "infinite"
         ],
         "a": "A",
-        "e": "Adult."
+        "e": ""
       },
       {
-        "q": "Features of a partnership firm are:",
+        "q": "When the distance between source of light and screen is increased, then fringe width",
         "o": [
-          "Two or more persons",
-          "Business carried on by all or any acting for all",
-          "Sharing profit/loss in determined ratio",
-          "All of these"
+          "increases",
+          "decreases",
+          "remains same",
+          "none of these"
         ],
-        "a": "D",
-        "e": "All of these."
+        "a": "A",
+        "e": ""
       },
       {
-        "q": "Partnership agreement can be:",
+        "q": "The unit of radioactivity is",
         "o": [
-          "Oral",
-          "Written",
-          "Oral or written",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "Oral or written."
-      },
-      {
-        "q": "Maximum number of members in partnership under Companies Act, 2013 is:",
-        "o": [
-          "10",
-          "20",
-          "50",
-          "100"
-        ],
-        "a": "C",
-        "e": "50."
-      },
-      {
-        "q": "The relation of partner with the firm is that of:",
-        "o": [
-          "An owner",
-          "An Agent",
-          "An owner and an agent",
-          "Manager"
-        ],
-        "a": "C",
-        "e": "Owner and agent."
-      },
-      {
-        "q": "In Partnership firm, liability of partners is:",
-        "o": [
-          "Limited",
-          "Unlimited",
-          "Proportional",
-          "Zero"
+          "MeV",
+          "curie",
+          "a.m.u.",
+          "joule"
         ],
         "a": "B",
-        "e": "Unlimited."
+        "e": ""
       },
       {
-        "q": "The registration of partnership firm is:",
+        "q": "Unit of amplification factor of transistor is",
         "o": [
-          "Compulsory",
-          "Unnecessary",
-          "Optional",
-          "Both"
-        ],
-        "a": "C",
-        "e": "Optional."
-      },
-      {
-        "q": "Merit of an ideal partnership is:",
-        "o": [
-          "Mutual trust",
-          "Honouring partnership deed",
-          "True and fair A/c",
-          "All of these"
+          "volt",
+          "ampere",
+          "ohm",
+          "no unit"
         ],
         "a": "D",
-        "e": "All of these."
+        "e": ""
       },
       {
-        "q": "Which is included in characteristics of partnership?",
+        "q": "The law, governing the force acting between two electric charges is known as",
         "o": [
-          "Share",
-          "Common seal",
-          "Two or more partners",
-          "Limited liability"
+          "Ampere's law",
+          "Ohm's law",
+          "Faraday's law",
+          "Coulomb's law"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The phase difference between current and voltage in only capacitive alternating current circuit is",
+        "o": [
+          "0°",
+          "90°",
+          "180°",
+          "45°"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The SI units of electric dipole moment are",
+        "o": [
+          "C",
+          "Cm⁻¹",
+          "Cm",
+          "Nm⁻¹"
         ],
         "a": "C",
-        "e": "Two or more partners."
+        "e": ""
       },
       {
-        "q": "The minimum members of partners in a partnership should be:",
+        "q": "The relative permittivity (ε_r) of a medium is",
         "o": [
-          "10",
+          "ε/ε₀",
+          "ε × ε₀",
+          "ε + ε₀",
+          "ε - ε₀"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Electric-potential is equal to",
+        "o": [
+          "q/w",
+          "w/q",
+          "wq",
+          "√(wq)"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Electrical permittivity of free space is equal to",
+        "o": [
+          "9 × 10⁹ Fm⁻¹",
+          "1.6 × 10⁻¹⁹ C",
+          "8.85 × 10⁻¹² Fm⁻¹",
+          "8.85 × 10⁻⁹ Pm⁻¹"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The value of red colour in colour code of carbon resistance is",
+        "o": [
+          "0",
+          "1",
           "2",
-          "50",
-          "40"
+          "3"
         ],
-        "a": "B",
-        "e": "2."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "The partner who participates in management is called:",
+        "q": "The electrical resistance of a healthy man is",
         "o": [
-          "Inactive partner",
-          "Active partner",
-          "New partner",
-          "None"
+          "50,000 Ω",
+          "10,000 Ω",
+          "1,000 Ω",
+          "10 Ω"
         ],
-        "a": "B",
-        "e": "Active partner."
+        "a": "A",
+        "e": ""
       },
       {
-        "q": "Rights of partner do not include:",
+        "q": "The value of yellow colour in colour code of carbon resistance is",
         "o": [
-          "Right to retire",
-          "Right to profit",
-          "Right to participate in business",
-          "Right to dissolution"
+          "1",
+          "2",
+          "3",
+          "4"
         ],
         "a": "D",
-        "e": "Right to dissolution."
+        "e": ""
       },
       {
-        "q": "Which is not a feature of partnership?",
+        "q": "Siemen is the unit of",
         "o": [
-          "Agreement",
-          "Sharing of Profit",
-          "Limited Liability",
-          "Two or more persons"
+          "resistance",
+          "conductance",
+          "specific conductance",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "1 kilowatt hour is commonly known as",
+        "o": [
+          "unit",
+          "1 faraday",
+          "1 curie",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is the best conductor of electricity?",
+        "o": [
+          "Silver",
+          "Copper",
+          "Gold",
+          "Zinc"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Unit of electromotive force is",
+        "o": [
+          "newton",
+          "joule",
+          "volt",
+          "newton/ampere"
         ],
         "a": "C",
-        "e": "Limited liability is not a feature."
-      },
-      {
-        "q": "In absence of Partnership deed, partner:",
-        "o": [
-          "Shall be paid salaries",
-          "Shall not be paid salaries",
-          "Active partners shall be paid salaries",
-          "None"
-        ],
-        "a": "B",
-        "e": "No salary."
-      },
-      {
-        "q": "In absence of Partnership deed, partners are not entitled to get:",
-        "o": [
-          "salaries",
-          "commission",
-          "interest on capital",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "All of these."
-      },
-      {
-        "q": "In absence of Partnership Agreement, profits/losses are divided:",
-        "o": [
-          "Equally",
-          "In Capital Ratio",
-          "In different proportions",
-          "None"
-        ],
-        "a": "A",
-        "e": "Equally."
-      },
-      {
-        "q": "Partners who have advanced loan to the firm receive interest at:",
-        "o": [
-          "6%",
-          "4%",
-          "8%",
-          "10%"
-        ],
-        "a": "A",
-        "e": "6% p.a."
-      },
-      {
-        "q": "Partnership deed may be:",
-        "o": [
-          "Written",
-          "Verbal",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both."
-      },
-      {
-        "q": "Content of partnership deed includes:",
-        "o": [
-          "Name of the firm",
-          "Name of the business",
-          "Address of the business",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "All of these."
-      },
-      {
-        "q": "Partnership Deed is also called:",
-        "o": [
-          "Prospectus",
-          "Articles of Association",
-          "Principles of Partnership",
-          "Articles of Partnership"
-        ],
-        "a": "D",
-        "e": "Articles of Partnership."
-      },
-      {
-        "q": "In absence of partnership deed, profit/loss is distributed in ratio:",
-        "o": [
-          "1:1",
-          "2:1",
-          "1:2",
-          "1:3"
-        ],
-        "a": "A",
-        "e": "1:1."
-      },
-      {
-        "q": "Where a partner is entitled to interest on capital, such interest is payable out of:",
-        "o": [
-          "Out of Profit",
-          "Out of Capital",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Out of profit."
-      },
-      {
-        "q": "Drawings by partners can be:",
-        "o": [
-          "in cash",
-          "in kind",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both."
-      },
-      {
-        "q": "Generally interest on capital is considered as:",
-        "o": [
-          "Appropriation of profit",
-          "An asset",
-          "Expense",
-          "Income"
-        ],
-        "a": "A",
-        "e": "Appropriation of profit."
-      },
-      {
-        "q": "Interest on partners' capital is:",
-        "o": [
-          "An expenditure",
-          "An appropriation",
-          "A gain",
-          "None"
-        ],
-        "a": "B",
-        "e": "Appropriation."
-      },
-      {
-        "q": "Which items are recorded in P&L Appropriation A/c?",
-        "o": [
-          "Interest on capital",
-          "Salary of partner",
-          "Transfer to reserve",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "All of these."
-      },
-      {
-        "q": "Profit & Loss Appropriation Account is prepared to:",
-        "o": [
-          "Create Reserve Fund",
-          "Find Net Profit",
-          "Find Divisible Profit",
-          "None"
-        ],
-        "a": "C",
-        "e": "Divisible profit."
-      },
-      {
-        "q": "Interest on advance given to the firm by a partner is:",
-        "o": [
-          "An appropriation",
-          "A gain",
-          "A charge",
-          "None"
-        ],
-        "a": "C",
-        "e": "Charge against profit."
-      },
-      {
-        "q": "When drawings are made at the end of every month, interest is calculated for:",
-        "o": [
-          "6½ months",
-          "6 months",
-          "5½ months",
-          "1 month"
-        ],
-        "a": "C",
-        "e": "5½ months."
-      },
-      {
-        "q": "In absence of partnership deed, partners are entitled to:",
-        "o": [
-          "Salary",
-          "Profit share in capital ratio",
-          "Interest on capital",
-          "None"
-        ],
-        "a": "D",
-        "e": "None of these."
-      },
-      {
-        "q": "Interest on partners' drawing for the firm is:",
-        "o": [
-          "Loss",
-          "Income",
-          "Expense",
-          "Depreciation"
-        ],
-        "a": "B",
-        "e": "Income."
-      },
-      {
-        "q": "When drawings are made at the beginning of every month, average period is:",
-        "o": [
-          "6½ months",
-          "6 months",
-          "5½ months",
-          "12 months"
-        ],
-        "a": "A",
-        "e": "6½ months."
-      },
-      {
-        "q": "When drawings are made in the middle of every month, average period is:",
-        "o": [
-          "6½ months",
-          "6 months",
-          "5½ months",
-          "12 months"
-        ],
-        "a": "B",
-        "e": "6 months."
-      },
-      {
-        "q": "Partnership firm has separate legal entity?",
-        "o": [
-          "Yes",
-          "No",
-          "Partially",
-          "None"
-        ],
-        "a": "B",
-        "e": "No separate legal entity."
-      },
-      {
-        "q": "A minor can be admitted as:",
-        "o": [
-          "Partner",
-          "Beneficiary only",
-          "Both",
-          "None"
-        ],
-        "a": "B",
-        "e": "Only for benefits."
-      },
-      {
-        "q": "Partners' capital accounts can be:",
-        "o": [
-          "Fixed",
-          "Fluctuating",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both methods."
-      },
-      {
-        "q": "In fixed capital method, interest on capital is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Both",
-          "None"
-        ],
-        "a": "B",
-        "e": "Current A/c."
-      },
-      {
-        "q": "In fluctuating capital method, interest on capital is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "Salary to partner is debited to:",
-        "o": [
-          "P&L A/c",
-          "Appropriation A/c",
-          "Trading A/c",
-          "Balance Sheet"
-        ],
-        "a": "B",
-        "e": "Appropriation A/c."
-      },
-      {
-        "q": "Interest on drawings is debited to:",
-        "o": [
-          "P&L A/c",
-          "Appropriation A/c",
-          "Partners' Capital/Current A/c",
-          "None"
-        ],
-        "a": "C",
-        "e": "Partners' Capital/Current A/c."
-      },
-      {
-        "q": "Commission to partner is:",
-        "o": [
-          "Charge against profit",
-          "Appropriation of profit",
-          "Expense",
-          "None"
-        ],
-        "a": "B",
-        "e": "Appropriation."
-      },
-      {
-        "q": "Rent paid to partner is:",
-        "o": [
-          "Charge against profit",
-          "Appropriation",
-          "Dividend",
-          "None"
-        ],
-        "a": "A",
-        "e": "Charge against profit."
-      },
-      {
-        "q": "Partner's current account always shows:",
-        "o": [
-          "Credit balance",
-          "Debit balance",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Debit or credit."
-      },
-      {
-        "q": "Firm's profit is distributed among partners in:",
-        "o": [
-          "Capital ratio",
-          "Profit sharing ratio",
-          "Equal ratio",
-          "None"
-        ],
-        "a": "B",
-        "e": "Profit sharing ratio."
-      },
-      {
-        "q": "Reserve created out of profit is shown in:",
-        "o": [
-          "P&L A/c",
-          "Appropriation A/c",
-          "Balance Sheet",
-          "None"
-        ],
-        "a": "B",
-        "e": "Appropriation A/c."
-      },
-      {
-        "q": "If profit is less than appropriations, shortfall is:",
-        "o": [
-          "Ignored",
-          "Distributed by partners in PSR",
-          "Charged to capital",
-          "None"
-        ],
-        "a": "B",
-        "e": "Distributed in PSR."
-      },
-      {
-        "q": "Interest on loan by firm to partner is:",
-        "o": [
-          "Income for firm",
-          "Expense for firm",
-          "Liability",
-          "None"
-        ],
-        "a": "A",
-        "e": "Income for firm."
-      },
-      {
-        "q": "Partnership deed can be modified with consent of:",
-        "o": [
-          "All partners",
-          "Majority partners",
-          "One partner",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners."
+        "e": ""
       }
     ]
   },
   "ch3": {
-    "title": "Ch 3 – Goodwill",
+    "title": "Ch 3 – Physics PYQ Set 3",
     "questions": [
       {
-        "q": "Which of the following is a nature of goodwill?",
+        "q": "Wheat stone's bridge is used in measuring",
         "o": [
-          "Rat goodwill",
-          "Cat goodwill",
-          "Dog goodwill",
-          "All of these"
+          "High resistance",
+          "Low resistance",
+          "Both high and resistance",
+          "Potential difference"
         ],
-        "a": "D",
-        "e": "All of these."
+        "a": "A",
+        "e": ""
       },
       {
-        "q": "Factors that affect goodwill are:",
+        "q": "A charge moving with uniform velocity produces",
         "o": [
-          "Favourable Location",
-          "Capital required",
-          "Efficiency of Management",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "All of these."
-      },
-      {
-        "q": "Goodwill is a:",
-        "o": [
-          "Fixed Asset",
-          "Invisible Asset",
-          "Both 'a' and 'b'",
-          "None"
+          "only an electric field",
+          "only a magnetic field",
+          "electromagnetic field",
+          "none of these"
         ],
         "a": "C",
-        "e": "Both."
+        "e": ""
       },
       {
-        "q": "The monetary value of reputation of business is called:",
+        "q": "Lorentz force is given by",
         "o": [
-          "Goodwill",
-          "Super Profit",
-          "Surplus",
-          "Abnormal Profit"
-        ],
-        "a": "A",
-        "e": "Goodwill."
-      },
-      {
-        "q": "Type(s) of Goodwill is/are:",
-        "o": [
-          "Rat goodwill",
-          "Cat goodwill",
-          "Elephant goodwill",
-          "Both (a) and (b)"
+          "q(E + B)",
+          "q(E + V.B)",
+          "q(E + B × V)",
+          "q(E + V × B)"
         ],
         "a": "D",
-        "e": "Purchased & self-generated."
+        "e": ""
       },
       {
-        "q": "Goodwill is a/an:",
+        "q": "According to Ampere's Circuital law,",
         "o": [
-          "Tangible Asset",
-          "Intangible Asset",
-          "Current Asset",
-          "None"
+          "∮B × dl = 0",
+          "∮B . dl = μ₀I",
+          "∮B × dl = 0",
+          "∮B . dl = μ₀I/4π"
         ],
         "a": "B",
-        "e": "Intangible Asset."
+        "e": ""
       },
       {
-        "q": "Under Super Profit basis, goodwill = ?",
+        "q": "The SI unit of magnetic dipole moment is",
         "o": [
-          "Purchase Year × Average Profit",
-          "Purchase Year × Super Profit",
-          "Purchase Year ÷ Average Profit",
-          "None"
+          "Ampere",
+          "Ampere metre²",
+          "Tesla",
+          "None of these"
         ],
         "a": "B",
-        "e": "Super Profit × Years' Purchase."
+        "e": ""
       },
       {
-        "q": "Super Profit = ?",
+        "q": "The magnetic moment per unit volume is called",
         "o": [
-          "Total Profit ÷ No. of Years",
-          "Average Profit − Normal Profit",
-          "Weighted Profit ÷ No. of Years",
-          "None"
-        ],
-        "a": "B",
-        "e": "Average Profit − Normal Profit."
-      },
-      {
-        "q": "Which is not a method of valuation of Goodwill?",
-        "o": [
-          "Revaluation method",
-          "Average profit method",
-          "Super profit method",
-          "Capitalisation method"
-        ],
-        "a": "A",
-        "e": "Revaluation method."
-      },
-      {
-        "q": "Profits last 3 years ₹6,000, ₹13,000, ₹8,000. Goodwill at 2 years' purchase:",
-        "o": [
-          "₹81,000",
-          "₹27,000",
-          "₹9,000",
-          "₹18,000"
-        ],
-        "a": "D",
-        "e": "Avg ₹9,000 × 2 = ₹18,000."
-      },
-      {
-        "q": "Super profit is:",
-        "o": [
-          "Actual average profit − Normal profit",
-          "Profit − Loss",
-          "Loss − Profit",
-          "Normal profit − Average profit"
-        ],
-        "a": "A",
-        "e": "Actual avg − Normal."
-      },
-      {
-        "q": "The excess of actual profit over normal profit is called:",
-        "o": [
-          "Abnormal Profit",
-          "Super Profit",
-          "Fixed Profit",
-          "Capital Profit"
-        ],
-        "a": "B",
-        "e": "Super Profit."
-      },
-      {
-        "q": "The popular method(s) of calculating goodwill is/are:",
-        "o": [
-          "Average Profit Method",
-          "Super Profit Method",
-          "Capitalisation of Profit Method",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "All of these."
-      },
-      {
-        "q": "The excess of average profit over normal profit is called:",
-        "o": [
-          "Super-profit",
-          "Fixed profit",
-          "Abnormal profit",
-          "Normal profit"
-        ],
-        "a": "A",
-        "e": "Super-profit."
-      },
-      {
-        "q": "Goodwill is valued at the time of:",
-        "o": [
-          "Admission",
-          "Retirement",
-          "Death",
-          "All of these"
-        ],
-        "a": "D",
-        "e": "All reconstitution events."
-      },
-      {
-        "q": "Goodwill is the value of:",
-        "o": [
-          "Assets",
-          "Liabilities",
-          "Reputation",
-          "Capital"
+          "magnetising field",
+          "magnetic induction",
+          "magnetisation",
+          "magnetic permeability"
         ],
         "a": "C",
-        "e": "Reputation of firm."
+        "e": ""
       },
       {
-        "q": "Average Profit Method: Goodwill = ?",
+        "q": "S.I. unit of flux is",
         "o": [
-          "Average Profit × Years' Purchase",
-          "Super Profit × Years",
-          "Capitalised Value",
+          "Ohm",
+          "Weber",
+          "Tesla",
           "None"
         ],
-        "a": "A",
-        "e": "Average Profit × Years' Purchase."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "Normal Profit = ?",
+        "q": "Which of the following substance have negative and very large value of permeability?",
         "o": [
-          "Capital Employed × Normal Rate",
-          "Average Profit × Years",
-          "Super Profit + Capital",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital Employed × Normal Rate."
-      },
-      {
-        "q": "Capitalisation Method (Average Profit): Goodwill = ?",
-        "o": [
-          "Capitalised Value − Actual Capital",
-          "Super Profit × Years",
-          "Average Profit × 2",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capitalised Value − Actual Capital Employed."
-      },
-      {
-        "q": "Goodwill written off is debited to:",
-        "o": [
-          "Partners' Capital A/c",
-          "Goodwill A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "Types of goodwill:",
-        "o": [
-          "Purchased",
-          "Self-generated",
-          "Both",
-          "None"
+          "ferromagnetic",
+          "paramagnetic",
+          "diamagnetic",
+          "None of these"
         ],
         "a": "C",
-        "e": "Both."
+        "e": ""
       },
       {
-        "q": "Goodwill is purchased when:",
+        "q": "S.I. Unit of pole strength is",
         "o": [
-          "Cash is paid for it",
-          "No cash is paid",
-          "Only reputation",
-          "None"
-        ],
-        "a": "A",
-        "e": "Cash paid."
-      },
-      {
-        "q": "Self-generated goodwill is:",
-        "o": [
-          "Recorded in books",
-          "Not recorded in books",
-          "Always recorded",
-          "None"
-        ],
-        "a": "B",
-        "e": "Not recorded (AS-26)."
-      },
-      {
-        "q": "Weighted average method uses:",
-        "o": [
-          "Weights to past profits",
-          "Only current profit",
-          "Only average",
-          "None"
-        ],
-        "a": "A",
-        "e": "Weights to profits."
-      },
-      {
-        "q": "Normal Rate of Return is given as:",
-        "o": [
-          "Percentage",
-          "Amount",
-          "Ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Percentage."
-      },
-      {
-        "q": "Capital Employed = ?",
-        "o": [
-          "Total Assets − Liabilities",
-          "Assets + Liabilities",
-          "Profit − Loss",
-          "None"
-        ],
-        "a": "A",
-        "e": "Total Assets − Liabilities."
-      },
-      {
-        "q": "Purchase of goodwill is debited to:",
-        "o": [
-          "Goodwill A/c",
-          "Cash A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Goodwill A/c."
-      },
-      {
-        "q": "Goodwill is credited when:",
-        "o": [
-          "Cash received from new partner",
-          "Assets sold",
-          "Loan taken",
-          "None"
-        ],
-        "a": "A",
-        "e": "Cash from new partner."
-      },
-      {
-        "q": "AS-26 relates to:",
-        "o": [
-          "Inventory",
-          "Goodwill/Intangible assets",
-          "Depreciation",
-          "Revenue"
-        ],
-        "a": "B",
-        "e": "Intangible assets."
-      },
-      {
-        "q": "Goodwill is calculated for:",
-        "o": [
-          "Profit",
-          "Reputation",
-          "Asset",
-          "Liability"
-        ],
-        "a": "B",
-        "e": "Reputation."
-      },
-      {
-        "q": "Average profit = ?",
-        "o": [
-          "Total Profit ÷ Number of years",
-          "Total Profit × Years",
-          "Super Profit + Normal",
-          "None"
-        ],
-        "a": "A",
-        "e": "Total ÷ Years."
-      },
-      {
-        "q": "If average profit is ₹10,000 and years' purchase = 2, goodwill = ?",
-        "o": [
-          "₹10,000",
-          "₹20,000",
-          "₹30,000",
-          "₹40,000"
-        ],
-        "a": "B",
-        "e": "₹20,000."
-      },
-      {
-        "q": "If super profit is ₹5,000 and years' purchase = 3, goodwill = ?",
-        "o": [
-          "₹5,000",
-          "₹10,000",
-          "₹15,000",
-          "₹20,000"
+          "N",
+          "N/A-m",
+          "A-m",
+          "T"
         ],
         "a": "C",
-        "e": "₹15,000."
+        "e": ""
       },
       {
-        "q": "If capital employed is ₹1,00,000 and normal rate is 10%, normal profit = ?",
+        "q": "If φ is the phase difference between a.c. current and e.m.f., then the value of power factor is",
         "o": [
-          "₹10,000",
-          "₹1,000",
-          "₹1,00,000",
-          "₹5,000"
-        ],
-        "a": "A",
-        "e": "₹10,000."
-      },
-      {
-        "q": "Goodwill is not valued when:",
-        "o": [
-          "No change in partnership",
-          "Admission",
-          "Retirement",
-          "Death"
-        ],
-        "a": "A",
-        "e": "No reconstitution."
-      },
-      {
-        "q": "Goodwill account appears in:",
-        "o": [
-          "Trading A/c",
-          "P&L A/c",
-          "Balance Sheet",
-          "None"
-        ],
-        "a": "C",
-        "e": "Balance Sheet."
-      },
-      {
-        "q": "Goodwill is bought and sold like:",
-        "o": [
-          "Assets",
-          "Liabilities",
-          "Cash",
-          "None"
-        ],
-        "a": "A",
-        "e": "Assets."
-      },
-      {
-        "q": "Goodwill is valued by:",
-        "o": [
-          "Average profit method",
-          "Super profit method",
-          "Capitalisation method",
-          "All"
+          "tan φ",
+          "cos² φ",
+          "sin φ",
+          "cos φ"
         ],
         "a": "D",
-        "e": "All."
+        "e": ""
       },
       {
-        "q": "If firm has monopoly, goodwill will be:",
+        "q": "The dimensional formula of L/R is similar to that of",
         "o": [
-          "High",
-          "Low",
-          "Zero",
-          "Negative"
+          "frequency",
+          "time",
+          "length",
+          "none of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Skin effect is associated with",
+        "o": [
+          "a.c. only",
+          "d.c. only",
+          "a.c. and d.c. both",
+          "None of these"
         ],
         "a": "A",
-        "e": "High."
+        "e": ""
       },
       {
-        "q": "Goodwill is affected by:",
+        "q": "The transmission and detection of EMW was first achieved by",
         "o": [
-          "Quality of products",
-          "Management",
-          "Location",
-          "All"
+          "Hertz",
+          "Maxwell",
+          "Marconi",
+          "Forest"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Ampere-hour is unit of",
+        "o": [
+          "Power",
+          "Charge",
+          "Energy",
+          "Potential difference"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Path difference in destructive interference is equal to",
+        "o": [
+          "(n + 1)λ",
+          "(2n + 1)λ",
+          "(2n + 1)λ/2",
+          "(n + 1)/λ"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Width of interference fringe is",
+        "o": [
+          "β = Dλ/d",
+          "β = d/Dλ",
+          "β = dλ/D",
+          "β = d.Dλ"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "SI unit of power of a lens is",
+        "o": [
+          "Joule",
+          "Dioptre",
+          "Candela",
+          "Watt"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The critical angle of light passing from glass to air is minimum for",
+        "o": [
+          "Red colour",
+          "Green colour",
+          "Yellow colour",
+          "Violet colour"
         ],
         "a": "D",
-        "e": "All."
+        "e": ""
       },
       {
-        "q": "Goodwill under Capitalisation of Super Profit = ?",
+        "q": "Life of a fossil in estimated by",
         "o": [
-          "Super Profit × 100 / NRR",
-          "Super Profit × Years",
-          "Average Profit × 2",
-          "None"
+          "carbon dating",
+          "X-ray",
+          "γ-ray",
+          "laser"
         ],
         "a": "A",
-        "e": "Super Profit × 100 / NRR."
+        "e": ""
       },
       {
-        "q": "If profits are rising continuously, goodwill:",
+        "q": "Electron-volt (eV) is the measure of",
         "o": [
-          "Rises",
-          "Falls",
-          "Unchanged",
-          "None"
+          "charge",
+          "potential difference",
+          "current",
+          "energy"
         ],
-        "a": "A",
-        "e": "Rises."
-      },
-      {
-        "q": "Goodwill under average profit method is calculated using:",
-        "o": [
-          "Total profit",
-          "Average profit",
-          "Super profit",
-          "None"
-        ],
-        "a": "B",
-        "e": "Average profit."
-      },
-      {
-        "q": "If NRR is 10% and Capital Employed ₹2,00,000, Normal Profit =",
-        "o": [
-          "₹10,000",
-          "₹20,000",
-          "₹2,000",
-          "₹1,00,000"
-        ],
-        "a": "B",
-        "e": "₹20,000."
-      },
-      {
-        "q": "Goodwill is paid to:",
-        "o": [
-          "New partner",
-          "Old partners",
-          "Firm",
-          "None"
-        ],
-        "a": "B",
-        "e": "Old partners."
-      },
-      {
-        "q": "Goodwill is credited to:",
-        "o": [
-          "New partner",
-          "Old partners' capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Old partners' capital A/c."
-      },
-      {
-        "q": "Goodwill is transferred to:",
-        "o": [
-          "Revaluation A/c",
-          "Partners' Capital A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "Goodwill is amortised in:",
-        "o": [
-          "1 year",
-          "Fixed period",
-          "Never",
-          "None"
-        ],
-        "a": "B",
-        "e": "Over a fixed period."
-      },
-      {
-        "q": "Under Average Profit Method, goodwill is calculated as:",
-        "o": [
-          "Average Profit × Number of Years' Purchase",
-          "Super Profit × Number of Years' Purchase",
-          "Average Profit + Normal Profit",
-          "Capital Employed × Normal Rate"
-        ],
-        "a": "A",
-        "e": "Average Profit × Years' Purchase."
-      },
-      {
-        "q": "Goodwill is recorded in the books only when:",
-        "o": [
-          "Cash is brought in for it",
-          "It is self-generated",
-          "Firm earns normal profit",
-          "None"
-        ],
-        "a": "A",
-        "e": "As per AS-26, only purchased goodwill is recorded."
+        "a": "D",
+        "e": ""
       }
     ]
   },
   "ch4": {
-    "title": "Ch 4 – Reconstitution of Partnership: Change in Profit-Sharing Ratio",
+    "title": "Ch 4 – Physics PYQ Set 4",
     "questions": [
       {
-        "q": "Reconstitution of Partnership is:",
+        "q": "The solar spectrum is",
         "o": [
-          "Necessary",
-          "Unnecessary",
-          "Situational",
-          "None"
+          "Continuous",
+          "Line spectrum",
+          "Spectrum of black lines",
+          "Spectrum of black bands"
         ],
         "a": "C",
-        "e": "Situational."
+        "e": ""
       },
       {
-        "q": "Change in partnership agreement results in:",
+        "q": "The least stable nucleus is",
         "o": [
-          "Reconstitution of Firm",
-          "Dissolution of Firm",
-          "Amalgamation of Firm",
-          "None"
+          "₂He⁴",
+          "₆C¹²",
+          "₈O¹⁶",
+          "₂₆Fe⁵⁶"
         ],
         "a": "A",
-        "e": "Reconstitution of Firm."
+        "e": ""
       },
       {
-        "q": "Change in profit sharing ratio of existing partners results in:",
+        "q": "Which one of following is charge less?",
         "o": [
-          "Revaluation of Firm",
-          "Reconstitution of Firm",
-          "Dissolution of Firm",
-          "None"
-        ],
-        "a": "B",
-        "e": "Reconstitution."
-      },
-      {
-        "q": "When a partner's share of profit increases, it results in:",
-        "o": [
-          "Loss to existing partners",
-          "Gain to existing partners",
-          "Neither gain nor loss",
-          "None"
-        ],
-        "a": "B",
-        "e": "Gain to existing."
-      },
-      {
-        "q": "The ratio in which partners surrender old share in favour of others is called:",
-        "o": [
-          "New Ratio",
-          "Old Ratio",
-          "Gaining Ratio",
-          "Sacrificing Ratio"
-        ],
-        "a": "D",
-        "e": "Sacrificing Ratio."
-      },
-      {
-        "q": "Formula of Sacrificing Ratio is:",
-        "o": [
-          "Old Ratio – New Ratio",
-          "New Ratio – Old Ratio",
-          "Old + New",
-          "New + New"
-        ],
-        "a": "A",
-        "e": "Old – New."
-      },
-      {
-        "q": "Gaining Ratio is:",
-        "o": [
-          "Old Ratio – New Ratio",
-          "New Ratio – Old Ratio",
-          "Old + New",
-          "New + New"
-        ],
-        "a": "B",
-        "e": "New – Old."
-      },
-      {
-        "q": "The ratio in which partners acquire profit share of others is called:",
-        "o": [
-          "Sacrificing Ratio",
-          "Gaining Ratio",
-          "Old Ratio",
-          "New Ratio"
-        ],
-        "a": "B",
-        "e": "Gaining Ratio."
-      },
-      {
-        "q": "The balance of Revaluation Account is transferred to:",
-        "o": [
-          "Old partners' capital accounts",
-          "New partner's capital account",
-          "Revaluation Account",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners' capital."
-      },
-      {
-        "q": "Excess of credit side over debit side in Revaluation Account is:",
-        "o": [
-          "Profit",
-          "Loss",
-          "Receipt",
-          "Expense"
-        ],
-        "a": "A",
-        "e": "Profit."
-      },
-      {
-        "q": "A, B and C are partners. If D is admitted:",
-        "o": [
-          "Old firm dissolved",
-          "Old partnership reconstituted",
-          "Old firm & partnership dissolved",
-          "None"
-        ],
-        "a": "B",
-        "e": "Old partnership reconstituted."
-      },
-      {
-        "q": "General Reserve Account always shows:",
-        "o": [
-          "Debit Balance",
-          "Credit Balance",
-          "Both",
-          "None"
+          "Alpha particle",
+          "Beta particle",
+          "Photon particle",
+          "Proton"
         ],
         "a": "C",
-        "e": "Debit or credit."
+        "e": ""
       },
       {
-        "q": "The amount of general reserve is transferred to partners' capital in:",
+        "q": "A p-type semiconductor is",
         "o": [
-          "New PSR",
-          "Old PSR",
-          "Capital Ratio",
-          "None"
-        ],
-        "a": "B",
-        "e": "Old PSR."
-      },
-      {
-        "q": "Reconstitution of partnership means:",
-        "o": [
-          "Dissolution of firm",
-          "Change in agreement",
-          "Sale of firm",
-          "None"
-        ],
-        "a": "B",
-        "e": "Change in agreement."
-      },
-      {
-        "q": "Sacrificing Ratio = ?",
-        "o": [
-          "Old Ratio − New Ratio",
-          "New Ratio − Old Ratio",
-          "Old + New",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old − New."
-      },
-      {
-        "q": "Revaluation Account is prepared when:",
-        "o": [
-          "PSR changes",
-          "Admission",
-          "Retirement",
-          "All"
-        ],
-        "a": "D",
-        "e": "All reconstitution events."
-      },
-      {
-        "q": "Revaluation Account is a:",
-        "o": [
-          "Nominal A/c",
-          "Real A/c",
-          "Personal A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Nominal account."
-      },
-      {
-        "q": "Revaluation profit is credited to:",
-        "o": [
-          "All partners' capital",
-          "Only gaining partners",
-          "Only sacrificing",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners' capital (old ratio)."
-      },
-      {
-        "q": "Revaluation loss is debited to:",
-        "o": [
-          "All partners' capital",
-          "Only sacrificing",
-          "Only gaining",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners' capital."
-      },
-      {
-        "q": "P&L A/c (credit balance) is distributed in:",
-        "o": [
-          "New ratio",
-          "Old ratio",
-          "Gaining ratio",
-          "Capital ratio"
-        ],
-        "a": "B",
-        "e": "Old ratio."
-      },
-      {
-        "q": "P&L A/c (debit balance) is borne in:",
-        "o": [
-          "New ratio",
-          "Old ratio",
-          "Gaining ratio",
-          "Capital ratio"
-        ],
-        "a": "B",
-        "e": "Old ratio."
-      },
-      {
-        "q": "Goodwill adjustment on change in PSR is done in:",
-        "o": [
-          "New ratio",
-          "Old ratio",
-          "Gaining/sacrificing ratio",
-          "Capital ratio"
+          "positively charged",
+          "negatively charged",
+          "uncharged",
+          "uncharged at absolute zero temperature but charged at higher temperatures"
         ],
         "a": "C",
-        "e": "Gaining/sacrificing ratio."
+        "e": ""
       },
       {
-        "q": "Reconstitution does not result in:",
+        "q": "Boolean expression of OR gate is",
         "o": [
-          "Change in PSR",
-          "Admission",
-          "Retirement",
-          "Dissolution of firm"
-        ],
-        "a": "D",
-        "e": "Dissolution of firm."
-      },
-      {
-        "q": "If A gives 1/5 to B, then A sacrifices:",
-        "o": [
-          "1/5",
-          "1/4",
-          "1/10",
-          "None"
+          "A + B = C",
+          "A . B = 0",
+          "A̅ = A",
+          "C = A̅B̅"
         ],
         "a": "A",
-        "e": "1/5."
+        "e": ""
       },
       {
-        "q": "Sacrificing partner's capital is:",
+        "q": "The modulation index in amplitude modulation",
         "o": [
-          "Credited",
-          "Debited",
-          "Unchanged",
-          "None"
+          "is always zero",
+          "lies between 0 and 1",
+          "lies between 1 and ∞",
+          "can never exceed 0.5"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The colour of a thin film is due to",
+        "o": [
+          "Scattering",
+          "Interference",
+          "Dispersion",
+          "Diffraction"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A unit of which physical quantity is light year?",
+        "o": [
+          "Distance",
+          "Time",
+          "Energy",
+          "Intensity of Light"
         ],
         "a": "A",
-        "e": "Credited (goodwill)."
+        "e": ""
       },
       {
-        "q": "Gaining partner's capital is:",
+        "q": "Cylindrical lenses are used to correct the eye defect called",
         "o": [
-          "Credited",
-          "Debited",
-          "Unchanged",
-          "None"
-        ],
-        "a": "B",
-        "e": "Debited (goodwill)."
-      },
-      {
-        "q": "Revaluation Account is prepared to:",
-        "o": [
-          "Record cash",
-          "Find profit/loss on revaluation",
-          "Record expenses",
-          "None"
-        ],
-        "a": "B",
-        "e": "Profit/loss on revaluation."
-      },
-      {
-        "q": "Loss on revaluation is transferred to:",
-        "o": [
-          "Only gaining",
-          "Only sacrificing",
-          "All partners in old ratio",
-          "None"
+          "myopia",
+          "hypermetropia",
+          "astigmatism",
+          "presbyopia"
         ],
         "a": "C",
-        "e": "All partners in old ratio."
+        "e": ""
       },
       {
-        "q": "Profit on revaluation is transferred to:",
+        "q": "Light owes its colour to its",
         "o": [
-          "All partners in old ratio",
-          "Only gaining",
-          "Only sacrificing",
-          "None"
+          "frequency",
+          "velocity",
+          "phase",
+          "amplitude"
         ],
         "a": "A",
-        "e": "All partners in old ratio."
+        "e": ""
       },
       {
-        "q": "Change in PSR means:",
+        "q": "Coulomb's law is valid for :",
         "o": [
-          "Partners' profit share changes",
-          "Firm dissolved",
-          "New partner admitted",
-          "None"
+          "Point charges only",
+          "Dispersed charges only",
+          "Both point charges and dispersed charges",
+          "Neutral particles"
         ],
         "a": "A",
-        "e": "Profit share changes."
+        "e": ""
       },
       {
-        "q": "Revaluation Account is prepared:",
+        "q": "Ohm's law does not apply, when :",
         "o": [
-          "Once a year",
-          "At reconstitution",
-          "At dissolution",
-          "Never"
+          "temperature changes",
+          "temperature is constant",
+          "potential difference changes",
+          "none of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Who first explained electromagnetic waves mathematically?",
+        "o": [
+          "Einstein",
+          "Faraday",
+          "Maxwell",
+          "Hertz"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The field of view is maximum for :",
+        "o": [
+          "plane mirror",
+          "convex mirror",
+          "concave mirror",
+          "cylindrical mirror"
         ],
         "a": "B",
-        "e": "At reconstitution."
+        "e": ""
       },
       {
-        "q": "If assets decrease, revaluation is a:",
+        "q": "How many joules of energy will be released due to mass defect of 1 mg ?",
         "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
+          "9 × 10⁶ J",
+          "3 × 10⁸ J",
+          "9 × 10¹⁰ J",
+          "3 × 10² J"
         ],
-        "a": "B",
-        "e": "Loss."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "If liabilities increase, revaluation is a:",
+        "q": "Which of the following are known as nucleons?",
         "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
+          "Only protons",
+          "Protons and electrons",
+          "Protons and neutrons",
+          "Neutrons and electrons"
         ],
-        "a": "B",
-        "e": "Loss."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "If assets increase, revaluation is a:",
+        "q": "Which device is used as a voltage regulator?",
         "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
+          "Transistor",
+          "Transformer",
+          "Zener diode",
+          "Photodiode"
         ],
-        "a": "A",
-        "e": "Profit."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "If liabilities decrease, revaluation is a:",
+        "q": "In a communication system, a repeater is :",
         "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
+          "a receiver",
+          "a transmitter",
+          "receiver and transmitter",
+          "none of these"
         ],
-        "a": "A",
-        "e": "Profit."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "If PSR changes from 3:2 to 2:3, who gains?",
+        "q": "Which factor of the following does not affect resistance of a conducting wire?",
         "o": [
-          "A",
-          "B",
-          "Both",
-          "None"
-        ],
-        "a": "B",
-        "e": "B gains."
-      },
-      {
-        "q": "If PSR changes from 3:2 to 2:3, who sacrifices?",
-        "o": [
-          "A",
-          "B",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "A sacrifices."
-      },
-      {
-        "q": "Revaluation Account is closed by transferring balance to:",
-        "o": [
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "General Reserve is shown in:",
-        "o": [
-          "P&L A/c",
-          "Balance Sheet (liability)",
-          "Revaluation A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Balance Sheet liability."
-      },
-      {
-        "q": "Revaluation Account is not prepared when:",
-        "o": [
-          "PSR changes",
-          "Admission",
-          "Retirement",
-          "Dissolution"
+          "Length",
+          "Temperature",
+          "Material",
+          "Voltage applied"
         ],
         "a": "D",
-        "e": "Dissolution."
+        "e": ""
       },
       {
-        "q": "Change in PSR is a:",
+        "q": "The magnetic field lines inside a current-carrying solenoid are :",
         "o": [
-          "Reconstitution event",
-          "Dissolution event",
-          "Sale event",
-          "None"
+          "circular",
+          "diverging",
+          "parabola",
+          "parallel and straight"
         ],
-        "a": "A",
-        "e": "Reconstitution."
-      },
-      {
-        "q": "In reconstitution, the firm's business:",
-        "o": [
-          "Continues",
-          "Stops",
-          "Dissolved",
-          "None"
-        ],
-        "a": "A",
-        "e": "Continues."
-      },
-      {
-        "q": "Sacrificing ratio is used for:",
-        "o": [
-          "Revaluation profit",
-          "Goodwill adjustment",
-          "Salary",
-          "Interest"
-        ],
-        "a": "B",
-        "e": "Goodwill adjustment."
-      },
-      {
-        "q": "Gaining ratio is used for:",
-        "o": [
-          "Goodwill adjustment",
-          "Revaluation loss",
-          "Salary",
-          "None"
-        ],
-        "a": "A",
-        "e": "Goodwill adjustment."
-      },
-      {
-        "q": "Revaluation Account is prepared by:",
-        "o": [
-          "All firms",
-          "Partnership firms",
-          "Companies",
-          "None"
-        ],
-        "a": "B",
-        "e": "Partnership firms."
-      },
-      {
-        "q": "Revaluation Account has:",
-        "o": [
-          "Debit and credit side",
-          "Only debit",
-          "Only credit",
-          "None"
-        ],
-        "a": "A",
-        "e": "Both sides."
-      },
-      {
-        "q": "Profit on revaluation is credited to:",
-        "o": [
-          "Revaluation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "Loss on revaluation is debited to:",
-        "o": [
-          "Revaluation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Revaluation A/c."
-      },
-      {
-        "q": "Revaluation profit increases:",
-        "o": [
-          "Partners' Capital",
-          "Cash",
-          "Liabilities",
-          "Assets"
-        ],
-        "a": "A",
-        "e": "Partners' Capital."
-      },
-      {
-        "q": "Revaluation loss decreases:",
-        "o": [
-          "Partners' Capital",
-          "Cash",
-          "Liabilities",
-          "Assets"
-        ],
-        "a": "A",
-        "e": "Partners' Capital."
+        "a": "D",
+        "e": ""
       }
     ]
   },
   "ch5": {
-    "title": "Ch 5 – Reconstitution of Partnership: Admission of a Partner",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "In the admission of a new partner:",
-          "o": [
-            "Old firm is dissolved",
-            "Old partnership is dissolved",
-            "Neither partnership nor firm is dissolved",
-            "Old partnership is reconstituted"
-          ],
-          "a": "D",
-          "e": "Old partnership is reconstituted."
-        },
-        {
-          "q": "Number of partners in a firm is generally:",
-          "o": [
-            "20",
-            "50",
-            "10",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "20."
-        },
-        {
-          "q": "Increase in current liabilities is:",
-          "o": [
-            "Fixed liabilities",
-            "Admission of a new partner",
-            "Profit sharing ratio",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Fixed liabilities."
-        },
-        {
-          "q": "When at the time of admission of new partner fixed assets are increased, it is:",
-          "o": [
-            "Debit of a partner",
-            "Debit of a partner",
-            "Credit of a partner",
-            "Profit and loss sharing ratio of receiving partner"
-          ],
-          "a": "C",
-          "e": "Book key: (c)."
-        },
-        {
-          "q": "A and B are partners in a firm. C is admitted for 1/4th share. The sacrificing ratio of A and B will be:",
-          "o": [
-            "1:1",
-            "1:4",
-            "2:1",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "1:1."
-        },
-        {
-          "q": "A, B and C are equal partners. D is admitted for 1/4th share. The sacrificing ratio of A, B and C will be:",
-          "o": [
-            "3:2:1",
-            "4:3:2",
-            "1:1:1",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "1:1:1."
-        },
-        {
-          "q": "A, B and C are equal partners. D is admitted for 1/4th share. The new profit sharing ratio will be:",
-          "o": [
-            "3:2:1",
-            "4:3:2",
-            "1:1:1",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Book key: (c)."
-        },
-        {
-          "q": "Gaining Ratio is:",
-          "o": [
-            "Old Ratio – Sacrificing Ratio",
-            "New Ratio – Old Ratio",
-            "Old Ratio – New Ratio",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Book key: (a)."
-        },
-        {
-          "q": "Formula of Sacrificing ratio is:",
-          "o": [
-            "New Ratio – Old Ratio",
-            "Old Ratio – New Ratio",
-            "Old Ratio + New Ratio",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Book key: (b)."
-        },
-        {
-          "q": "A, B and C are partners in a firm. If D is admitted as a new partner:",
-          "o": [
-            "Old firm is dissolved",
-            "Old partnership is reconstituted",
-            "Old firm and old partnership are dissolved",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Book key: (b)."
-        },
-        {
-          "q": "A and B are partners sharing profits and losses in the ratio of 3:2. C is admitted for 1/5th share. The sacrificing ratio of A and B is:",
-          "o": [
-            "3:2",
-            "2:3",
-            "1:1",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Book key: (a)."
-        },
-        {
-          "q": "A, B and C are partners sharing profits and losses in the ratio of 4:3:2. D is admitted for 1/10th share in the ratio of 4:3:2:1. The sacrificing ratio of A and B will be:",
-          "o": [
-            "4:3",
-            "5:3",
-            "1:1",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Book key: (a)."
-        },
-        {
-          "q": "A, B and C are three partners sharing profits and loss in the ratio of 4:3:2. D is admitted for 1/10th share in the ratio of 4:3:2:1. The new profit sharing ratio will be:",
-          "o": [
-            "7:7:4",
-            "5:3:2",
-            "6:3:2:1",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Book key: (c)."
-        },
-        {
-          "q": "A, B and C are three partners sharing profit and loss in the ratio of 5:3:2. D is admitted for 1/10th share in the ratio of 5:3:2:1. The sacrificing ratio of A and B will be:",
-          "o": [
-            "5:3",
-            "3:2",
-            "2:1",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Book key: (c)."
-        },
-        {
-          "q": "At the time of admission of a new partner, goodwill brought in cash by the new partner is shared by the existing partners in:",
-          "o": [
-            "Profit sharing ratio",
-            "Old Ratio",
-            "Sacrificing ratio",
-            "New Ratio"
-          ],
-          "a": "C",
-          "e": "Sacrificing ratio."
-        },
-        {
-          "q": "On the death of a partner, the profit on revaluation of assets is transferred to whose capital account?",
-          "o": [
-            "Deceased partner",
-            "All partners",
-            "Two partners",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "All partners."
-        },
-        {
-          "q": "A company pays interest to its debenture holders at:",
-          "o": [
-            "Fixed rate",
-            "Floating rate",
-            "Market rate",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Fixed rate."
-        },
-        {
-          "q": "A company can issue shares at discount under the provisions of which section of Companies Act, 2013?",
-          "o": [
-            "78",
-            "53",
-            "52",
-            "54"
-          ],
-          "a": "B",
-          "e": "Section 53."
-        },
-        {
-          "q": "Discount on issue of shares is a:",
-          "o": [
-            "Capital profit",
-            "Capital loss",
-            "Revenue profit",
-            "Revenue loss"
-          ],
-          "a": "B",
-          "e": "Capital loss."
-        },
-        {
-          "q": "Dividends are usually paid on which capital?",
-          "o": [
-            "Authorised capital",
-            "Issued capital",
-            "Called up capital",
-            "Paid-up capital"
-          ],
-          "a": "D",
-          "e": "Paid-up capital."
-        },
-        {
-          "q": "A company issues its shares at premium under which section of Indian Companies Act, 2013?",
-          "o": [
-            "78",
-            "79",
-            "52",
-            "53"
-          ],
-          "a": "B",
-          "e": "Section 79."
-        },
-        {
-          "q": "Which account would be debited when shares are issued to promoters?",
-          "o": [
-            "Share Capital A/c",
-            "Assets A/c",
-            "Promoter's A/c",
-            "Goodwill A/c"
-          ],
-          "a": "C",
-          "e": "Promoter's A/c."
-        },
-        {
-          "q": "Non-profit organisations provide their services in the area of:",
-          "o": [
-            "Education",
-            "Religion",
-            "Welfare",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "The basis for the preparation of income & expenditure account is:",
-          "o": [
-            "Ledger",
-            "Profit & Loss A/c",
-            "Trading A/c",
-            "Receipts & Payments A/c"
-          ],
-          "a": "D",
-          "e": "Receipts & Payments A/c."
-        },
-        {
-          "q": "Prepaid subscription for the organisation are:",
-          "o": [
-            "Asset",
-            "Liability",
-            "Income",
-            "All of these"
-          ],
-          "a": "B",
-          "e": "Liability."
-        },
-        {
-          "q": "The surplus of Income and Expenditure A/c is added to:",
-          "o": [
-            "Profit",
-            "Liability",
-            "Capital fund",
-            "Asset"
-          ],
-          "a": "C",
-          "e": "Capital fund."
-        },
-        {
-          "q": "Which of the following is not an income?",
-          "o": [
-            "Subscription",
-            "Donation",
-            "Sale of ticket",
-            "Endowment fund"
-          ],
-          "a": "D",
-          "e": "Endowment fund."
-        },
-        {
-          "q": "Receipts and payments account generally indicates:",
-          "o": [
-            "Surplus Deficit",
-            "Cash Balance",
-            "Capital Fund",
-            "Net Profit/Loss"
-          ],
-          "a": "B",
-          "e": "Cash Balance."
-        },
-        {
-          "q": "Income and expenditure account is:",
-          "o": [
-            "Personal A/c",
-            "Real A/c",
-            "Nominal A/c",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Nominal A/c."
-        },
-        {
-          "q": "Life time membership fees of non-profit organisations is treated as:",
-          "o": [
-            "Capital Receipts",
-            "Revenue Receipts",
-            "General Profit",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Capital Receipts."
-        },
-        {
-          "q": "Not-for-profit organisation prepare:",
-          "o": [
-            "Trading A/c",
-            "Profit & Loss A/c",
-            "Income & Expenditure A/c",
-            "Revenue A/c"
-          ],
-          "a": "C",
-          "e": "Income & Expenditure A/c."
-        },
-        {
-          "q": "All receipts of capital nature are shown in:",
-          "o": [
-            "Income & Expenditure A/c",
-            "Balance Sheet",
-            "Profit & Loss A/c",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Balance Sheet."
-        },
-        {
-          "q": "On the death of a partner, the profit on Revaluation of assets transferred to whose capital account?",
-          "o": [
-            "Deceased partner",
-            "All partners",
-            "Two partners",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "All partners."
-        },
-        {
-          "q": "On the dath of a partner, what does the firm get from insurance company for joint life insurance policy taken for all partners?",
-          "o": [
-            "Policy amount",
-            "Surrender value",
-            "Policy amount of deceased partner",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Policy amount."
-        },
-        {
-          "q": "Joint life insurance policy amount received by a firm is distributed in which ratio?",
-          "o": [
-            "Opening capital ratio",
-            "Closing capital ratio",
-            "Old profit-sharing ratio",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Old profit-sharing ratio."
-        },
-        {
-          "q": "Cash balance in a balance sheet is shown on which account on dissolution of a firm?",
-          "o": [
-            "Realisation account",
-            "Cash account",
-            "Capital A/c",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Cash account."
-        },
-        {
-          "q": "Unrecorded liabilities when paid are shown in which side?",
-          "o": [
-            "Debit side of Realisation A/c",
-            "Debit side of Bank A/c",
-            "Credit side of Realisation A/c",
-            "Credit side of Bank A/c"
-          ],
-          "a": "A",
-          "e": "Debit side of Realisation A/c."
-        },
-        {
-          "q": "When a partner takes responsibility to make payment of any outside liability of the firm, the account credited will be:",
-          "o": [
-            "Realisation A/c",
-            "Cash A/c",
-            "Partners' capital A/c",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Partners' capital A/c."
-        },
-        {
-          "q": "On dissolution of the firm, partners' capital accounts are closed through:",
-          "o": [
-            "Realisation A/c",
-            "Drawing A/c",
-            "Bank A/c",
-            "Loan A/c"
-          ],
-          "a": "C",
-          "e": "Bank A/c."
-        },
-        {
-          "q": "Amount realised from sale of assets, on dissolution of firm recorded on which side?",
-          "o": [
-            "Debit side of Realisation A/c",
-            "Credit side of Realisation A/c",
-            "Liability side of Balance Sheet",
-            "Asset side of Balance Sheet"
-          ],
-          "a": "B",
-          "e": "Credit side of Realisation A/c."
-        },
-        {
-          "q": "Sundry creditors amounted to ₹8,000. They were paid at discount of 5%. Realisation account will be debited by which amount?",
-          "o": [
-            "₹8,000",
-            "₹7,600",
-            "₹400",
-            "₹8,400"
-          ],
-          "a": "B",
-          "e": "₹7,600."
-        },
-        {
-          "q": "The accumulated profits and reserves are transferred to which account?",
-          "o": [
-            "Realisation A/c",
-            "Partners' capital A/c",
-            "Bank A/c",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Partners' capital A/c."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    },
+    "title": "Ch 5 – Physics PYQ Set 5",
     "questions": [
       {
-        "q": "Premium for goodwill brought by new partner is credited to:",
+        "q": "Which of the following statements is true for two points charge of opposite sign ?",
         "o": [
-          "New Partner's Capital",
-          "Old Partners' Capital A/c",
-          "Revaluation A/c",
-          "Goodwill A/c"
+          "The potential energy is always negative",
+          "The potential energy is always positive",
+          "The potential energy can be either positive or negative",
+          "The potential energy is zero"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "In series circuit with resistors R₁, R₂ and R₃, the current flowing through each resistor is :",
+        "o": [
+          "same",
+          "different",
+          "zero",
+          "divided proportionally to the value of resistance"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "In a purely inductive circuit, the power factor is :",
+        "o": [
+          "0",
+          "1",
+          "0.5",
+          "infinity"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The formula of kinetic mass of photon is :",
+        "o": [
+          "hv/c",
+          "hv/c²",
+          "hc/v",
+          "c²/hv"
         ],
         "a": "B",
-        "e": "Credited to old partners in sacrificing ratio."
+        "e": ""
       },
       {
-        "q": "Revaluation Account is a:",
+        "q": "Distance of communication satellite from the surface of the earth is :",
         "o": [
-          "Real A/c",
-          "Nominal A/c",
-          "Personal A/c",
-          "None"
+          "36000 km",
+          "36000 mile",
+          "3600 km",
+          "36000 metre"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "An alternating electric current is represented by equation I = 0.6 = 100 πt. The frequency of alternating current is :",
+        "o": [
+          "50 π",
+          "50",
+          "100 π",
+          "100"
         ],
         "a": "B",
-        "e": "It is a nominal account."
+        "e": ""
       },
       {
-        "q": "Sacrificing ratio is used to distribute:",
+        "q": "Current used in electroplating is :",
         "o": [
-          "Profit",
-          "Reserves",
-          "Goodwill premium",
-          "Loss"
+          "DC",
+          "AC",
+          "both DC and AC",
+          "None of these"
         ],
-        "a": "C",
-        "e": "Goodwill premium is distributed in sacrificing ratio."
+        "a": "A",
+        "e": ""
       },
       {
-        "q": "If new partner brings goodwill in cash and it is not retained, it is credited to:",
+        "q": "Instrument used to increases input voltage/current is called :",
         "o": [
-          "New Partner's Capital",
-          "Old Partners' Capital A/c",
-          "Goodwill A/c",
-          "Revaluation A/c"
+          "oscillator",
+          "amplifier",
+          "diode",
+          "rectifier"
         ],
         "a": "B",
-        "e": "Credited to old partners' capital accounts."
+        "e": ""
       },
       {
-        "q": "At the time of admission of a new partner, revaluation of assets and liabilities is done to:",
+        "q": "The width of forbidden energy gap in the semiconductor is approximately :",
         "o": [
-          "Find true profit",
-          "Find current value",
-          "Adjust old partners' capital",
-          "None"
+          "1 eV",
+          "10 eV",
+          "100 eV",
+          "0.01 eV"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The resistance of any wire is 500 Ω. its electrical conductivity will be :",
+        "o": [
+          "0.002 ohm⁻¹",
+          "0.02 ohm⁻¹",
+          "50 ohm⁻¹",
+          "500 ohm⁻¹"
         ],
         "a": "B",
-        "e": "To find current value."
+        "e": ""
       },
       {
-        "q": "When a new partner is admitted, old partners' capitals are adjusted through:",
+        "q": "The relation between electric field (E) and electric potential (V) is :",
         "o": [
-          "Revaluation A/c",
-          "Premium for goodwill",
-          "Reserve A/c",
-          "None"
+          "E = -(dV/dr)",
+          "E = -(dr/dV)",
+          "E = dV/dr",
+          "E = dr/dV"
         ],
         "a": "A",
-        "e": "Revaluation A/c."
+        "e": ""
       },
       {
-        "q": "If the new partner brings goodwill in cash, it is credited to:",
+        "q": "Which of the following shows hysteresis ?",
         "o": [
-          "New Partner's Capital",
-          "Old Partners' Capital A/c",
-          "Goodwill A/c",
-          "None"
+          "Paramagnetic materials",
+          "Ferromagnetic materials",
+          "Diamagnetic materials",
+          "None of these"
         ],
         "a": "B",
-        "e": "Old Partners' Capital A/c."
+        "e": ""
       },
       {
-        "q": "Sacrificing ratio = ?",
+        "q": "A large virtual image of object is formed by :",
         "o": [
-          "Old Ratio − New Ratio",
-          "New Ratio − Old Ratio",
-          "Old + New",
-          "None"
+          "concave mirror",
+          "convex mirror",
+          "plane mirror",
+          "concave lens"
         ],
         "a": "A",
-        "e": "Old − New."
+        "e": ""
       },
       {
-        "q": "When a new partner brings goodwill in cash and the amount is retained in business, it is credited to:",
+        "q": "The wavelength of which colour is minimum ?",
         "o": [
-          "Old Partners' Capital A/c",
-          "New Partner's Capital A/c",
-          "Goodwill A/c",
-          "None"
+          "Violet",
+          "Yellow",
+          "Blue",
+          "Red"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "In step-up transformer, the value of current in secondary coil compared to primary coil is :",
+        "o": [
+          "equal",
+          "less",
+          "more",
+          "none of these"
         ],
         "a": "B",
-        "e": "New Partner's Capital A/c."
+        "e": ""
       },
       {
-        "q": "Goodwill brought in cash by new partner is shared by old partners in:",
+        "q": "The dispersive power of a prism depends on :",
         "o": [
-          "Old ratio",
-          "New ratio",
-          "Sacrificing ratio",
-          "None"
-        ],
-        "a": "C",
-        "e": "Sacrificing ratio."
-      },
-      {
-        "q": "A new partner is admitted for:",
-        "o": [
-          "Profit share",
-          "Capital",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both profit share and capital."
-      },
-      {
-        "q": "A new partner can be admitted:",
-        "o": [
-          "With consent of all partners",
-          "With consent of majority",
-          "With consent of one",
-          "None"
-        ],
-        "a": "A",
-        "e": "With consent of all partners."
-      },
-      {
-        "q": "On admission, revaluation of assets and liabilities is:",
-        "o": [
-          "Compulsory",
-          "Optional",
-          "Never",
-          "None"
-        ],
-        "a": "A",
-        "e": "Compulsory (as per deed/standard)."
-      },
-      {
-        "q": "When a new partner brings goodwill in cash and it is not retained in business, it is credited to:",
-        "o": [
-          "New Partner's Capital",
-          "Old Partners' Capital A/c",
-          "Goodwill A/c",
-          "None"
+          "Angle of incidence",
+          "Nature of material of prism",
+          "Refracting angle of prism",
+          "Angle of prism"
         ],
         "a": "B",
-        "e": "Old Partners' Capital A/c."
+        "e": ""
       },
       {
-        "q": "If new partner brings goodwill in cash, it is credited to:",
+        "q": "LASER action needs :",
         "o": [
-          "New Partner's Capital",
-          "Old Partners' Capital A/c",
-          "Goodwill A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Old Partners' Capital A/c."
-      },
-      {
-        "q": "At admission, new partner brings:",
-        "o": [
-          "Capital",
-          "Goodwill",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both."
-      },
-      {
-        "q": "At admission, sacrificing ratio = ?",
-        "o": [
-          "Old − New",
-          "New − Old",
-          "Old + New",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old − New."
-      },
-      {
-        "q": "At admission, goodwill premium is credited to:",
-        "o": [
-          "Old partners",
-          "New partner",
-          "Firm",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners."
-      },
-      {
-        "q": "At admission, revaluation profit is credited to:",
-        "o": [
-          "Old partners",
-          "New partner",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners."
-      },
-      {
-        "q": "At admission, revaluation loss is debited to:",
-        "o": [
-          "Old partners",
-          "New partner",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners."
-      },
-      {
-        "q": "At admission, reserves are distributed among:",
-        "o": [
-          "Old partners",
-          "New partner",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners."
-      },
-      {
-        "q": "At admission, accumulated profits are distributed among:",
-        "o": [
-          "Old partners",
-          "New partner",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners."
-      },
-      {
-        "q": "At admission, accumulated losses are borne by:",
-        "o": [
-          "Old partners",
-          "New partner",
-          "Both",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners."
-      },
-      {
-        "q": "At admission, new partner's capital is:",
-        "o": [
-          "Credited",
-          "Debited",
-          "Ignored",
-          "None"
-        ],
-        "a": "A",
-        "e": "Credited."
-      },
-      {
-        "q": "At admission, goodwill brought in cash is:",
-        "o": [
-          "Credited to old partners",
-          "Debited to old partners",
-          "Ignored",
-          "None"
-        ],
-        "a": "A",
-        "e": "Credited to old partners."
-      },
-      {
-        "q": "At admission, if goodwill is not brought in cash, it is:",
-        "o": [
-          "Adjusted through capital A/cs",
-          "Ignored",
-          "Debited to P&L",
-          "None"
-        ],
-        "a": "A",
-        "e": "Adjusted through capital A/cs."
-      },
-      {
-        "q": "At admission, new partner's share of goodwill is:",
-        "o": [
-          "Brought in cash or adjusted",
-          "Always cash",
-          "Never paid",
-          "None"
-        ],
-        "a": "A",
-        "e": "Cash or adjusted."
-      },
-      {
-        "q": "At admission, sacrificing ratio is used for:",
-        "o": [
-          "Goodwill",
-          "Revaluation",
-          "Reserves",
-          "None"
-        ],
-        "a": "A",
-        "e": "Goodwill."
-      },
-      {
-        "q": "At admission, old partners' capital accounts are adjusted for:",
-        "o": [
-          "Goodwill",
-          "Revaluation",
-          "Reserves",
-          "All"
+          "High temperature",
+          "Semiconductor",
+          "High pressure",
+          "Number inversion"
         ],
         "a": "D",
-        "e": "All."
+        "e": ""
       },
       {
-        "q": "At admission, new partner is entitled to:",
+        "q": "The temperature coefficient of a semi-conductor is :",
         "o": [
-          "Future profits",
-          "Past profits",
-          "Past reserves",
-          "None"
-        ],
-        "a": "A",
-        "e": "Future profits only."
-      },
-      {
-        "q": "At admission, new partner is not entitled to:",
-        "o": [
-          "Past profits",
-          "Future profits",
-          "Future losses",
-          "None"
-        ],
-        "a": "A",
-        "e": "Past profits."
-      },
-      {
-        "q": "At admission, new partner's share in future profits is:",
-        "o": [
-          "Agreed ratio",
-          "Old ratio",
-          "Capital ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Agreed ratio."
-      },
-      {
-        "q": "At admission, revaluation A/c is prepared to:",
-        "o": [
-          "Find current value",
-          "Find past profit",
-          "Find future profit",
-          "None"
-        ],
-        "a": "A",
-        "e": "Find current value."
-      },
-      {
-        "q": "At admission, if assets increase, revaluation is:",
-        "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
-        ],
-        "a": "A",
-        "e": "Profit."
-      },
-      {
-        "q": "At admission, if liabilities increase, revaluation is:",
-        "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
+          "Positive",
+          "Negative",
+          "Zero",
+          "Infinity"
         ],
         "a": "B",
-        "e": "Loss."
+        "e": ""
       },
       {
-        "q": "At admission, if assets decrease, revaluation is:",
+        "q": "The nucleus of any atom is made up of :",
         "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
-        ],
-        "a": "B",
-        "e": "Loss."
-      },
-      {
-        "q": "At admission, if liabilities decrease, revaluation is:",
-        "o": [
-          "Profit",
-          "Loss",
-          "Asset",
-          "Liability"
-        ],
-        "a": "A",
-        "e": "Profit."
-      },
-      {
-        "q": "At admission, revaluation A/c is a:",
-        "o": [
-          "Nominal A/c",
-          "Real A/c",
-          "Personal A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Nominal A/c."
-      },
-      {
-        "q": "At admission, revaluation A/c balance is transferred to:",
-        "o": [
-          "Old partners' capital A/c",
-          "New partner's capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old partners' capital A/c."
-      },
-      {
-        "q": "At admission, sacrifice ratio is calculated as:",
-        "o": [
-          "Old − New",
-          "New − Old",
-          "Old + New",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old − New."
-      },
-      {
-        "q": "At admission, gaining ratio is calculated as:",
-        "o": [
-          "Old − New",
-          "New − Old",
-          "Old + New",
-          "None"
-        ],
-        "a": "B",
-        "e": "New − Old."
-      },
-      {
-        "q": "At admission, if a partner sacrifices, his capital is:",
-        "o": [
-          "Credited (goodwill)",
-          "Debited (goodwill)",
-          "Unchanged",
-          "None"
-        ],
-        "a": "A",
-        "e": "Credited (goodwill)."
-      },
-      {
-        "q": "At admission, if a partner gains, his capital is:",
-        "o": [
-          "Credited (goodwill)",
-          "Debited (goodwill)",
-          "Unchanged",
-          "None"
-        ],
-        "a": "B",
-        "e": "Debited (goodwill)."
-      },
-      {
-        "q": "At admission, new partner's share of goodwill is calculated as:",
-        "o": [
-          "Total goodwill × share",
-          "Total goodwill ÷ share",
-          "Total goodwill + share",
-          "None"
-        ],
-        "a": "A",
-        "e": "Total goodwill × share."
-      },
-      {
-        "q": "At admission, total goodwill is calculated as:",
-        "o": [
-          "New partner's goodwill ÷ share",
-          "New partner's goodwill × share",
-          "New partner's goodwill + share",
-          "None"
-        ],
-        "a": "A",
-        "e": "New partner's goodwill ÷ share."
-      },
-      {
-        "q": "At admission, if new partner brings ₹20,000 for 1/4 share, total goodwill is:",
-        "o": [
-          "₹80,000",
-          "₹20,000",
-          "₹40,000",
-          "₹60,000"
-        ],
-        "a": "A",
-        "e": "₹80,000."
-      },
-      {
-        "q": "At admission, if total goodwill is ₹80,000 and new partner's share is 1/4, his share of goodwill is:",
-        "o": [
-          "₹20,000",
-          "₹80,000",
-          "₹40,000",
-          "₹60,000"
-        ],
-        "a": "A",
-        "e": "₹20,000."
-      },
-      {
-        "q": "At admission, new partner is admitted for:",
-        "o": [
-          "Profit share",
-          "Capital",
-          "Both",
-          "None"
-        ],
-        "a": "C",
-        "e": "Both."
-      },
-      {
-        "q": "At admission, old partners' capitals are adjusted for:",
-        "o": [
-          "Goodwill",
-          "Revaluation",
-          "Reserves",
-          "All"
+          "proton",
+          "proton and electron",
+          "α-particle",
+          "proton and neutron"
         ],
         "a": "D",
-        "e": "All."
+        "e": ""
       },
       {
-        "q": "At admission, new partner's capital A/c is:",
+        "q": "Coulombian force is :",
         "o": [
-          "Credited",
-          "Debited",
-          "Ignored",
-          "None"
+          "Central force",
+          "Electric force",
+          "both 'A' and 'B'",
+          "None of these"
         ],
-        "a": "A",
-        "e": "Credited."
+        "a": "C",
+        "e": ""
       }
     ]
   },
   "ch6": {
-    "title": "Ch 6 – Reconstitution of Partnership: Retirement of a Partner",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "X, Y and Z are partners sharing profits in the ratio of 5:4:3. Y retires. X and Z decide to share profits in the ratio of 3:2. The gaining ratio is:",
-          "o": [
-            "1:2",
-            "2:1",
-            "5:4",
-            "3:2"
-          ],
-          "a": "D",
-          "e": "3:2."
-        },
-        {
-          "q": "Hari, Roy and Prasad are partners and their profit sharing ratio is 5:3:1. Roy retires and wants to retain his share in the firm. The new profit sharing ratio will be:",
-          "o": [
-            "5:1",
-            "3:1",
-            "5:3",
-            "2:1"
-          ],
-          "a": "B",
-          "e": "3:1."
-        },
-        {
-          "q": "A, B and C are equal partners in a firm. B retires and new firm's remaining partners decide to share profits of the new firm in the ratio of 3:2. The new profit sharing ratio will be:",
-          "o": [
-            "3:2",
-            "2:3",
-            "4:3",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "3:2."
-        },
-        {
-          "q": "A, B and C are partners sharing profits in the ratio 2:3:2. B retires and A and C decide to share profits in 2:1. The gaining ratio will be:",
-          "o": [
-            "2:1",
-            "3:2",
-            "1:2",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "1:2."
-        },
-        {
-          "q": "A, B and C are partners with profit sharing ratio as 5:3:2. B retires. Find the gaining ratio:",
-          "o": [
-            "5:2",
-            "2:3",
-            "4:1",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "5:2."
-        },
-        {
-          "q": "A, B and C are partners sharing profits in the ratio of 6:5:4. B retires. The new ratio on the retirement of C will be:",
-          "o": [
-            "6:5:4",
-            "6:5",
-            "4:3",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "6:5:4."
-        },
-        {
-          "q": "At the time of retirement of a new partner, gain is:",
-          "o": [
-            "At the time of admission of a new partner",
-            "At the time of retirement of a partner",
-            "On the dissolution of a partnership firm",
-            "All of these"
-          ],
-          "a": "B",
-          "e": "At the time of retirement of a partner."
-        },
-        {
-          "q": "Gaining ratio is:",
-          "o": [
-            "New Ratio – Sacrificing Ratio",
-            "Old Ratio – Sacrificing Ratio",
-            "Old Ratio – New Ratio",
-            "New Ratio – Old Ratio"
-          ],
-          "a": "C",
-          "e": "Old Ratio – New Ratio."
-        },
-        {
-          "q": "A, B and C are sharing profits in the ratio of 3:2:1. C retires. The gaining ratio will be:",
-          "o": [
-            "3:2:1",
-            "2:3",
-            "3:2",
-            "1:2"
-          ],
-          "a": "C",
-          "e": "3:2."
-        },
-        {
-          "q": "What is meant by retirement of a partner?",
-          "o": [
-            "When a partner retires from the firm",
-            "When a new partner joins",
-            "When a partner dies",
-            "When firm is dissolved"
-          ],
-          "a": "C",
-          "e": "Book key: (c)."
-        },
-        {
-          "q": "What is meant by the reconstitution of a partnership firm?",
-          "o": [
-            "When a partner retires",
-            "When a new partner joins",
-            "When partnership agreement changes",
-            "All of these"
-          ],
-          "a": "A",
-          "e": "Book key: (a)."
-        },
-        {
-          "q": "What is the formula of gaining ratio?",
-          "o": [
-            "Old Ratio – New Ratio",
-            "New Ratio – Old Ratio",
-            "Old Ratio + New Ratio",
-            "New Ratio + New Ratio"
-          ],
-          "a": "D",
-          "e": "Book key: (d)."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    },
+    "title": "Ch 6 – Physics PYQ Set 6",
     "questions": [
       {
-        "q": "Gaining ratio is calculated at:",
+        "q": "The value of ε_r in air is :",
         "o": [
-          "Admission",
-          "Retirement",
-          "Dissolution",
-          "None"
-        ],
-        "a": "B",
-        "e": "At retirement/death."
-      },
-      {
-        "q": "Retiring partner's share of goodwill is compensated by:",
-        "o": [
-          "New partner",
-          "Remaining partners in gaining ratio",
-          "All partners equally",
-          "None"
-        ],
-        "a": "B",
-        "e": "Remaining partners compensate in gaining ratio."
-      },
-      {
-        "q": "Balance of retiring partner's capital is transferred to:",
-        "o": [
-          "Loan A/c",
-          "Capital A/c",
-          "Current A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Transferred to his Loan A/c if not paid immediately."
-      },
-      {
-        "q": "Gaining Ratio = ?",
-        "o": [
-          "Old Ratio − New Ratio",
-          "New Ratio − Old Ratio",
-          "Old + New",
-          "None"
-        ],
-        "a": "B",
-        "e": "New Ratio − Old Ratio."
-      },
-      {
-        "q": "Retirement of partner means:",
-        "o": [
-          "Partner leaves firm",
-          "Firm dissolved",
-          "New partner joins",
-          "None"
-        ],
-        "a": "A",
-        "e": "Partner leaves firm."
-      },
-      {
-        "q": "Gaining ratio is calculated as:",
-        "o": [
-          "Old − New",
-          "New − Old",
-          "Old + New",
-          "None"
-        ],
-        "a": "B",
-        "e": "New − Old."
-      },
-      {
-        "q": "Sacrificing ratio is calculated as:",
-        "o": [
-          "Old − New",
-          "New − Old",
-          "Old + New",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old − New."
-      },
-      {
-        "q": "At retirement, revaluation of assets and liabilities is:",
-        "o": [
-          "Compulsory",
-          "Optional",
-          "Never",
-          "None"
-        ],
-        "a": "A",
-        "e": "Compulsory."
-      },
-      {
-        "q": "Balance of retiring partner's capital A/c is transferred to:",
-        "o": [
-          "Loan A/c",
-          "Capital A/c",
-          "Current A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Loan A/c."
-      },
-      {
-        "q": "At retirement, accumulated profits are distributed in:",
-        "o": [
-          "New ratio",
-          "Old ratio",
-          "Gaining ratio",
-          "None"
-        ],
-        "a": "B",
-        "e": "Old ratio."
-      },
-      {
-        "q": "Retiring partner's share of profit up to date of retirement is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "Interest on retiring partner's loan is:",
-        "o": [
-          "Paid at 6% p.a.",
-          "Paid at 8% p.a.",
-          "Not paid",
-          "None"
-        ],
-        "a": "A",
-        "e": "6% p.a."
-      },
-      {
-        "q": "Gaining ratio is used for:",
-        "o": [
-          "Goodwill adjustment",
-          "Revaluation loss",
-          "Salary",
-          "None"
-        ],
-        "a": "A",
-        "e": "Goodwill adjustment."
-      },
-      {
-        "q": "At retirement, if goodwill appears in books, it is written off in:",
-        "o": [
-          "Old ratio",
-          "New ratio",
-          "Gaining ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old ratio."
-      },
-      {
-        "q": "At retirement, revaluation profit is credited to:",
-        "o": [
-          "All partners in old ratio",
-          "Only retiring",
-          "Only remaining",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners in old ratio."
-      },
-      {
-        "q": "At retirement, revaluation loss is debited to:",
-        "o": [
-          "All partners in old ratio",
-          "Only retiring",
-          "Only remaining",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners in old ratio."
-      },
-      {
-        "q": "When a partner retires, P&L A/c balance is distributed in:",
-        "o": [
-          "Old ratio",
-          "New ratio",
-          "Gaining ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old ratio."
-      },
-      {
-        "q": "Retiring partner is entitled to:",
-        "o": [
-          "Share of goodwill",
-          "Share of revaluation",
-          "Share of reserves",
-          "All"
-        ],
-        "a": "D",
-        "e": "All."
-      },
-      {
-        "q": "At retirement, remaining partners' capitals are adjusted through:",
-        "o": [
-          "Revaluation A/c",
-          "Goodwill A/c",
-          "Reserve A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Revaluation A/c."
-      },
-      {
-        "q": "If A retires from A:B:C = 3:2:1, gaining ratio of B and C is:",
-        "o": [
-          "2:1",
-          "1:2",
-          "3:2",
-          "None"
-        ],
-        "a": "A",
-        "e": "2:1."
-      },
-      {
-        "q": "Retiring partner's loan is shown in:",
-        "o": [
-          "Balance Sheet (liability)",
-          "Asset",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Balance Sheet liability."
-      },
-      {
-        "q": "At retirement, revaluation of assets is done because:",
-        "o": [
-          "Current value differs from book value",
-          "To find profit",
-          "To pay tax",
-          "None"
-        ],
-        "a": "A",
-        "e": "Current value differs."
-      },
-      {
-        "q": "If a partner retires, partnership is:",
-        "o": [
-          "Reconstituted",
-          "Dissolved",
-          "Admitted",
-          "None"
-        ],
-        "a": "A",
-        "e": "Reconstituted."
-      },
-      {
-        "q": "At retirement, goodwill of retiring partner is:",
-        "o": [
-          "Credited to his capital A/c",
-          "Debited to his capital A/c",
-          "Ignored",
-          "None"
-        ],
-        "a": "A",
-        "e": "Credited to his capital A/c."
-      },
-      {
-        "q": "At retirement, goodwill of remaining partners is:",
-        "o": [
-          "Credited to their capital A/c",
-          "Debited to their capital A/c",
-          "Ignored",
-          "None"
-        ],
-        "a": "B",
-        "e": "Debited to their capital A/c (in gaining ratio)."
-      },
-      {
-        "q": "If a partner retires, the firm's business:",
-        "o": [
-          "Continues",
-          "Stops",
-          "Dissolved",
-          "None"
-        ],
-        "a": "A",
-        "e": "Continues."
-      },
-      {
-        "q": "At retirement, share of profit up to date of retirement is calculated on:",
-        "o": [
-          "Time basis or sales basis",
-          "Capital basis",
-          "Asset basis",
-          "None"
-        ],
-        "a": "A",
-        "e": "Time/sales basis."
-      },
-      {
-        "q": "Retiring partner's capital A/c is closed by:",
-        "o": [
-          "Transferring to Loan A/c",
-          "Transferring to Cash",
-          "Transferring to P&L",
-          "None"
-        ],
-        "a": "A",
-        "e": "Transferring to Loan A/c."
-      },
-      {
-        "q": "At retirement, reserve is distributed in:",
-        "o": [
-          "Old ratio",
-          "New ratio",
-          "Gaining ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old ratio."
-      },
-      {
-        "q": "If A, B, C share profits in 2:2:1 and C retires, gaining ratio of A and B is:",
-        "o": [
-          "1:1",
-          "2:2",
-          "Both",
-          "None"
+          "zero",
+          "infinity",
+          "1",
+          "9 × 10⁹"
         ],
         "a": "C",
-        "e": "Both 1:1."
+        "e": ""
       },
       {
-        "q": "At retirement, revaluation A/c is prepared to:",
+        "q": "The dielectric constant of water is :",
         "o": [
-          "Find true profit",
-          "Find current value",
-          "Adjust capitals",
-          "None"
+          "80",
+          "60",
+          "1",
+          "42.5"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The power of electric circuit is :",
+        "o": [
+          "V . R",
+          "V² . R",
+          "V²/R",
+          "V² . RI"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "A hot wire ammeter measures :",
+        "o": [
+          "average value of alternating current",
+          "root mean square value of alternating current",
+          "instantaneous value of alternating current",
+          "peak value of alternating current"
         ],
         "a": "B",
-        "e": "Find current value."
+        "e": ""
       },
       {
-        "q": "At retirement, profit on revaluation is credited to:",
+        "q": "Wheatstone bridge compares :",
         "o": [
-          "All partners in old ratio",
-          "Only retiring",
-          "Only remaining",
-          "None"
+          "resistances",
+          "currents",
+          "potential differences",
+          "All of these"
         ],
         "a": "A",
-        "e": "All partners in old ratio."
+        "e": ""
       },
       {
-        "q": "If a retiring partner takes his share of goodwill in cash, it is:",
+        "q": "Value of green colour code on carbon resistance is :",
         "o": [
-          "Paid by remaining partners",
-          "Paid by firm",
-          "Paid by new partner",
-          "None"
+          "3",
+          "4",
+          "5",
+          "6"
         ],
-        "a": "A",
-        "e": "Paid by remaining partners."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "Gaining ratio is used to compensate:",
+        "q": "Work function of Copper is of the order of :",
         "o": [
-          "Retiring partner",
-          "Remaining partners",
-          "New partner",
-          "None"
+          "electron volt (eV)",
+          "joule",
+          "watt",
+          "volt"
         ],
         "a": "A",
-        "e": "Retiring partner."
+        "e": ""
       },
       {
-        "q": "At retirement, revaluation loss is borne by:",
+        "q": "The power of the electrical circuit :",
         "o": [
-          "All partners in old ratio",
-          "Only retiring",
-          "Only remaining",
-          "None"
+          "V²R",
+          "V²/R",
+          "VR",
+          "V²RI"
         ],
-        "a": "A",
-        "e": "All partners in old ratio."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "At retirement, goodwill adjustment is done in:",
+        "q": "Iron is :",
         "o": [
-          "Gaining ratio",
-          "Sacrificing ratio",
-          "Old ratio",
-          "None"
+          "paramagnetic",
+          "diamagnetic",
+          "ferromagnetic",
+          "non-magnetic"
         ],
-        "a": "A",
-        "e": "Gaining ratio."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "At retirement, revaluation A/c is a:",
+        "q": "A cyclotron can be used to produce high energy :",
         "o": [
-          "Nominal A/c",
-          "Real A/c",
-          "Personal A/c",
-          "None"
+          "neutrons",
+          "deutrons",
+          "β particles",
+          "α particles"
         ],
-        "a": "A",
-        "e": "Nominal A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "At retirement, revaluation profit increases:",
+        "q": "Which of the following has higher magnetic susceptibility :",
         "o": [
-          "Partners' Capital",
-          "Cash",
-          "Liabilities",
-          "Assets"
+          "diamagnetic",
+          "paramagnetic",
+          "ferromagnetic",
+          "None of these"
         ],
-        "a": "A",
-        "e": "Partners' Capital."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "At retirement, revaluation loss decreases:",
+        "q": "Moving charge produces :",
         "o": [
-          "Partners' Capital",
-          "Cash",
-          "Liabilities",
-          "Assets"
+          "Only electric field",
+          "Only magnetic field",
+          "Both electric and magnetic field",
+          "None of these"
         ],
-        "a": "A",
-        "e": "Partners' Capital."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of profit is credited to:",
+        "q": "Unit of flux of magnetic field is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "tesla",
+          "henry",
+          "weber",
+          "joule-second"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of goodwill is credited to:",
+        "q": "The unit of reactance is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "mho",
+          "ohm",
+          "farad",
+          "ampere"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of revaluation profit is credited to:",
+        "q": "One henry is equal to :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "10³ mH",
+          "10⁶ mH",
+          "10⁻³ mH",
+          "10⁻⁶ mH"
         ],
         "a": "A",
-        "e": "Capital A/c."
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of reserve is credited to:",
+        "q": "The working of a dynamo is based on the principle of :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "Heating effect of electric current",
+          "Electromagnetic Induction",
+          "Chemical effect of electric current",
+          "None of the above"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of loss is debited to:",
+        "q": "Which of the following relations is correct for power factor?",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "Power factor = True average power × Apparent average power",
+          "Power factor = Apparent average power / True average power",
+          "Power factor = True average power / Apparent average power",
+          "Power factor = 1/2 [True average power × Apparent average power]"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of revaluation loss is debited to:",
+        "q": "Quantity that remains unchanged in a transformer is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "frequency",
+          "current",
+          "voltage",
+          "None of these"
         ],
         "a": "A",
-        "e": "Capital A/c."
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of goodwill written off is debited to:",
+        "q": "The power factor of L-R circuit is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "R + WL",
+          "R / √(R² + W²L²)",
+          "R√(R² + W²L²)",
+          "WL/R"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "At retirement, the retiring partner's share of accumulated loss is debited to:",
+        "q": "The value of (μ₀ ε₀)^(-1/2) is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "3 × 10⁷ m/s",
+          "3 × 10⁸ m/s",
+          "3 × 10⁹ m/s",
+          "3 × 10¹⁰ m/s"
         ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "At retirement, the retiring partner's share of accumulated profit is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "At retirement, the retiring partner's capital A/c is closed by transferring to:",
-        "o": [
-          "Loan A/c",
-          "Cash A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Loan A/c."
+        "a": "B",
+        "e": ""
       }
     ]
   },
   "ch7": {
-    "title": "Ch 7 – Reconstitution of Partnership: Death of a Partner",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "When is the Partner's Executor Account opened?",
-          "o": [
-            "On retirement of a partner",
-            "On the death of a partner",
-            "On admission of a partner",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "On the death of a partner."
-        },
-        {
-          "q": "On the death of a partner, payments are made through:",
-          "o": [
-            "Capital A/c",
-            "Executor's A/c",
-            "Both (a) and (b)",
-            "Loan A/c"
-          ],
-          "a": "B",
-          "e": "Executor's A/c."
-        },
-        {
-          "q": "On the death of a partner, the firm gets ......... for the joint life policy taken for all partners.",
-          "o": [
-            "Policy amount",
-            "Surrender value",
-            "Policy amount of deceased partner",
-            "Surrender value of all partners"
-          ],
-          "a": "A",
-          "e": "Policy amount."
-        },
-        {
-          "q": "In the event of death of a partner, the accumulated profits and losses are shared by the partners in their:",
-          "o": [
-            "Old Profit-Sharing Ratio",
-            "New Profit-Sharing Ratio",
-            "Capital Ratio",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Old Profit-Sharing Ratio."
-        },
-        {
-          "q": "The executors of a deceased partner will be paid interest on the amount due, from the date of death of the partner, at:",
-          "o": [
-            "5% p.a.",
-            "6% p.a.",
-            "7% p.a.",
-            "8% p.a."
-          ],
-          "a": "B",
-          "e": "6% p.a."
-        },
-        {
-          "q": "The amount due to the deceased partner is paid to his ......",
-          "o": [
-            "Father",
-            "Friend",
-            "Wife",
-            "Executors / Successor"
-          ],
-          "a": "D",
-          "e": "Executors / Successor."
-        },
-        {
-          "q": "Revaluation Account is prepared at the time of ......",
-          "o": [
-            "Admission of a partner",
-            "Retirement of a partner",
-            "Death of a partner",
-            "All of the above"
-          ],
-          "a": "D",
-          "e": "All of the above."
-        },
-        {
-          "q": "A life insurance policy taken on the joint lives of all the partners is:",
-          "o": [
-            "Joint Life Policy",
-            "Single Life Policy",
-            "Firm's Life Policy",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Joint Life Policy."
-        },
-        {
-          "q": "X, Y and Z share profits in the ratio of 3/6, 2/6, 1/6. Z dies. The new ratio of X and Y will be:",
-          "o": [
-            "3:2",
-            "2:3",
-            "2:1",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "3:2."
-        },
-        {
-          "q": "JLP of the partners is a/an ......... account.",
-          "o": [
-            "Nominal",
-            "Personal",
-            "Liability",
-            "Asset"
-          ],
-          "a": "D",
-          "e": "Asset."
-        },
-        {
-          "q": "As per Section 37 of the Indian Partnership Act, 1932, the executors would be entitled, at their choice, to interest calculated from the date of death till the date of payment on the final amount due to the deceased partner at ...... percent per annum.",
-          "o": [
-            "7",
-            "4",
-            "6",
-            "8"
-          ],
-          "a": "C",
-          "e": "6%."
-        },
-        {
-          "q": "On the death of a partner, the profit on revaluation of assets is transferred to whose capital account?",
-          "o": [
-            "Deceased partner",
-            "All partners",
-            "Two partners",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "All partners."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    },
+    "title": "Ch 7 – Physics PYQ Set 7",
     "questions": [
       {
-        "q": "Deceased partner's share of profit up to date of death is credited to:",
+        "q": "The wave impedance of free space is :",
         "o": [
-          "Profit & Loss Suspense A/c",
-          "Capital A/c",
-          "Current A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Profit & Loss Suspense A/c."
-      },
-      {
-        "q": "Executor's Account is opened on:",
-        "o": [
-          "Retirement",
-          "Death",
-          "Admission",
-          "Dissolution"
+          "zero",
+          "376.6 Ω",
+          "33.66 Ω",
+          "3.76 Ω"
         ],
         "a": "B",
-        "e": "On death of a partner."
+        "e": ""
       },
       {
-        "q": "Interest on amount due to deceased partner is paid at:",
+        "q": "The energy of an electromagnetic radiation is 13.2 KeV. This radiation is related to which region of spectrum ?",
         "o": [
-          "6% p.a.",
-          "8% p.a.",
-          "10% p.a.",
-          "No interest"
+          "Visible",
+          "X-rays",
+          "Ultra violet",
+          "Infrared"
         ],
-        "a": "A",
-        "e": "6% p.a. as per Partnership Act."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of goodwill is debited to:",
+        "q": "On increasing the length of the tube of compound microscope, magnifying power :",
         "o": [
-          "Remaining partners' capital A/c in gaining ratio",
-          "Deceased partner's capital A/c",
-          "Revaluation A/c",
-          "None"
+          "increases",
+          "decreases",
+          "does not change",
+          "becomes zero"
         ],
-        "a": "A",
-        "e": "Remaining partners' capital A/c in gaining ratio."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "On death of a partner, partnership is:",
+        "q": "The lens which is used to remove short sightedness is :",
         "o": [
-          "Reconstituted",
-          "Dissolved",
-          "Continued",
-          "None"
+          "concave",
+          "convex",
+          "cylindrical",
+          "plano-convex"
         ],
         "a": "A",
-        "e": "Reconstituted."
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of goodwill is credited to:",
+        "q": "When a ray of light enters a glass slab, its wavelength :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "increase",
+          "decrease",
+          "remains unchanged",
+          "data are not complete"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of revaluation profit is credited to:",
+        "q": "The power of convex lens of focal length 20 cm in dioptre is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "4",
+          "5",
+          "3",
+          "2"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of reserve is credited to:",
+        "q": "Which of the following is conserved when light waves interfere ?",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "phase",
+          "intensity",
+          "amplitude",
+          "none of these"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of profit is calculated on:",
+        "q": "Who first suggested that the propagation of light can be explained without reference to either ?",
         "o": [
-          "Time basis or sales basis",
-          "Capital basis",
-          "Asset basis",
-          "None"
+          "Huygens",
+          "Einstein",
+          "Foucault",
+          "Maxwell"
         ],
         "a": "A",
-        "e": "Time/sales basis."
+        "e": ""
       },
       {
-        "q": "Joint Life Policy amount is distributed among:",
+        "q": "The number of Photons of frequency 10¹⁴ Hz in radiation of 6.62 J will be :",
         "o": [
-          "All partners in old ratio",
-          "Only deceased",
-          "Only remaining",
-          "None"
+          "10¹⁰",
+          "10¹⁵",
+          "10²⁰",
+          "10²⁵"
         ],
-        "a": "A",
-        "e": "All partners in old ratio."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "On death of a partner, revaluation of assets and liabilities is:",
+        "q": "Time during which the amount of radioactive substance becomes half of its initial amount is called.",
         "o": [
-          "Compulsory",
-          "Optional",
-          "Never",
-          "None"
+          "Average life",
+          "Half life",
+          "Decay constant",
+          "Time period"
         ],
-        "a": "A",
-        "e": "Compulsory."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "Executor's Account is shown in:",
+        "q": "Binary of decimal number 25 is :",
         "o": [
-          "Balance Sheet (liability)",
-          "Asset",
-          "P&L A/c",
-          "None"
+          "(1100)₂",
+          "(1001)₂",
+          "(11001)₂",
+          "(11101)₂"
         ],
-        "a": "A",
-        "e": "Balance Sheet liability."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of loss is debited to:",
+        "q": "Which of the following is correct for fundamental gate?",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "AND, OR, NOT",
+          "AND, OR",
+          "NAND, NOR",
+          "OR, NOT"
         ],
         "a": "A",
-        "e": "Capital A/c."
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of revaluation loss is debited to:",
+        "q": "The Boolean expression for NOR gate is :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "A̅ . B̅ = Y",
+          "A + B = Y",
+          "A . B = Y",
+          "A̅ + B̅ = Y"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "D",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of goodwill written off is debited to:",
+        "q": "From which layer of atmosphere are radio waves reflected ?",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "Ionosphere",
+          "Mesosphere",
+          "Chromosphere",
+          "None of the above"
         ],
         "a": "A",
-        "e": "Capital A/c."
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of accumulated loss is debited to:",
+        "q": "The truth table shown is of : (Table with A, B, C outputs for AND, OR)",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "OR gate",
+          "AND gate",
+          "NOR gate",
+          "None of these"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "Deceased partner's share of accumulated profit is credited to:",
+        "q": "Modulation is of :",
         "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
+          "2 types",
+          "3 types",
+          "4 types",
+          "5 types"
         ],
-        "a": "A",
-        "e": "Capital A/c."
+        "a": "B",
+        "e": ""
       },
       {
-        "q": "On death of a partner, the firm gets:",
+        "q": "Optical fiber communication is based on which of the following phenomena :",
         "o": [
-          "JLP amount",
-          "Capital",
-          "Goodwill",
-          "None"
+          "Total Internal reflection",
+          "Scattering",
+          "Reflection",
+          "Interference"
         ],
         "a": "A",
-        "e": "JLP amount."
+        "e": ""
       },
       {
-        "q": "On death, JLP is credited to:",
+        "q": "A bi-convex lens can form a virtual image if the object is placed",
         "o": [
-          "All partners in old ratio",
-          "Only deceased",
-          "Only remaining",
-          "None"
+          "between the lense and its focus",
+          "at the focus",
+          "between f and 2f",
+          "at infinity"
         ],
         "a": "A",
-        "e": "All partners in old ratio."
+        "e": ""
       },
       {
-        "q": "On death, deceased partner's capital A/c is closed by transferring to:",
+        "q": "Blue colour of sky is due to :",
         "o": [
-          "Executor's A/c",
-          "Cash A/c",
-          "P&L A/c",
-          "None"
+          "scattering",
+          "interference",
+          "polarisation",
+          "diffraction"
         ],
         "a": "A",
-        "e": "Executor's A/c."
+        "e": ""
       },
       {
-        "q": "Executor's A/c is paid:",
+        "q": "Definite value of energy possessed by a quantum of radiation is called :",
         "o": [
-          "In cash or transferred to loan",
-          "Only cash",
-          "Only loan",
-          "None"
+          "Proton",
+          "Photon",
+          "Deuteron",
+          "Lepton"
         ],
-        "a": "A",
-        "e": "In cash or transferred to loan."
-      },
-      {
-        "q": "On death, revaluation profit is credited to:",
-        "o": [
-          "All partners in old ratio",
-          "Only deceased",
-          "Only remaining",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners in old ratio."
-      },
-      {
-        "q": "On death, revaluation loss is debited to:",
-        "o": [
-          "All partners in old ratio",
-          "Only deceased",
-          "Only remaining",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners in old ratio."
-      },
-      {
-        "q": "On death, goodwill adjustment is done in:",
-        "o": [
-          "Gaining ratio",
-          "Sacrificing ratio",
-          "Old ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Gaining ratio."
-      },
-      {
-        "q": "On death, P&L A/c balance is distributed in:",
-        "o": [
-          "Old ratio",
-          "New ratio",
-          "Gaining ratio",
-          "None"
-        ],
-        "a": "A",
-        "e": "Old ratio."
-      },
-      {
-        "q": "On death, deceased partner's share of profit is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of goodwill is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of revaluation profit is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of reserve is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of loss is debited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of revaluation loss is debited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of goodwill written off is debited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of accumulated loss is debited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, deceased partner's share of accumulated profit is credited to:",
-        "o": [
-          "Capital A/c",
-          "Current A/c",
-          "Loan A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Capital A/c."
-      },
-      {
-        "q": "On death, the firm gets JLP amount:",
-        "o": [
-          "At policy amount",
-          "At surrender value",
-          "At market value",
-          "None"
-        ],
-        "a": "A",
-        "e": "At policy amount."
-      },
-      {
-        "q": "On death, JLP amount is credited to:",
-        "o": [
-          "All partners in old ratio",
-          "Only deceased",
-          "Only remaining",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners in old ratio."
-      },
-      {
-        "q": "On death, executor's A/c is paid:",
-        "o": [
-          "In cash or transferred to loan",
-          "Only cash",
-          "Only loan",
-          "None"
-        ],
-        "a": "A",
-        "e": "In cash or transferred to loan."
+        "a": "B",
+        "e": ""
       }
     ]
   },
   "ch8": {
-    "title": "Ch 8 – Dissolution of a Partnership Firm",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "A firm can be voluntarily dissolved by the partners:",
-          "o": [
-            "On Majority basis",
-            "On 3/4 Member's decision",
-            "On 1/2 Member's decision",
-            "None of these"
-          ],
-          "a": "D",
-          "e": "None of these."
-        },
-        {
-          "q": "Insolvency of a partner is which type of dissolution?",
-          "o": [
-            "Compulsory dissolution",
-            "Dissolution by incidence",
-            "Dissolution by court",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Dissolution by incidence."
-        },
-        {
-          "q": "The amount realised from the sale of assets on dissolution of a firm is recorded in:",
-          "o": [
-            "Realisation A/c",
-            "Liabilities A/c",
-            "Expenses A/c",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Realisation A/c."
-        },
-        {
-          "q": "If, at the time of dissolution, nothing is said about the liabilities, then:",
-          "o": [
-            "Never paid",
-            "Fully paid",
-            "Partly paid",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Fully paid."
-        },
-        {
-          "q": "Legal expenses are recorded on which side of the Realisation A/c?",
-          "o": [
-            "Liabilities",
-            "Assets",
-            "Debit",
-            "Credit"
-          ],
-          "a": "C",
-          "e": "Debit."
-        },
-        {
-          "q": "On dissolution of the firm, the Partners' Capital Accounts are closed through:",
-          "o": [
-            "Realisation Account",
-            "Drawings Account",
-            "Bank Account",
-            "Loan Account"
-          ],
-          "a": "C",
-          "e": "Bank Account."
-        },
-        {
-          "q": "When a partner takes the responsibility to make payment of any outside liability of the firm, the account credited will be:",
-          "o": [
-            "Realisation A/c",
-            "Cash A/c",
-            "Partner's Capital Account",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Partner's Capital Account."
-        },
-        {
-          "q": "Unrecorded liabilities, when paid, are shown in:",
-          "o": [
-            "Debit side of Realisation Account",
-            "Debit side of Bank Account",
-            "Credit side of Realisation Account",
-            "Credit side of Bank Account"
-          ],
-          "a": "A",
-          "e": "Debit side of Realisation Account."
-        },
-        {
-          "q": "At the time of dissolution of a firm, the book value of assets is recorded on which side of the Realisation Account?",
-          "o": [
-            "Debit Side",
-            "Credit Side",
-            "Liabilities",
-            "All of these"
-          ],
-          "a": "A",
-          "e": "Debit Side."
-        },
-        {
-          "q": "The Assets Account is:",
-          "o": [
-            "Personal A/c",
-            "Nominal A/c",
-            "Real A/c",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Real A/c."
-        },
-        {
-          "q": "On dissolution of a firm, Bank Overdraft is transferred to:",
-          "o": [
-            "Cash Account",
-            "Bank Account",
-            "Realisation Account",
-            "Partners' Capital Accounts"
-          ],
-          "a": "C",
-          "e": "Realisation Account."
-        },
-        {
-          "q": "On a firm's dissolution, which one of the following accounts should be prepared last?",
-          "o": [
-            "Realisation Account",
-            "Partners' Capital Accounts",
-            "Cash or Bank Account",
-            "Partner's Loan Account"
-          ],
-          "a": "C",
-          "e": "Cash or Bank Account."
-        },
-        {
-          "q": "On dissolution of a firm, the Partner's Loan Account is transferred to:",
-          "o": [
-            "Realisation Account",
-            "Partner's Capital Account",
-            "Partner's Current Account",
-            "None of these"
-          ],
-          "a": "D",
-          "e": "None of these."
-        },
-        {
-          "q": "In the event of dissolution of a partnership firm, the Provision for Doubtful Debts is transferred to:",
-          "o": [
-            "Realisation Account",
-            "Partners' Capital Accounts",
-            "Sundry Debtors Account",
-            "None of the above"
-          ],
-          "a": "A",
-          "e": "Realisation Account."
-        },
-        {
-          "q": "On dissolution of a firm, the loss on the Realisation Account is debited to which account?",
-          "o": [
-            "Cash Account",
-            "Partners' Capital Accounts",
-            "Realisation Account",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Partners' Capital Accounts."
-        },
-        {
-          "q": "Sundry Debtors of ₹80,000 were realised at a 5% discount. The Realisation A/c will be credited by:",
-          "o": [
-            "₹64,000",
-            "₹76,000",
-            "₹63,000",
-            "₹65,000"
-          ],
-          "a": "B",
-          "e": "₹76,000."
-        },
-        {
-          "q": "At the time of a firm's dissolution, the balance of General Reserve shown in the Balance Sheet is credited to:",
-          "o": [
-            "Realisation Account",
-            "Creditor's Account",
-            "Partner's Capital Accounts",
-            "Profit & Loss Account"
-          ],
-          "a": "C",
-          "e": "Partner's Capital Accounts."
-        },
-        {
-          "q": "On a partner taking the responsibility of payment of liability of ₹20,000, the account credited will be:",
-          "o": [
-            "Realisation Account",
-            "Cash Account",
-            "Partner's Capital Account",
-            "Liability Account"
-          ],
-          "a": "C",
-          "e": "Partner's Capital Account."
-        },
-        {
-          "q": "The profit and loss of the Realisation Account is shared by the partners in:",
-          "o": [
-            "Equal Profit Ratio",
-            "In Capital Ratio",
-            "Profit & Loss Ratio",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Profit & Loss Ratio."
-        },
-        {
-          "q": "The Realisation Account is a:",
-          "o": [
-            "Personal A/c",
-            "Nominal A/c",
-            "Real A/c",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Nominal A/c."
-        },
-        {
-          "q": "Sundry Creditors of ₹10,000 were paid at a 5% discount. The Realisation A/c will be debited by:",
-          "o": [
-            "₹10,000",
-            "₹9,500",
-            "₹500",
-            "₹10,500"
-          ],
-          "a": "B",
-          "e": "₹9,500."
-        },
-        {
-          "q": "Which of the following is not transferred to the Realisation A/c?",
-          "o": [
-            "Balance of Cash Account",
-            "Balance of Profit and Loss Account",
-            "Balance of Reserves",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "The expenses on dissolution of a firm are called:",
-          "o": [
-            "Realisation Expenses",
-            "Legal Expenses",
-            "Revenue Expenses",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Realisation Expenses."
-        },
-        {
-          "q": "Payment of the credit balance of Partners' Capital Accounts at the time of dissolution of a firm is made to:",
-          "o": [
-            "Partners",
-            "Firm",
-            "Wife",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Partners."
-        },
-        {
-          "q": "Which of the following is transferred to the Realisation Account?",
-          "o": [
-            "Balance of Cash Account",
-            "Balance of Profit & Loss Account",
-            "Amount realised on sale of assets",
-            "Reserves"
-          ],
-          "a": "C",
-          "e": "Amount realised on sale of assets."
-        },
-        {
-          "q": "The accumulated profits and reserves are transferred to:",
-          "o": [
-            "Realisation Account",
-            "Partner's Capital Account",
-            "Bank Account",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Partner's Capital Account."
-        },
-        {
-          "q": "The amount realised from the sale of assets on dissolution of a firm is recorded in:",
-          "o": [
-            "Debit side of Realisation Account",
-            "Credit side of Realisation Account",
-            "Liabilities side of Balance Sheet",
-            "Assets side of Balance Sheet"
-          ],
-          "a": "B",
-          "e": "Credit side of Realisation Account."
-        },
-        {
-          "q": "Sundry Creditors amounted to ₹8,000. They were paid at a discount of 5%. The Realisation A/c will be debited by:",
-          "o": [
-            "₹8,000",
-            "₹7,600",
-            "₹400",
-            "₹8,400"
-          ],
-          "a": "B",
-          "e": "₹7,600."
-        },
-        {
-          "q": "After transferring liabilities such as creditors and bills payable to the Realisation Account, in the absence of any information regarding their payment, such liabilities are treated as:",
-          "o": [
-            "Never paid",
-            "Fully paid",
-            "Partly paid",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Fully paid."
-        },
-        {
-          "q": "Which of the following is the correct profit or loss, where total assets are ₹60,000, total liabilities are ₹20,000 and realisation expenses are ₹2,000?",
-          "o": [
-            "₹12,000 Loss",
-            "₹32,000 Profit",
-            "₹30,000 Loss",
-            "₹12,000 Profit"
-          ],
-          "a": "B",
-          "e": "₹32,000 Profit."
-        },
-        {
-          "q": "The Cash Balance shown in a Balance Sheet is, on dissolution of a firm, shown in:",
-          "o": [
-            "Realisation Account",
-            "Cash Account",
-            "Capital Account",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Cash Account."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    },
+    "title": "Ch 8 – Physics PYQ Set 8",
     "questions": [
       {
-        "q": "Realisation Account is a:",
+        "q": "Which of the following has unit volt-metre⁻¹ ?",
         "o": [
-          "Personal A/c",
-          "Nominal A/c",
-          "Real A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Nominal account."
-      },
-      {
-        "q": "On dissolution, assets are transferred to Realisation A/c at:",
-        "o": [
-          "Market value",
-          "Book value",
-          "Revalued value",
-          "None"
-        ],
-        "a": "B",
-        "e": "Book value."
-      },
-      {
-        "q": "Realisation expenses paid by a partner are debited to:",
-        "o": [
-          "Partner's Capital A/c",
-          "Realisation A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Debited to Realisation A/c."
-      },
-      {
-        "q": "Profit or loss on realisation is shared by partners in:",
-        "o": [
-          "Capital ratio",
-          "Profit sharing ratio",
-          "Equal ratio",
-          "None"
-        ],
-        "a": "B",
-        "e": "Shared in profit sharing ratio."
-      },
-      {
-        "q": "Dissolution of partnership firm means:",
-        "o": [
-          "Reconstitution",
-          "Complete termination of business",
-          "Admission",
-          "Retirement"
-        ],
-        "a": "B",
-        "e": "Complete termination."
-      },
-      {
-        "q": "Realisation Account is prepared on:",
-        "o": [
-          "Admission",
-          "Retirement",
-          "Dissolution",
-          "Death"
+          "Electric flux",
+          "Electric potential",
+          "Electric field",
+          "Electric capacity"
         ],
         "a": "C",
-        "e": "Dissolution."
+        "e": ""
       },
       {
-        "q": "On dissolution, liabilities are transferred to Realisation A/c at:",
+        "q": "The direction of magnetic field inside a current carrying solenoid is :",
         "o": [
-          "Book value",
-          "Market value",
-          "Revalued value",
-          "None"
-        ],
-        "a": "A",
-        "e": "Book value."
-      },
-      {
-        "q": "Realisation expenses paid by firm are debited to:",
-        "o": [
-          "Realisation A/c",
-          "Cash A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "Realisation expenses paid by partner are debited to:",
-        "o": [
-          "Realisation A/c",
-          "Partner's Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c (and credited to partner)."
-      },
-      {
-        "q": "Profit on realisation is credited to:",
-        "o": [
-          "Partners' Capital A/c",
-          "Realisation A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "Loss on realisation is debited to:",
-        "o": [
-          "Partners' Capital A/c",
-          "Realisation A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "On dissolution, cash balance is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Cash A/c",
-          "Capital A/c",
-          "None"
+          "circular",
+          "parallel to axis",
+          "perpendicular to the axis",
+          "random"
         ],
         "a": "B",
-        "e": "Cash A/c (not Realisation)."
+        "e": ""
       },
       {
-        "q": "On dissolution, bank overdraft is transferred to:",
+        "q": "Which of the following devices is based on the principle of electromagnetic induction ?",
         "o": [
-          "Realisation A/c",
-          "Cash A/c",
-          "Capital A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, partner's loan is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Cash A/c",
-          "Capital A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, reserves are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "On dissolution, P&L A/c (credit) is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "On dissolution, P&L A/c (debit) is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "On dissolution, goodwill is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, provision for doubtful debts is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, sundry debtors are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, sundry creditors are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, bills payable are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, bills receivable are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, investments are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, furniture is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, machinery is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, building is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, stock is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, prepaid expenses are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, outstanding expenses are transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, accrued income is transferred to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, unrecorded assets are:",
-        "o": [
-          "Ignored",
-          "Recorded in Realisation A/c when realised",
-          "Recorded in P&L A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Recorded when realised."
-      },
-      {
-        "q": "On dissolution, unrecorded liabilities are:",
-        "o": [
-          "Ignored",
-          "Recorded in Realisation A/c when paid",
-          "Recorded in P&L A/c",
-          "None"
-        ],
-        "a": "B",
-        "e": "Recorded when paid."
-      },
-      {
-        "q": "On dissolution, if a partner takes over an asset, it is credited to:",
-        "o": [
-          "Realisation A/c",
-          "Partner's Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, if a partner takes over a liability, it is debited to:",
-        "o": [
-          "Realisation A/c",
-          "Partner's Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, Realisation A/c is closed by transferring balance to:",
-        "o": [
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "P&L A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Partners' Capital A/c."
-      },
-      {
-        "q": "On dissolution, if a partner is insolvent, deficiency is borne by:",
-        "o": [
-          "All partners in PSR",
-          "Only solvent partners",
-          "Only insolvent",
-          "None"
-        ],
-        "a": "A",
-        "e": "All partners in PSR (as per Garner vs Murray)."
-      },
-      {
-        "q": "On dissolution, cash A/c is prepared:",
-        "o": [
-          "Last",
-          "First",
-          "Not prepared",
-          "None"
-        ],
-        "a": "A",
-        "e": "Last."
-      },
-      {
-        "q": "On dissolution, Realisation A/c is prepared:",
-        "o": [
-          "Last",
-          "First",
-          "Not prepared",
-          "None"
-        ],
-        "a": "B",
-        "e": "First."
-      },
-      {
-        "q": "On dissolution, partners' capital A/cs are prepared:",
-        "o": [
-          "Last",
-          "First",
-          "After Realisation",
-          "None"
+          "Voltmeter",
+          "Electric motor",
+          "Electric generator",
+          "Ammeter"
         ],
         "a": "C",
-        "e": "After Realisation."
+        "e": ""
       },
       {
-        "q": "On dissolution, profit or loss on realisation is shared in:",
+        "q": "The bubble of soap appears coloured due to :",
         "o": [
-          "Capital ratio",
-          "Profit sharing ratio",
-          "Equal ratio",
-          "None"
+          "diffraction",
+          "polarization",
+          "interference",
+          "reflection"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "When boron is mixed as impurity in silicon, then resultant matter is :",
+        "o": [
+          "n-type semiconductor",
+          "p-type semiconductor",
+          "n-type conductor",
+          "p-type conductor"
         ],
         "a": "B",
-        "e": "Profit sharing ratio."
+        "e": ""
       },
       {
-        "q": "On dissolution, realisation expenses are borne by:",
+        "q": "Capacity of any condenser does not depend upon :",
         "o": [
-          "Firm",
-          "Partners in PSR",
-          "Only one partner",
-          "None"
+          "shape of plates",
+          "size of plates",
+          "charges on plates",
+          "distance between plates"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The device which works of both modulation and demodulation is called :",
+        "o": [
+          "Laser",
+          "Radar",
+          "Modem",
+          "Fax"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "A magnet is situated near a closed conductor. Current can be produced in the conductor, if :",
+        "o": [
+          "only magnet is in motion",
+          "only conductor is in motion",
+          "both magnet and conductor are in motion",
+          "there is relative motion between magnet and conductor"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Picofarad is the unit of :",
+        "o": [
+          "electric charge",
+          "intensity of electric field",
+          "electric capacity",
+          "electric flux"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "To convert a galvanometer into an ammeter, one needs to connect a :",
+        "o": [
+          "low resistance in parallel",
+          "low resistance in series",
+          "high resistance in parallel",
+          "high resistance in series"
         ],
         "a": "A",
-        "e": "Firm."
+        "e": ""
       },
       {
-        "q": "On dissolution, realisation expenses paid by a partner are credited to:",
+        "q": "An electron of charge e moves parallel to uniform lines of force in magnetic field B with velocity v. Force acting on electron is :",
         "o": [
-          "Partner's Capital A/c",
-          "Realisation A/c",
-          "Cash A/c",
-          "None"
+          "evB",
+          "ev/B",
+          "zero",
+          "Bv/e"
         ],
-        "a": "A",
-        "e": "Partner's Capital A/c."
+        "a": "C",
+        "e": ""
       },
       {
-        "q": "On dissolution, sale of assets is credited to:",
+        "q": "The nature of electron beams moving with uniform velocity in the same direction will be :",
         "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, payment of liabilities is debited to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, amount realised from assets is credited to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, amount paid to creditors is debited to:",
-        "o": [
-          "Realisation A/c",
-          "Partners' Capital A/c",
-          "Cash A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Realisation A/c."
-      },
-      {
-        "q": "On dissolution, Realisation A/c is a:",
-        "o": [
-          "Nominal A/c",
-          "Real A/c",
-          "Personal A/c",
-          "None"
-        ],
-        "a": "A",
-        "e": "Nominal A/c."
-      },
-      {
-        "q": "On dissolution, if a partner's capital A/c shows debit balance, it is:",
-        "o": [
-          "Asset",
-          "Liability",
-          "Income",
-          "Expense"
-        ],
-        "a": "A",
-        "e": "Asset (to be recovered)."
-      },
-      {
-        "q": "On dissolution, if a partner's capital A/c shows credit balance, it is:",
-        "o": [
-          "Asset",
-          "Liability",
-          "Income",
-          "Expense"
+          "converging",
+          "diverging",
+          "parallel",
+          "none of these"
         ],
         "a": "B",
-        "e": "Liability (to be paid)."
+        "e": ""
+      },
+      {
+        "q": "The fringe width in interference of light due to two coherent sources is :",
+        "o": [
+          "proportional to wavelength",
+          "inversely proportional to wavelength",
+          "proportional to square of wavelength",
+          "inversely proportional to square of wavelength"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Photocell is based on :",
+        "o": [
+          "chemical effect of current",
+          "photo-electric effect",
+          "magnetic effect of current",
+          "electro-magnetic induction"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If in a logic gate output (Y) is obtained by the product of its both inputs (A.B), then the gate is :",
+        "o": [
+          "AND",
+          "OR",
+          "NOR",
+          "NOT"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The motion of electron inside the conductor is :",
+        "o": [
+          "Uniform",
+          "Accelerated",
+          "Drifting",
+          "Decelerated"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "If any ammeter is shunted, then the total resistance of the circuit :",
+        "o": [
+          "increases",
+          "decreases",
+          "remains same",
+          "none of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In visible spectrum, which colour has larger wavelength ?",
+        "o": [
+          "Red",
+          "Yellow",
+          "Blue",
+          "Violet"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which one of the following electromagnetic radiations has minimum wavelength ?",
+        "o": [
+          "Ultraviolet",
+          "X-rays",
+          "Microwaves",
+          "γ-rays"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The concept of secondary wavelets was given by :",
+        "o": [
+          "Fresnel",
+          "Maxwell",
+          "Huygens",
+          "Newton"
+        ],
+        "a": "C",
+        "e": ""
       }
     ]
   },
   "ch9": {
-    "title": "Ch 9 – Accounting for Share Capital",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "A company is incorporated:",
-          "o": [
-            "By a special Act of Parliament",
-            "By Companies Act",
-            "By Agreement of Investors",
-            "Both (a) and (b)"
-          ],
-          "a": "D",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "The liability of members in a company is:",
-          "o": [
-            "Limited",
-            "Unlimited",
-            "Stable",
-            "Fluctuating"
-          ],
-          "a": "A",
-          "e": "Limited."
-        },
-        {
-          "q": "A Joint Stock Company is a/an:",
-          "o": [
-            "Natural person",
-            "Artificial person",
-            "Partnership firm",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Artificial person."
-        },
-        {
-          "q": "Example of company is:",
-          "o": [
-            "Ambedkar Brothers",
-            "Bata",
-            "Bharat & Sons",
-            "Patna University"
-          ],
-          "a": "B",
-          "e": "Bata."
-        },
-        {
-          "q": "Maximum number of members in a private company is:",
-          "o": [
-            "7",
-            "200",
-            "50",
-            "No limit"
-          ],
-          "a": "B",
-          "e": "200."
-        },
-        {
-          "q": "A company signs through?",
-          "o": [
-            "Seal",
-            "Stamp",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "To whom is dividend given at a fixed rate in a company?",
-          "o": [
-            "Equity shareholders",
-            "Preference shareholders",
-            "Debentureholders",
-            "Promoters"
-          ],
-          "a": "B",
-          "e": "Preference shareholders."
-        },
-        {
-          "q": "Which of the following should be deducted from the called-up capital to find out paid-up capital?",
-          "o": [
-            "Calls-in-advance",
-            "Calls-in-arrear",
-            "Share forfeiture",
-            "Premium"
-          ],
-          "a": "B",
-          "e": "Calls-in-arrear."
-        },
-        {
-          "q": "Dividend is usually paid on which capital?",
-          "o": [
-            "Authorised Capital",
-            "Registered Capital",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Registered Capital."
-        },
-        {
-          "q": "Who are the owners of the company?",
-          "o": [
-            "Equity shareholders",
-            "Preference shareholders",
-            "Debentureholders",
-            "Both (a) and (b)"
-          ],
-          "a": "D",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "The actual amount of share capital is:",
-          "o": [
-            "Authorised Capital",
-            "Paid-up Capital",
-            "Subscribed Capital",
-            "Issued Capital"
-          ],
-          "a": "B",
-          "e": "Paid-up Capital."
-        },
-        {
-          "q": "12%, in 12% preference share is:",
-          "o": [
-            "Rate of interest",
-            "Rate of dividend",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Rate of dividend."
-        },
-        {
-          "q": "Total amount of liabilities side includes:",
-          "o": [
-            "Authorised Capital",
-            "Issued Capital",
-            "Subscribed Capital",
-            "Paid-up Capital"
-          ],
-          "a": "D",
-          "e": "Paid-up Capital."
-        },
-        {
-          "q": "The nominal capital is known as:",
-          "o": [
-            "Authorised Capital",
-            "Registered Capital",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "The difference between subscribed capital and called-up capital is called:",
-          "o": [
-            "Calls-in-arrear",
-            "Calls-in-advance",
-            "Uncalled capital",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Uncalled capital."
-        },
-        {
-          "q": "Which one of the following is the registered capital of the company?",
-          "o": [
-            "Paid-up Capital",
-            "Uncalled Capital",
-            "Authorised Capital",
-            "Issued Capital"
-          ],
-          "a": "C",
-          "e": "Authorised Capital."
-        },
-        {
-          "q": "Capital reserve is created out of:",
-          "o": [
-            "Profit of revaluation",
-            "Profit on sale of assets",
-            "Profit on purchase of business",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Types of preference share are:",
-          "o": [
-            "Cumulative preference share",
-            "Non-cumulative preference share",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "The part of called-up capital which has been actually received from the shareholders is known as:",
-          "o": [
-            "Additional capital",
-            "Nominal capital",
-            "Paid-up capital",
-            "Issued capital"
-          ],
-          "a": "C",
-          "e": "Paid-up capital."
-        },
-        {
-          "q": "Which of the following is not a feature of equity share?",
-          "o": [
-            "Risk capital",
-            "Right to vote",
-            "Valuation",
-            "Right in profit"
-          ],
-          "a": "C",
-          "e": "Valuation."
-        },
-        {
-          "q": "Dividends for the shareholders are:",
-          "o": [
-            "Payable tax amount",
-            "Tax-free amount",
-            "Interest",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Tax-free amount."
-        },
-        {
-          "q": "Which statement is issued before the issue of shares?",
-          "o": [
-            "Prospectus",
-            "Articles of Association",
-            "Memorandum of Association",
-            "All of these"
-          ],
-          "a": "A",
-          "e": "Prospectus."
-        },
-        {
-          "q": "Right shares are the shares, which:",
-          "o": [
-            "Are issued to the directors of the company",
-            "Are issued to existing shareholders of the company",
-            "Are issued to promoters in consideration of their services",
-            "Are issued to the vendors for purchasing assets"
-          ],
-          "a": "B",
-          "e": "Existing shareholders."
-        },
-        {
-          "q": "Dividends are usually paid on:",
-          "o": [
-            "Authorised Capital",
-            "Issued Capital",
-            "Called-up Capital",
-            "Paid-up Capital"
-          ],
-          "a": "D",
-          "e": "Paid-up Capital."
-        },
-        {
-          "q": "Equity shareholders are ...... of the company.",
-          "o": [
-            "Creditors",
-            "Owners",
-            "Customers",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Owners."
-        },
-        {
-          "q": "Shareholders get:",
-          "o": [
-            "Interest",
-            "Dividend",
-            "Commission",
-            "Profit"
-          ],
-          "a": "B",
-          "e": "Dividend."
-        },
-        {
-          "q": "A company issues its shares at premium under which Section of the Indian Companies Act, 2013?",
-          "o": [
-            "78",
-            "79",
-            "52",
-            "53"
-          ],
-          "a": "B",
-          "e": "Section 79."
-        },
-        {
-          "q": "Sweat equities are issued to:",
-          "o": [
-            "Employees",
-            "Directors",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "A company issued 10000 shares @ ₹10 each at a premium of 10%. The amount of premium will be:",
-          "o": [
-            "₹10,000",
-            "₹20,000",
-            "₹8,000",
-            "₹5,000"
-          ],
-          "a": "A",
-          "e": "₹10,000."
-        },
-        {
-          "q": "The amount received over and above the par value is credited to which account?",
-          "o": [
-            "Share Capital Account",
-            "Calls in Advance Account",
-            "Securities Premium Reserve Account",
-            "Share Forfeiture Account"
-          ],
-          "a": "C",
-          "e": "Securities Premium Reserve Account."
-        },
-        {
-          "q": "Premium on issue of share is a:",
-          "o": [
-            "Capital gain",
-            "Capital loss",
-            "General Profit",
-            "General loss"
-          ],
-          "a": "A",
-          "e": "Capital gain."
-        },
-        {
-          "q": "Share Allotment Account is:",
-          "o": [
-            "Personal A/c",
-            "Real A/c",
-            "Nominal A/c",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Personal A/c."
-        },
-        {
-          "q": "The maximum rate of interest on calls in arrear, in case of Table-F of the Companies Act, 2013, will be:",
-          "o": [
-            "10%",
-            "12%",
-            "9%",
-            "8%"
-          ],
-          "a": [
-            "10%"
-          ],
-          "e": "10%."
-        },
-        {
-          "q": "Premium on issue of shares is shown on which side of the Balance Sheet?",
-          "o": [
-            "Assets",
-            "Liabilities",
-            "Both",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Liabilities."
-        },
-        {
-          "q": "Premium on issue of shares can be used for:",
-          "o": [
-            "Issue of bonus shares",
-            "Distribution of profit",
-            "Payment of loan",
-            "All of these"
-          ],
-          "a": "A",
-          "e": "Issue of bonus shares."
-        },
-        {
-          "q": "Shares may be issued:",
-          "o": [
-            "At par value",
-            "At Premium",
-            "At Discount",
-            "Both 'a' & 'b'"
-          ],
-          "a": "D",
-          "e": "Both 'a' & 'b'."
-        },
-        {
-          "q": "A company can issue its shares at discount under the provisions of which Section of the Companies Act, 2013?",
-          "o": [
-            "78",
-            "53",
-            "52",
-            "54"
-          ],
-          "a": "B",
-          "e": "Section 53."
-        },
-        {
-          "q": "Which account should be debited when shares are issued to promoters?",
-          "o": [
-            "Share Capital A/c",
-            "Assets A/c",
-            "Promoter's A/c",
-            "Goodwill A/c"
-          ],
-          "a": "C",
-          "e": "Promoter's A/c."
-        },
-        {
-          "q": "A new company cannot issue its shares:",
-          "o": [
-            "At Discount",
-            "At Premium",
-            "At Par",
-            "At Face value"
-          ],
-          "a": "A",
-          "e": "At Discount."
-        },
-        {
-          "q": "Share Application Account is:",
-          "o": [
-            "Personal Account",
-            "Real Account",
-            "Nominal Account",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Personal Account."
-        },
-        {
-          "q": "Balance of Forfeited Shares Account after re-issue of forfeited shares is transferred to:",
-          "o": [
-            "Profit & Loss Account",
-            "Capital Reserve Account",
-            "General Reserve Account",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Capital Reserve Account."
-        },
-        {
-          "q": "Forfeiture of shares results in the reduction of:",
-          "o": [
-            "Paid-up Capital",
-            "Authorised Capital",
-            "Fixed Assets",
-            "Reserve Capital"
-          ],
-          "a": "A",
-          "e": "Paid-up Capital."
-        },
-        {
-          "q": "Share forfeiture account is shown in the balance sheet with:",
-          "o": [
-            "Non-current liabilities",
-            "Current liabilities",
-            "Paid-up Capital",
-            "Reserve Capital"
-          ],
-          "a": "B",
-          "e": "Current liabilities."
-        },
-        {
-          "q": "Discount allowed on re-issue of forfeited shares is debited to:",
-          "o": [
-            "Share Capital A/c",
-            "Share Forfeiture A/c",
-            "Profit & Loss A/c",
-            "General Reserve A/c"
-          ],
-          "a": "B",
-          "e": "Share Forfeiture A/c."
-        },
-        {
-          "q": "Balance of share forfeiture A/c is shown in the Balance sheet under the item:",
-          "o": [
-            "Share Capital A/c",
-            "Current Liabilities and Provision",
-            "Unsecured loan",
-            "Reserve and Surplus"
-          ],
-          "a": "A",
-          "e": "Share Capital A/c."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 9 – Physics PYQ Set 9",
+    "questions": [
+      {
+        "q": "Quantisation of charge indicates that :",
+        "o": [
+          "Charge, which is a fraction of charge on an electron, is not possible",
+          "A charge cannot be destroyed",
+          "Charge exists on particles",
+          "There exists a minimum permissible charge on a particle"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "X-rays are :",
+        "o": [
+          "moving electron",
+          "moving positive ion",
+          "moving negative ion",
+          "electromagnetic waves"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Surface density of charge is :",
+        "o": [
+          "σ = Q/A",
+          "σ = Q/l",
+          "σ = Q/V",
+          "σ = Q.A"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Colour code of carbon resistance for blue colour is :",
+        "o": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Ampere-hour is the unit of :",
+        "o": [
+          "power",
+          "charge",
+          "energy",
+          "potential difference"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Energy of photon is equal to :",
+        "o": [
+          "hν",
+          "h/ν",
+          "√hν",
+          "√(h/ν)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "1 V equals to :",
+        "o": [
+          "1 J",
+          "1 JC⁻¹",
+          "1 CJ⁻¹",
+          "1 JC"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Potential energy of a charged conductor is :",
+        "o": [
+          "CV²",
+          "1/2 CV²",
+          "1/3 CV²",
+          "1/4 CV²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The resistance of Ammeter is :",
+        "o": [
+          "small",
+          "large",
+          "very small",
+          "very large"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Source of solar energy is :",
+        "o": [
+          "nuclear fission",
+          "nuclear fusion",
+          "Both 'A' and 'B'",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The electrical resistance of a conductor depends upon :",
+        "o": [
+          "size of conductor",
+          "temperature of conductor",
+          "geometry of conductor",
+          "all of above"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Ohm's law is valid when the temperature of conductor is :",
+        "o": [
+          "very low",
+          "very high",
+          "varying",
+          "constant"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The specific resistance of a conductor increases with :",
+        "o": [
+          "increase in temperature",
+          "increase in cross-sectional area",
+          "decrease in length",
+          "decrease in cross-sectional area"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "EMF of a cell is measured by",
+        "o": [
+          "Voltmeter",
+          "Ammeter",
+          "Galvanometer",
+          "Potentiometer"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The angle of magnetic dip at magnetic equator is :",
+        "o": [
+          "0°",
+          "90°",
+          "45°",
+          "60°"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The working of dynamo is based on the principle of :",
+        "o": [
+          "heating effect of current",
+          "electromagnetic induction",
+          "magnetic induction",
+          "electric induction"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Dimension of permeability is :",
+        "o": [
+          "MLT⁻²I⁻²",
+          "MLT²I⁻²",
+          "MLT²I²",
+          "MLT⁻²I"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "What is the angle of dip at the magnetic poles ?",
+        "o": [
+          "30°",
+          "0°",
+          "45°",
+          "None of these"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Earth's magnetism was discovered by :",
+        "o": [
+          "Gauss",
+          "Oersted",
+          "Ampere",
+          "Gilbert"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which of the following has a low value in ferrites ?",
+        "o": [
+          "Conductivity",
+          "Permeability",
+          "Magnetic susceptibility",
+          "All the above"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
   },
   "ch10": {
-    "title": "Ch 10 – Accounting for Issue of Debentures",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Debenture is the part of:",
-          "o": [
-            "Share Capital",
-            "Long-term Borrowings",
-            "Owned Capital",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Long-term Borrowings."
-        },
-        {
-          "q": "Debenture holders are the:",
-          "o": [
-            "Customers of the Company",
-            "Owners of the Company",
-            "Creditors of the Company",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Creditors of the Company."
-        },
-        {
-          "q": "Interest payable on debentures is:",
-          "o": [
-            "An appropriation of profits of the company",
-            "A charge against profits of the company",
-            "Transfer to Sinking Fund",
-            "None of the above"
-          ],
-          "a": "B",
-          "e": "A charge against profits."
-        },
-        {
-          "q": "Debenture is a:",
-          "o": [
-            "Loan certificate",
-            "Cash certificate",
-            "Credit certificate",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Loan certificate."
-        },
-        {
-          "q": "Debentures represent:",
-          "o": [
-            "Director's Share in a Company",
-            "Investments by Equity Shareholders",
-            "Long-term Debt of the Company",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Long-term Debt."
-        },
-        {
-          "q": "Debenture carries interest at:",
-          "o": [
-            "12%",
-            "10%",
-            "Fixed Rate",
-            "8%"
-          ],
-          "a": "C",
-          "e": "Fixed Rate."
-        },
-        {
-          "q": "Amount received from the issue of debentures is:",
-          "o": [
-            "Capital Receipts",
-            "Revenue Receipts",
-            "Capital and Revenue Receipts",
-            "Neither Capital nor Revenue"
-          ],
-          "a": "A",
-          "e": "Capital Receipts."
-        },
-        {
-          "q": "The objective of issue of debentures is:",
-          "o": [
-            "Investment in a new project",
-            "Purchase of machinery",
-            "Integration",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Debentures are what type of source of finance?",
-          "o": [
-            "Long-term",
-            "Short-term",
-            "Very short-term",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Long-term."
-        },
-        {
-          "q": "Characteristics of debentures are:",
-          "o": [
-            "Fixed interest",
-            "Long-term",
-            "Redemption",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Rate of interest on debentures is:",
-          "o": [
-            "12% p.a.",
-            "20% p.a.",
-            "Fixed Rate",
-            "15% p.a."
-          ],
-          "a": "C",
-          "e": "Fixed Rate."
-        },
-        {
-          "q": "Generally debentures are:",
-          "o": [
-            "Secured",
-            "Unsecured",
-            "Partly Secured",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Secured."
-        },
-        {
-          "q": "Debenture holder gets:",
-          "o": [
-            "Dividend",
-            "Profit",
-            "Interest",
-            "Bonus"
-          ],
-          "a": "C",
-          "e": "Interest."
-        },
-        {
-          "q": "Zero Coupon Bonds are issued:",
-          "o": [
-            "At Zero Interest Rate",
-            "With Specified Rate of Interest",
-            "Without Specified Rate of Interest",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Without Specified Rate of Interest."
-        },
-        {
-          "q": "In case of issue of debentures as a collateral security for a loan from the bank, which account will be debited?",
-          "o": [
-            "Bank Account",
-            "Bank Loan Account",
-            "Debentures Account",
-            "Debentures Suspense Account"
-          ],
-          "a": "D",
-          "e": "Debentures Suspense Account."
-        },
-        {
-          "q": "In the Balance Sheet of a company, debentures are shown under which head?",
-          "o": [
-            "Unsecured Loans",
-            "Long-term Borrowings",
-            "Current Liabilities",
-            "Reserve and Surplus"
-          ],
-          "a": "B",
-          "e": "Long-term Borrowings."
-        },
-        {
-          "q": "Loss on issue of debentures is a:",
-          "o": [
-            "Capital Loss",
-            "Revenue Loss",
-            "Decrease in liabilities",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Capital Loss."
-        },
-        {
-          "q": "On receipt of money from debenture applications, the Debenture Application Account is:",
-          "o": [
-            "Debited",
-            "Credited",
-            "Transferred",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Credited."
-        },
-        {
-          "q": "Debentures of ₹4,50,000 were issued by a company against the purchase of an asset of ₹4,25,000. In this case ₹25,000 is supposed to be:",
-          "o": [
-            "Goodwill",
-            "Capital Reserve",
-            "Profit",
-            "Loss"
-          ],
-          "a": "A",
-          "e": "Goodwill."
-        },
-        {
-          "q": "Discount on issue of debentures is a:",
-          "o": [
-            "Fixed Asset",
-            "Current Asset",
-            "Real Asset",
-            "Fictitious Asset"
-          ],
-          "a": "D",
-          "e": "Fictitious Asset."
-        },
-        {
-          "q": "Discount or Loss on Issue of Debentures is shown as / in:",
-          "o": [
-            "Deduction from Securities Premium Reserve",
-            "Assets side of Balance Sheet",
-            "Cr. side of Profit & Loss Account",
-            "Realisation Account"
-          ],
-          "a": "B",
-          "e": "Assets side of Balance Sheet."
-        },
-        {
-          "q": "Premium on Redemption of Debentures A/c is a:",
-          "o": [
-            "Asset",
-            "Liability",
-            "Expense",
-            "Revenue"
-          ],
-          "a": "B",
-          "e": "Liability."
-        },
-        {
-          "q": "Premium on issue of debentures is a .......... for the company.",
-          "o": [
-            "Revenue Receipt",
-            "Profit",
-            "Capital Gain",
-            "Asset"
-          ],
-          "a": "C",
-          "e": "Capital Gain."
-        },
-        {
-          "q": "Discount on issue of debentures is recorded as:",
-          "o": [
-            "Intangible Asset",
-            "Current Asset",
-            "Current Liability",
-            "Miscellaneous Expenditure"
-          ],
-          "a": "D",
-          "e": "Miscellaneous Expenditure."
-        },
-        {
-          "q": "Debenture Application Account is in the nature of a:",
-          "o": [
-            "Real Account",
-            "Personal Account",
-            "Nominal Account",
-            "None of the above"
-          ],
-          "a": "B",
-          "e": "Personal Account."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 10 – Physics PYQ Set 10",
+    "questions": [
+      {
+        "q": "Energy density of a magnetic field B is :",
+        "o": [
+          "B² / μ₀",
+          "B² / 2μ₀",
+          "B² / 3μ₀",
+          "B² / 4μ₀"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which quantity decreases in step-down transformer ?",
+        "o": [
+          "Current",
+          "Voltage",
+          "Power",
+          "Frequency"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Lenz's law is a consequence of the law of conservation of :",
+        "o": [
+          "charge",
+          "energy",
+          "induced emf",
+          "induced current"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A choke is used as a resistance in :",
+        "o": [
+          "dc circuits",
+          "ac circuits",
+          "both ac and dc circuits",
+          "neither 'A' nor 'B'"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In a step-up transformer, no. of turns in primary and secondary coils are N₁ and N₂ then :",
+        "o": [
+          "N₁ > N₂",
+          "N₂ > N₁",
+          "N₁ = N₂",
+          "N₁ = 0"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If N₁ and N₂ are numbers of primary and secondary coils of a step-up transformer, then :",
+        "o": [
+          "N₁ > N₂",
+          "N₂ > N₁",
+          "N₁ = N₂",
+          "N₁ = 0"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The convert a galvanometer into voltmeter requirement is of :",
+        "o": [
+          "high resistance",
+          "low resistance",
+          "condenser",
+          "inductor"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Electromagnetic waves can be deflected by :",
+        "o": [
+          "Electric field only",
+          "Magnetic field only",
+          "Both 'A' and 'B'",
+          "None of these"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "EMW are produced by :",
+        "o": [
+          "charge in uniform motion only",
+          "charge at rest only",
+          "accelerated or decelerated charge only",
+          "all of the above"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The unit of Poynting vector is :",
+        "o": [
+          "W/m²",
+          "J/m²",
+          "T/m",
+          "Hertz"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The unit of ratio of magnetic field B and electrical field E(B/E) is :",
+        "o": [
+          "ms⁻¹",
+          "sm⁻¹",
+          "ms",
+          "ms⁻²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "When we see an object, then the image formed on retina is :",
+        "o": [
+          "real and erect",
+          "real and inverted",
+          "virtual and erect",
+          "virtual and inverted"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A biconvex lens (μ = 1.5) has equal curvature each of 20 cm. The power of the lense is :",
+        "o": [
+          "5D",
+          "10D",
+          "2.5D",
+          "20D"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for refractive index of mean colour (yellow colour) ?",
+        "o": [
+          "μ = (μ_r + μ_v)/2",
+          "μ = (μ_r - μ_v)/2",
+          "μ = μ_r/2",
+          "μ = μ_v/2"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The minimum orbital angular momentum of an electron in a hydrogen atom is :",
+        "o": [
+          "h",
+          "h/2",
+          "h/2π",
+          "h/λ"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The atomic number and mass number for a specimen are Z and A respectively. The number of neutrons in the atom will be :",
+        "o": [
+          "A",
+          "Z",
+          "A + Z",
+          "A - Z"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which of the relations is correct for radioactive atom ?",
+        "o": [
+          "Half-life = Average life",
+          "Half-life = 2 × Average life",
+          "Half-life = 1.6931 × Average life",
+          "Half-life = 0.6931 × Average life"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which one of the following has maximum penetrating power :",
+        "o": [
+          "X-rays",
+          "cathode rays",
+          "α-rays",
+          "γ-rays"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "In full wave rectification, if input frequency is 50 Hz, then output frequency will be :",
+        "o": [
+          "50 Hz",
+          "100 Hz",
+          "25 Hz",
+          "200 Hz"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The given symbol represent the Gate : (AND Gate)",
+        "o": [
+          "AND",
+          "OR",
+          "NAND",
+          "NOR"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
   },
   "ch11": {
-    "title": "Ch 11 – Accounting for Redemption of Debentures",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Sources of finance for the redemption of debentures are:",
-          "o": [
-            "Redemption out of profits",
-            "Redemption out of capital",
-            "The proceeds from fresh issue of shares/debentures",
-            "All of the above"
-          ],
-          "a": "D",
-          "e": "All of the above."
-        },
-        {
-          "q": "Source of finance for the redemption of debentures is:",
-          "o": [
-            "Profit",
-            "Capital",
-            "Amount received from issue of fresh debentures",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Debentures can be redeemed out of:",
-          "o": [
-            "Profit",
-            "Capital",
-            "Provision",
-            "All of the above"
-          ],
-          "a": "D",
-          "e": "All of the above."
-        },
-        {
-          "q": "Debentures cannot be redeemed at:",
-          "o": [
-            "Par",
-            "Premium",
-            "Discount",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Discount."
-        },
-        {
-          "q": "Debenture-holders gets:",
-          "o": [
-            "Dividend",
-            "Interest",
-            "Profit",
-            "Bonus"
-          ],
-          "a": "B",
-          "e": "Interest."
-        },
-        {
-          "q": "Premium on redemption of debenture account is:",
-          "o": [
-            "Asset",
-            "Liability",
-            "Expense",
-            "Revenue"
-          ],
-          "a": "B",
-          "e": "Liability."
-        },
-        {
-          "q": "Debentures application account is of which nature?",
-          "o": [
-            "Real A/c",
-            "Personal A/c",
-            "Nominal A/c",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Personal A/c."
-        },
-        {
-          "q": "Sinking fund investment account is a/an:",
-          "o": [
-            "Income",
-            "Expense",
-            "Asset",
-            "Liability"
-          ],
-          "a": "C",
-          "e": "Asset."
-        },
-        {
-          "q": "Premium on redemption of debentures is:",
-          "o": [
-            "Asset",
-            "Expense",
-            "Liability",
-            "Income"
-          ],
-          "a": "C",
-          "e": "Liability."
-        },
-        {
-          "q": "Profit on redemption of debentures is transferred to which account?",
-          "o": [
-            "Capital A/c",
-            "Sinking fund A/c",
-            "General reserve A/c",
-            "Profit & Loss statement"
-          ],
-          "a": "B",
-          "e": "Sinking fund A/c."
-        },
-        {
-          "q": "Interest on sinking fund investment is credited to:",
-          "o": [
-            "Profit & Loss statement",
-            "Sinking fund A/c",
-            "General reserve A/c",
-            "Sinking fund investment A/c"
-          ],
-          "a": "B",
-          "e": "Sinking fund A/c."
-        },
-        {
-          "q": "Debentures cannot be redeemed at:",
-          "o": [
-            "Par",
-            "Premium",
-            "Discount",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Discount."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 11 – Physics PYQ Set 11",
+    "questions": [
+      {
+        "q": "The decimal number of binary number (1001)₂ is :",
+        "o": [
+          "(12)₁₀",
+          "(18)₁₀",
+          "(9)₁₀",
+          "(25)₁₀"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "With the increases of temperature the resistivity of semiconductor :",
+        "o": [
+          "increases",
+          "decreases",
+          "remains constant",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Boolean expression for NAND gate is :",
+        "o": [
+          "A̅ . B̅ = Y",
+          "A̅ + B̅ = Y",
+          "A . B = Y",
+          "A + B = Y"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Sky wave communication is based upon :",
+        "o": [
+          "reflection by ionosphere",
+          "absorption by ionosphere",
+          "transmission through ionosphere",
+          "none of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following eye defects is removed by convex lens?",
+        "o": [
+          "Nearsightedness",
+          "Farsightedness",
+          "Presbyopia",
+          "Astigmatism"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Focal length of eye-lens of a healthy man is about :",
+        "o": [
+          "1 mm",
+          "2 cm",
+          "25 cm",
+          "1 m"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Rainbow is formed due to combination of :",
+        "o": [
+          "refraction and absorption",
+          "dispersion and focusing",
+          "refraction and scattering",
+          "dispersion and total internal reflection"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "When concave lense of glass is immersed in water it works as :",
+        "o": [
+          "Less convergent",
+          "More convergent",
+          "Less divergent",
+          "More divergent"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The resolving power of human eye (in minute) is :",
+        "o": [
+          "1/60",
+          "1",
+          "10",
+          "1/2"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Coulomb force is",
+        "o": [
+          "Central force",
+          "Electric force",
+          "Both (A) and (B)",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The property of circuit by which electrical energy changes into heat energy is called",
+        "o": [
+          "Resistance",
+          "Current",
+          "Voltage",
+          "Electromotive force"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "If P, Q, R and S are sides of Wheatstone Bridge then in balanced state",
+        "o": [
+          "P + Q = R + S",
+          "P/Q = R/S",
+          "QP = S/R",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "When temperature of metal increases, its resistance",
+        "o": [
+          "increases",
+          "decreases",
+          "remains constant",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The resistance of ideal voltmeter is",
+        "o": [
+          "infinity",
+          "zero",
+          "50000 Ω",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Two particles A and B having equal charge after being accelerated through the same potential difference enter a region of uniform magnetic field and describe circular path of radius R₁ and R₂. The ratio of mass A to that of B is",
+        "o": [
+          "(R₁/R₂)^(1/2)",
+          "(R₁/R₂)",
+          "(R₁/R₂)²",
+          "R₁R₂"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Ampere is unit of",
+        "o": [
+          "Power",
+          "Current",
+          "Energy",
+          "Potential"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The S.I. unit of magnetic flux is",
+        "o": [
+          "Tesla",
+          "Henry",
+          "Weber",
+          "Joule-sec"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The working principle of Dynamo is based on",
+        "o": [
+          "Heating effect of current",
+          "Electromagnetic induction",
+          "On induced magnetism",
+          "On induced current"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The hot wire Ammeter measure value of alternating current",
+        "o": [
+          "Peak value",
+          "Average value",
+          "rms value",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which substance is suitable to made the core of transformer?",
+        "o": [
+          "soft iron",
+          "copper",
+          "stainless steel",
+          "Alnico"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
   },
   "ch12": {
-    "title": "Ch 12 – Financial Statements of a Company",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Financial Statements are:",
-          "o": [
-            "Anticipated facts",
-            "Recorded facts",
-            "Estimated facts",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Recorded facts."
-        },
-        {
-          "q": "An Annual Report is issued by a company for:",
-          "o": [
-            "Directors",
-            "Management",
-            "Shareholders",
-            "Auditors"
-          ],
-          "a": "C",
-          "e": "Shareholders."
-        },
-        {
-          "q": "The term financial statements includes:",
-          "o": [
-            "Statement of Profit & Loss",
-            "Balance Sheet",
-            "Statement of Profit & Loss and Balance Sheet",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both."
-        },
-        {
-          "q": "Which of the following is a limitation of financial statement?",
-          "o": [
-            "Window-dressing",
-            "Basis of Valuation",
-            "Lack of accuracy",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Financial statement discloses:",
-          "o": [
-            "Monetary information",
-            "Qualitative information",
-            "Non-monetary information",
-            "All of these"
-          ],
-          "a": "A",
-          "e": "Monetary information."
-        },
-        {
-          "q": "In which meeting of a company is the directors' report presented?",
-          "o": [
-            "Board of Directors' Meeting",
-            "Annual General Meeting",
-            "Managers Meeting",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Annual General Meeting."
-        },
-        {
-          "q": "Which of the following is not a part of the financial statement of a company?",
-          "o": [
-            "Profit & Loss Statement",
-            "Balance Sheet",
-            "Ledger Account",
-            "Cash Flow Statement"
-          ],
-          "a": "C",
-          "e": "Ledger Account."
-        },
-        {
-          "q": "Financial statement is the .......... product of the accounting process.",
-          "o": [
-            "First",
-            "Second",
-            "End",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "End."
-        },
-        {
-          "q": "Generally, the Annual Report of a Company is published:",
-          "o": [
-            "At first day of financial year",
-            "On the last day of financial year",
-            "On completion of accounting year",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "On completion of accounting year."
-        },
-        {
-          "q": "The form of Balance Sheet as per the Companies Act, 2013 is:",
-          "o": [
-            "Horizontal",
-            "Vertical",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Vertical."
-        },
-        {
-          "q": "Provision for tax is:",
-          "o": [
-            "Current Liability",
-            "Internal Reserve",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both."
-        },
-        {
-          "q": "Patents and copyrights fall under the category of:",
-          "o": [
-            "Current Assets",
-            "Liquid Assets",
-            "Intangible Assets",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Intangible Assets."
-        },
-        {
-          "q": "All receipts of capital nature are shown in:",
-          "o": [
-            "Income and Expenditure A/c",
-            "Balance Sheet",
-            "Profit and Loss A/c",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Balance Sheet."
-        },
-        {
-          "q": "Sinking Fund is a part of:",
-          "o": [
-            "Fixed Liabilities",
-            "Current Liabilities",
-            "Reserves & Surpluses",
-            "Fixed Assets"
-          ],
-          "a": "C",
-          "e": "Reserves & Surpluses."
-        },
-        {
-          "q": "The term current asset does not include:",
-          "o": [
-            "Stock",
-            "Debtors",
-            "Building",
-            "Prepaid exp."
-          ],
-          "a": "C",
-          "e": "Building."
-        },
-        {
-          "q": "Under which heading of the Balance Sheet is general reserve shown?",
-          "o": [
-            "Miscellaneous Expenditure",
-            "Share Capital",
-            "Reserves & Surplus",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Reserves & Surplus."
-        },
-        {
-          "q": "Balance Sheet is a:",
-          "o": [
-            "Account",
-            "Statement",
-            "Both 'a' and 'b'",
-            "All of the above"
-          ],
-          "a": "B",
-          "e": "Statement."
-        },
-        {
-          "q": "Preliminary expenses are shown in the Balance Sheet under the head:",
-          "o": [
-            "Non-current assets",
-            "Current assets",
-            "Non-current liabilities",
-            "Deducted from securities premium reserve"
-          ],
-          "a": "D",
-          "e": "Deducted from securities premium reserve."
-        },
-        {
-          "q": "Current Assets on the Assets side of the Balance Sheet of a Company include:",
-          "o": [
-            "Sundry Debtors",
-            "Cash in hand",
-            "Stock",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Debit Balance of the Profit & Loss Statement will be shown on:",
-          "o": [
-            "Assets Side of Balance Sheet",
-            "Liabilities Side of Balance Sheet",
-            "Under the head Reserve & Surplus",
-            "Under the head Reserves and Surplus as a negative item"
-          ],
-          "a": "D",
-          "e": "As a negative item."
-        },
-        {
-          "q": "Balance Sheet provides information about the financial position of the firm:",
-          "o": [
-            "At a particular period of time",
-            "Over a period of time",
-            "For a period of time",
-            "All of these"
-          ],
-          "a": "A",
-          "e": "At a particular period of time."
-        },
-        {
-          "q": "Which of the following items is included in Current Assets?",
-          "o": [
-            "Patent",
-            "Investment",
-            "Stock",
-            "Machine"
-          ],
-          "a": "C",
-          "e": "Stock."
-        },
-        {
-          "q": "As per provisions of the Companies Act, 2013, under which section are the final accounts of a company prepared?",
-          "o": [
-            "128",
-            "210",
-            "129",
-            "212"
-          ],
-          "a": "C",
-          "e": "Section 129."
-        },
-        {
-          "q": "Dividend is usually paid:",
-          "o": [
-            "On Authorised Capital",
-            "On Issued Capital",
-            "On Paid-up Capital",
-            "On Called-up Capital"
-          ],
-          "a": "C",
-          "e": "On Paid-up Capital."
-        },
-        {
-          "q": "Share capital is shown in the Balance Sheet under the head:",
-          "o": [
-            "Authorised Capital",
-            "Issued Capital",
-            "Paid-up Capital",
-            "Shareholders' Funds"
-          ],
-          "a": "D",
-          "e": "Shareholders' Funds."
-        },
-        {
-          "q": "Fixed assets include:",
-          "o": [
-            "Cash",
-            "Machinery",
-            "Debtor",
-            "Prepaid expenses"
-          ],
-          "a": "B",
-          "e": "Machinery."
-        },
-        {
-          "q": "Which of the following is not included in current liabilities?",
-          "o": [
-            "Sundry creditors",
-            "Debentures",
-            "Bills payable",
-            "Outstanding expenses"
-          ],
-          "a": "B",
-          "e": "Debentures."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 12 – Physics PYQ Set 12",
+    "questions": [
+      {
+        "q": "The value of current decreases from 5 A to 0 A in 0.1 sec. If induced emf is 200 V then value of self inductance is",
+        "o": [
+          "4 H",
+          "3 H",
+          "4 mH",
+          "3 mH"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The change in magnetic field with time at a point produces",
+        "o": [
+          "Gravitational field",
+          "Magnetic field",
+          "Electric field",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which have maximum penetrating power?",
+        "o": [
+          "X-ray",
+          "Cathode ray",
+          "α-ray",
+          "γ-ray"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "A spherical mirror is immersed in water. Its focal length",
+        "o": [
+          "Increases",
+          "Decreases",
+          "Remains constant",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "A light rays goes from glass (μ = 5/3) to water (μ = 4/3). Its critical angle will",
+        "o": [
+          "sin⁻¹(1/2)",
+          "sin⁻¹(4/5)",
+          "sin⁻¹(5/6)",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The optical fibre works on the principle of",
+        "o": [
+          "scattering",
+          "refraction",
+          "dispersion",
+          "total internal reflection"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The unit of power of lens is",
+        "o": [
+          "Lambda",
+          "Candela",
+          "Dioptre",
+          "Watt"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The image formed by simple microscope is",
+        "o": [
+          "Virtual and erect",
+          "Inverted and virtual",
+          "Real and erect",
+          "Real and inverted"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Light waves are",
+        "o": [
+          "Transverse wave",
+          "Longitudinal wave",
+          "Progressive wave",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The bending of light from obstacle is called",
+        "o": [
+          "Dispersion",
+          "Diffraction",
+          "Refraction",
+          "Interference"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The momentum of photon which have 1 mega electron volt energy is",
+        "o": [
+          "10⁻²² kg m/s",
+          "10⁻²⁶ kg m/s",
+          "5 × 10⁻²² kg m/s",
+          "7 × 10⁻²⁴ kg m/s"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which of the relations is correct for radioactive atom?",
+        "o": [
+          "Half-life = Average life",
+          "Half-life = 2 × Average life",
+          "Half-life = 1.6931 × Average life",
+          "Half-life = 0.6931 × Average life"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "When a hydrogen atom is excited from its ground state to fourth orbit the maximum number of spectral line that can be emitted as",
+        "o": [
+          "6",
+          "4",
+          "3",
+          "1"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The unit of Rydberg's constant is",
+        "o": [
+          "m⁻¹",
+          "m",
+          "c s⁻¹",
+          "s"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which is chargeless particle?",
+        "o": [
+          "α-particle",
+          "β-particle",
+          "proton",
+          "photon"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "α-rays are",
+        "o": [
+          "Electromagnetic wave",
+          "Negative charged particle",
+          "Positive charged particle",
+          "Chargeless particle"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The mixing of impurity in semi conductor is called",
+        "o": [
+          "Doping",
+          "Hybridization",
+          "Sublimation",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The resistance of semi conductor after increasing temperature",
+        "o": [
+          "increases",
+          "decreases",
+          "remains constant",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "p-n junction diodes are used as",
+        "o": [
+          "An amplifier",
+          "Oscillator",
+          "Modulator",
+          "Rectifier"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "P-type and N-type semi conductor are",
+        "o": [
+          "Electrically neutral",
+          "Electrically positive",
+          "Electrically negative",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
   },
   "ch13": {
-    "title": "Ch 13 – Financial Analysis",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Financial Analysis is useful:",
-          "o": [
-            "For Investors",
-            "For Shareholders",
-            "For Debentureholders",
-            "All of the above"
-          ],
-          "a": "D",
-          "e": "All of the above."
-        },
-        {
-          "q": "When financial statements of two or more organisations are analysed, it is called:",
-          "o": [
-            "Intra-firm Analysis",
-            "Inter-firm Analysis",
-            "Vertical Analysis",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Inter-firm Analysis."
-        },
-        {
-          "q": "Parties interested in financial statements are:",
-          "o": [
-            "Managers",
-            "Financial Institutions",
-            "Creditors",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Fixed Assets are shown at:",
-          "o": [
-            "Realisable value",
-            "Cost price less depreciation",
-            "Cost Price",
-            "Realisable value less depreciation"
-          ],
-          "a": "B",
-          "e": "Cost price less depreciation."
-        },
-        {
-          "q": "Which of the following is not the limitation of financial analysis?",
-          "o": [
-            "Lack of Accuracy",
-            "Based on Historical facts",
-            "Basis of Valuation",
-            "Information of Profit and Loss"
-          ],
-          "a": "D",
-          "e": "Information of Profit and Loss."
-        },
-        {
-          "q": "Which of the following shows the actual financial position of an enterprise?",
-          "o": [
-            "Fund Flow",
-            "Balance Sheet",
-            "Profit & Loss Statement",
-            "Ratio Analysis"
-          ],
-          "a": "B",
-          "e": "Balance Sheet."
-        },
-        {
-          "q": "Statement of Profit & Loss is also called ......",
-          "o": [
-            "Balance Sheet",
-            "Income Statement",
-            "Operating Profit",
-            "Investment"
-          ],
-          "a": "B",
-          "e": "Income Statement."
-        },
-        {
-          "q": "What is shown by the Income Statement?",
-          "o": [
-            "Accuracy of books of accounts",
-            "Profit or loss for a certain period",
-            "Balance of Cash Book",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Profit or loss for a certain period."
-        },
-        {
-          "q": "For whom is the analysis of financial statement not significant?",
-          "o": [
-            "Investor",
-            "Government",
-            "Ambassador of India",
-            "Company's Employee"
-          ],
-          "a": "C",
-          "e": "Ambassador of India."
-        },
-        {
-          "q": "Interpretation of financial statements includes:",
-          "o": [
-            "Criticism and analysis",
-            "Comparison and trend study",
-            "Drawing conclusion",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "What is shown by the Balance Sheet?",
-          "o": [
-            "Accuracy of books of accounts",
-            "Profit or loss for a specific period",
-            "Financial position on a specific date",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Financial position on a specific date."
-        },
-        {
-          "q": "On the basis of process, which of the following is the type of financial analysis?",
-          "o": [
-            "Horizontal Analysis",
-            "Vertical Analysis",
-            "Ratio Analysis",
-            "Both Horizontal & Vertical Analysis"
-          ],
-          "a": "D",
-          "e": "Both."
-        },
-        {
-          "q": "When financial statements of two or more than two organisations are analysed, it is called:",
-          "o": [
-            "Intra-firm Analysis",
-            "Inter-firm Analysis",
-            "Vertical Analysis",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Inter-firm Analysis."
-        },
-        {
-          "q": "Vertical analysis is also known as:",
-          "o": [
-            "Fluctuation Analysis",
-            "Static Analysis",
-            "Horizontal Analysis",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Static Analysis."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 13 – Physics PYQ Set 13",
+    "questions": [
+      {
+        "q": "The maximum distance upto which T.V. signal can be received from Antenna of height h is",
+        "o": [
+          "√(2hR)",
+          "h√(2R)",
+          "R√(2h)",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The polarisation of ground wave is",
+        "o": [
+          "in any direction",
+          "at angle 60°",
+          "perpendicular",
+          "parallel"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The sun obtained radiant energy with",
+        "o": [
+          "Nuclear fission",
+          "Nuclear disintegration",
+          "Chemical reaction",
+          "Nuclear fusion"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Bending of light rays at sharp obstacles is called",
+        "o": [
+          "Refraction",
+          "Diffraction",
+          "Interference",
+          "Polarisation"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If the ratio of amplitudes of two interfering waves is 4 : 3, then the ratio of maximum and minimum intensity is",
+        "o": [
+          "16 : 9",
+          "9 : 16",
+          "49 : 1",
+          "1 : 49"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which of the following could not be explained by wave nature of light?",
+        "o": [
+          "Reflection",
+          "Refraction",
+          "Diffraction",
+          "Photo-electric effect"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "A photon of frequency V has a momentum associated with it. If c is the velocity of light, the momentum is",
+        "o": [
+          "hV/c²",
+          "hV/c",
+          "V/c",
+          "hVc"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The work function of substance is 4 ev. Threshold wavelength will be",
+        "o": [
+          "540 nm",
+          "400 nm",
+          "310 nm",
+          "220 nm"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which series of H-spectrum lies in visible region?",
+        "o": [
+          "Lyman series",
+          "Balmer series",
+          "Paschen series",
+          "Bracket series"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In which of the following transition the wavelength be minimum?",
+        "o": [
+          "n = 5 to n = 4",
+          "n = 4 to n = 3",
+          "n = 3 to n = 2",
+          "n = 2 to n = 1"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The unit of which physical quantity is light year?",
+        "o": [
+          "Distance",
+          "Time",
+          "Energy",
+          "Intensity of light"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following relations is correct for dispersive power?",
+        "o": [
+          "w = (μ_v - μ_r)/(μ_y - 1)",
+          "w = (μ_v - μ_r)(μ_y - 1)",
+          "w = (μ_y - 1)/(μ_v - μ_r)",
+          "w = (μ_v - μ_r)/(μ_y - 1)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Velocity of light in vacuum is c. Its value in glass (μ = 3/2) will be",
+        "o": [
+          "3c/2",
+          "2c/3",
+          "4c/3",
+          "c/2"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The length of an astronomical telescope for normal adjustment is",
+        "o": [
+          "f₀ - fₑ",
+          "f₀ × fₑ",
+          "f₀/fₑ",
+          "f₀ + fₑ"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Focal length of eye-lens of a healthy man is about",
+        "o": [
+          "1 mm",
+          "2 cm",
+          "25 cm",
+          "1 m"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for refractive index of mean colour (yellow colour)?",
+        "o": [
+          "μ = (μ_r + μ_v)/2",
+          "μ = (μ_r - μ_v)/2",
+          "μ = μ_r/2",
+          "μ = μ_v/2"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Power of parallel sided glass-slab is",
+        "o": [
+          "infinity",
+          "zero",
+          "100 cm",
+          "10 cm"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Angular dispersion is equal to",
+        "o": [
+          "(μ_v - μ_r)A",
+          "(μ_v - μ_r)",
+          "(μ_v + μ_r)",
+          "(μ_v + μ_r)A"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for Astronomical telescope?",
+        "o": [
+          "f₀ = fₑ",
+          "f₀ > fₑ",
+          "f₀ < fₑ",
+          "f₀ << fₑ"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The value of ε in air is",
+        "o": [
+          "zero",
+          "infinity",
+          "1",
+          "9 × 10⁹"
+        ],
+        "a": "C",
+        "e": ""
+      }
+    ]
   },
   "ch14": {
-    "title": "Ch 14 – Tools & Techniques of Financial Analysis",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Which of the following is not the method of financial statement analysis?",
-          "o": [
-            "Ratio Analysis",
-            "Comparative Analysis",
-            "Trend Analysis",
-            "Capitalisation Method"
-          ],
-          "a": "D",
-          "e": "Capitalisation Method."
-        },
-        {
-          "q": "The analysis of financial statement by a shareholder is an example of:",
-          "o": [
-            "External Analysis",
-            "Internal Analysis",
-            "Vertical Analysis",
-            "Horizontal Analysis"
-          ],
-          "a": "A",
-          "e": "External Analysis."
-        },
-        {
-          "q": "The most commonly used tools for financial analysis are:",
-          "o": [
-            "Comparative Statement",
-            "Common-size Statement",
-            "Accounting Ratios",
-            "All of the above"
-          ],
-          "a": "D",
-          "e": "All of the above."
-        },
-        {
-          "q": "Break-even point refers to that point where:",
-          "o": [
-            "Total Costs are more than Total Sales",
-            "Total Costs are less than Total Sales",
-            "Total Costs are half of the Total Sales",
-            "Total Costs are equal to Total Sales"
-          ],
-          "a": "D",
-          "e": "Total Costs are equal to Total Sales."
-        },
-        {
-          "q": "For calculating trend percentages any year can be selected as:",
-          "o": [
-            "Current year",
-            "Previous year",
-            "Base year",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Base year."
-        },
-        {
-          "q": "Comparative Financial Statement shows:",
-          "o": [
-            "Financial position of a concern",
-            "Earning capacity of a concern",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "Tangible assets of a company increased from ₹4,00,000 to ₹5,00,000. What is the percentage of change?",
-          "o": [
-            "20%",
-            "25%",
-            "33⅓%",
-            "50%"
-          ],
-          "a": "B",
-          "e": "25%."
-        },
-        {
-          "q": "Sales less Cost of Goods Sold is called:",
-          "o": [
-            "Operating Profit",
-            "Gross Profit",
-            "Net Profit",
-            "Total Profit"
-          ],
-          "a": "B",
-          "e": "Gross Profit."
-        },
-        {
-          "q": "Comparative statement is also known as:",
-          "o": [
-            "Dynamic Analysis",
-            "Horizontal Analysis",
-            "Vertical Analysis",
-            "External Analysis"
-          ],
-          "a": "B",
-          "e": "Horizontal Analysis."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 14 – Physics PYQ Set 14",
+    "questions": [
+      {
+        "q": "The value of force acting on a charged particle in electric field is",
+        "o": [
+          "qE",
+          "q/E",
+          "E/q",
+          "√(qE)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "S.I. unit of magnetic pole strength is",
+        "o": [
+          "N",
+          "N/(A.m)",
+          "A.m",
+          "A.m/N"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Equivalent capacity between A and B in figure is (C in series with parallel combination of C and C)",
+        "o": [
+          "C",
+          "C/2",
+          "2C",
+          "2/C"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for transformer?",
+        "o": [
+          "It converts A.C. into D.C.",
+          "It converts D.C into A.C.",
+          "It increases or decreases D.C. voltage",
+          "It increases or decreases A.C. voltage"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The value of angle of dip at magnetic pole of the earth is",
+        "o": [
+          "0°",
+          "90°",
+          "45°",
+          "108°"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The value of magnetic susceptibility of vacuum is",
+        "o": [
+          "equal to 0.5",
+          "infinite",
+          "equal to one",
+          "zero"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which of the following relations is correct for permeability?",
+        "o": [
+          "μ = H/B",
+          "μ = B/H",
+          "μ = B.H",
+          "μ = (B + H)"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If B is earth's magnetic field in magnetic meridian, δ is angle of dip, B_H horizontal component of B and B_V is vertical component of B, then which the following relations is correct?",
+        "o": [
+          "B_H = B cos δ",
+          "B_V = B cos δ",
+          "B_H = B sin δ",
+          "B_V = B_H sin δ"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The direction of propagation of electromagnetic wave is",
+        "o": [
+          "parallel to E",
+          "parallel to B",
+          "parallel to (B × E)",
+          "parallel to (E × B)"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The value of electric potential at a distance r from a point charge q is",
+        "o": [
+          "1/(4πε₀) · q/r",
+          "1/(4πε₀) · q/r²",
+          "qr/(4πε₀)",
+          "1/(4πε₀) · q²/r"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Surface density of charge is equal to",
+        "o": [
+          "Total charge × Total area",
+          "Total charge / Total area",
+          "Total charge / Total volume",
+          "Total charge × Total volume"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The dielectric constant of water is",
+        "o": [
+          "80",
+          "60",
+          "1",
+          "42.5"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Electrical capacitance of earth of radius R is",
+        "o": [
+          "R/(4πε₀)",
+          "4πε₀R",
+          "4πε₀/R",
+          "4πε₀R²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "One ampere is equal to",
+        "o": [
+          "1 coulomb / 1 second",
+          "1 coulomb × 1 second",
+          "1 volt × 1 ohm",
+          "(1 ohm) / (1 volt)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The force acting between two electrons separated by distance r is proportional to",
+        "o": [
+          "r",
+          "r²",
+          "r⁻²",
+          "r⁻¹"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The dimensional formula for electric flux is",
+        "o": [
+          "[ML²T⁻³I⁻¹]",
+          "[ML³T⁻³I⁻¹]",
+          "[ML²T⁻³I⁻¹]",
+          "[ML²T⁻³I⁻¹]"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The torque experienced by an electric dipole of electric dipole moment P in a uniform field E is",
+        "o": [
+          "P × E",
+          "P . E",
+          "P + E",
+          "P - E"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The work done in moving a unit positive charge through a distance x on an equi-potential surface is",
+        "o": [
+          "xj",
+          "1/x j",
+          "zero",
+          "x²j"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The electric field intensity inside a charged hollow spherical conductor is",
+        "o": [
+          "σ/ε₀",
+          "ε₀σ",
+          "zero",
+          "ε₀/σ"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "A conductor of capacity 20 μF is charged to 1000 V. The potential energy of the conductor will be",
+        "o": [
+          "20 × 10⁴ J",
+          "10⁴ J",
+          "20 × 10³ J",
+          "10³ J"
+        ],
+        "a": "D",
+        "e": ""
+      }
+    ]
   },
   "ch15": {
-    "title": "Ch 15 – Accounting Ratios",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Liquid Assets include:",
-          "o": [
-            "Bills Receivable",
-            "Debtors",
-            "Cash",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Which of the following items is not taken into consideration while computing current ratio?",
-          "o": [
-            "Creditors",
-            "Debtors",
-            "Furniture",
-            "Bank Overdraft"
-          ],
-          "a": "C",
-          "e": "Furniture."
-        },
-        {
-          "q": "Current assets include only those assets which are expected to be realised within ......:",
-          "o": [
-            "3 months",
-            "6 months",
-            "1 year",
-            "2 years"
-          ],
-          "a": "C",
-          "e": "1 year."
-        },
-        {
-          "q": "The ideal liquid ratio is:",
-          "o": [
-            "2:1",
-            "1:1",
-            "5:1",
-            "4:1"
-          ],
-          "a": "B",
-          "e": "1:1."
-        },
-        {
-          "q": "Current ratio is 1:2. Current Liabilities ₹25,000, then the Current Assets will be:",
-          "o": [
-            "₹62,500",
-            "₹12,500",
-            "₹10,000",
-            "₹15,000"
-          ],
-          "a": "B",
-          "e": "₹12,500."
-        },
-        {
-          "q": "The ideal current ratio is:",
-          "o": [
-            "2:1",
-            "1:2",
-            "3:2",
-            "3:4"
-          ],
-          "a": "A",
-          "e": "2:1."
-        },
-        {
-          "q": "Which of the following is a liquid asset?",
-          "o": [
-            "Land",
-            "Stock",
-            "Building",
-            "Debtors"
-          ],
-          "a": "D",
-          "e": "Debtors."
-        },
-        {
-          "q": "Assets Account is:",
-          "o": [
-            "Personal Account",
-            "Nominal Account",
-            "Real Account",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Real Account."
-        },
-        {
-          "q": "Current ratio is:",
-          "o": [
-            "Activity Ratio",
-            "Profitability Ratio",
-            "Liquidity Ratio",
-            "Solvency Ratio"
-          ],
-          "a": "C",
-          "e": "Liquidity Ratio."
-        },
-        {
-          "q": "When current ratio is 2:5 and the amount of current liabilities is ₹25,000, what is the amount of current assets?",
-          "o": [
-            "₹62,500",
-            "₹12,500",
-            "₹10,000",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "₹10,000."
-        },
-        {
-          "q": "The term Quick Assets do not include:",
-          "o": [
-            "Stock",
-            "Debtors",
-            "B/R",
-            "Cash and Bank Balance"
-          ],
-          "a": "A",
-          "e": "Stock."
-        },
-        {
-          "q": "Working Capital is the:",
-          "o": [
-            "Cash and Bank Balance",
-            "Capital borrowed from the Banks",
-            "Difference between Current Assets and Current Liabilities",
-            "Difference between Current Assets and Fixed Assets"
-          ],
-          "a": "C",
-          "e": "Difference between Current Assets and Current Liabilities."
-        },
-        {
-          "q": "Liquid ratio is derived by dividing quick assets by:",
-          "o": [
-            "Long term liabilities",
-            "Current liabilities",
-            "Creditors only",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Current liabilities."
-        },
-        {
-          "q": "Liquid Ratio is also known as:",
-          "o": [
-            "Current Ratio",
-            "Quick Ratio",
-            "Capital Ratio",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Quick Ratio."
-        },
-        {
-          "q": "Debt-equity ratio is:",
-          "o": [
-            "Liquidity Ratio",
-            "Activity Ratio",
-            "Solvency Ratio",
-            "Operating Ratio"
-          ],
-          "a": "C",
-          "e": "Solvency Ratio."
-        },
-        {
-          "q": "Total Assets ₹7,70,000; Total Liabilities ₹2,60,000; Current Liabilities ₹40,000. Total Assets to Debt Ratio is:",
-          "o": [
-            "3.5:1",
-            "2.56:1",
-            "2.8:1",
-            "3:1"
-          ],
-          "a": "A",
-          "e": "3.5:1."
-        },
-        {
-          "q": "Operating Ratio is:",
-          "o": [
-            "Profitability Ratio",
-            "Activity Ratio",
-            "Solvency Ratio",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Profitability Ratio."
-        },
-        {
-          "q": "Profitability Ratios is generally expressed in:",
-          "o": [
-            "Simple Ratio",
-            "Percentage",
-            "Times",
-            "None of these"
-          ],
-          "a": "B",
-          "e": "Percentage."
-        },
-        {
-          "q": "Which of the following is not a profitability ratio?",
-          "o": [
-            "Gross profit ratio",
-            "Net profit ratio",
-            "Current ratio",
-            "Operating ratio"
-          ],
-          "a": "C",
-          "e": "Current ratio."
-        },
-        {
-          "q": "The gross profit ratio is the ratio of gross profit to:",
-          "o": [
-            "Net Cash Sales",
-            "Net Credit Sales",
-            "Closing Stock",
-            "Net Total Sales"
-          ],
-          "a": "D",
-          "e": "Net Total Sales."
-        },
-        {
-          "q": "If cost of goods sold is ₹1,20,000 and gross profit ratio is 20%, then amount of sales will be:",
-          "o": [
-            "₹50,000",
-            "₹1,50,000",
-            "₹1,00,000",
-            "₹2,00,000"
-          ],
-          "a": "B",
-          "e": "₹1,50,000."
-        },
-        {
-          "q": "Which of the following is a non-operating expense?",
-          "o": [
-            "Rent",
-            "Selling Expenses",
-            "Wages",
-            "Loss on Sale of Machinery"
-          ],
-          "a": "D",
-          "e": "Loss on Sale of Machinery."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 15 – Physics PYQ Set 15",
+    "questions": [
+      {
+        "q": "The emf of a cell is measured by",
+        "o": [
+          "Voltmeter",
+          "Potentiometer",
+          "Ammeter",
+          "Voltameter"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Kirchoff's current rule is related to principle of conservation of",
+        "o": [
+          "Momentum",
+          "Energy",
+          "Charge",
+          "Angular momentum"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Electron volt (eV) is a measure of",
+        "o": [
+          "Potential difference",
+          "Charge",
+          "Energy",
+          "Current"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The torque experienced by current carrying loop of magnetic moment M placed in a magnetic field B is",
+        "o": [
+          "τ = M × B",
+          "τ = B × M",
+          "τ = M/B",
+          "τ = B/M"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Resistance of Galvanometer is G. Shunt used to allow 1% of main current through the Galvanometer is",
+        "o": [
+          "G/99",
+          "G/90",
+          "G/100",
+          "99G/100"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "A current is flowing in a circular coil. If the radius of the coil is doubled, then the value of magnetic field intensity at its centre will be",
+        "o": [
+          "same",
+          "half",
+          "double",
+          "four times"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The working of a Dynamo is based on",
+        "o": [
+          "heating effect of current",
+          "electro-magnetic induction",
+          "induced magnetism",
+          "induced electricity"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Unit of self inductance is",
+        "o": [
+          "Weber (Wb)",
+          "Ohm (Ω)",
+          "Henry",
+          "Gauss"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "If N₁ and N₂ are number of turns in primary and secondary coil of a transformer, then",
+        "o": [
+          "N₁ > N₂",
+          "N₂ > N₁",
+          "N₁ = N₂",
+          "N₁ = 0"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Power factor of L - R circuit is",
+        "o": [
+          "R + ωL",
+          "R / √(R² + ω²L²)",
+          "R√(R² + ω²L²)",
+          "ωL/R"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The ratio of value of magnetic field at same distance from mid point of a small magnet at its axial and equatorial position is",
+        "o": [
+          "2:1",
+          "1:√2",
+          "√2:1",
+          "1:2"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The angle of dip at magnetic pole of earth is",
+        "o": [
+          "0°",
+          "90°",
+          "45°",
+          "180°"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The direction of transmission of electro-magnetic wave is",
+        "o": [
+          "parallel to E",
+          "parallel to B",
+          "parallel to B × E",
+          "parallel to E × B"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "An air bubble inside water shines due to",
+        "o": [
+          "refraction",
+          "reflection",
+          "total internal reflection",
+          "diffraction"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The equivalent focal length of co-axial contact combination of two lenses of power -15 D and +5 D will be",
+        "o": [
+          "-10 cm",
+          "+10 cm",
+          "-20 cm",
+          "+20 cm"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The final image in astronomical telescope is",
+        "o": [
+          "Real and inverted",
+          "Virtual and erect",
+          "Virtual and inverted",
+          "Real and erect"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Cylindrical lenses are used to correct defect of eye is called",
+        "o": [
+          "Myopia",
+          "Hypermetropia",
+          "Astigmatism",
+          "Presbyopia"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "In Rayleigh scattering of light, the intensity of scattered light is proportional to the wavelength λ in the form of",
+        "o": [
+          "1/λ²",
+          "1/λ",
+          "1/λ³",
+          "1/λ⁴"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Brewsters law is",
+        "o": [
+          "μ = cos iₚ",
+          "μ = tan iₚ",
+          "μ = sin iₚ",
+          "μ = cot iₚ"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The energy of a photon of wavelength λ is",
+        "o": [
+          "hc/λ",
+          "hλ/c",
+          "hcλ",
+          "λ/hc"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
   },
   "ch16": {
-    "title": "Ch 16 – Cash Flow Statement",
-    "sectionA": {
-      "title": "Section A",
-      "questions": [
-        {
-          "q": "Cash Flow Statement is prepared from:",
-          "o": [
-            "Balance Sheet",
-            "Profit & Loss Account",
-            "Additional Information",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Which of the following item is not considered as cash equivalent?",
-          "o": [
-            "Cash at Bank",
-            "Commercial Papers",
-            "Treasury Bills",
-            "Investment"
-          ],
-          "a": "D",
-          "e": "Investment."
-        },
-        {
-          "q": "Which of the following item is considered as cash equivalents?",
-          "o": [
-            "Bank Overdraft",
-            "Short-term Investment",
-            "Debtors",
-            "Both (a) and (b)"
-          ],
-          "a": "B",
-          "e": "Short-term Investment."
-        },
-        {
-          "q": "Following are included in cash equivalent:",
-          "o": [
-            "Treasury Bill",
-            "Commercial Paper",
-            "Bank Deposits of Short Maturity Period",
-            "All of above"
-          ],
-          "a": "D",
-          "e": "All of above."
-        },
-        {
-          "q": "Which one of the following is not a non-cash item?",
-          "o": [
-            "Cash sales",
-            "Goodwill written off",
-            "Depreciation",
-            "Provision for Bad Debts"
-          ],
-          "a": "A",
-          "e": "Cash sales."
-        },
-        {
-          "q": "Preparation of cash flow statement is:",
-          "o": [
-            "Mandatory",
-            "Recommendatory",
-            "Required under the Companies Act",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Required under the Companies Act."
-        },
-        {
-          "q": "Cash Flow Statement is based upon:",
-          "o": [
-            "Cash basis of accounting",
-            "Accrual basis of accounting",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Cash basis of accounting."
-        },
-        {
-          "q": "Which one of the following is a non-cash item?",
-          "o": [
-            "Depreciation",
-            "Goodwill written off",
-            "Both (a) and (b)",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "Purchase of Building for cash is:",
-          "o": [
-            "Operating Activity",
-            "Financing Activities",
-            "Investment Activity",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Investment Activity."
-        },
-        {
-          "q": "An example of Cash Flows from Financing Activity is:",
-          "o": [
-            "Sale of goods",
-            "Sale of investment",
-            "Cash receipts from issue of shares",
-            "Interest received"
-          ],
-          "a": "C",
-          "e": "Cash receipts from issue of shares."
-        },
-        {
-          "q": "Which of the following is not an application of cash?",
-          "o": [
-            "Increase in Debtors",
-            "Increase in Stock",
-            "Increase in Creditors",
-            "Increase in Prepaid Expenses"
-          ],
-          "a": "C",
-          "e": "Increase in Creditors."
-        },
-        {
-          "q": "An example of cash flow from investing activities is:",
-          "o": [
-            "Cash sales",
-            "Issue of shares",
-            "Payment of cash for purchase of machine",
-            "Payment of dividend"
-          ],
-          "a": "C",
-          "e": "Payment of cash for purchase of machine."
-        },
-        {
-          "q": "Current asset includes:",
-          "o": [
-            "Stock",
-            "Debtor",
-            "Cash",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        },
-        {
-          "q": "Which of the following is not a cash outflow?",
-          "o": [
-            "Increase in Creditors",
-            "Increase in Debtors",
-            "Increase in Stock",
-            "Increase in Prepaid Expenses"
-          ],
-          "a": "A",
-          "e": "Increase in Creditors."
-        },
-        {
-          "q": "Cash payment to employees is a cash flow from:",
-          "o": [
-            "Operating Activities",
-            "Investing Activities",
-            "Financing Activities",
-            "All of the above"
-          ],
-          "a": "A",
-          "e": "Operating Activities."
-        },
-        {
-          "q": "Which of the following is not a cash inflow?",
-          "o": [
-            "Decrease in Debtors",
-            "Issue of Debentures",
-            "Decrease in Creditors",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Decrease in Creditors."
-        },
-        {
-          "q": "Which of the following is not a cash inflow?",
-          "o": [
-            "Sale of Fixed Asset",
-            "Purchase of Fixed Asset",
-            "Issue of Debentures",
-            "Sale of Goods for Cash"
-          ],
-          "a": "B",
-          "e": "Purchase of Fixed Asset."
-        },
-        {
-          "q": "Which of the following is a non-operating expense?",
-          "o": [
-            "Rent",
-            "Selling Expense",
-            "Wages",
-            "Loss on sale of machinery"
-          ],
-          "a": "D",
-          "e": "Loss on sale of machinery."
-        },
-        {
-          "q": "An example of cash flow from investing activities:",
-          "o": [
-            "Cash Sales",
-            "Issue of Shares",
-            "Payment of cash for purchase of machinery",
-            "Payment of Dividend"
-          ],
-          "a": "C",
-          "e": "Payment of cash for purchase of machinery."
-        },
-        {
-          "q": "Income tax refund is a cash of:",
-          "o": [
-            "Source",
-            "Application",
-            "Both (a) & (b)",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Source."
-        },
-        {
-          "q": "Cash Flow Statement is related to:",
-          "o": [
-            "AS-3",
-            "AS-6",
-            "AS-9",
-            "AS-12"
-          ],
-          "a": "A",
-          "e": "AS-3."
-        },
-        {
-          "q": "Cash sales is:",
-          "o": [
-            "Operating Activity",
-            "Investing Activity",
-            "Financing Activity",
-            "None of these"
-          ],
-          "a": "A",
-          "e": "Operating Activity."
-        },
-        {
-          "q": "While calculating cash flow from operating activities, which will be deducted?",
-          "o": [
-            "Increase in Creditors",
-            "Increase in Debtors",
-            "Decrease in Debtors",
-            "Decrease in Prepaid Expenses"
-          ],
-          "a": "B",
-          "e": "Increase in Debtors."
-        },
-        {
-          "q": "While calculating cash flow from operating activities, which will be added?",
-          "o": [
-            "Increase in Stock",
-            "Increase in Creditors",
-            "Decrease in Bills Payable",
-            "Increase in Debtors"
-          ],
-          "a": "B",
-          "e": "Increase in Creditors."
-        },
-        {
-          "q": "Which of the following is not a source of cash?",
-          "o": [
-            "Purchase of Fixed Assets",
-            "Funds from Operations",
-            "Issue of Debentures",
-            "Sale of Fixed Assets"
-          ],
-          "a": "A",
-          "e": "Purchase of Fixed Assets."
-        },
-        {
-          "q": "Which of the following activity comes under Financing Activities?",
-          "o": [
-            "Receipts from issuance of Equity Shares",
-            "Cash Sales",
-            "Cash at Bank",
-            "Purchase of Debentures"
-          ],
-          "a": "A",
-          "e": "Receipts from issuance of Equity Shares."
-        },
-        {
-          "q": "Cash from operating activities will decrease due to:",
-          "o": [
-            "Increase in Current Assets",
-            "Decrease in Current Liabilities",
-            "Neither of the two",
-            "Both (a) and (b)"
-          ],
-          "a": "D",
-          "e": "Both (a) and (b)."
-        },
-        {
-          "q": "Issue of shares in consideration of purchase of plant and machinery results into:",
-          "o": [
-            "Inflow of Cash",
-            "Outflow of Cash",
-            "Neither Inflow nor Outflow",
-            "None of these"
-          ],
-          "a": "C",
-          "e": "Neither Inflow nor Outflow."
-        },
-        {
-          "q": "While calculating cash flow from operating activities, which is added to net profit?",
-          "o": [
-            "Increase in Stock",
-            "Decrease in Stock",
-            "Increase in Debtors",
-            "Decrease in Creditors"
-          ],
-          "a": "B",
-          "e": "Decrease in Stock."
-        },
-        {
-          "q": "Which of the following is included in operating activities?",
-          "o": [
-            "Income tax payment",
-            "Collection from customers",
-            "Cash payment to suppliers",
-            "All of these"
-          ],
-          "a": "D",
-          "e": "All of these."
-        }
-      ]
-    },
-    "sectionB": {
-      "title": "Section B",
-      "questions": []
-    },
-    "sectionC": {
-      "title": "Section C",
-      "questions": []
-    }
+    "title": "Ch 16 – Physics PYQ Set 16",
+    "questions": [
+      {
+        "q": "Which of the spectral line of hydrogen spectrum lies in visible region?",
+        "o": [
+          "50 Hz",
+          "25 Hz",
+          "100 Hz",
+          "200 Hz"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which one of the following is a chargeless particle?",
+        "o": [
+          "α-particle",
+          "β-particle",
+          "proton",
+          "photon"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The majority charge carrier in n-type semi-conductor is",
+        "o": [
+          "α-particle",
+          "electron",
+          "proton",
+          "hole"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The time during which the quantity of any radioactive material becomes half of its original value is called",
+        "o": [
+          "Average age",
+          "Half age",
+          "Decay constant",
+          "Time period"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In full wave rectification, if input frequency is 50 Hz, then output frequency will be",
+        "o": [
+          "50 Hz",
+          "25 Hz",
+          "100 Hz",
+          "200 Hz"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The Boolean expression for NAND gate is",
+        "o": [
+          "A̅ + B̅ = Y",
+          "A + B = Y",
+          "A.B = Y",
+          "A̅.B̅ = Y"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Result of conversion of decimal number 15 into Binary will be",
+        "o": [
+          "(1100)₂",
+          "(1001)₂",
+          "(1111)₂",
+          "(11001)₂"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which frequency range is used in TV transmission?",
+        "o": [
+          "30 Hz - 300 Hz",
+          "30 KHz - 300 KHz",
+          "30 MHz - 300 MHz",
+          "30 GHz - 300 GHz"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The minimum value of charge on any object cannot be less than",
+        "o": [
+          "1.6 × 10⁻¹⁹ C",
+          "3.2 × 10⁻¹⁹ C",
+          "4.8 × 10⁻¹⁹ C",
+          "1 C"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The electric field intensity at distances r and 2r from a long, uniformly charged straight wire are E₁ and E₂ respectively. The ratio of E₁ and E₂ will be",
+        "o": [
+          "1/2",
+          "2/1",
+          "1/1",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If uniform electric field exists along Z-axis, equipotential is along",
+        "o": [
+          "XY-plane",
+          "XZ-plane",
+          "YZ-plane",
+          "anywhere"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Eight drops each of radius r and charge q are merged to form a big drop. The potential energy of the big drop as compared to one small drop is",
+        "o": [
+          "32 times",
+          "16 times",
+          "8 times",
+          "4 times"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which one of the following is the best material for making connecting wires?",
+        "o": [
+          "Nichrome",
+          "Tungsten",
+          "Copper",
+          "Manganese"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Fuse-wire is made of which material?",
+        "o": [
+          "Copper",
+          "Tungsten",
+          "Lead-Tin Alloy",
+          "Nichrome"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Three resistor of resistance R each are combined in various ways. Which of the following cannot be obtained?",
+        "o": [
+          "3R",
+          "2R/4",
+          "R/3",
+          "2R/3"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The electric field inside a charged hollow sphere is",
+        "o": [
+          "1",
+          "Zero",
+          "Infinite",
+          "Negative"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Charge on a capacitor of capacity 1 μF connected to a source of 1 volt will be",
+        "o": [
+          "Zero",
+          "1μC",
+          "1 C",
+          "Infinite"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The motion of electron inside a current carrying conductor is",
+        "o": [
+          "Uniform",
+          "Accelerated",
+          "Drifting",
+          "Decelerated"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The velocity of light is maximum in",
+        "o": [
+          "air",
+          "glass",
+          "water",
+          "vacuum"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Lenz's law is associated with the principle of conservation of",
+        "o": [
+          "Charge",
+          "Mass",
+          "Energy",
+          "Momentum"
+        ],
+        "a": "C",
+        "e": ""
+      }
+    ]
+  },
+  "ch17": {
+    "title": "Ch 17 – Physics PYQ Set 17",
+    "questions": [
+      {
+        "q": "The permittivity of free space is",
+        "o": [
+          "1.6 × 10⁻¹⁹ C",
+          "9 × 10⁻¹⁹ Nm⁻¹",
+          "8.85 × 10⁻¹² Fm⁻¹",
+          "1.6 × 10⁻¹⁹ C"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "A capacitor of capacitance 50 μF is charged with 10 V. The energy of the capacitor is",
+        "o": [
+          "2.5 × 10⁻⁴ J",
+          "2.5 × 10⁻⁴ J",
+          "5 × 10⁻² J",
+          "1.2 × 10⁻⁸ J"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Van de Graff generator is a machine which generates",
+        "o": [
+          "High Current",
+          "High Voltage",
+          "High current and high voltage both",
+          "Only Low current"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The current flowing through a wire is 1 A. If the charge of an electron is 1.6 × 10⁻¹⁹ C, then the number of electrons flowing through any section of the wire per second is",
+        "o": [
+          "0.625 × 10¹³",
+          "6.25 × 10¹⁸",
+          "1.6 × 10⁻¹⁹",
+          "1.6 × 10¹⁹"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The working principle of dynamo depends upon",
+        "o": [
+          "Heating effect of current",
+          "Electro-magnetic induction",
+          "Induced magnetism",
+          "Induced electricity"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "64 identical drops each of capacitance 5 μF combine to form a big drop. Capacity of the big drop will be",
+        "o": [
+          "4 μF",
+          "25 μF",
+          "20 μF",
+          "164 μF"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "When light enters from one medium to another, the quantity which remains constant is",
+        "o": [
+          "Frequency",
+          "Velocity",
+          "Wave length",
+          "Ampitude"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "A current flows in a wire of resistance 5 Ω having potential difference 7 Volt for 20 minutes. The heat produced will be",
+        "o": [
+          "280 Cal",
+          "140 Cal",
+          "1400 Cal",
+          "2800 Cal"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The unit of reactance is",
+        "o": [
+          "mho",
+          "ohm",
+          "ampere",
+          "farad"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "On increasing the length of the tube of a compound microscope its magnifying power",
+        "o": [
+          "decreases",
+          "increases",
+          "becomes zero",
+          "does not change"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "For a light ray passing through a prism angle of incidence is I₁ and angle of emergence is I₂. In case of minimum deviation of the ray",
+        "o": [
+          "I₁ = I₂",
+          "I₁ > I₂",
+          "I₁ < I₂",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The decimal number 25 in binary will be",
+        "o": [
+          "(1001)₂",
+          "(11001)₂",
+          "(11101)₂",
+          "(1100)₂"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The electric flux over the surface of a sphere having charge 10 μC is",
+        "o": [
+          "36π × 10⁻⁶ Nm²/C",
+          "36π × 10⁶ Nm²/C",
+          "36π × 10⁻⁴ Nm²/C",
+          "36π × 10⁶ Nm²/C"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which series falls in visible region of hydrogen spectrum?",
+        "o": [
+          "Brackett",
+          "Paschen series",
+          "Lyman series",
+          "Balmer series"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The phenomenon of bending of light ray at sharp edge is called",
+        "o": [
+          "Diffraction",
+          "Polarisation",
+          "Refraction",
+          "Interference"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The equivalent capacity between A and B of the circuit element shown in figure below is (3μF || 2μF in series with 4μF)",
+        "o": [
+          "9 μF",
+          "1/9 μF",
+          "20/9 μF",
+          "1 μF"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The relationship between geometrical length (Lg) and magnetic length (Lm) is",
+        "o": [
+          "Lm = (6/5)Lg",
+          "Lm = Lg",
+          "Lm = 2Lg",
+          "Lm = (5/6)Lg"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Refractive index of water and glass is 4/3 and 3/2 respectively. The critical angle for a light ray entering from glass into water is",
+        "o": [
+          "sin⁻¹(9/8)",
+          "sin⁻¹(3/4)",
+          "sin⁻¹(2/3)",
+          "sin⁻¹(8/9)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "In Young's double slit experiment, if the wavelength of light is doubled then fringe-width will be",
+        "o": [
+          "equal",
+          "double",
+          "half",
+          "one fourth"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A three time magnified virtual image of an object kept at a distance of 24 cm. from a convex lens is formed. Focal length of the lens is",
+        "o": [
+          "72 cm",
+          "36 cm",
+          "24 cm",
+          "48 cm"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch18": {
+    "title": "Ch 18 – Physics PYQ Set 18",
+    "questions": [
+      {
+        "q": "The necessary condition for resonance in L-C-R Circuit is",
+        "o": [
+          "ωL = ω(1/C)",
+          "L = ωC",
+          "ωL = C",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "An alternating current in a circuit is represented by I = 50 cos 100πt. The frequency of alternating current is",
+        "o": [
+          "100 Hz",
+          "50 Hz",
+          "25 Hz",
+          "200 Hz"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "On going from north pole to equator, the value of angle of dip",
+        "o": [
+          "remains constant",
+          "increases",
+          "decreases",
+          "first decreases and then increases"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "64 identical small drops combine to form a big drop. Calculate the capacity of big drop if capacity of each small drop is 5 mF.",
+        "o": [
+          "164 μF",
+          "20 μF",
+          "4 μF",
+          "2π μF"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The force experienced by charged particle in magnetic field is",
+        "o": [
+          "F = q VB",
+          "F = q VB sin θ",
+          "F = q / √(VB)",
+          "F = VB sin θ / q"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which is not the unit of electric power?",
+        "o": [
+          "Watt",
+          "Ampere × Volt",
+          "Ampere²/ohm",
+          "Ampere²/ohm"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "1 stat Coulomb is equal to Coulombs",
+        "o": [
+          "3 × 10⁹",
+          "3 × 10⁻⁹",
+          "1/5 × 10⁹",
+          "1/3 × 10⁻⁹"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The resistance of ammeter is 0.05 Ω is joined with 1.5 V cell. If the current passes from circuit is 2 A then internal resistance of cell is",
+        "o": [
+          "1.0 Ω",
+          "0.9 Ω",
+          "0.8 Ω",
+          "0.7 Ω"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which substance is useful to make strong electromagnet?",
+        "o": [
+          "air",
+          "soft iron",
+          "steal",
+          "alloy of copper & nickel"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The potential of A is 10 volt. The current flowing in the earth will be (Circuit diagram with three R resistors)",
+        "o": [
+          "10 ampere",
+          "30 ampere",
+          "-10 ampere",
+          "0 ampere"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Two cell having emf E, internal resistance r is joined in parallel with resistance R. The power gives to resistance maximum if",
+        "o": [
+          "R = r/2",
+          "R = r",
+          "R = 2r",
+          "R = 0"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Hysteresis shows",
+        "o": [
+          "paramagnetic substance",
+          "diamagnetic substance",
+          "ferromagnetic substance",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A. C. source is joined with L. C. R. circuit of angular frequency ω. The peak value of current is",
+        "o": [
+          "ω < 1/√(LC)",
+          "ω < √(LC)",
+          "ω = 1/√(LC)",
+          "ω > 1/√(LC)"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The unit of impedence is",
+        "o": [
+          "mho",
+          "ohm",
+          "Faraday",
+          "Ampere"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Self inductance of coil measures",
+        "o": [
+          "electrical inertia",
+          "electrical friction",
+          "induced emf",
+          "induced current"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "A charged particle moves in uniform magnetic field. If the velocity of particle makes acute angle with magnetic field the path of particle is",
+        "o": [
+          "Rectilinear",
+          "Circular",
+          "Spiral",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The relation between electric field and magnetic field in electromagnetic wave",
+        "o": [
+          "C = E₀/B₀",
+          "C = B₀/E₀",
+          "C² = E₀/B₀",
+          "C² = B₀/E₀"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Maximum intensity in Young's double slit experiment is I₀. If one of the slit is closed then intensity will be",
+        "o": [
+          "I₀",
+          "I₀/4",
+          "I₀/3",
+          "I₀/2"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Dynamo works on the principle",
+        "o": [
+          "on the Heating effect of current",
+          "on electromagnetic induction",
+          "on magnetic induction",
+          "on electric induction"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In a step up Transformer the number of coils in primary coils is N₁ and N₂ is secondary. Then",
+        "o": [
+          "N₁ = N₂",
+          "N₁ < N₂",
+          "N₁ > N₂",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch19": {
+    "title": "Ch 19 – Physics PYQ Set 19",
+    "questions": [
+      {
+        "q": "After increasing the angle of biprism, the fringe width",
+        "o": [
+          "Increases",
+          "Decreases",
+          "Remains constant",
+          "Indefinite"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If the wave length of light is λ and intensity of diffractive length is I then",
+        "o": [
+          "I ∝ λ",
+          "I ∝ λ²",
+          "I ∝ 1/λ²",
+          "I ∝ 1/λ⁴"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The phase difference between to waves for constructive interference is",
+        "o": [
+          "0",
+          "π",
+          "π/2",
+          "3π/4"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Two convex lens are kept in contact. The equivalent lens is",
+        "o": [
+          "convex",
+          "concave",
+          "plano concave",
+          "cylindrical"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The length of tube of simple microscope increases, then its magnifying power",
+        "o": [
+          "Increases",
+          "Decreases",
+          "Becomes zero",
+          "Remains constant"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The energy of photon is",
+        "o": [
+          "hν",
+          "hν/c",
+          "c/hν",
+          "ν/h"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The sun obtains radiant energy with",
+        "o": [
+          "Nuclar fission",
+          "Nuclear disintegration",
+          "Chemical reaction in nuclei",
+          "Nuclear fusion"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The energy of electron is proportive in z atomic number",
+        "o": [
+          "z",
+          "z²",
+          "z⁻¹",
+          "z⁻²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The force between two proton inside the nucleus is",
+        "o": [
+          "only electrical",
+          "only nuclear",
+          "Both (A) and (B)",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The process in which monochromatic, parallel and highly coherent light are obtained, is called",
+        "o": [
+          "LASER",
+          "MASER",
+          "RADAR",
+          "Antenna"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The Dimension of Rydberg is constant",
+        "o": [
+          "[M⁰L⁻¹T⁰]",
+          "[M⁰L⁻¹T⁻¹]",
+          "[M⁰L¹T⁻¹]",
+          "[ML²T⁻¹]"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Solar cell is used in",
+        "o": [
+          "Artificial satellite",
+          "On the moon",
+          "Mars",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "A transistor behaves as a switch",
+        "o": [
+          "In active region",
+          "In cut off state",
+          "Both (B) and (C)",
+          "None of the above"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A uniform magnetic field is obtained in",
+        "o": [
+          "A bar magnet",
+          "A horse shoe magnet",
+          "A circular coil carrying current",
+          "A cylindrical coil carrying a current"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Boolean expression of AND gate is",
+        "o": [
+          "A.B = y",
+          "A + B = y",
+          "A . B = y",
+          "A + B = y"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "In long distance radio-broadcast short wave bands are used because",
+        "o": [
+          "Ionosphere reflects these",
+          "Ionosphere transmits these",
+          "Ionosphere absorbs these",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The process which works as modulator and de-modulator is called",
+        "o": [
+          "Laser",
+          "RADAR",
+          "Modem",
+          "Fax"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The message superposed on carrier wave is called",
+        "o": [
+          "Transmission",
+          "Modulation",
+          "Demodulation",
+          "Transducer"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The resistance of an ideal ammeter is",
+        "o": [
+          "small",
+          "large",
+          "infinite",
+          "zero"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The resistance of an ideal voltmeter is",
+        "o": [
+          "small",
+          "large",
+          "infinite",
+          "zero"
+        ],
+        "a": "C",
+        "e": ""
+      }
+    ]
+  },
+  "ch20": {
+    "title": "Ch 20 – Physics PYQ Set 20",
+    "questions": [
+      {
+        "q": "Which of the following has greater susceptibility?",
+        "o": [
+          "Paramagnetic",
+          "Diamagnetic",
+          "Ferromagnetic",
+          "Semi-conductor"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Two identical bar magnets each having magnetic moment M are kept perpendicular to each other making a cross. The resultant magnetic moment of the system will be",
+        "o": [
+          "2 M",
+          "Zero",
+          "√2M",
+          "M"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which is based on conservation law of energy?",
+        "o": [
+          "Lenz's law",
+          "Faraday's law of electrolysis",
+          "Ampere's law",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is not SI unit of magnetic flux?",
+        "o": [
+          "Tm²",
+          "Wb",
+          "VsA⁻¹",
+          "H"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The material most appropriate for core of a transformer is",
+        "o": [
+          "soft iron",
+          "copper",
+          "stainless steel",
+          "alnico"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "β-decay produces",
+        "o": [
+          "isobars",
+          "isotopes",
+          "Isotones",
+          "All of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "1 amu is equal to",
+        "o": [
+          "1.6 × 10⁻²⁷ kg",
+          "1.6 × 10²⁷ kg",
+          "1.6 × 10⁻³¹ kg",
+          "1.6 × 10⁻¹⁹ kg"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The relation between de Broglie's wavelength (λ) and momentum (p) is",
+        "o": [
+          "λ = h + p",
+          "λ = h/p",
+          "λ = h × p²",
+          "λ = p/h"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Core of a transformer is made of",
+        "o": [
+          "Soft Iron",
+          "Hard iron",
+          "Copper",
+          "Zinc"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is not accelerated by electric field?",
+        "o": [
+          "Proton",
+          "Neutron",
+          "Alpha-particle",
+          "Electron"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The ratio of the atomic numbers of two atoms is 1 : 27. Ratio of their nuclear radius is",
+        "o": [
+          "1 : 3",
+          "1 : 1",
+          "1 : 9",
+          "1 : 2√3"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Frequency range for ground wave should be",
+        "o": [
+          "less than 0 MHz",
+          "less than 1500 KHz",
+          "more than 10⁵ MHz",
+          "more than 100 MHz"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Work done in deflecting an electric dipole through an angle θ parallel to electric field E in uniform electric field is",
+        "o": [
+          "W = pE(1 - cos θ)",
+          "W = pE(1 - sin θ)",
+          "W = pE sec θ",
+          "W = pE tan θ"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The majority current carrier in n-type semiconductor is",
+        "o": [
+          "hole",
+          "α-particle",
+          "electron",
+          "proton"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "In reverse biasing",
+        "o": [
+          "large amount of current flows",
+          "no current flows",
+          "potential barrier across junction increases",
+          "depletion layer resistance increases"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "A nucleus of element ²⁰⁰₈₀X first emits α-particle and then β-particle. The atomic number of resultant nucleus is",
+        "o": [
+          "82",
+          "83",
+          "80",
+          "198"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In full wave rectification, in input frequency is 50 Hz, then output frequency is",
+        "o": [
+          "50 Hz",
+          "25 Hz",
+          "100 Hz",
+          "200 Hz"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The resistance and impedance of any circuit is 12 Ω and 15 Ω respectively. The power factor of circuit will be",
+        "o": [
+          "0.4",
+          "0.8",
+          "0.125",
+          "1.25"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In transmission of light waves, the angle between plane of oscillation and plane of polarisation is",
+        "o": [
+          "0°",
+          "90°",
+          "45°",
+          "80°"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The heat produced in a conductor of resistance R due to flow of current I for time t is",
+        "o": [
+          "I . R . t",
+          "I . R² . t",
+          "I² . R . t",
+          "I² . R² . t"
+        ],
+        "a": "C",
+        "e": ""
+      }
+    ]
+  },
+  "ch21": {
+    "title": "Ch 21 – Physics PYQ Set 21",
+    "questions": [
+      {
+        "q": "Magnetic field of 5 tesla is equal to",
+        "o": [
+          "5 × weber/(metre)²",
+          "5 × 10⁻⁵ weber/(metre)²",
+          "5 × 10⁻² weber/(metre)²",
+          "5 × 10² weber × (metre)²"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The relation between r.m.s. value of alternating current (I_rms) and peak value of alternating current (I₀) is",
+        "o": [
+          "I_rms = 0.505 I₀",
+          "I_rms = 0.606 I₀",
+          "I_rms = 0.707 I₀",
+          "I_rms = 0.808 I₀"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Inductive reactance offered by an inductor of inductance L in ac circuit angular frequency ω is",
+        "o": [
+          "ω/L",
+          "ω . L",
+          "1/ωL",
+          "L/ω"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Value of green colour code on carbon resistance is",
+        "o": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Expression of force on a charge q moving with velocity v in a magnetic field B is",
+        "o": [
+          "Fₘ = q(V × B)",
+          "Fₘ = q(B × V)",
+          "Fₘ = (B × V) / q",
+          "Fₘ = (V × B) / q"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is the same in parallel connection of resistance?",
+        "o": [
+          "Potential difference",
+          "Current",
+          "Both Potential difference and current",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "One henry is equal to",
+        "o": [
+          "10³ mH",
+          "10⁶ mH",
+          "10⁻³ mH",
+          "10⁻⁶ mH"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for radioactive element?",
+        "o": [
+          "Tₐ = λ / 0.6931",
+          "Tₐ = 1/λ",
+          "Tₐ = (0.6931)λ",
+          "Tₐ = 1/λ²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct?",
+        "o": [
+          "(1100)₂ = (12)₁₀",
+          "(1001)₂ = (12)₁₀",
+          "(1111)₂ = (12)₁₀",
+          "(1011)₂ = (12)₁₀"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is not charged?",
+        "o": [
+          "Photon",
+          "α-particle",
+          "β-particle",
+          "electron"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Torque acting on dipole in electric field E is",
+        "o": [
+          "P × E",
+          "P . E",
+          "E × P",
+          "P / E"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The algebraic sum of current meeting at a point in electric circuit becomes",
+        "o": [
+          "Infinity",
+          "Positive",
+          "Zero",
+          "Negative"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The density of metal is d and sp, resistance is r. It is in the form of wire whose length is l and resistance is R. The resistance mass of metal should be",
+        "o": [
+          "e l² d / R",
+          "e² l² d / R",
+          "e l d / R",
+          "e² l² d² / R"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The emf of cell is measured by",
+        "o": [
+          "Voltmeter",
+          "Ammeter",
+          "Galvanometer",
+          "Potentiometer"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The balancing point is obtained in potentiometer by increasing the length of wire",
+        "o": [
+          "On minimum length",
+          "On maximum length",
+          "On the same length",
+          "Indefinite"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "If two cells of E₁ and E₂ are balanced at length l₁ and l₂ are in potentiometer wire then",
+        "o": [
+          "E₁ × E₂ = l₁ + l₂",
+          "E₁ / E₂ = l₁ / l₂",
+          "E₁ / E₂ = l₂ / l₁",
+          "E₁ / E₂ = l₁² / l₂²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The phase difference between current and emf in the condition of resonance is",
+        "o": [
+          "π/2",
+          "π/4",
+          "π",
+          "zero"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "A copper ring lies in horizontal place. A bar magnet lies along its axis above the ring. The bar magnet is now released then",
+        "o": [
+          "Acceleration of the bar will be 'g'",
+          "Copper ring will go on a cooling",
+          "The acceleration of bar will be less than g",
+          "The velocity of the bar will become upward"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The induced emf of rod is",
+        "o": [
+          "BLV",
+          "B²L²V",
+          "zero",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The energy due to flow of current I in inductance L is",
+        "o": [
+          "zero",
+          "(1/2) L I²",
+          "(1/2) L I",
+          "(1/2) L² I²"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch22": {
+    "title": "Ch 22 – Physics PYQ Set 22",
+    "questions": [
+      {
+        "q": "The power loss in A. C. circuit is",
+        "o": [
+          "only resistance",
+          "only capacity",
+          "only inductance",
+          "All of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The unit of mutual inductance is",
+        "o": [
+          "Weber",
+          "Ohm",
+          "Henry",
+          "Gauss"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "If the real and apparent power of A.C. circuit is P_r and P_a respectively then power factor is",
+        "o": [
+          "P_r / P_a",
+          "P_r × P_a",
+          "P_a / P_r",
+          "P_a + P_r"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which have minimum wavelength in the following?",
+        "o": [
+          "X-ray",
+          "γ-ray",
+          "Micro wave",
+          "Radio-wave"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A thin prism (μ = 3/2) in air is immersed in water (μ = 6/4). The ratio of angle of deviation in both condition will be",
+        "o": [
+          "15/8",
+          "8/15",
+          "5/2",
+          "2/3"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The refractive index of material of prism is √3. The minimum deviation for this prism is",
+        "o": [
+          "30°",
+          "37°",
+          "45°",
+          "60°"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The cause of coloured thin film is",
+        "o": [
+          "Scattering",
+          "Interference",
+          "Dispersion",
+          "Diffraction"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The radius of curvature of double convex lens is 20 cm and μ = 1.5 then its power is",
+        "o": [
+          "5 D",
+          "10 D",
+          "25 D",
+          "20 D"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The vertical section of cornea is not symmetrical about their axis. The defects of vision in eye is called",
+        "o": [
+          "Short sightedness",
+          "Hypermetropia",
+          "Presbyopia",
+          "Astigmatism"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The radius of curvature of plane mirror is",
+        "o": [
+          "Infinity",
+          "Zero",
+          "+ 5 cm",
+          "- 5 cm"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The ratio of intensity of two waves is 9 : 1 produces interference. The ratio of maximum and minimum intensity will be",
+        "o": [
+          "10 : 8",
+          "9 : 1",
+          "4 : 1",
+          "2 : 1"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "If the frequency of photon incident on the metallic surface becomes double then maximum kinetic energy of emitted electrons will be",
+        "o": [
+          "double",
+          "more than double",
+          "not change",
+          "none of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The photo electric effect supports",
+        "o": [
+          "Wave nature of light",
+          "Particle nature of light",
+          "Dual nature of light",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The electron is hydrogen atom comes from third orbit to second orbit, then released energy is",
+        "o": [
+          "1.51 eV",
+          "3.4 eV",
+          "1.89 eV",
+          "0.54 eV"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The angular momentum of electron in hydrogen atom in lowest energy level is",
+        "o": [
+          "h/π",
+          "h/2π",
+          "2π/h",
+          "π/h"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "In nuclear reactor the controlling rods are made up",
+        "o": [
+          "of Cadmium",
+          "of Uranium",
+          "of Graphite",
+          "of Plutonium"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which is unstable?",
+        "o": [
+          "neutron",
+          "proton",
+          "electron",
+          "α-particle"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The Boolean expression of NOR gate is",
+        "o": [
+          "A + B = y",
+          "A̅ . B̅ = y",
+          "A . B = y",
+          "A̅ + B̅ = y"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "In figure logic gate is (Diagram of NAND gate)",
+        "o": [
+          "OR",
+          "NOR",
+          "NAND",
+          "AND"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The majority current carrier in p-type semi conductor is",
+        "o": [
+          "electron",
+          "hole",
+          "photon",
+          "proton"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch23": {
+    "title": "Ch 23 – Physics PYQ Set 23",
+    "questions": [
+      {
+        "q": "The semi conductor behaves at absolute temperature",
+        "o": [
+          "fully conductor",
+          "fully insulator",
+          "super conductor",
+          "semi conductor"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The conduction band are empty in",
+        "o": [
+          "Insulator",
+          "Semi conductor",
+          "In metal",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which is not the example of digital communications?",
+        "o": [
+          "E-mail",
+          "Cellular phone",
+          "Television",
+          "Communication satellite"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The value of amplitude modulation index is",
+        "o": [
+          "Always zero",
+          "between 1 and ∞",
+          "Between 0 and 1",
+          "Always infinity"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The relation between α and β in transistor is",
+        "o": [
+          "1/α = 1/β - 1",
+          "α = β / (β + 1)",
+          "β = α / (1 + α)",
+          "α = β / (β - 1)"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "If in an ac circuit true power and apparent power be P_T and P_A then power factor will be",
+        "o": [
+          "P_T / P_A",
+          "P_T × P_A",
+          "P_A / P_T",
+          "P_T + P_A"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The phase difference between current and voltage in an AC circuit is θ. Then power factor will be",
+        "o": [
+          "cos θ",
+          "sin θ",
+          "tan θ",
+          "1 / θ"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which has longest wavelength?",
+        "o": [
+          "Radio waves",
+          "X-rays",
+          "Ultra violet rays",
+          "Infrared"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "On increasing the length of the tube of compound microscope, magnifying power",
+        "o": [
+          "increases",
+          "decreases",
+          "does not change",
+          "becomes zero"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Optical fibres communication is based on which of the following phenomena?",
+        "o": [
+          "Total internal reflection",
+          "Scattering",
+          "Diffraction",
+          "Refraction"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "To get three images of a single object, one should place two plane mirrors at an angle of",
+        "o": [
+          "60°",
+          "90°",
+          "120°",
+          "30°"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "In which mirror the image of an object always appears diminished and virtual?",
+        "o": [
+          "Plane",
+          "Convex",
+          "Concave",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following represents the α-decay of ᴬzX ?",
+        "o": [
+          "ᴬzX → ᴬ⁻⁴z₋₂Y + ⁴₂He",
+          "ᴬzX → ᴬ⁻⁴z₊₂Y + ⁴₂He",
+          "ᴬzX → ᴬ⁺⁴z₋₂Y + ⁴₂He",
+          "ᴬzX → ᴬ⁺⁴z₊₂Y + ⁴₂He"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is not a fundamental particle?",
+        "o": [
+          "Neutron",
+          "Proton",
+          "α-particle",
+          "Electron"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is the frequency range for TV broadcasting?",
+        "o": [
+          "30-300 Hz",
+          "30-300 kHz",
+          "30-300 MHz",
+          "30-300 GHz"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which of the following units is correct to measure attenuation?",
+        "o": [
+          "decibel",
+          "ohm",
+          "ampere",
+          "volt"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The minimum orbital angular momentum of an electron in a hydrogen atom",
+        "o": [
+          "h",
+          "h/2",
+          "h/2π",
+          "h/λ"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Donor impurity atom has valency",
+        "o": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Voltameter measures",
+        "o": [
+          "resistance",
+          "potential difference",
+          "current",
+          "none of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The value of 1/(4πε₀) is",
+        "o": [
+          "9 × 10⁹ Nm² c⁻²",
+          "9 × 10⁻⁹ Nm² c⁻²",
+          "9 × 10¹² Nm² c⁻²",
+          "9 × 10⁻¹² Nm² c⁻²"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
+  },
+  "ch24": {
+    "title": "Ch 24 – Physics PYQ Set 24",
+    "questions": [
+      {
+        "q": "Which of the following relations is correct?",
+        "o": [
+          "E = F / q",
+          "E = q F",
+          "E = q / F",
+          "E = (1/4πε₀) (q / F)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "S.I. unit of electric dipole moment is",
+        "o": [
+          "cm",
+          "cm²",
+          "cm⁻¹",
+          "cm²"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "One farad is equal to",
+        "o": [
+          "1 CV",
+          "1 CV⁻¹",
+          "1 CV⁻²",
+          "1 CV²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Potential energy of a charged conductor is",
+        "o": [
+          "CV²",
+          "(1/2) CV²",
+          "(1/2) C²V²",
+          "(1/4) CV²"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for resistivity of a material?",
+        "o": [
+          "ρ = RA / L",
+          "ρ = L / RA",
+          "ρ = RL / A",
+          "ρ = R.L.A"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Potential gradient is equal to",
+        "o": [
+          "dx / dV",
+          "dx . dV",
+          "dV / dx",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "S.I. unit of electric flux is",
+        "o": [
+          "ohm . metre",
+          "ampere . metre",
+          "volt-metre",
+          "(volt)(metre)⁻¹"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which of the following values of n is not possible in relation Q = ne?",
+        "o": [
+          "4",
+          "8",
+          "4.2",
+          "100"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is correct for the capacity of a parallel plate capacitor?",
+        "o": [
+          "ε₀ A / d",
+          "ε₀ d / A",
+          "d / ε₀ A",
+          "A / ε₀ d"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Power of electric circuit is",
+        "o": [
+          "V . R",
+          "V² . R",
+          "V² / R",
+          "V² . R. I"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Capacitive reactance is",
+        "o": [
+          "ω / C",
+          "C / ω",
+          "ω . C",
+          "1 / ωC"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Interference of light is the redistribution of which of the following physical quantities?",
+        "o": [
+          "Frequency",
+          "Intensity",
+          "Wavelength",
+          "Speed"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The rest mass of photon is",
+        "o": [
+          "zero",
+          "infinite",
+          "9.1 × 10⁻³¹ kg",
+          "1.6 × 10⁻²⁷ kg"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Bohr's frequency condition is",
+        "o": [
+          "E₁ - E₂ = (1/2)hν",
+          "E₁ - E₂ = hν",
+          "E₁ - E₂ = 3hν",
+          "E₁ - E₂ = (3/2)hν"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The source of solar energy is",
+        "o": [
+          "nuclear fission",
+          "chemical reaction",
+          "annihilation of elementary particles",
+          "nuclear fusion"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Boolean expression for NOR gate is",
+        "o": [
+          "A + B = Y",
+          "A̅ . B̅ = Y",
+          "A . B = Y",
+          "A̅ + B̅ = Y"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The decimal number of binary number (1001)₂ is",
+        "o": [
+          "(12)₁₀",
+          "(18)₁₀",
+          "(9)₁₀",
+          "(25)₁₀"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The electric field intensity at distance on the axis of an electric dipole is E₁ and E₂ on the perpendicular bisector of dipole. The angle between E₁ and E₂ is θ, will be",
+        "o": [
+          "1 : 1, π",
+          "1 : 2, π/2",
+          "2 : 1, π",
+          "1 : 3 π"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The metre bridge is shown in figure. The value of x is (Figure with 10 cm, x, and 9 Ω)",
+        "o": [
+          "10 Ω",
+          "3 Ω",
+          "9 Ω",
+          "10 Ω"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The dimension of electromotive force is",
+        "o": [
+          "[ML²T⁻³]",
+          "[ML²T⁻³I⁻¹]",
+          "[MLT⁻²]",
+          "[ML²T⁻³I⁻¹]"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch25": {
+    "title": "Ch 25 – Physics PYQ Set 25",
+    "questions": [
+      {
+        "q": "The power of electric circuit is",
+        "o": [
+          "V . R",
+          "V² . R",
+          "V² / R",
+          "V² R I"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "If a 60 W and 40 W bulb are joined in series the",
+        "o": [
+          "60 W bulb glow more",
+          "40 W bulb glow more",
+          "Both bulb glow similar",
+          "Only 60 W bulb is lighted"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Kilowatt hour (kwh) is unit of",
+        "o": [
+          "Power",
+          "Energy",
+          "Torque",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "A magnet is cut parallel to its length in n equal parts. Magnetic moment of each part will be",
+        "o": [
+          "M/n",
+          "M/n²",
+          "M/2n",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The work done to rotate the magnet with 90° will be",
+        "o": [
+          "MB",
+          "MB cos θ",
+          "MB sin θ",
+          "MB (1 - sin θ)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "S. I. unit of polar strength is",
+        "o": [
+          "Ampere metre",
+          "Tesla",
+          "Faraday",
+          "Ampere gm²"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which is ferromagnetic substance?",
+        "o": [
+          "Mn",
+          "Cr",
+          "Zn",
+          "Alnico"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which law is based on the principle of conservation of energy?",
+        "o": [
+          "Lenz's law",
+          "Faraday's law",
+          "Ampere's law",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Dimension of charge is",
+        "o": [
+          "AT",
+          "AT⁻¹",
+          "A⁻¹T",
+          "AT²"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The phase difference between current and voltage in AC circuit is θ. Then power factor will",
+        "o": [
+          "cos θ",
+          "sin θ",
+          "tan θ",
+          "1 / θ"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The velocity of electro magnetic wave in air is",
+        "o": [
+          "√(μ₀ε₀)",
+          "1/√(μ₀ε₀)",
+          "√(μ₀/ε₀)",
+          "√(ε₀/μ₀)"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The light waves are transverse in nature which is shown by",
+        "o": [
+          "Scattering",
+          "Diffraction",
+          "Interference",
+          "Polarisation"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "When two converging lens of same total length f are placed in contact then focal length combination is",
+        "o": [
+          "f",
+          "2f",
+          "f/2",
+          "3f"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "When the light ray passes from one medium to another medium then it is deviated, is called",
+        "o": [
+          "Dispersion",
+          "Refraction",
+          "Diffraction",
+          "Reflection"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Convex lens are used for",
+        "o": [
+          "Myopia",
+          "Hypermetropia",
+          "Old sightedness",
+          "Astigmatism"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The path difference for destructive interference is",
+        "o": [
+          "nλ",
+          "(2n + 1)λ/2",
+          "zero",
+          "Infinity"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which quantity decreases in step-down transformer?",
+        "o": [
+          "Current",
+          "Voltage",
+          "Power",
+          "Frequency"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Light is made of vibration by",
+        "o": [
+          "Ether particle",
+          "Air particle",
+          "Electric and magnetic field",
+          "None of these"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Photo cell is based on",
+        "o": [
+          "photo electric effect",
+          "chemical effect of current",
+          "magnetic effect of current",
+          "electromagnetic cell"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "De-Broglie equation states the",
+        "o": [
+          "dual nature",
+          "particle nature",
+          "wave nature",
+          "none of these"
+        ],
+        "a": "A",
+        "e": ""
+      }
+    ]
+  },
+  "ch26": {
+    "title": "Ch 26 – Physics PYQ Set 26",
+    "questions": [
+      {
+        "q": "Lymen series of Hydrogen lies in electromagnetic spectrum is",
+        "o": [
+          "X-ray",
+          "Visible",
+          "Infra-red",
+          "Ultra-violet"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "When transition takes place in hydrogen atom from higher orbit to another orbit then obtain",
+        "o": [
+          "Lymen series",
+          "Balmer series",
+          "Paschen series",
+          "Pfund series"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The average binding energy per nucleon of nucleus is",
+        "o": [
+          "8 eV",
+          "8 MeV",
+          "8 BeV",
+          "8 Joule"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The cause of emission of energy in star is",
+        "o": [
+          "chemical reaction",
+          "fusion of heavy nucleus",
+          "fusion of light nucleus",
+          "fission of heavy nucleus"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The Boolean expression of OR gate is",
+        "o": [
+          "A + B = y",
+          "A . B = y",
+          "A̅ = y",
+          "C = A̅ . B̅"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The permeability of Ferromagnetic substance is",
+        "o": [
+          "μ > 1",
+          "μ = 1",
+          "μ < 1",
+          "μ = 0"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The light is emitted in forward biased junction diode, is called",
+        "o": [
+          "LED",
+          "Photo diode",
+          "Zener diode",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which expression is correct?",
+        "o": [
+          "1 + α = 1/(1 - β)",
+          "1 - α = 1/(1 + β)",
+          "β = α/(1 - α)",
+          "α = β/(1 + β)"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Majority carriers in P-type semiconductor is",
+        "o": [
+          "electrons",
+          "holes",
+          "photons",
+          "protons"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The relation between geometrical length (L_g) of a magnet and its magnetic length (L_m) is",
+        "o": [
+          "Lm = (5/6)L_g",
+          "Lm = (6/5)L_g",
+          "Lm = L_g",
+          "Lm = 2L_g"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Ionosphere is used for radio waves in",
+        "o": [
+          "rarer medium",
+          "denser medium",
+          "free space",
+          "dielectric"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The maximum distance upto which TV signal can be received from Antenna of height h is proportional to",
+        "o": [
+          "h^(1/2)",
+          "h",
+          "h²",
+          "h³"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following pairs is isobar?",
+        "o": [
+          "₁H¹ and ₁H²",
+          "₁H² and ₁H³",
+          "₆C¹² and ₆C¹³",
+          "₁₅P³⁰ and ₁₄Si³⁰"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The order of nuclear-density is",
+        "o": [
+          "10⁴ kg/m³",
+          "10¹⁷ kg/m³",
+          "10⁶ kg/m³",
+          "None of these"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the following relation is true for a transistor?",
+        "o": [
+          "α > β",
+          "β > α",
+          "β = α",
+          "αβ = 1"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Two inputs of 'NAND' Gate are connected together. This Gate is equivalent to",
+        "o": [
+          "OR GATE",
+          "AND GATE",
+          "NOT GATE",
+          "XOR GATE"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Characteristic impedance of co-axial cable is about",
+        "o": [
+          "50 Ω",
+          "200 Ω",
+          "270 Ω",
+          "None of these"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "A radiowave of constant amplitude is generated by",
+        "o": [
+          "filter",
+          "rectifier",
+          "FET",
+          "oscillator"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The principle of optical fibre communication is",
+        "o": [
+          "diffraction",
+          "interference",
+          "total internal reflection",
+          "refraction"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Wavelength of a particle of mass m moving with velocity V is",
+        "o": [
+          "λ = mV/h",
+          "λ = h/mV",
+          "λ = h . mV",
+          "λ = mV/h²"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch27": {
+    "title": "Ch 27 – Physics PYQ Set 27",
+    "questions": [
+      {
+        "q": "If δ is the angle of dip at a place, then expression for tan δ is",
+        "o": [
+          "B_V / B_H",
+          "B_H / B_V",
+          "B_V B_H",
+          "(B_V / B_H)²"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Cathode rays are",
+        "o": [
+          "electrons",
+          "neutrons",
+          "protons",
+          "photons"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Impedance of L-R circuit is",
+        "o": [
+          "R + ωL",
+          "R² + ω² L²",
+          "√(R + ωL)",
+          "√(R² + L²ω²)"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Dimension of Planck's constant is",
+        "o": [
+          "ML²T⁻¹",
+          "ML²T⁻²",
+          "MLT⁻¹",
+          "MLT²"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following has unit volt/metre?",
+        "o": [
+          "Electric flux",
+          "Electric potential",
+          "Electric capacity",
+          "Electric field"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Which of the expressions is correct for Lorentz force?",
+        "o": [
+          "F = q(E + V × B)",
+          "F = q E + V × B",
+          "F = q E + B × V",
+          "F = q(E + B × V)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Iron is",
+        "o": [
+          "paramagnetic",
+          "diamagnetic",
+          "ferromagnetic",
+          "non-magnetic"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "The resistance of Ammeter is",
+        "o": [
+          "small",
+          "large",
+          "very small",
+          "very large"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Which of the following is not electromagnetic wave?",
+        "o": [
+          "light waves",
+          "X-rays",
+          "sound wave",
+          "infrared rays"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "γ-rays are similar to",
+        "o": [
+          "α-rays",
+          "β-rays",
+          "cathode rays",
+          "X-rays"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "Two capacitors each of capacity C are connected in parallel. The equivalent capacity is",
+        "o": [
+          "2C",
+          "C",
+          "C/2",
+          "1/2C"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Optical path is equal to",
+        "o": [
+          "refractive index × path-length",
+          "refractive index / path-length",
+          "path-length / refractive index",
+          "refractive index × (path-length / 2)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The refractive index of diamond is about",
+        "o": [
+          "1",
+          "1.5",
+          "2.42",
+          "4.14"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Density of nucleus is about",
+        "o": [
+          "2.29 × 10⁷ kg m⁻³",
+          "2.29 × 10¹⁷ kg m⁻³",
+          "2.29 × 10²⁷ kg m⁻³",
+          "2.29 × 10⁻¹⁷ kg m⁻³"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Which of the relations is correct for the magnifying power of compound microscope?",
+        "o": [
+          "M = -(L/f₀)(1 + D/fₑ)",
+          "M = -(f₀/L)(1 + D/fₑ)",
+          "M = (1 + D/fₑ)",
+          "M = (1 - D/fₑ)"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "Nature of electromagnetic waves is",
+        "o": [
+          "transverse",
+          "longitudinal",
+          "both transverse and longitudinal",
+          "mechanical"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The lens which is used to remove short sightedness is",
+        "o": [
+          "concave",
+          "convex",
+          "cylindrical",
+          "plano-convex"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "The atomic number decreases with the emission of α-particles from the nucleus by",
+        "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "The most stable nucleus is",
+        "o": [
+          "₂He⁴",
+          "₆C¹²",
+          "₈O¹⁶",
+          "₂₆Fe⁵⁶"
+        ],
+        "a": "D",
+        "e": ""
+      },
+      {
+        "q": "The power of convex lens of focal length 20 cm in dioptre is",
+        "o": [
+          "4",
+          "5",
+          "3",
+          "2"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
+  },
+  "ch28": {
+    "title": "Ch 28 – Physics PYQ Set 28",
+    "questions": [
+      {
+        "q": "Which of the following series of hydrogen spectrum is in visible range?",
+        "o": [
+          "Lyman series",
+          "Balmer series",
+          "Paschen series",
+          "Brackett series"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "β-rays are fast moving",
+        "o": [
+          "photons",
+          "protons",
+          "electrons",
+          "neutrons"
+        ],
+        "a": "C",
+        "e": ""
+      },
+      {
+        "q": "Sum of charges on collecting plate and condensing plate of a charged capacitor is",
+        "o": [
+          "zero",
+          "1 μC",
+          "1 C",
+          "infinite"
+        ],
+        "a": "A",
+        "e": ""
+      },
+      {
+        "q": "A hot wire ammeter measures",
+        "o": [
+          "average value of alternating current",
+          "root mean square value of alternating current",
+          "instantaneous value of alternating current",
+          "peak value of alternating current"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "1 volt is equal to",
+        "o": [
+          "1 J",
+          "1 JC⁻¹",
+          "1 CJ⁻¹",
+          "1 JC"
+        ],
+        "a": "B",
+        "e": ""
+      },
+      {
+        "q": "Unit of ε₀ is",
+        "o": [
+          "Nm⁻¹",
+          "Fm⁻¹",
+          "CV⁻¹",
+          "F.m"
+        ],
+        "a": "B",
+        "e": ""
+      }
+    ]
   }
 };

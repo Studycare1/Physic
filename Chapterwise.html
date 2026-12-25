@@ -2940,8 +2940,8 @@ tailwind.config = {
 <!-- Confetti canvas -->
 <canvas id="confetti-canvas"></canvas>
 
-<script src="questions.js?v=20261224"></script>
-<script src="ai_questions.js?v=20261224"></script>
+<script src="questions.js?v=20261225"></script>
+<script src="ai_questions.js?v=20261225"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -6420,7 +6420,7 @@ window.autoInitDailyQuiz = function() {
   try {
     const today = new Date().toDateString();
     let cached = null;
-    try { cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null'); } catch(_) {}
+    try { cached = JSON.parse(localStorage.getItem('studycare_daily_cache_v2') || 'null'); } catch(_) {}
 
     if (cached && cached.date === today && Array.isArray(cached.questions) && cached.questions.length > 0) {
       window._dailyData = cached;
@@ -6460,9 +6460,17 @@ window.autoInitDailyQuiz = function() {
       const j = Math.floor(Math.random() * (i + 1));
       [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
     }
-    const dailyQs = allPyq.slice(0, Math.min(20, allPyq.length));
+    // ✅ PHYSICS-ONLY FILTER
+    const _blockRe = /account|partnership|revaluation|goodwill|debenture|share capital|cash flow|balance sheet|journal|ledger|trial balance|gst|not-for-profit|financial statement|accounting ratio|nominal a\/c|real a\/c|personal a\/c/i;
+    const _physicsAll = allPyq.filter(q => {
+      const txt = ((q.chapter || q.chapterTitle || '') + ' ' + (q.q || q.question || '') + ' ' + (q.subject || '')).toLowerCase();
+      return !_blockRe.test(txt);
+    });
+    const _pool = _physicsAll.length >= 20 ? _physicsAll : allPyq;
+    if (_physicsAll.length < 20) { console.warn('⚠️ Physics pool < 20 (' + _physicsAll.length + ')'); }
+    const dailyQs = _pool.slice(0, 20);
     const cache = { date: today, questions: dailyQs, ts: Date.now() };
-    localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+    localStorage.setItem('studycare_daily_cache_v2', JSON.stringify(cache));
     window._dailyData = cache;
     console.log('✅ Daily Quiz generated:', dailyQs.length, 'questions');
   } catch(e) { console.error('autoInitDailyQuiz error:', e); }
@@ -6598,7 +6606,7 @@ window.startDailyQuiz = function() {
         try {
           const today = new Date().toDateString();
           let cached = null;
-          try { cached = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null'); } catch(_) {}
+          try { cached = JSON.parse(localStorage.getItem('studycare_daily_cache_v2') || 'null'); } catch(_) {}
           if (cached && cached.date === today && cached.questions && cached.questions.length > 0) {
             window._dailyData = cached;
             return;
@@ -6627,9 +6635,17 @@ window.startDailyQuiz = function() {
             const j = Math.floor(Math.random() * (i + 1));
             [allPyq[i], allPyq[j]] = [allPyq[j], allPyq[i]];
           }
-          const dailyQs = allPyq.slice(0, 20);
+          // ✅ PHYSICS-ONLY FILTER
+    const _blockRe = /account|partnership|revaluation|goodwill|debenture|share capital|cash flow|balance sheet|journal|ledger|trial balance|gst|not-for-profit|financial statement|accounting ratio|nominal a\/c|real a\/c|personal a\/c/i;
+    const _physicsAll = allPyq.filter(q => {
+      const txt = ((q.chapter || q.chapterTitle || '') + ' ' + (q.q || q.question || '') + ' ' + (q.subject || '')).toLowerCase();
+      return !_blockRe.test(txt);
+    });
+    const _pool = _physicsAll.length >= 20 ? _physicsAll : allPyq;
+    if (_physicsAll.length < 20) { console.warn('⚠️ Physics pool < 20 (' + _physicsAll.length + ')'); }
+    const dailyQs = _pool.slice(0, 20);
           const cache = { date: today, questions: dailyQs, ts: Date.now() };
-          localStorage.setItem('studycare_daily_cache', JSON.stringify(cache));
+          localStorage.setItem('studycare_daily_cache_v2', JSON.stringify(cache));
           window._dailyData = cache;
         } catch(e) {
           showError('❌ autoInit error: ' + e.message);
@@ -7271,7 +7287,7 @@ window.aiQuickAction = function(type) {
 
     var hist = JSON.parse(localStorage.getItem('studycare_daily_history') || '{}');
     var cache = null;
-    try { cache = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null'); } catch(_) {}
+    try { cache = JSON.parse(localStorage.getItem('studycare_daily_cache_v2') || 'null'); } catch(_) {}
 
     var entries = Object.keys(hist).map(function(k) {
       var e = hist[k];
@@ -7330,7 +7346,7 @@ window.aiQuickAction = function(type) {
       var questions = entry.questions || [];
       if (!questions || questions.length === 0) {
         try {
-          var cache = JSON.parse(localStorage.getItem('studycare_daily_cache') || 'null');
+          var cache = JSON.parse(localStorage.getItem('studycare_daily_cache_v2') || 'null');
           if (cache && cache.date === dateStr && cache.questions) questions = cache.questions;
         } catch(_) {}
       }
