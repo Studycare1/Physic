@@ -1126,7 +1126,8 @@ function playBeep() {
 if (window._db) {
   window._db.ref(getNode() + '/chats').on('child_added', snap => {
     const uid = snap.key;
-    snap.child('messages').limitToLast(1).on('child_added', msgSnap => {
+    // Sahi tarika: reference par query lagao, snapshot par nahi
+    window._db.ref(getNode() + '/chats/' + uid + '/messages').limitToLast(1).on('child_added', msgSnap => {
       const m = msgSnap.val();
       if (m && m.from === 'user' && (!_chatUserId || _chatUserId !== uid)) {
         playBeep();
